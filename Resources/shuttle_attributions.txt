@@ -168,3 +168,9 @@
 
 - files: ["Shuttles/ShuttleEvent/intrepid.yml"]
   authors: CamFox
+
+- files: ["Shuttles/arrivals_micro.yml"]
+  authors: Peperos
+
+- files: ["Shuttles/emergency_hike.yml"]
+  authors: KeTuFaisPikiNut

@@ -42,7 +42,7 @@ public sealed partial class RevealRevenantOnCollideSystem : SharedRevealRevenant
         _collisionWake.SetEnabled(uid, false, collisionWake);
     }
 
-    private void OnShutdown(EntityUid uid, RevealRevenantOnCollideComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, RevealRevenantOnCollideComponent comp, ref ComponentShutdown args)
     {
         _fixtures.DestroyFixture(uid, FixtureId);
     }

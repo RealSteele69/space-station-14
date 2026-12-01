@@ -2,6 +2,8 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Singularity.Components;
+using Content.Shared.Singularity.EntitySystems;
+using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._ClawCommand.Emitters;
@@ -10,6 +12,7 @@ public sealed partial class DiodeDiscSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedEmitterSystem _emitter = default!;
 
     public override void Initialize()
     {
@@ -43,13 +46,14 @@ public sealed partial class DiodeDiscSystem : EntitySystem
         if (args.Cancelled || args.Handled || args.Args.Target is not { } target)
             return;
 
-        if (!TryComp<EmitterComponent>(target, out var emitter) || HasComp<DiodeDiscInstalledComponent>(target))
+        if (!HasComp<EmitterComponent>(target)
+            || !TryComp<NetworkPoweredAmmoProviderComponent>(target, out var ammoProvider)
+            || HasComp<DiodeDiscInstalledComponent>(target))
             return;
 
         args.Handled = true;
 
-        emitter.BoltType = ent.Comp.NewBolt;
-        Dirty(target, emitter);
+        _emitter.SetBoltPrototype((target, ammoProvider), ent.Comp.NewBolt);
 
         var installed = EnsureComp<DiodeDiscInstalledComponent>(target);
         installed.Upgrade = ent.Comp.Upgrade;

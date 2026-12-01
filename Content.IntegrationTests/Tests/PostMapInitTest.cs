@@ -67,6 +67,7 @@ namespace Content.IntegrationTests.Tests
         {
             {"/Maps/bagel.yml", ["RubberStampMime"]},
             {"/Maps/reach.yml", ["HandheldCrewMonitor"]},
+            {"/Maps/hike.yml", ["HandheldCrewMonitor"]},
             {"/Maps/Shuttles/ShuttleEvent/honki.yml", ["GoldenBikeHorn", "RubberStampClown"]},
             {"/Maps/Shuttles/ShuttleEvent/syndie_evacpod.yml", ["RubberStampSyndicate"]},
             {"/Maps/Shuttles/ShuttleEvent/cruiser.yml", ["ShuttleGunPerforator"]},
@@ -82,6 +83,7 @@ namespace Content.IntegrationTests.Tests
             {"/Maps/Shuttles/dignitary.yml", ["BoxFolderCentComThreePapers", "RubberStampCentcom"]},
             {"/Maps/_ClawCommand/syndieoutpost.yml", ["RubberStampCE", "RubberStampCMO", "RubberStampCaptain", "RubberStampCentcom", "RubberStampChaplain", "RubberStampClown", "RubberStampDetective", "RubberStampHop", "RubberStampHos", "RubberStampLawyer", "RubberStampMime", "RubberStampQm", "RubberStampRd"]},
             {"/Maps/_ClawCommand/Lavaland/Lavaland/ruin_toyshop.yml", ["ClothingHeadHatCatEars", "GoldenBikeHorn"]},
+            {"/Maps/Nonstations/wizardsden.yml", ["RubberStampWizard"]},
         };
 
         /// <summary>

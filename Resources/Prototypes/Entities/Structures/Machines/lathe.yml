@@ -322,11 +322,13 @@
     - BorgModulesStatic
     - BorgLimbsStatic
     - DogborgKitsStatic # _ClawCommand: dogborg conversion kits
+    - PowerCellsStatic
     dynamicPacks:
     - Robotics
     - BorgModules
     - MechParts
     - MechEquipment
+    - PowerCells
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient

@@ -3,6 +3,7 @@
 # Claw Command edited groupWhitelist
 # Ears Markings
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEar
   bodyPart: HeadTop
   forcedColoring: true # Claw Command - default body part follows skin color
@@ -14,6 +15,7 @@
       state: vulp-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarSharp
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -26,6 +28,7 @@
       state: vulp-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFade
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -38,6 +41,7 @@
       state: vulp-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarJackal
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -48,6 +52,7 @@
       state: jackal-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarTerrier
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -58,6 +63,7 @@
       state: terrier-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFennec
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -68,6 +74,7 @@
       state: fennec-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFox
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -78,6 +85,7 @@
       state: fox-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarOtie
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -88,6 +96,7 @@
       state: otie-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarShock
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -98,6 +107,7 @@
       state: shock-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarCoyote
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin, Human, Slime, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]

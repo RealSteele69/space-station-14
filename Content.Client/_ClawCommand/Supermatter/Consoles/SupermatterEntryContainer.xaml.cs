@@ -60,9 +60,9 @@ public sealed partial class SupermatterEntryContainer : BoxContainer
         WasteBarLabel.FontOverride = monoFont;
         AbsorptionBarLabel.FontOverride = monoFont;
 
-        var red = StyleNano.DangerousRedFore;
-        var orange = StyleNano.ConcerningOrangeFore;
-        var green = StyleNano.GoodGreenFore;
+        var red = Color.FromHex("#BB3232");
+        var orange = Color.FromHex("#A5762F");
+        var green = Color.FromHex("#31843E");
         var turqoise = Color.FromHex("#009893");
 
         _engineDictionary = new Dictionary<string, EngineBarEntry>

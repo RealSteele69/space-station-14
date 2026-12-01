@@ -28,7 +28,7 @@ public sealed partial class KitsuneFoxFormSystem : EntitySystem
         EnsureComp<PolymorphableComponent>(uid);
     }
 
-    private void OnShutdown(EntityUid uid, KitsuneFoxFormComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, KitsuneFoxFormComponent comp, ref ComponentShutdown args)
     {
         if (TryComp<PolymorphedEntityComponent>(uid, out _))
             _polymorph.Revert(uid);

@@ -20,4 +20,9 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<float> SiliconNpcUpdateTime =
         CVarDef.Create("silicon.npcupdatetime", 1.5f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Controls whether the server pathfinding graph and path requests are processed.
+    /// </summary>
+    public static readonly CVarDef<bool> PathfindingEnabled = CVarDef.Create("pathfinding.enabled", true);
 }

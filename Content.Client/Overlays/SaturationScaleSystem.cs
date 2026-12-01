@@ -42,7 +42,7 @@ public sealed partial class SaturationScaleSystem : EntitySystem
         _overlayMan.AddOverlay(_overlay);
     }
 
-    private void OnShutdown(EntityUid uid, SaturationScaleOverlayComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, SaturationScaleOverlayComponent component, ref ComponentShutdown args)
     {
         if (uid != _playerMan.LocalEntity)
             return;

@@ -34,7 +34,7 @@ public sealed partial class EtherealSystem : EntitySystem
         _overlayMan.AddOverlay(_overlay);
     }
 
-    private void OnShutdown(EntityUid uid, EtherealComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, EtherealComponent component, ref ComponentShutdown args)
     {
         if (uid != _playerMan.LocalEntity)
             return;

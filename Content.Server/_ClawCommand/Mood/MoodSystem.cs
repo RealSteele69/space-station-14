@@ -137,7 +137,7 @@ public sealed partial class MoodSystem : EntitySystem
         RefreshMood(uid, component);
     }
 
-    private void OnShutdown(EntityUid uid, MoodComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, MoodComponent component, ref ComponentShutdown args)
     {
         _alerts.ClearAlertCategory(uid, component.MoodCategory);
         RemComp<SaturationScaleOverlayComponent>(uid);

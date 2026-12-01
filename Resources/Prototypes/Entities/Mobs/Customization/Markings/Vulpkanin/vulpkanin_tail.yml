@@ -3,6 +3,7 @@
 # Claw Command edited groupWhitelist
 # Tail Markings
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailFennec
   bodyPart: Tail
   groupWhitelist: [ Reptilian, Slime, Vulpkanin, Human, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -13,6 +14,7 @@
       state: fennec-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailFluffy
   bodyPart: Tail
   groupWhitelist: [ Reptilian, Slime, Vulpkanin, Human, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -23,6 +25,7 @@
       state: fluffy-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailHusky
   bodyPart: Tail
   groupWhitelist: [ Reptilian, Slime, Vulpkanin, Human, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -35,6 +38,7 @@
       state: husky-outer
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailLong
   bodyPart: Tail
   groupWhitelist: [ Reptilian, Slime, Vulpkanin, Human, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -45,6 +49,7 @@
       state: long-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailVulp
   bodyPart: Tail
   forcedColoring: true # Claw Command - default body part follows skin color
@@ -56,6 +61,7 @@
       state: vulp-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailVulpFade
   bodyPart: Tail
   groupWhitelist: [ Reptilian, Slime, Vulpkanin, Human, MarkingsFelinid, MarkingsKitsune, MarkingsAvali , MarkingsIPC]
@@ -66,6 +72,7 @@
       state: vulp-fade
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailCoyote
   bodyPart: Tail
   groupWhitelist: [ Vulpkanin , MarkingsIPC]
@@ -75,6 +82,7 @@
 
 # Animated
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailFennecAnimated
   bodyPart: Tail
   groupWhitelist: []
@@ -85,6 +93,7 @@
     state: fennec-wagging-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailFluffyAnimated
   bodyPart: Tail
   groupWhitelist: []
@@ -95,6 +104,7 @@
     state: fluffy-wagging-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailHuskyAnimated
   bodyPart: Tail
   groupWhitelist: []
@@ -107,6 +117,7 @@
     state: husky-wagging-outer
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailLongAnimated
   bodyPart: Tail
   groupWhitelist: []
@@ -117,6 +128,7 @@
     state: long-wagging-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailVulpAnimated
   bodyPart: Tail
   groupWhitelist: []
@@ -127,6 +139,7 @@
     state: vulp_wag-tip
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailVulpFadeAnimated
   bodyPart: Tail
   groupWhitelist: []
@@ -137,6 +150,7 @@
     state: vulp_wag-fade
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpTailCoyoteAnimated
   bodyPart: Tail
   groupWhitelist: []

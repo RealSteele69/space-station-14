@@ -27,7 +27,7 @@ public sealed partial class EtherealPhaseSystem : EntitySystem
         Toggle(uid, component, true);
     }
 
-    public void OnShutdown(EntityUid uid, EtherealPhaseComponent component, ComponentShutdown args)
+    public void OnShutdown(EntityUid uid, EtherealPhaseComponent component, ref ComponentShutdown args)
     {
         Toggle(uid, component, false);
     }

@@ -97,7 +97,7 @@ public sealed partial class CursedHeartSystem : EntitySystem
         _actions.AddAction(uid, ref comp.PumpActionEntity, PumpActionProto);
     }
 
-    private void OnShutdown(EntityUid uid, CursedHeartComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, CursedHeartComponent comp, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, comp.PumpActionEntity);
     }

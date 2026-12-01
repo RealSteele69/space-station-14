@@ -39,7 +39,7 @@ public sealed partial class TheDarkSystem : EntitySystem
         component.Generated.Add(map.Value.Comp.MapId);
     }
 
-    private void DestroyTheDark(EntityUid uid, HideoutGeneratorComponent component, ComponentShutdown args)
+    private void DestroyTheDark(EntityUid uid, HideoutGeneratorComponent component, ref ComponentShutdown args)
     {
         foreach (var mapId in component.Generated)
         {

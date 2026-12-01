@@ -223,7 +223,7 @@
     - id: PlushieLamp
       prob: 0.80
       orGroup: Prize
-    - id: PlushieArachind
+    - id: PlushieArachnid
       prob: 0.80
       orGroup: Prize
     - id: PlushieLizard

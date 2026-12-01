@@ -43,7 +43,7 @@ public sealed partial class ShadekinSystem : EntitySystem
         _overlayMan.AddOverlay(_overlay);
     }
 
-    private void Onhutdown(EntityUid uid, ShadekinComponent component, ComponentShutdown args)
+    private void Onhutdown(EntityUid uid, ShadekinComponent component, ref ComponentShutdown args)
     {
         if (uid != _playerMan.LocalEntity)
             return;

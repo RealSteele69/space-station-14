@@ -32,7 +32,7 @@ public sealed partial class UndergarmentRemovalSystem : EntitySystem
         SubscribeLocalEvent<UndergarmentRemovalComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnShutdown(EntityUid uid, UndergarmentRemovalComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, UndergarmentRemovalComponent component, ref ComponentShutdown args)
     {
         if (component.Removed)
             ToggleUndergarment(uid, component);

@@ -274,7 +274,7 @@
   groupBy: "plushies"
   storage:
     back:
-    - PlushieArachind
+    - PlushieArachnid
 
 - type: loadout
   id: LoadoutPlushieDiona

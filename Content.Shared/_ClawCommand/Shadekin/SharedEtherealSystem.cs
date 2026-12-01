@@ -45,7 +45,7 @@ public abstract partial class SharedEtherealSystem : EntitySystem
     {
     }
 
-    public virtual void OnShutdown(EntityUid uid, EtherealComponent component, ComponentShutdown args)
+    public virtual void OnShutdown(EntityUid uid, EtherealComponent component, ref ComponentShutdown args)
     {
     }
 

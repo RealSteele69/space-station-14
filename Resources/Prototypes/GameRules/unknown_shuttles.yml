@@ -8,6 +8,7 @@
     - id: UnknownShuttleManOWar
     - id: UnknownShuttleInstigator
     - id: UnknownShuttlePirate # Claw Command - see _ClawCommand/GameRules/pirate_shuttle.yml
+    - id: UnknownShuttleNTQuark
 
 # Shuttle Game Rules
 

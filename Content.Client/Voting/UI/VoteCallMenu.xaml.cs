@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client.GameTicking;
 using Content.Client.Gameplay;
 using Content.Client.Lobby;
 using Content.Client.Stylesheets;
@@ -32,8 +33,8 @@ namespace Content.Client.Voting.UI
         [Dependency] private IEntityNetworkManager _entNetManager = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private IStateManager _state = default!;
-
         private VotingSystem _votingSystem;
+        private ClientGameTicker _gameTicker;
 
         public StandardVoteType Type;
 
@@ -63,6 +64,7 @@ namespace Content.Client.Voting.UI
             IoCManager.InjectDependencies(this);
             RobustXamlLoader.Load(this);
             _votingSystem = _entityManager.System<VotingSystem>();
+            _gameTicker = _entityManager.System<ClientGameTicker>();
 
             Stylesheet = IoCManager.Resolve<IStylesheetManager>().SheetSystem;
             CloseButton.OnPressed += _ => Close();
@@ -174,7 +176,9 @@ namespace Content.Client.Voting.UI
             var typeKey = (StandardVoteType)VoteTypeButton.SelectedId;
             var isAvailable = _voteManager.CanCallStandardVote(typeKey, out var timeout);
 
-            if (typeKey == StandardVoteType.Restart && _state.CurrentState is LobbyState)
+            // Restart votes are only blocked in the pre-round lobby; players sitting on the lobby screen
+            // while a round is running must still be able to call one.
+            if (typeKey == StandardVoteType.Restart && _state.CurrentState is LobbyState && !_gameTicker.IsGameStarted)
             {
                 isAvailable = false;
                 timeout = TimeSpan.Zero;

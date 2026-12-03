@@ -85,7 +85,8 @@ public sealed partial class AlertsUI : UIWidget
                 continue;
             }
 
-            var alertType = alertKey.AlertType.Value;
+            // The state's own type is authoritative; the key may be stale when two alerts share a category.
+            var alertType = alertState.Type;
             if (!alertsSystem.TryGet(alertType, out var newAlert))
             {
                 _sawmill.Error("Unrecognized alertType {0}", alertType);

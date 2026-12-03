@@ -74,7 +74,11 @@ public sealed partial class ClientAlertsSystem : AlertsSystem
 
         foreach (var alert in clientAlerts)
         {
-            alerts.Comp.Alerts[alert.Key] = alert.Value;
+            // Remove first: the indexer keeps the server's existing key when the category already exists,
+            // so a server BorgBattery key could end up paired with a client BorgBatteryNone state (no severity)
+            // and crash the alert UI on every state apply.
+            alerts.Comp.Alerts.Remove(alert.Key);
+            alerts.Comp.Alerts.Add(alert.Key, alert.Value);
         }
 
         UpdateHud(alerts);

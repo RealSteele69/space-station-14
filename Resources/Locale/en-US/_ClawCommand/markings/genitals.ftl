@@ -169,3 +169,79 @@ marking-Genital-Penis-Barbknot-3-0 = Penis, Barbknot, 2
 marking-Genital-Penis-Barbknot-3-1-penis_barbknot_3_1_FRONT = Color
 marking-Genital-Penis-Barbknot-3-1 = Penis, Barbknot, 3, Alternate
 
+
+marking-Genital-Balls-Single3-testicles_single_3_0_FRONT = Color
+marking-Genital-Balls-Single3 = Balls, Single 3
+
+marking-Genital-Penis-Human-1-S-0-penis_human_1_s_0_FRONT = Color
+marking-Genital-Penis-Human-1-S-0 = Penis, Human, 1, Small
+
+marking-Genital-Penis-Human-1-S-1-penis_human_1_s_1_FRONT = Color
+marking-Genital-Penis-Human-1-S-1 = Penis, Human, 1, Small, Alternate
+
+marking-Genital-Penis-Human-2-S-0-penis_human_2_s_0_FRONT = Color
+marking-Genital-Penis-Human-2-S-0 = Penis, Human, 2, Small
+
+marking-Genital-Penis-Human-2-S-1-penis_human_2_s_1_FRONT = Color
+marking-Genital-Penis-Human-2-S-1 = Penis, Human, 2, Small, Alternate
+
+marking-Genital-Penis-Human-3-S-0-penis_human_3_s_0_FRONT = Color
+marking-Genital-Penis-Human-3-S-0 = Penis, Human, 3, Small
+
+marking-Genital-Penis-Human-3-S-1-penis_human_3_s_1_FRONT = Color
+marking-Genital-Penis-Human-3-S-1 = Penis, Human, 3, Small, Alternate
+
+marking-Genital-Penis-Knotted-1-S-0-penis_knotted_1_s_0_FRONT = Color
+marking-Genital-Penis-Knotted-1-S-0 = Penis, Knotted, 1, Small
+
+marking-Genital-Penis-Knotted-1-S-1-penis_knotted_1_s_1_FRONT = Color
+marking-Genital-Penis-Knotted-1-S-1 = Penis, Knotted, 1, Small, Alternate
+
+marking-Genital-Penis-Knotted-2-S-0-penis_knotted_2_s_0_FRONT = Color
+marking-Genital-Penis-Knotted-2-S-0 = Penis, Knotted, 2, Small
+
+marking-Genital-Penis-Knotted-2-S-1-penis_knotted_2_s_1_FRONT = Color
+marking-Genital-Penis-Knotted-2-S-1 = Penis, Knotted, 2, Small, Alternate
+
+marking-Genital-Penis-Knotted-3-S-0-penis_knotted_3_s_0_FRONT = Color
+marking-Genital-Penis-Knotted-3-S-0 = Penis, Knotted, 3, Small
+
+marking-Genital-Penis-Knotted-3-S-1-penis_knotted_3_s_1_FRONT = Color
+marking-Genital-Penis-Knotted-3-S-1 = Penis, Knotted, 3, Small, Alternate
+
+marking-Genital-Penis-Barbknot-1-S-0-penis_barbknot_1_s_0_FRONT = Color
+marking-Genital-Penis-Barbknot-1-S-0 = Penis, Barbknot, 1, Small
+
+marking-Genital-Penis-Barbknot-1-S-1-penis_barbknot_1_s_1_FRONT = Color
+marking-Genital-Penis-Barbknot-1-S-1 = Penis, Barbknot, 1, Small, Alternate
+
+marking-Genital-Penis-Barbknot-2-S-0-penis_barbknot_2_s_0_FRONT = Color
+marking-Genital-Penis-Barbknot-2-S-0 = Penis, Barbknot, 2, Small
+
+marking-Genital-Penis-Barbknot-2-S-1-penis_barbknot_2_s_1_FRONT = Color
+marking-Genital-Penis-Barbknot-2-S-1 = Penis, Barbknot, 2, Small, Alternate
+
+marking-Genital-Penis-Barbknot-3-S-0-penis_barbknot_3_s_0_FRONT = Color
+marking-Genital-Penis-Barbknot-3-S-0 = Penis, Barbknot, 3, Small
+
+marking-Genital-Penis-Barbknot-3-S-1-penis_barbknot_3_s_1_FRONT = Color
+marking-Genital-Penis-Barbknot-3-S-1 = Penis, Barbknot, 3, Small, Alternate
+
+marking-Genital-Penis-Tipknotted-1-0-penis_tipknotted_1_0_FRONT = Color
+marking-Genital-Penis-Tipknotted-1-0 = Penis, Tipknotted, 1
+
+marking-Genital-Penis-Tipknotted-1-1-penis_tipknotted_1_1_FRONT = Color
+marking-Genital-Penis-Tipknotted-1-1 = Penis, Tipknotted, 1, Alternate
+
+marking-Genital-Penis-Tipknotted-2-0-penis_tipknotted_2_0_FRONT = Color
+marking-Genital-Penis-Tipknotted-2-0 = Penis, Tipknotted, 2
+
+marking-Genital-Penis-Tipknotted-2-1-penis_tipknotted_2_1_FRONT = Color
+marking-Genital-Penis-Tipknotted-2-1 = Penis, Tipknotted, 2, Alternate
+
+marking-Genital-Penis-Tipknotted-3-0-penis_tipknotted_3_0_FRONT = Color
+marking-Genital-Penis-Tipknotted-3-0 = Penis, Tipknotted, 3
+
+marking-Genital-Penis-Tipknotted-3-1-penis_tipknotted_3_1_FRONT = Color
+marking-Genital-Penis-Tipknotted-3-1 = Penis, Tipknotted, 3, Alternate
+

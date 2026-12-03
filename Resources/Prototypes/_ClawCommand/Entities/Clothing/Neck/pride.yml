@@ -55,9 +55,9 @@
   description: A soft mantle, striped with the asexual flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/acemantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/acemantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/acemantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/acemantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -66,9 +66,9 @@
   description: A soft mantle, striped with the aromantic asexual flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/aroacemantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/aroacemantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/aroacemantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/aroacemantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -77,9 +77,9 @@
   description: A soft mantle, striped with the bisexual flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/bisexualmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/bisexualmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/bisexualmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/bisexualmantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -88,9 +88,9 @@
   description: A soft mantle, striped with the nonbinary flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/enbymantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/enbymantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/enbymantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/enbymantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -99,9 +99,9 @@
   description: A soft mantle, striped with the gay flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/gaymantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/gaymantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/gaymantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/gaymantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -110,9 +110,9 @@
   description: A soft mantle, striped with the genderfluid flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/genderfluidmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/genderfluidmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/genderfluidmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/genderfluidmantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -121,9 +121,9 @@
   description: A soft mantle, striped with the intersex flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/intersexmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/intersexmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/intersexmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/intersexmantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -132,9 +132,9 @@
   description: A soft mantle, striped with the lebsian flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/lesbianmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/lesbianmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/lesbianmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/lesbianmantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -143,9 +143,9 @@
   description: A soft mantle, striped with the pansexual flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/pansexualmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/pansexualmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/pansexualmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/pansexualmantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -154,9 +154,9 @@
   description: A soft mantle, striped with the pride flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/rainbowmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/rainbowmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/rainbowmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/rainbowmantle.rsi
 
 - type: entity
   parent: ClothingNeckPrideMantleBase
@@ -165,9 +165,9 @@
   description: A soft mantle, striped with the transgender flag.
   components:
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/transgendermantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/transgendermantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/transgendermantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/transgendermantle.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -179,9 +179,9 @@
   - type: Tag
     tags: []
   - type: Sprite
-    sprite: _ClawCommand/Clothing/Neck/mantles/rainbowmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/rainbowmantle.rsi
   - type: Clothing
-    sprite: _ClawCommand/Clothing/Neck/mantles/rainbowmantle.rsi
+    sprite: _ClawCommand/Clothing/Neck/Mantles/rainbowmantle.rsi
   - type: ChameleonClothing
     slot: [NECK]
     default: ClothingNeckMantleRainbow

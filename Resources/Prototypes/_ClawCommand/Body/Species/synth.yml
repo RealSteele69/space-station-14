@@ -220,6 +220,9 @@
       types:
         Bloodloss: -0.1
         Cellular: -0.035
+        # Respirator-immune, so nothing else ever clears airloss that slips past the 0 coefficient
+        # (resistance-ignoring sources); without this it stayed on the synth permanently.
+        Asphyxiation: -0.3
     bloodRegeneration:
       targetBloodLevel: 1
       bloodRefreshAmount: 0.6

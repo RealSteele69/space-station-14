@@ -21,7 +21,8 @@ public sealed partial class Loadout : IEquatable<Loadout>
     {
         if (ReferenceEquals(null, other)) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Prototype.Equals(other.Prototype);
+        return Prototype.Equals(other.Prototype)
+               && CustomName == other.CustomName; // Claw Command - a rename alone must mark the profile dirty
     }
 
     public override bool Equals(object? obj)

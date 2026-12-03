@@ -98,6 +98,8 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 3
     baseSprintSpeed: 6
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Diona # Weak to heat
   - type: MobThresholds
@@ -265,6 +267,8 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 3
     baseSprintSpeed: 6
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Diona # Weak to heat
   - type: Destructible

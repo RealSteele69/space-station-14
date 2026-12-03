@@ -78,6 +78,15 @@ public sealed partial class BodyWeightComponent : Component
     public float MetabolismInfluence = 0.343f;
 
     /// <summary>
+    ///     Optional override of <see cref="MetabolismInfluence"/> for thirst only. Species whose thirst
+    ///     already runs hot on the prototype (Feroxi drain at double rate and get a lung debuff when
+    ///     parched) set this lower so a big build doesn't compound into near-constant dehydration.
+    ///     Null uses <see cref="MetabolismInfluence"/>.
+    /// </summary>
+    [DataField]
+    public float? ThirstInfluence;
+
+    /// <summary>
     ///     How much of the weight difference carries into stomach capacity.
     /// </summary>
     [DataField]

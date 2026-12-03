@@ -226,6 +226,8 @@
         baseSprintSpeed: 5
       - type: MovementAlwaysTouching
       - type: CanMoveInAir
+      - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+        damageContainer: ManifestedSpirit
       - type: Damageable
         damageModifierSet: ManifestedSpirit
       - type: Destructible

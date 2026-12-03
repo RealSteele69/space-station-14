@@ -109,3 +109,6 @@ vampire-stake-missed-heart = You missed {THE($target)}'s heart! It would be easi
 
 construction-graph-tag-garlic = garlic
 construction-graph-tag-candle = candle
+
+# Claw Command - a crew-built candelabrum is inert until a vampire claims it.
+vampire-candelabrum-bound = You bind the candelabrum to yourself. Its cold flames will now unsettle the living.

@@ -54,7 +54,11 @@ public sealed partial class SpiderChargeSystem : SharedSpiderChargeSystem
         if (!_mind.TryGetObjectiveComp<SpiderChargeConditionComponent>(user, out var obj) || obj.Target == null)
             return;
 
-        // assumes warp point still exists
+        // Claw Command - the target beacon can be destroyed or deconstructed; Transform() on a deleted
+        // entity threw and made the charge unplaceable. Fall back to "plant anywhere" like a missing target.
+        if (TerminatingOrDeleted(obj.Target.Value))
+            return;
+
         var targetXform = Transform(obj.Target.Value);
         var locXform = Transform(args.Target);
         if (locXform.MapID != targetXform.MapID ||

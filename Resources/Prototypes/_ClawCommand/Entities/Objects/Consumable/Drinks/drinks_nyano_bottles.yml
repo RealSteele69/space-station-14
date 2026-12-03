@@ -36,7 +36,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: HolyWater
+      - ReagentId: Holywater # Claw Command - merged into the vanilla reagent
         Quantity: 100
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Drinks/flaskholywater.rsi

@@ -18,6 +18,13 @@ public sealed partial class BodyWeightMetabolismComponent : Component
     public float Factor = 1f;
 
     /// <summary>
+    ///     Multiplier on the natural thirst decay; differs from <see cref="Factor"/> only when the
+    ///     species sets <see cref="BodyWeightComponent.ThirstInfluence"/>.
+    /// </summary>
+    [ViewVariables]
+    public float ThirstFactor = 1f;
+
+    /// <summary>
     ///     How often the scaled decay is settled. Each settle dirties the satiation component, so this
     ///     is kept coarse; the per-step amount is a fraction of a point either way.
     /// </summary>

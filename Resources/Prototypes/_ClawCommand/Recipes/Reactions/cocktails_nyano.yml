@@ -129,5 +129,7 @@
   reactants:
     Water:
       amount: 1
+  # Claw Command - produces the vanilla Holywater. A separate ported HolyWater reagent used to exist with the
+  # same name/description but a different colour; recipes asking for holy water couldn't use blessed water.
   products:
-    HolyWater: 1
+    Holywater: 1

@@ -213,9 +213,10 @@ public sealed partial class BodyWeightSystem : EntitySystem
     private void ApplyMetabolism(EntityUid uid, BodyWeightComponent weight)
     {
         var factor = Influence(weight.Scale, weight.MetabolismInfluence);
+        var thirstFactor = Influence(weight.Scale, weight.ThirstInfluence ?? weight.MetabolismInfluence);
 
         // A default build burns at the prototype rate; nothing to settle.
-        if (MathHelper.CloseTo(factor, 1f))
+        if (MathHelper.CloseTo(factor, 1f) && MathHelper.CloseTo(thirstFactor, 1f))
         {
             RemComp<BodyWeightMetabolismComponent>(uid);
             return;
@@ -228,6 +229,7 @@ public sealed partial class BodyWeightSystem : EntitySystem
         }
 
         metabolism.Factor = factor;
+        metabolism.ThirstFactor = thirstFactor;
     }
 
     public override void Update(float frameTime)
@@ -248,7 +250,7 @@ public sealed partial class BodyWeightSystem : EntitySystem
 
             var seconds = (float) metabolism.UpdateInterval.TotalSeconds;
             ScaleDecay((uid, satiation), SatiationSystem.Hunger, metabolism.Factor, seconds);
-            ScaleDecay((uid, satiation), SatiationSystem.Thirst, metabolism.Factor, seconds);
+            ScaleDecay((uid, satiation), SatiationSystem.Thirst, metabolism.ThirstFactor, seconds);
         }
     }
 
@@ -263,6 +265,9 @@ public sealed partial class BodyWeightSystem : EntitySystem
         float factor,
         float seconds)
     {
+        if (MathHelper.CloseTo(factor, 1f))
+            return;
+
         if (_satiation.GetValueOrNull(ent, type) is not { } value || value <= 0f)
             return;
 

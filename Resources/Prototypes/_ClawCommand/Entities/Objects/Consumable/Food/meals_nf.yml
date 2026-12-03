@@ -306,6 +306,11 @@
         Quantity: 6
       - ReagentId: Flavorol
         Quantity: 2
+  # Node target of SausageCooked must carry the graph, or ConstructionSystem.ChangeEntity throws
+  # mid-swap and the grilled sausage vanishes (same as FoodMeatCooked/MeatSteak).
+  - type: Construction
+    graph: SausageCooked
+    node: sausage
 
 - type: entity
   parent: FoodMealBase

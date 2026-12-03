@@ -34,10 +34,8 @@
     id: fountain
     solution:
       maxVol: 200
-  # Claw Command - the Drink component was folded into Edible with an `edible: Drink` discriminator.
-  - type: Edible
-    edible: Drink
-    solution: fountain
+  # Claw Command - no Edible here: Edible defaults to DestroyOnEmpty, so drinking the fountain dry
+  # deleted the Oracle. Reward reagents are collected with a cup/beaker/syringe via Drawable/Drainable.
   - type: DrawableSolution
     solution: fountain
   - type: DrainableSolution

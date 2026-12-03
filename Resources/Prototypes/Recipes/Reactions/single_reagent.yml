@@ -48,8 +48,8 @@
   products:
     Wine: 1
 
-# Claw Command - WatertoHolyWater removed: BlessHolyWater (_ClawCommand/.../cocktails_nyano.yml) blesses the
-# same water into HolyWater, which carries the Blood Cult purge, and always won the tie anyway.
+# Claw Command - WatertoHolyWater removed: BlessHolyWater (_ClawCommand/.../cocktails_nyano.yml) blesses water
+# into Holywater; the duplicate ported HolyWater reagent was merged away.
 
 - type: reaction
   id: Hivarol

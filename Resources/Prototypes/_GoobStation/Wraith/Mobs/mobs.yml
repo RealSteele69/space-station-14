@@ -60,6 +60,8 @@
           - MobMask
         layer:
           - MobLayer
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Inorganic
   - type: Damageable
     damageModifierSet: Skeleton
   - type: NoSlip
@@ -139,6 +141,8 @@
           - MobMask
         layer:
           - MobLayer
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Cockroach
   - type: NoSlip
@@ -219,6 +223,8 @@
           - MobLayer
   # Claw Command - nerf: was HeavyArmorSyndi with 20 health. Its flat 10 blunt reduction made
   # fists, toolboxes and most blunt melee do nothing, so it's unarmored with a bit more health instead.
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: ManifestedSpirit
   - type: Damageable
   - type: NoSlip
   - type: Pullable
@@ -273,6 +279,8 @@
     thresholds:
       0: Alive
       60: Dead
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Metallic
   - type: MeleeWeapon
@@ -355,6 +363,8 @@
           - MobMask
         layer:
           - MobLayer
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Metallic
   - type: NoSlip
@@ -395,6 +405,8 @@
         Base: lion
       Dead:
         Base: lion_dead
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Cockroach
   - type: MindContainer
@@ -483,6 +495,8 @@
         volume: -1
         maxDistance: 12
         variation: 0.05
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Inorganic
   - type: Damageable
     damageModifierSet: Metallic # Claw Command - nerf, was HeavyArmorSyndi (flat 10 blunt reduction)
   - type: PointLight
@@ -586,6 +600,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHeavySuit
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Inorganic
   - type: Damageable
     damageModifierSet: Metallic # Claw Command - nerf, was HeavyArmorSyndi (flat 10 blunt reduction)
   - type: Destructible

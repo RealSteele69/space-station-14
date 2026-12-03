@@ -92,6 +92,27 @@ public sealed partial class HumanoidProfileEditor
             ReloadPreview();
         };
 
+        // Claw Command - custom loadout item names (persisted via profile_loadout.custom_name).
+        _loadoutWindow.OnLoadoutCustomNameChanged += (loadoutGroup, loadoutProto, name) =>
+        {
+            if (!roleLoadout.SelectedLoadouts.TryGetValue(loadoutGroup, out var groupLoadouts))
+                return;
+
+            var index = groupLoadouts.FindIndex(e => e.Prototype == loadoutProto);
+            if (index < 0)
+                return;
+
+            // Replace rather than mutate: RoleLoadout.Clone() shares Loadout instances with the saved profile,
+            // so editing in place would also change the cached saved copy and the Save button would never light.
+            groupLoadouts[index] = new Loadout
+            {
+                Prototype = loadoutProto,
+                CustomName = name,
+            };
+            Profile = Profile?.WithLoadout(roleLoadout);
+            SetDirty();
+        };
+
         JobOverride = jobProto;
         ReloadPreview();
 

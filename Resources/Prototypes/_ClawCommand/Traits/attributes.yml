@@ -283,6 +283,9 @@
   description: trait-platelet-factories-desc
   category: Physical
   cost: 10
+  # Claw Command - synths already self-repair via nanites; stacking passive regen on top was too strong.
+  forbiddenSpecies:
+    - SpeciesSynth
   components:
     - type: PassiveDamage
       allowedStates:

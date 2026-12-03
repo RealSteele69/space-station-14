@@ -204,9 +204,13 @@ public sealed partial class PullingSystem
             return false;
         }
 
-        // Heavier grabbers are harder to escape.
-        var massModifier = MassContest(puller.Owner, pullable.Owner);
-        pullable.Comp.GrabEscapeChance = Math.Clamp(puller.Comp.EscapeChances[stage] / massModifier, 0f, 1f);
+        // Claw Command - size only ever helps the victim. A heavier victim muscles out of a lighter
+        // grabber's hold (as before); a lighter victim now wriggles out of a heavier grabber's hold
+        // instead of being penalised for being small. Ratio is clamped to 0.75-1.25, so either way
+        // the bonus tops out around +25-33% and equal builds escape at the base chance.
+        var massRatio = MassContest(puller.Owner, pullable.Owner);
+        var sizeBonus = massRatio >= 1f ? massRatio : 1f / massRatio;
+        pullable.Comp.GrabEscapeChance = Math.Clamp(puller.Comp.EscapeChances[stage] * sizeBonus, 0f, 1f);
 
         _alertsSystem.ShowAlert(puller.Owner, puller.Comp.PullingAlert, puller.Comp.PullingAlertSeverity[stage]);
         _alertsSystem.ShowAlert(pullable.Owner, pullable.Comp.PulledAlert, pullable.Comp.PulledAlertSeverity[stage]);

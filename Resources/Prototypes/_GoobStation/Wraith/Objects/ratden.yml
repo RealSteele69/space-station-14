@@ -62,6 +62,8 @@
         volume: 3
         maxDistance: 10
         variation: 0.1
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Diona
   - type: Destructible

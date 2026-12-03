@@ -1,7 +1,11 @@
 ghost-gui-return-to-round-button = Respawn (to lobby)
-ghost-respawn-time-left = Please wait {$time} {$time ->
-    [one] minute
-   *[other] minutes
+ghost-respawn-time-left = Please wait { $minutes ->
+    [0] {""}
+    [one] 1 minute {""}
+   *[other] {$minutes} minutes {""}
+}{$seconds} {$seconds ->
+    [one] second
+   *[other] seconds
 } before trying to respawn.
 
 ghost-respawn-max-players = Cannot respawn right now. There should be fewer than {$players} players.

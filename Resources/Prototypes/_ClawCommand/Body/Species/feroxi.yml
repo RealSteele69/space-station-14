@@ -179,6 +179,11 @@
         prototype: NormalSatiationHunger
       Thirst:
         prototype: FeroxiSatiationThirst
+  # Claw Command - body weight normally adds up to +25% thirst drain at max size. On top of the doubled
+  # Feroxi rate that put big Feroxi near-permanently Parched (dehydrated lungs), so thirst only takes a
+  # damped share of it: max build lands around +9% instead. Hunger keeps the normal scaling.
+  - type: BodyWeight
+    thirstInfluence: 0.12
   - type: FeroxiDehydrate
     hydratedMetabolizer: MetabolizerFeroxi
     dehydratedMetabolizer: MetabolizerFeroxiDehydrated

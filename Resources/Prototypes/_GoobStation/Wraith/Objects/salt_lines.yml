@@ -38,6 +38,8 @@
   - type: SaltLine
   - type: SaltLineVisualizer
     state: salt_
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: StructuralInorganic
   - type: Damageable
   - type: Destructible
     thresholds:

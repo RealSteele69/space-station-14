@@ -1,11 +1,15 @@
 <BoxContainer Name="Container" xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         Orientation="Horizontal"
+         Orientation="Vertical"
          HorizontalExpand="True"
          MouseFilter="Ignore"
          Margin="0 0 0 5">
-    <Button Name="SelectButton" ToggleMode="True" Margin="0 0 5 0" HorizontalExpand="True"/>
-    <PanelContainer SetSize="64 64" HorizontalAlignment="Right" StyleClasses="PanelDeep">
-        <SpriteView Name="Sprite" Scale="4 4" MouseFilter="Stop"/>
-    </PanelContainer>
+    <BoxContainer Name="TopRow" Orientation="Horizontal" HorizontalExpand="True">
+        <Button Name="SelectButton" ToggleMode="True" Margin="0 0 5 0" HorizontalExpand="True"/>
+        <PanelContainer SetSize="64 64" HorizontalAlignment="Right" StyleClasses="PanelDeep">
+            <SpriteView Name="Sprite" Scale="4 4" MouseFilter="Stop"/>
+        </PanelContainer>
+    </BoxContainer>
+    <!-- Claw Command - custom loadout item naming (items and pets); saved in profile_loadout.custom_name -->
+    <LineEdit Name="CustomNameEdit" PlaceHolder="{Loc 'loadout-custom-name-placeholder'}" Visible="False" HorizontalExpand="True" Margin="0 2 0 0"/>
 </BoxContainer>

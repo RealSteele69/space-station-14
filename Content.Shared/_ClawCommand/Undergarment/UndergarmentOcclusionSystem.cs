@@ -2,16 +2,18 @@ using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Inventory;
+using Robust.Shared.Network;
 
-namespace Content.Server._ClawCommand.Undergarment;
+namespace Content.Shared._ClawCommand.Undergarment;
 
 /// <summary>
 /// CLAW COMMAND - undergarment markings cover what's under them. The genital marking layers draw above
 /// clothing, so underwear sitting on the lower <see cref="HumanoidVisualLayers.UndergarmentBottom"/> layer
 /// can't cover them by draw order alone; instead, while a body has a bottom on, its genital and penis
 /// layers are occluded the same way a uniform occludes them, and a top does the same for the breasts.
-/// Taking undergarments off (see <see cref="UndergarmentRemovalSystem"/>) strips the markings, which
+/// Taking undergarments off (the server's UndergarmentRemovalSystem) strips the markings, which
 /// lifts the occlusion again.
+/// Shared so it also runs on the client-only lobby / loadout preview dummies, which never see the server.
 /// </summary>
 public sealed partial class UndergarmentOcclusionSystem : EntitySystem
 {
@@ -22,6 +24,7 @@ public sealed partial class UndergarmentOcclusionSystem : EntitySystem
     private const SlotFlags UndergarmentSource = (SlotFlags) (1 << 20);
 
     [Dependency] private MarkingManager _marking = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedHideableHumanoidLayersSystem _hideableLayers = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
 
@@ -53,6 +56,12 @@ public sealed partial class UndergarmentOcclusionSystem : EntitySystem
 
     private void UpdateOcclusion(Entity<VisualBodyComponent> ent)
     {
+        // The server owns occlusion for networked mobs; recomputing it client-side mid state-application
+        // (organ data still arriving) could clear the bit locally with no server resend to fix it. The client
+        // only handles its own client-side entities: the lobby / loadout preview dummies.
+        if (_net.IsClient && !IsClientSide(ent.Owner))
+            return;
+
         if (!TryComp<HideableHumanoidLayersComponent>(ent, out var hideable))
             return;
 

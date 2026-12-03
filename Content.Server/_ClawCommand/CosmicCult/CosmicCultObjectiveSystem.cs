@@ -17,6 +17,7 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private NinjaConditionsSystem _ninjaConditions = default!;
 
     public override void Initialize()
     {
@@ -40,11 +41,15 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
         var query = EntityQueryEnumerator<WarpPointComponent>();
         var effigyBlacklist = comp.Blacklist;
 
+        var centcommMaps = _ninjaConditions.GetCentcommMaps();
+
         // TODO: Add a blacklist comp to this like ninja now has from upstream #40726
         while (query.MoveNext(out var warpUid, out var warp))
         {
+            // Off-station warp points (CentComm etc.) can never be reached; keep the effigy on the station.
             if (_whitelist.IsWhitelistFail(effigyBlacklist, warpUid)
-                && !string.IsNullOrWhiteSpace(warp?.Location))
+                && !string.IsNullOrWhiteSpace(warp?.Location)
+                && _ninjaConditions.IsCrewedStationTarget(warpUid, centcommMaps))
             {
                 warps.Add(warpUid);
             }

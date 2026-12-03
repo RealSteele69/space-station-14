@@ -25,6 +25,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutPressed;
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutUnpressed;
+    public event Action<ProtoId<LoadoutPrototype>, string?>? OnLoadoutCustomNameChanged; // Claw Command
 
     public LoadoutGroupContainer(HumanoidCharacterProfile profile, RoleLoadout loadout, LoadoutGroupPrototype groupProto, ICommonSession session, IDependencyCollection collection)
     {
@@ -175,7 +176,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             _openedGroups[kvp.Key] = willOpen;
         };
 
-        firstElement.AddChild(toggle);
+        firstElement.ItemRow.AddChild(toggle); // Claw Command - root is vertical now (name field below)
         toggle.SetPositionFirst();
         return toggle;
     }
@@ -226,13 +227,28 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
         cont.Select.Pressed = pressed;
 
+        // Claw Command - show the custom name field for selected loadouts.
+        if (pressed)
+        {
+            var existingLoadout = selected.FirstOrDefault(e => e.Prototype == proto.ID);
+            cont.SetCustomNameVisible(true, existingLoadout?.CustomName);
+        }
+
         cont.Select.OnPressed += args =>
         {
             if (args.Button.Pressed)
+            {
                 OnLoadoutPressed?.Invoke(proto.ID);
+                cont.SetCustomNameVisible(true);
+            }
             else
+            {
                 OnLoadoutUnpressed?.Invoke(proto.ID);
+                cont.SetCustomNameVisible(false);
+            }
         };
+
+        cont.OnCustomNameChanged += name => OnLoadoutCustomNameChanged?.Invoke(proto.ID, name); // Claw Command
 
         return cont;
     }

@@ -85,6 +85,8 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 4
     baseSprintSpeed: 4
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Biological
   - type: Damageable
     damageModifierSet: Diona # Weak to heat
   - type: GhostRole

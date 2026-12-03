@@ -112,16 +112,18 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: back
-      outerClothing:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Vulpkanin/displacement.rsi
-            state: outerwear
-      gloves:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Vulpkanin/displacement.rsi
-            state: hand
+      # Claw Command: outerClothing/gloves/belt maps are built for the slim upstream vulp body and squeeze clothing
+      # 1px inward; our human-silhouette body sprites then show through (e.g. a chest column under coats/armor on E/W).
+      #outerClothing:
+      #  sizeMaps:
+      #    32:
+      #      sprite: Mobs/Species/Vulpkanin/displacement.rsi
+      #      state: outerwear
+      #gloves:
+      #  sizeMaps:
+      #    32:
+      #      sprite: Mobs/Species/Vulpkanin/displacement.rsi
+      #      state: hand
       #shoes: # Claw Command comment those out so our paradise station sprites dont clip through clothing or shoes. Also so ears appear over helmets for that extra cuteness.
       #  sizeMaps:
       #    32:
@@ -142,11 +144,11 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: eyes
-      belt:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Vulpkanin/displacement.rsi
-            state: belt
+      #belt: # Claw Command, see outerClothing note above
+      #  sizeMaps:
+      #    32:
+      #      sprite: Mobs/Species/Vulpkanin/displacement.rsi
+      #      state: belt
 
 - type: entity
   parent:

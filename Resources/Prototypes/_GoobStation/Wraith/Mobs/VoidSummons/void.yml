@@ -60,6 +60,8 @@
           - MobMask
         layer:
           - MobLayer
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: Inorganic
   - type: Damageable #Reduced blunt and heat damage according to code.
     damageModifierSet: Metallic
   - type: NoSlip

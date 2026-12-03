@@ -1,7 +1,10 @@
 using Content.Server.Objectives.Components;
+using Content.Server.Shuttles.Components;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
+using Content.Shared.Station.Components;
+using Content.Shared.Station.Systems;
 using Content.Shared.Warps;
 using Content.Shared.Whitelist;
 using Robust.Shared.Random;
@@ -19,6 +22,7 @@ public sealed partial class NinjaConditionsSystem : EntitySystem
     [Dependency] private NumberObjectiveSystem _number = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private StationSystem _station = default!; // Claw Command
 
     public override void Initialize()
     {
@@ -39,11 +43,17 @@ public sealed partial class NinjaConditionsSystem : EntitySystem
         var allEnts = EntityQueryEnumerator<WarpPointComponent>();
         var bombingWhitelist = comp.Whitelist;
         var bombingBlacklist = comp.Blacklist;
+        var centcommMaps = GetCentcommMaps(); // Claw Command
 
         while (allEnts.MoveNext(out var warpUid, out var warp))
         {
 
             if (string.IsNullOrWhiteSpace(warp.Location))
+                continue;
+
+            // Claw Command - CentComm's map uses ordinary station beacons, so without this ~half of all
+            // ninjas were sent to e.g. "Medbay" on CentComm, and planting on the station's Medbay was refused.
+            if (!IsCrewedStationTarget(warpUid, centcommMaps))
                 continue;
 
             if (!_whitelist.CheckBoth(warpUid, bombingBlacklist, bombingWhitelist))
@@ -73,6 +83,35 @@ public sealed partial class NinjaConditionsSystem : EntitySystem
             title = Loc.GetString("objective-condition-spider-charge-title", ("location", Loc.GetString(warp.Location)));
         }
         _metaData.SetEntityName(uid, title, args.Meta);
+    }
+
+    /// <summary>
+    /// Claw Command - true if <paramref name="uid"/> sits on a crewed station's grid and not on a CentComm map.
+    /// Used to keep antag location objectives off CentComm, shuttles and other off-station grids.
+    /// </summary>
+    public bool IsCrewedStationTarget(EntityUid uid, HashSet<EntityUid> centcommMaps)
+    {
+        var xform = Transform(uid);
+        if (xform.MapUid is { } map && centcommMaps.Contains(map))
+            return false;
+
+        return _station.GetOwningStation(uid, xform) is { } station && HasComp<StationJobsComponent>(station);
+    }
+
+    /// <summary>
+    /// Claw Command - map entities of every loaded CentComm.
+    /// </summary>
+    public HashSet<EntityUid> GetCentcommMaps()
+    {
+        var maps = new HashSet<EntityUid>();
+        var query = AllEntityQuery<StationCentcommComponent>();
+        while (query.MoveNext(out var cc))
+        {
+            if (cc.MapEntity is { } map)
+                maps.Add(map);
+        }
+
+        return maps;
     }
 
     // steal research

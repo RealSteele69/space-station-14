@@ -89,7 +89,12 @@ public sealed partial class GhostReturnToRoundSystem : EntitySystem
             return;
         }
 
-        message = Loc.GetString("ghost-respawn-time-left", ("time", (int)(timeUntilRespawn - timePast)));
+        // _ClawCommand: truncating to whole minutes showed "0 minutes" for the last minute; report m + s.
+        var remaining = TimeSpan.FromMinutes(timeUntilRespawn - timePast);
+        var totalSeconds = Math.Max(1, (int) Math.Ceiling(remaining.TotalSeconds));
+        message = Loc.GetString("ghost-respawn-time-left",
+            ("minutes", totalSeconds / 60),
+            ("seconds", totalSeconds % 60));
         wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
     }
 }

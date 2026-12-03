@@ -30,6 +30,8 @@
         layer:
         - WallLayer
         hard: false
+  - type: Injurable # Claw Command - the damage container lives on Injurable here; a Damageable without it never takes damage.
+    damageContainer: StructuralInorganic
   - type: Damageable
     damageModifierSet: ManifestedSpirit
   - type: Destructible

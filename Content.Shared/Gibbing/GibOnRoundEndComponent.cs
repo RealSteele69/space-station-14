@@ -9,7 +9,8 @@ namespace Content.Shared.Gibbing.Components;
 public sealed partial class GibOnRoundEndComponent : Component
 {
     /// <summary>
-    /// If the entity has all these objectives fulfilled they won't be gibbed.
+    /// If the entity has any of these objectives fulfilled they won't be gibbed.
+    /// An empty set means they are always gibbed.
     /// </summary>
     [DataField]
     public HashSet<EntProtoId> PreventGibbingObjectives = new();

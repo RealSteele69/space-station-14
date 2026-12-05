@@ -95,6 +95,18 @@
     - id: RandomCritterHorde
     - id: SnailMigrationLowPop
 
+# Rat king ghost role. Re-enabled at any population, but only while somebody in Security is alive
+# to answer it (it used to need 30 players and sat in the heavy pool with no staffing check).
+- type: entityTable
+  id: CCRatKingTable
+  table: !type:AllSelector
+    children:
+    - id: KingRatMigration
+      conditions:
+      - !type:DepartmentCrewCondition
+        departments: [ Security ]
+        min: 1
+
 # Hostile mob spawns - light. A nuisance, handled by any armed crewmember.
 - type: entityTable
   id: CCHostileMobLightTable
@@ -105,6 +117,8 @@
     - id: SpiderSpawn
     - id: SpiderClownSpawn
     - id: XenoVentsWeak
+    - !type:NestedSelector
+      tableId: CCRatKingTable
 
 # Split out so Extended Irregular can gate it on a staffed Security department.
 - type: entityTable
@@ -124,6 +138,8 @@
     - id: SpiderSpawn
     - id: XenoVentsWeak
     - !type:NestedSelector
+      tableId: CCRatKingTable
+    - !type:NestedSelector
       tableId: CCClownSpiderTable
       conditions:
       - !type:DepartmentCrewCondition
@@ -136,7 +152,6 @@
   table: !type:AllSelector
     children:
     - id: BingleSpawn
-    - id: KingRatMigration
     - id: RevenantSpawn
     - id: SlimesSpawnHorde
     - id: SnailMigration

@@ -38,3 +38,21 @@
   - type: TargetObjective
     title: objective-condition-kill-head-title # kill <name>, <job>
 
+# Claw Command - the other half of "befriend or kill". Completes when the original is still alive at
+# round end. Deliberately NOT a BaseSocialObjective: that blacklists KillPersonCondition and would
+# be rejected next to the kill objective above, and the clone is meant to get both and choose one.
+- type: entity
+  parent: [BaseParadoxCloneObjective, BaseTargetObjective]
+  id: ParadoxCloneBefriendObjective
+  name: Befriend your original.
+  description: Spare them and share their life instead. They have to still be alive at the end of the shift.
+  components:
+  - type: Objective
+    icon:
+      sprite: Interface/Misc/job_icons.rsi
+      state: Passenger
+  - type: PickSpecificPerson
+  - type: TargetObjective
+    title: objective-condition-paradox-befriend-title # befriend <name>, <job>
+  - type: KeepAliveCondition
+

@@ -27,15 +27,17 @@ public sealed partial class GibOnRoundEndSystem : EntitySystem
         while (gibQuery.MoveNext(out var uid, out var gibComp))
         {
             var gib = false;
-            // if they fulfill all objectives given in the component they are not gibbed
+            // Claw Command - if they fulfill ANY objective given in the component they are not gibbed
+            // (was "all"; the paradox clone has mutually exclusive kill / befriend objectives).
             if (_mind.TryGetMind(uid, out var mindId, out var mindComp))
             {
+                gib = gibComp.PreventGibbingObjectives.Count > 0;
                 foreach (var objectiveId in gibComp.PreventGibbingObjectives)
                 {
-                    if (!_mind.TryFindObjective((mindId, mindComp), objectiveId, out var objective)
-                        || !_objectives.IsCompleted(objective.Value, (mindId, mindComp)))
+                    if (_mind.TryFindObjective((mindId, mindComp), objectiveId, out var objective)
+                        && _objectives.IsCompleted(objective.Value, (mindId, mindComp)))
                     {
-                        gib = true;
+                        gib = false;
                         break;
                     }
                 }

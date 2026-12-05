@@ -76,7 +76,8 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
 
         var gibComp = EnsureComp<GibOnRoundEndComponent>(clone.Value);
         gibComp.SpawnProto = ent.Comp.GibProto;
-        gibComp.PreventGibbingObjectives = new() { "ParadoxCloneKillObjective" }; // don't gib them if they killed the original.
+        // Claw Command - don't gib them if they killed the original OR befriended (spared) them.
+        gibComp.PreventGibbingObjectives = new() { "ParadoxCloneKillObjective", "ParadoxCloneBefriendObjective" };
 
         // turn their suit sensors off so they don't immediately get noticed
         _sensor.SetAllSensors(clone.Value, SuitSensorMode.SensorOff);

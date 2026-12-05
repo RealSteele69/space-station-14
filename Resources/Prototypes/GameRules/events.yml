@@ -239,7 +239,7 @@
     weight: 5
     duration: 1
     occursDuringRoundEnd: false
-    minimumPlayers: 10
+    # Claw Command - was minimumPlayers: 10; removed so it can roll at low pop.
   - type: RandomEntityStorageSpawnRule
     prototype: MobSkeletonCloset
   - type: DynamicRuleCost
@@ -353,7 +353,7 @@
   - type: AntagObjectives
     objectives:
     - ParadoxCloneKillObjective
-    - ParadoxCloneLivingObjective
+    - ParadoxCloneBefriendObjective # Claw Command - befriend OR kill the original; these are the clone's only objectives (escape objective dropped)
   - type: AntagRandomSpawn # TODO: improve spawning so they only start in maints
   - type: AntagSelection
     agentName: paradox-clone-round-end-agent-name

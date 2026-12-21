@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking.Events;
+using Content.Shared.Bed.Cryostorage;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
@@ -35,6 +36,7 @@ namespace Content.Server.GameTicking
         [Dependency] private IAdminManager _adminManager = default!;
         [Dependency] private SharedJobSystem _jobs = default!;
         [Dependency] private AdminSystem _admin = default!;
+        [Dependency] private SharedCryostorageSystem _cryostorage = default!; // Claw Command
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId AdminObserverPrototypeName = "AdminObserver";
@@ -540,6 +542,10 @@ namespace Content.Server.GameTicking
                 if (IsSpectatorOnlyMind(mindId))
                     continue;
 
+                // Claw Command - a character that went into cryosleep has left the round, so it may come back.
+                if (IsCryostoredMind(mind))
+                    continue;
+
                 if (mind.CharacterName == character.Name)
                     return false;
 
@@ -581,6 +587,19 @@ namespace Content.Server.GameTicking
         {
             return Role.MindHasRole<ObserverRoleComponent>(mindId)
                    && !Role.MindHasRole<JobRoleComponent>(mindId);
+        }
+
+        /// <summary>
+        /// Claw Command - true if the body this mind first spawned into has been put into cryosleep
+        /// (moved to the cryostorage paused map), meaning that character is out of the round.
+        /// </summary>
+        private bool IsCryostoredMind(MindComponent mind)
+        {
+            if (!TryGetEntity(mind.OriginalOwnedEntity, out var body))
+                return false;
+
+            return HasComp<CryostorageContainedComponent>(body.Value)
+                   && _cryostorage.IsInPausedMap(body.Value);
         }
 
         private float CalculateStringSimilarity(string str1, string str2)

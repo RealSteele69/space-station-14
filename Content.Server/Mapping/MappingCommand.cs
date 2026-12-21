@@ -151,9 +151,9 @@ namespace Content.Server.Mapping
                 shell.ExecuteCommand("aghost");
             }
 
-            // don't interrupt mapping with events or auto-shuttle
-            shell.ExecuteCommand("changecvar events.enabled false");
-            shell.ExecuteCommand("changecvar shuttle.auto_call_time 0");
+            // Claw Command - upstream turned off random events and the evac auto-call here. Those are server-wide
+            // CVars that stayed off for every later round until the server restarted, so mapping on the live server
+            // killed events and auto-evac for everyone. Mapping only creates its own paused map, so leave them alone.
 
             if (grid != null)
                 _mappingSystem.ToggleAutosave(grid.Value.Owner, toLoad ?? "NEWGRID");

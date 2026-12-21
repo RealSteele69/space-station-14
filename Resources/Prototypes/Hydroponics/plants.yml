@@ -2152,6 +2152,10 @@
         min: 1
         max: 2
         potencyDivisor: 50
+      CocoaPowder:
+        min: 4
+        max: 12
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant

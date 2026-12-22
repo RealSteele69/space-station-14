@@ -31,7 +31,10 @@ public sealed partial class RoundStartSecurityBotSystem : EntitySystem
         var grids = ev.Station.Comp.Grids;
 
         var spawnPoints = new List<EntityCoordinates>();
-        var query = EntityQueryEnumerator<SpawnPointComponent, TransformComponent>();
+        // Station post-init runs while the round map is still pre-mapinit (paused), and
+        // EntityQueryEnumerator skips paused entities - so it found no spawn points and never
+        // spawned anything. AllEntityQuery includes them.
+        var query = AllEntityQuery<SpawnPointComponent, TransformComponent>();
         while (query.MoveNext(out _, out var spawnPoint, out var xform))
         {
             if (xform.GridUid is not { } gridUid || !grids.Contains(gridUid))

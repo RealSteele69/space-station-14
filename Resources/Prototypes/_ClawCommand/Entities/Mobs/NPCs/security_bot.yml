@@ -6,8 +6,8 @@
 - type: entity
   parent: MobSiliconBase
   id: MobSecurityBot
-  name: security bot
-  description: An autonomous enforcement unit. It's scanning the crowd for familiar faces.
+  name: Officer Beepsky
+  description: An autonomous security bot. It's scanning the crowd for familiar faces.
   components:
   - type: StaticPrice
     price: 650
@@ -91,7 +91,7 @@
 - type: entity
   parent: MarkerBase
   id: SpawnMobSecurityBot
-  name: security bot spawner
+  name: Officer Beepsky spawner
   components:
   - type: Sprite
     layers:

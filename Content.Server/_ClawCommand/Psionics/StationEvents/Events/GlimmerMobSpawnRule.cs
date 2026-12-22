@@ -60,6 +60,10 @@ public sealed partial class GlimmerMobRule : StationEventSystem<GlimmerMobRuleCo
         var query = EntityQueryEnumerator<StationJobsComponent, StationSpawningComponent>();
         while (query.MoveNext(out var station, out _, out _))
         {
+            // skip stations on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsStationOnProtectedMap(station))
+                continue;
+
             spawnableStations.Add(station);
         }
 
@@ -75,6 +79,10 @@ public sealed partial class GlimmerMobRule : StationEventSystem<GlimmerMobRuleCo
         {
             var station = _stations.GetOwningStation(uid, xform);
             if (station is null || !allowedStations.Contains(station.Value))
+                continue;
+
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(uid, xform))
                 continue;
 
             coords.Add(xform.Coordinates);

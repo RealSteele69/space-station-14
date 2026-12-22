@@ -27,6 +27,10 @@ public sealed partial class BluespaceLockerRule : StationEventSystem<BluespaceLo
         var query = EntityQueryEnumerator<EntityStorageComponent, ResistLockerComponent>();
         while (query.MoveNext(out var storageUid, out _, out _))
         {
+            // Claw Command - leave anything on a map that is still being mapped (not map-initialized) alone.
+            if (MappingGuard.IsOnProtectedMap(storageUid))
+                continue;
+
             targets.Add(storageUid);
         }
 

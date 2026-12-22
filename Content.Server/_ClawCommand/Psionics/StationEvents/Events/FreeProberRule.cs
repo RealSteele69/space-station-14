@@ -58,6 +58,10 @@ internal sealed partial class FreeProberRule : StationEventSystem<FreeProberRule
                 if (_stationSystem.GetOwningStation(source, xform) == null)
                     continue;
 
+                // skip anything on a map that is still being mapped (not map-initialized)
+                if (MappingGuard.IsOnProtectedMap(source, xform))
+                    continue;
+
                 var coordinates = xform.Coordinates;
                 var gridUid = xform.GridUid;
 

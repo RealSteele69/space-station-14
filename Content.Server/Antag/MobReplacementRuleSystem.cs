@@ -1,4 +1,5 @@
 using Content.Server.Antag.Mimic;
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
 using Content.Shared.VendingMachines.Components;
@@ -15,6 +16,7 @@ namespace Content.Server.Antag;
 public sealed partial class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!; // Claw Command
 
     protected override void Started(Entity<MobReplacementRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {
@@ -25,6 +27,10 @@ public sealed partial class MobReplacementRuleSystem : GameRuleSystem<MobReplace
 
         while (query.MoveNext(out var vendingUid, out _, out var xform))
         {
+            // Claw Command - never replace vending machines on a map that is still being mapped (not map-initialized).
+            if (_mappingGuard.IsOnProtectedMap(vendingUid, xform))
+                continue;
+
             if (!_random.Prob(ent.Comp1.Chance))
                 continue;
 

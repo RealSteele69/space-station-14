@@ -4,3 +4,4 @@ id-card-access-level-unused = Emergency Access
 id-card-access-level-admiralclaw = Claw Command Admiral
 
 id-card-access-level-psychologist = Psychologist
+id-card-access-level-boxer = Boxer

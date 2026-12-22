@@ -62,6 +62,10 @@ public sealed partial class ShuttleSystem
         if (!_cfg.GetCVar(CCVars.GridFill))
             return;
 
+        // Claw Command - a station on a map that is still being mapped (not map-initialized) gets no spawned grids.
+        if (_mappingGuard.IsStationOnProtectedMap(uid))
+            return;
+
         var targetGrid = _station.GetLargestGrid(uid);
 
         if (targetGrid == null)
@@ -160,6 +164,10 @@ public sealed partial class ShuttleSystem
     private void GridSpawns(EntityUid uid, GridSpawnComponent component)
     {
         if (!_cfg.GetCVar(CCVars.GridFill))
+            return;
+
+        // Claw Command - a station on a map that is still being mapped (not map-initialized) gets no spawned grids.
+        if (_mappingGuard.IsStationOnProtectedMap(uid))
             return;
 
         var targetGrid = _station.GetLargestGrid(uid);

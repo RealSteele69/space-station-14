@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using Content.Shared.Station.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Collections;
@@ -9,6 +10,8 @@ namespace Content.Shared.Station.Systems;
 
 public abstract partial class StationSystem
 {
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!; // Claw Command
+
     /// <summary>
     ///     Utility function for finding a random event-eligible station entity
     ///     TODO: Make calls of this use the below method with T = StationEventEligibleComponent and make this a lookup for NO T versions of stations!!!
@@ -25,6 +28,10 @@ public abstract partial class StationSystem
         while (query.MoveNext(out var uid, out _, out var data))
         {
             if (!filter(uid))
+                continue;
+
+            // Claw Command - never pick a station on a map that is still being mapped (not map-initialized).
+            if (_mappingGuard.IsStationOnProtectedMap(uid))
                 continue;
 
             stations.Add((uid, data));
@@ -59,6 +66,10 @@ public abstract partial class StationSystem
         while (query.MoveNext(out var uid, out var comp, out var data))
         {
             if (!filter(uid))
+                continue;
+
+            // Claw Command - never pick a station on a map that is still being mapped (not map-initialized).
+            if (_mappingGuard.IsStationOnProtectedMap(uid))
                 continue;
 
             stations.Add((uid, data, comp));

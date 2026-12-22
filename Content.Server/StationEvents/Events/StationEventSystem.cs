@@ -2,6 +2,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Components;
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
@@ -19,6 +20,11 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
     [Dependency] protected ChatSystem ChatSystem = default!;
     [Dependency] protected SharedAudioSystem Audio = default!;
     [Dependency] protected ServerStationSystem Station = default!;
+
+    /// <summary>
+    /// Claw Command - use this to skip targets on maps that are still being mapped (not map-initialized).
+    /// </summary>
+    [Dependency] protected MappingMapGuardSystem MappingGuard = default!;
 
     protected ISawmill Sawmill = default!;
 

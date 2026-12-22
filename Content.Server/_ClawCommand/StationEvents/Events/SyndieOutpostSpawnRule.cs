@@ -35,6 +35,10 @@ public sealed partial class SyndieOutpostSpawnRule : StationEventSystem<SyndieOu
         var stationQuery = EntityQueryEnumerator<StationDataComponent>();
         while (stationQuery.MoveNext(out var sUid, out var sData))
         {
+            // Skip stations on maps that are still being mapped (not map-initialized)
+            if (MappingGuard.IsStationOnProtectedMap(sUid))
+                continue;
+
             // Skip stations on planet surfaces
             if (_stations.GetLargestGrid((sUid, sData)) is { } grid && HasComp<BiomeComponent>(Transform(grid).MapUid))
                 continue;

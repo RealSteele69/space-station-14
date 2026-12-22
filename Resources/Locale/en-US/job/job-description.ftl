@@ -61,7 +61,7 @@ job-description-centcomintern = Serve coffee, sort faxes, and run errands for th
 
 # Task Force
 job-description-cburn = Cleanse the station of all biological contaminants.
-job=description-deathsquad = Eliminate any and all threats to Nanotrasen assets.
+job-description-deathsquad = Eliminate any and all threats to Nanotrasen assets.
 job-description-ertchaplain = Ensure that the station's crew have their last rites performed.
 job-description-ertengineer = Ensure that the station has power and clean air.
 job-description-ertjanitor = Ensure that the station is thoroughly cleaned and sterilized.

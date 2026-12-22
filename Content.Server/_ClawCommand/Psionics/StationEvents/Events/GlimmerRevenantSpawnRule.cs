@@ -19,6 +19,10 @@ internal sealed partial class GlimmerRevenantRule : StationEventSystem<GlimmerRe
         var query = EntityQueryEnumerator<GlimmerSourceComponent>();
         while (query.MoveNext(out var source, out _))
         {
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(source))
+                continue;
+
             glimmerSources.Add(source);
         }
 

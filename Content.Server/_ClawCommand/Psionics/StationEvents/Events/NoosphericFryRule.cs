@@ -49,6 +49,10 @@ internal sealed partial class NoosphericFryRule : StationEventSystem<NoosphericF
         var query = EntityQueryEnumerator<PsionicInsulationComponent, MobStateComponent>();
         while (query.MoveNext(out var psion, out _, out _))
         {
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(psion))
+                continue;
+
             if (!_mobStateSystem.IsAlive(psion))
                 continue;
 
@@ -104,6 +108,10 @@ internal sealed partial class NoosphericFryRule : StationEventSystem<NoosphericF
         var queryReactive = EntityQueryEnumerator<SharedGlimmerReactiveComponent, TransformComponent, PhysicsComponent>();
         while (queryReactive.MoveNext(out var reactive, out _, out var xform, out var physics))
         {
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(reactive, xform))
+                continue;
+
             // shoot out three bolts of lighting...
             _glimmerReactiveSystem.BeamRandomNearProber(reactive, 3, 12);
 

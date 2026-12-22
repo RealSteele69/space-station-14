@@ -1,3 +1,4 @@
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
@@ -20,6 +21,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
     [Dependency] protected SharedPhysicsSystem Physics = default!;
     [Dependency] protected SharedTransformSystem XformSystem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!; // Claw Command
 
     public const float FTLRange = 256f;
     public const float FTLBufferRange = 8f;
@@ -58,6 +60,10 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             return true;
 
         if (!TryComp<FTLDestinationComponent>(mapUid, out var destination) || !destination.Enabled)
+            return false;
+
+        // Claw Command - a map that is still being mapped (not map-initialized) is never a valid FTL target.
+        if (_mappingGuard.IsProtectedMap(mapUid))
             return false;
 
         if (destination.RequireCoordinateDisk)

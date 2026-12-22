@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Events;
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using Content.Shared.Body;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
@@ -36,6 +37,7 @@ public sealed partial class ShuttleSystem
     [Dependency] private EntityQuery<MapGridComponent> _mapGridQuery = default!;
     [Dependency] private EntityQuery<MapComponent> _mapQuery = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!; // Claw Command
 
     private readonly SoundSpecifier _startupSound = new SoundPathSpecifier("/Audio/Effects/Shuttle/hyperspace_begin.ogg")
     {
@@ -104,6 +106,10 @@ public sealed partial class ShuttleSystem
             {
                 continue;
             }
+
+            // Claw Command - don't stamp an FTL destination onto a map that is still being mapped.
+            if (_mappingGuard.IsProtectedMap(gridXform.MapUid))
+                continue;
 
             TryAddFTLDestination(gridXform.MapID, true, false, false, out _);
         }
@@ -268,6 +274,13 @@ public sealed partial class ShuttleSystem
             return;
         }
 
+        // Claw Command - never FTL into a map that is still being mapped (not map-initialized).
+        if (_mappingGuard.IsProtectedMap(_transform.GetMap(coordinates)))
+        {
+            Log.Warning($"Refused FTL of {ToPrettyString(shuttleUid)} to {coordinates}: target map is not map-initialized (being mapped).");
+            return;
+        }
+
         if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
             return;
 
@@ -303,6 +316,13 @@ public sealed partial class ShuttleSystem
         float? hyperspaceTime = null,
         string? priorityTag = null)
     {
+        // Claw Command - never FTL-dock onto a grid on a map that is still being mapped (not map-initialized).
+        if (_mappingGuard.IsOnProtectedMap(target))
+        {
+            Log.Warning($"Refused FTL dock of {ToPrettyString(shuttleUid)} to {ToPrettyString(target)}: target map is not map-initialized (being mapped).");
+            return;
+        }
+
         if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
             return;
 
@@ -484,8 +504,10 @@ public sealed partial class ShuttleSystem
                 .OrderBy(o => o.Item1.MapId.GetHashCode());
 
             // Get the first map that passes the FTL whitelist
+            // Claw Command - skipping maps that are still being mapped (not map-initialized).
             mapId = maps.First(o =>
-                _whitelistSystem.IsWhitelistPassOrNull(o.Item2.Whitelist, entity))
+                _whitelistSystem.IsWhitelistPassOrNull(o.Item2.Whitelist, entity)
+                && !_mappingGuard.IsProtectedMap(o.Item1.Owner))
                 .Item1.MapId;
 
             TryFTLProximity(uid, _mapSystem.GetMap(mapId));
@@ -720,6 +742,10 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
+        // Claw Command - never dock onto a grid on a map that is still being mapped (not map-initialized).
+        if (_mappingGuard.IsProtectedMap(targetXform.MapUid))
+            return false;
+
         config = _dockSystem.GetDockingConfig(shuttleUid, targetUid, priorityTag);
 
         if (config != null)
@@ -773,6 +799,10 @@ public sealed partial class ShuttleSystem
         {
             return false;
         }
+
+        // Claw Command - never place a shuttle on a map that is still being mapped (not map-initialized).
+        if (_mappingGuard.IsProtectedMap(targetXform.MapUid))
+            return false;
 
         // We essentially expand the Box2 of the target area until nothing else is added then we know it's valid.
         // Can't just get an AABB of every grid as we may spawn very far away.

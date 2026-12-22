@@ -25,6 +25,10 @@ public sealed partial class MassHallucinationsRule : StationEventSystem<MassHall
         var query = EntityQueryEnumerator<MindContainerComponent, HumanoidProfileComponent>();
         while (query.MoveNext(out var victim, out _, out _))
         {
+            // Claw Command - leave anything on a map that is still being mapped (not map-initialized) alone.
+            if (MappingGuard.IsOnProtectedMap(victim))
+                continue;
+
             if (!EnsureComp<ParacusiaComponent>(victim, out var paracusia))
             {
                 _paracusia.SetSounds(victim, hallucinations.Sounds, paracusia);

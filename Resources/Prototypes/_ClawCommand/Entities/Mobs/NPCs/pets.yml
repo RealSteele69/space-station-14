@@ -249,3 +249,48 @@
     equippedPrefix: null
     slots:
     - HEAD
+
+# Cold-hardy versions spawned by the pet loadouts, so a player's pet survives the outdoor cold of
+# snow planet maps (Glacier/Asterisk sit at 213K) without making every wild critter immune too.
+# The cold-hardy base is listed first so its threshold wins over the critter's own.
+- type: entity
+  abstract: true
+  id: BaseColdHardyPet
+  components:
+  - type: TemperatureDamage
+    coldDamageThreshold: 0
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobMouse ]
+  id: MobMouseLoadoutPet
+  suffix: Pet
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobHamster ]
+  id: MobHamsterLoadoutPet
+  suffix: Pet
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobMothroach ]
+  id: MobMothroachLoadoutPet
+  suffix: Pet
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobMoproach ]
+  id: MobMoproachLoadoutPet
+  suffix: Pet
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobSquackroach ]
+  id: MobSquackroachLoadoutPet
+  suffix: Pet
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobRoingus ]
+  id: MobRoingusLoadoutPet
+  suffix: Pet
+
+- type: entity
+  parent: [ BaseColdHardyPet, MobWhimperlet ]
+  id: MobWhimperletLoadoutPet
+  suffix: Pet

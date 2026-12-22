@@ -43,8 +43,10 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    earliestStart: 15
-    weight: 6
+    # Claw Command - was earliestStart 15 / weight 6 with no cap; it rolled far too often.
+    earliestStart: 30
+    weight: 1.5
+    maxOccurrences: 1
     duration: 50
     occursDuringRoundEnd: false
     # Claw Command - was minimumPlayers: 30. Population floor removed; the event pools gate it on

@@ -1,4 +1,5 @@
 using Content.Server._ClawCommand.CosmicCult.Events; // CLAW COMMAND
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using System.Linq;
 using System.Numerics;
 using System.Threading;
@@ -54,6 +55,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!; // Claw Command
     [Dependency] private AccessReaderSystem _reader = default!;
     [Dependency] private ChatSystem _chatSystem = default!;
     [Dependency] private CommunicationsConsoleSystem _commsConsole = default!;
@@ -444,8 +446,19 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
 
         while (query.MoveNext(out var uid, out var comp))
         {
+            // Claw Command - a station on a map that is still being mapped (not map-initialized) gets no evac dock.
+            if (_mappingGuard.IsStationOnProtectedMap(uid))
+                continue;
+
             if (DockSingleEmergencyShuttle(uid, comp) is { } dockResult)
                 dockResults.Add(dockResult);
+        }
+
+        // Claw Command - nothing to dock (e.g. every station was skipped above); Max() below would throw.
+        if (dockResults.Count == 0)
+        {
+            _commsConsole.UpdateCommsConsoleInterface();
+            return;
         }
 
         // Make the shuttle wait longer if it couldn't dock in the normal spot.

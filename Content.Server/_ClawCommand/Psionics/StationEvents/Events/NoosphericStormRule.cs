@@ -27,6 +27,10 @@ internal sealed partial class NoosphericStormRule : StationEventSystem<Noospheri
         var query = EntityQueryEnumerator<PsionicComponent>();
         while (query.MoveNext(out var Psionic, out var PsionicComponent))
         {
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(Psionic))
+                continue;
+
             if (_mobStateSystem.IsDead(Psionic)
                 || HasComp<PsionicInsulationComponent>(Psionic))
                 continue;

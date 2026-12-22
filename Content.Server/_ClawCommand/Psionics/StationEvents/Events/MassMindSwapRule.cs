@@ -31,6 +31,10 @@ internal sealed partial class MassMindSwapRule : StationEventSystem<MassMindSwap
         var query = EntityQueryEnumerator<PsionicComponent, MobStateComponent>();
         while (query.MoveNext(out var psion, out _, out _))
         {
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(psion))
+                continue;
+
             if (_mobStateSystem.IsAlive(psion) && !HasComp<PsionicInsulationComponent>(psion))
             {
                 psionicPool.Add(psion);

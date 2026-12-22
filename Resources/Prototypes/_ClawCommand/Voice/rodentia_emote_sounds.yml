@@ -1,4 +1,4 @@
-# _ClawCommand: Rodentia voice. Human voice sets, with a mouse squeak for screams and *squeak.
+# _ClawCommand: Rodentia voice. Human voice sets, with a mouse squeak for screams and *squeak, plus *yip / *yap.
 
 - type: emoteSounds
   id: MaleRodentia
@@ -28,6 +28,10 @@
       collection: Whistles
     Weh:
       collection: Weh
+    Yip:
+      collection: VulpkaninYips
+    Yap:
+      collection: VulpkaninYaps
     Squeak:
       path: /Audio/Animals/mouse_squeak.ogg
     CatMeow:
@@ -65,6 +69,10 @@
       collection: Whistles
     Weh:
       collection: Weh
+    Yip:
+      collection: VulpkaninYips
+    Yap:
+      collection: VulpkaninYaps
     Squeak:
       path: /Audio/Animals/mouse_squeak.ogg
     CatMeow:

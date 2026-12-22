@@ -434,31 +434,31 @@
   id: LoadoutPetMouse
   storage:
     back:
-    - MobMouse
+    - MobMouseLoadoutPet
 
 - type: loadout
   id: LoadoutPetHamster
   storage:
     back:
-    - MobHamster
+    - MobHamsterLoadoutPet
 
 - type: loadout
   id: LoadoutPetMothroach
   storage:
     back:
-    - MobMothroach
+    - MobMothroachLoadoutPet
 
 - type: loadout
   id: LoadoutPetMoproach
   storage:
     back:
-    - MobMoproach
+    - MobMoproachLoadoutPet
 
 - type: loadout
   id: LoadoutPetSquackroach
   storage:
     back:
-    - MobSquackroach
+    - MobSquackroachLoadoutPet
 
 - type: loadout
   id: LoadoutPetGoldfish
@@ -470,10 +470,10 @@
   id: LoadoutPetRoingus
   storage:
     back:
-    - MobRoingus
+    - MobRoingusLoadoutPet
 
 - type: loadout
   id: LoadoutPetWhimperlet
   storage:
     back:
-    - MobWhimperlet
+    - MobWhimperletLoadoutPet

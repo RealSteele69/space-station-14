@@ -27,6 +27,10 @@ internal sealed partial class GlimmerRandomSentienceRule : StationEventSystem<Gl
         var query = EntityQueryEnumerator<SentienceTargetComponent>();
         while (query.MoveNext(out var target, out _))
         {
+            // skip anything on a map that is still being mapped (not map-initialized)
+            if (MappingGuard.IsOnProtectedMap(target))
+                continue;
+
             if (HasComp<GhostTakeoverAvailableComponent>(target))
                 continue;
 

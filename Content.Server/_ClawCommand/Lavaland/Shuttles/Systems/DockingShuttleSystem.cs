@@ -26,6 +26,7 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._ClawCommand.Lavaland.Shuttles.Components;
 using Content.Shared._ClawCommand.Lavaland.Shuttles.Systems;
+using Content.Shared._ClawCommand.Mapping;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Map.Components;
@@ -43,6 +44,7 @@ public sealed partial class DockingShuttleSystem : SharedDockingShuttleSystem
     [Dependency] private DockingConsoleSystem _console = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!;
 
     public override void Initialize()
     {
@@ -85,6 +87,10 @@ public sealed partial class DockingShuttleSystem : SharedDockingShuttleSystem
         while (query.MoveNext(out var mapUid, out var dest, out var map))
         {
             if (!dest.Enabled || _whitelist.IsWhitelistFailOrNull(dest.Whitelist, ent))
+                continue;
+
+            // a map that is still being mapped (not map-initialized) is never a destination
+            if (_mappingGuard.IsProtectedMap(mapUid))
                 continue;
 
             if (ent.Comp.Destinations.Any(d => d.Map == map.MapId))

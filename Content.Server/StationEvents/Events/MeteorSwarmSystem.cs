@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Components;
+using Content.Shared._ClawCommand.Mapping; // Claw Command
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
 using Content.Shared.Random.Helpers;
@@ -18,12 +19,15 @@ namespace Content.Server.StationEvents.Events;
 public sealed partial class MeteorSwarmSystem : GameRuleSystem<MeteorSwarmComponent>
 {
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private MappingMapGuardSystem _mappingGuard = default!; // Claw Command
     [Dependency] private ServerStationSystem _station = default!;
 
     protected override void Added(Entity<MeteorSwarmComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
         base.Added(rule, ref args);
         var stations = _station.GetStations();
+        // Claw Command - never aim meteors at a station on a map that is still being mapped (not map-initialized).
+        stations.RemoveAll(s => _mappingGuard.IsStationOnProtectedMap(s.Owner));
         if (stations.Count == 0)
             return;
 

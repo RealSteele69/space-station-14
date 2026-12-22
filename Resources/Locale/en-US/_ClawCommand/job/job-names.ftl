@@ -24,3 +24,6 @@ job-description-senior-researcher = Teach new scientists the basics of item prin
 
 job-name-senior-courier = Senior Courier
 job-description-senior-courier = Teach new cargo technicians the basics of orders, shipping manifests and keeping the supply lines moving.
+
+# CentComm Officer job (Roles/Jobs/CentComm/officer.yml) referenced this key but nothing defined it.
+job-name-centcommofficer = CentComm Officer

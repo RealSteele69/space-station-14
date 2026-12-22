@@ -49,7 +49,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ ClothingHeadBase, BaseSecurityContraband ] # Claw Command - armored like the helmet, so contraband like it
   id: ClothingHeadHatBeretSecurity
   name: security beret
   description: A beret with the security department's insignia. For officers that are more inclined towards style than safety.
@@ -58,6 +58,14 @@
     sprite: Clothing/Head/Hats/beret_security.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/beret_security.rsi
+  # Claw Command - official security berets protect like the security helmet (ClothingHeadHelmetArmoredBase).
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
   - type: Tag
     tags:
     - ClothMade
@@ -155,7 +163,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ ClothingHeadBase, BaseSecurityContraband ] # Claw Command - armored like the helmet, so contraband like it
   id: ClothingHeadHatBeretHoS
   name: head of security's beret
   description: A black beret with a commander's rank emblem. For officers that are more inclined towards style than safety.
@@ -164,6 +172,14 @@
     sprite: Clothing/Head/Hats/beret_hos.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/beret_hos.rsi
+  # Claw Command - official security berets protect like the security helmet (ClothingHeadHelmetArmoredBase).
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
   - type: Tag
     tags:
     - PetWearable
@@ -174,7 +190,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ ClothingHeadBase, BaseSecurityContraband ] # Claw Command - armored like the helmet, so contraband like it
   id: ClothingHeadHatBeretWarden
   name: warden's beret
   description: A corporate-blue beret with a warden's rank emblem. For officers that are more inclined towards style than safety.
@@ -183,6 +199,14 @@
     sprite: Clothing/Head/Hats/beret_warden.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/beret_warden.rsi
+  # Claw Command - official security berets protect like the security helmet (ClothingHeadHelmetArmoredBase).
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
   - type: Tag
     tags:
     - PetWearable

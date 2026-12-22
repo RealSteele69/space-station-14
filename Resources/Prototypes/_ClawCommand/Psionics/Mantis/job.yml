@@ -5,8 +5,7 @@
 #     Science role reporting to the Research Director.
 #   - Its playtime requirements are rewritten for this codebase's requirement types (RoleTimeRequirement /
 #     DepartmentTimeRequirement with `time:`, not `min:`).
-#   - `AddImplantSpecial [MindShieldImplant, GetUpImplant]` from the source is trimmed to MindShieldImplant;
-#     GetUpImplant is not a thing here.
+#   - `AddImplantSpecial [MindShieldImplant, GetUpImplant]` is kept (GetUpImplant: _ClawCommand get_up_implant.yml).
 #   - Upstream also barred IPCs unless they had Anomalous Positronics. There is no species requirement type on
 #     jobs in this codebase, so that gate is not reproduced; an IPC Mantis will simply have their psionics
 #     suppressed by their own PsionicInsulation until they take the Anomalous Positronics trait.
@@ -44,7 +43,7 @@
     - TelepathyPower
     - AssayPower
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
+    implants: [ MindShieldImplant, GetUpImplant ] # ClawCommand - get up implant
 
 - type: startingGear
   id: ForensicMantisGear

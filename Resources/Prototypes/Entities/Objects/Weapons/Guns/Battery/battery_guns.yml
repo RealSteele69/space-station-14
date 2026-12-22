@@ -624,6 +624,7 @@
       - Belt
   - type: BatteryAmmoProvider
     proto: BulletDisabler
+    fireCost: 80 # ClawCommand - old EE fork's 10 shots per charge (30-stamina bolts, 4 per stamcrit); upstream inherits 25
   - type: GuideHelp
     guides:
     - Security

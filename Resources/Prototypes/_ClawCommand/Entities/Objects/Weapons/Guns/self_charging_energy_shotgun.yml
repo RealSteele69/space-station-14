@@ -1,0 +1,44 @@
+# Claw Command - the old EE fork's self-recharging EG-5 energy shotgun, mapped in the HoS office on low-pop maps.
+# The plain WeaponEnergyShotgun (warden's, 480 battery, no recharge) is left as it is.
+
+- type: entity
+  name: EG-5 energy shotgun
+  parent: WeaponEnergyShotgun
+  id: WeaponEnergyShotgunSelfCharging
+  description: A rare energy weapon that uses various shotgun configurations. It offers the possibility of both lethal and non-lethal shots, making it a versatile weapon. Its battery slowly recharges itself.
+  components:
+  - type: BatteryAmmoProvider
+    proto: BulletLaserSpread
+    fireCost: 150
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: BulletLaserSpread
+      fireCost: 150
+    - proto: BulletLaserSpreadNarrow
+      fireCost: 200
+    - proto: BulletDisablerSmgSpread
+      fireCost: 120
+      pacifismAllowedMode: true
+  - type: Battery
+    maxCharge: 1200
+    startingCharge: 1200
+  - type: BatterySelfRecharger
+    autoRechargeRate: 24
+    autoRechargePauseTime: 10 # stops recharging for 10 seconds after each shot
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointHeadOfSecurityEnergyShotgun
+  name: head of security energy shotgun spawner
+  components:
+  - type: EntityTableSpawner
+    offset: 0.2
+    table: !type:AllSelector
+      children:
+      - id: WeaponEnergyShotgunSelfCharging
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+      state: icon

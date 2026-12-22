@@ -1,3 +1,4 @@
+using Content.Shared._ClawCommand.Stunnable;
 using System.Globalization;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -131,6 +132,7 @@ public abstract partial class SharedStunSystem : EntitySystem
     // TODO STUN: Make events for different things. (Getting modifiers, attempt events, informative events...)
     public bool TryAddStunDuration(EntityUid uid, TimeSpan duration, bool visualized = false)
     {
+        duration = ModifyStunDuration(uid, duration); // ClawCommand - get up implant
         if (!_status.TryAddStatusEffectDuration(uid, StunId, duration))
             return false;
 
@@ -140,6 +142,7 @@ public abstract partial class SharedStunSystem : EntitySystem
 
     public bool TryUpdateStunDuration(EntityUid uid, TimeSpan? duration, bool visualized = false)
     {
+        duration = ModifyStunDurationNullable(uid, duration); // ClawCommand - get up implant
         if (!_status.TryUpdateStatusEffectDuration(uid, StunId, duration))
             return false;
 
@@ -267,6 +270,16 @@ public abstract partial class SharedStunSystem : EntitySystem
         {
             RefreshKnockedMovement((uid, component));
             CancelKnockdownDoAfter((uid, component));
+
+            // ClawCommand - get up implant: an involuntary knockdown (one that wants autostand) on someone already
+            // lying down still gets them back up automatically. Lying down by choice / dive-leaps pass autoStand false.
+            if (autoStand && !component.AutoStand)
+            {
+                var getUpEv = new GetStunDurationModifierEvent();
+                RaiseLocalEvent(uid, ref getUpEv);
+                if (getUpEv.ForceAutoStand)
+                    SetAutoStand((uid, component), true);
+            }
         }
         else
         {
@@ -286,6 +299,7 @@ public abstract partial class SharedStunSystem : EntitySystem
 
         if (time != null)
         {
+            time = ModifyStunDuration(uid, time.Value); // ClawCommand - get up implant
             UpdateKnockdownTime((uid, component), time.Value, refresh);
             _adminLogger.Add(LogType.Stamina, LogImpact.Medium, $"{ToPrettyString(uid):user} was knocked down for {time.Value.TotalSeconds} seconds");
         }
@@ -301,6 +315,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         if (duration == null)
             return TryUpdateParalyzeDuration(uid, duration);
 
+        duration = ModifyStunDuration(uid, duration.Value); // ClawCommand - get up implant
         if (!_status.TryAddStatusEffectDuration(uid, StunId, duration.Value))
             return false;
 
@@ -313,6 +328,7 @@ public abstract partial class SharedStunSystem : EntitySystem
 
     public bool TryUpdateParalyzeDuration(EntityUid uid, TimeSpan? duration, bool visualized = false)
     {
+        duration = ModifyStunDurationNullable(uid, duration); // ClawCommand - get up implant
         if (!_status.TryUpdateStatusEffectDuration(uid, StunId, duration))
             return false;
 
@@ -322,6 +338,23 @@ public abstract partial class SharedStunSystem : EntitySystem
 
         return true;
     }
+
+    // ClawCommand - get up implant: lets implants (and anything else) shorten incoming stuns/knockdowns.
+    /// <summary>
+    ///     Scales a stun/paralysis/knockdown duration by the entity's <see cref="GetStunDurationModifierEvent"/> modifier.
+    /// </summary>
+    public TimeSpan ModifyStunDuration(EntityUid uid, TimeSpan duration)
+    {
+        var ev = new GetStunDurationModifierEvent();
+        RaiseLocalEvent(uid, ref ev);
+        return duration * ev.Modifier;
+    }
+
+    private TimeSpan? ModifyStunDurationNullable(EntityUid uid, TimeSpan? duration)
+    {
+        return duration == null ? null : ModifyStunDuration(uid, duration.Value);
+    }
+    // End ClawCommand
 
     public bool TryUnstun(Entity<StunnedComponent?> entity)
     {

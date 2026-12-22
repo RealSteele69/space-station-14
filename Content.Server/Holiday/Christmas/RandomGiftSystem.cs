@@ -1,4 +1,5 @@
 using Content.Server.Administration.Logs;
+using Content.Shared.Body;
 using Content.Server.Hands.Systems;
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -93,10 +94,15 @@ public sealed partial class RandomGiftSystem : EntitySystem
         var itemCompName = Factory.GetComponentName<ItemComponent>();
         var mapGridCompName = Factory.GetComponentName<MapGridComponent>();
         var physicsCompName = Factory.GetComponentName<PhysicsComponent>();
+        var organCompName = Factory.GetComponentName<OrganComponent>(); // ClawCommand - no organs in presents
 
         foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (proto.Abstract || proto.HideSpawnMenu || proto.Components.ContainsKey(mapGridCompName) || !proto.Components.ContainsKey(physicsCompName))
+                continue;
+
+            // ClawCommand - hearts, lungs, limbs etc. are not gifts, even in the "any item"/"any entity" presents.
+            if (proto.Components.ContainsKey(organCompName))
                 continue;
 
             _possibleGiftsUnsafe.Add(proto.ID);

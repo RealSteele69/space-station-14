@@ -5,7 +5,7 @@
 #   - Science department, not DeltaV's Epistemics.
 #   - Clothing/PDA live in loadout groups (see _ClawCommand/Loadouts/), so startingGear only
 #     carries the same accessories the base job's startingGear does.
-#   - Dropped content that doesn't exist here: ClothingOuterArmorPlateCarrier and GetUpImplant
+#   - Dropped content that doesn't exist here: ClothingOuterArmorPlateCarrier (GetUpImplant was added later)
 #     (DeltaV/Floof), plus the _Shitmed CPRTraining / SurgerySpeedModifier specials.
 #   - Access mirrors the base job (including its extendedAccess) plus the extras the space fork
 #     grants seniors, so a senior is never more restricted than the job it supervises.
@@ -37,7 +37,7 @@
   - Cryogenics
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
+    implants: [ MindShieldImplant, GetUpImplant ] # ClawCommand - get up implant
 
 - type: startingGear
   id: SeniorOfficerGear

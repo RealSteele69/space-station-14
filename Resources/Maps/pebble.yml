@@ -81802,7 +81802,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 12.491886,-18.138634
-- proto: WeaponEnergyShotgun
+- proto: WeaponEnergyShotgunSelfCharging
   entities:
   - uid: 9112
     components:

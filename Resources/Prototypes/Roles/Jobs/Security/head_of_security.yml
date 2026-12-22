@@ -34,7 +34,7 @@
   - GenpopLeave
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
+    implants: [ MindShieldImplant, GetUpImplant ] # ClawCommand - get up implant
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff

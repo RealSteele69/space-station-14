@@ -95,7 +95,7 @@
       - Belt
   - type: BatteryAmmoProvider
     proto: BulletDisabler
-    fireCost: 62.5
+    fireCost: 80 # 10 shots per charge, matching the station disabler (30-stamina bolts)
   - type: GuideHelp
     guides:
     - Security

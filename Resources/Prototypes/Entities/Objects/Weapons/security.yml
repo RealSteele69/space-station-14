@@ -51,10 +51,10 @@
   - type: StaminaDamageOnHitRequiresCharge
     requiredCharge: 40
   - type: StaminaDamageOnHit
-    damage: 23
+    damage: 35 # ClawCommand - old EE fork's value (3 hits to stamcrit), upstream 23
     sound: /Audio/Weapons/egloves.ogg
   - type: StaminaDamageOnCollide
-    damage: 23
+    damage: 35 # ClawCommand - old EE fork's value, upstream 23
     sound: /Audio/Weapons/egloves.ogg
   - type: LandAtCursor # it deals stamina damage when thrown
   - type: Battery

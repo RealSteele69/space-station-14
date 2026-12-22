@@ -1,3 +1,4 @@
+using Content.Shared._ClawCommand.Stunnable;
 using Content.Shared.Chat;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Implants.Components;
@@ -5,6 +6,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Mindshield;
 using Content.Shared.Mobs;
 using Content.Shared.Store;
+using Content.Shared.Stunnable;
 using Content.Shared.VoiceMask;
 
 namespace Content.Shared.Implants;
@@ -26,6 +28,8 @@ public abstract partial class SharedSubdermalImplantSystem
         SubscribeLocalEvent<ImplantedComponent, GetStoreEvent>(RefRelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, GetMindShieldStatusEvent>(RefRelayToImplantEvent, after: [typeof(MindShieldSystem)]);
         SubscribeLocalEvent<ImplantedComponent, ChameleonControllerOutfitSelectedEvent>(RefRelayToImplantEvent);
+        SubscribeLocalEvent<ImplantedComponent, GetStunDurationModifierEvent>(RefRelayToImplantEvent); // ClawCommand - get up implant
+        SubscribeLocalEvent<ImplantedComponent, GetStandUpTimeEvent>(RefRelayToImplantEvent); // ClawCommand - get up implant
     }
 
     /// <summary>

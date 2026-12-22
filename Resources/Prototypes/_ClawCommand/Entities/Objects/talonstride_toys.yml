@@ -187,7 +187,7 @@
 # Prize tickets (and their stack/material) are not ported. The prize pool is
 # restricted to entities that exist in this fork plus the plushies ported above.
 - type: entity
-  parent: PresentRandom
+  parent: [PresentBase, BaseItem] # not PresentRandom: that now carries a SpawnTableOnUse that would fire as well
   id: PrizeBall
   name: prize ball
   description: I wonder what's inside!
@@ -197,6 +197,8 @@
     layers:
     - state: prizeball
   - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/unwrap.ogg
     items:
     - id: PresentTrash
     - id: PlushieMothRandom

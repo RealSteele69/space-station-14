@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/05/2026 03:18:36
-  entityCount: 17468
+  entityCount: 17470
 maps:
 - 1
 grids:
@@ -40836,6 +40836,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -41.983334,41.682137
+- proto: SpawnPointHeadOfSecurityEnergyShotgun
+  entities:
+  - uid: 17472
+    components:
+    - type: Transform
+      pos: -32.5,-14.5
+      parent: 2
 - proto: d6Dice
   entities:
   - uid: 6375
@@ -95571,6 +95578,11 @@ entities:
       pos: -6.5,22.5
 - proto: TableWood
   entities:
+  - uid: 17471
+    components:
+    - type: Transform
+      pos: -32.5,-14.5
+      parent: 2
   - uid: 14644
     components:
     - type: Transform

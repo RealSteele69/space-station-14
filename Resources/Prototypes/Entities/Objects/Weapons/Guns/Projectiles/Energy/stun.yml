@@ -131,7 +131,7 @@
       collection: WeakHit
     forceSound: true
   - type: StaminaDamageOnCollide
-    damage: 8
+    damage: 30 # ClawCommand - old EE fork's value (4 bolts to stamcrit), upstream 8
 
 - type: entity
   parent: BaseBullet

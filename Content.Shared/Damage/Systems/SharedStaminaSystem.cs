@@ -483,7 +483,8 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 
 
         // Give them buffer before being able to be re-stunned
-        component.NextUpdate = Timing.CurTime + component.StunTime + StamCritBufferTime;
+        // ClawCommand - get up implant: crit ends as much sooner as the (already shortened) paralysis does.
+        component.NextUpdate = Timing.CurTime + StunSystem.ModifyStunDuration(uid, component.StunTime) + StamCritBufferTime;
         EnsureComp<ActiveStaminaComponent>(uid);
         Dirty(uid, component);
         _adminLogger.Add(LogType.Stamina, LogImpact.Medium, $"{ToPrettyString(uid):user} entered stamina crit");

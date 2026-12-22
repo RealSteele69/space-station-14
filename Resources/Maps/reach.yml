@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/25/2026 17:28:12
-  entityCount: 6251
+  entityCount: 6248
 maps:
 - 1
 grids:
@@ -26847,23 +26847,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 3.5,10.5
-- proto: MagazinePistolSubMachineGunTopMounted
-  entities:
-  - uid: 5928
-    components:
-    - type: Transform
-      parent: 2
-      pos: 41.39139,-9.412874
-  - uid: 5929
-    components:
-    - type: Transform
-      parent: 2
-      pos: 41.39139,-9.412874
-  - uid: 5930
-    components:
-    - type: Transform
-      parent: 2
-      pos: 41.39139,-9.412874
 - proto: MaintenanceFluffSpawner
   entities:
   - uid: 1919
@@ -37880,13 +37863,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -6.56434,10.486508
-- proto: WeaponSubMachineGunWt550
+- proto: SpawnPointHeadOfSecurityEnergyShotgun
   entities:
   - uid: 5927
     components:
     - type: Transform
       parent: 2
-      pos: 41.313267,-9.287874
+      pos: 41.5,-9.5
 - proto: Welder
   entities:
   - uid: 2936

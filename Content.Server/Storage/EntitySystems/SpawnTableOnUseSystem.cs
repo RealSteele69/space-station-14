@@ -20,7 +20,8 @@ public sealed partial class SpawnTableOnUseSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    // TODO: This would probably be better off doing GetEstimatedPrice on the spawns rather than spawning every single entity.
+    // ClawCommand - estimate from prototypes instead of spawning every possible entity: the safe present table holds
+    // thousands of entries, and spawning all of them on every appraisal/sale would stall the server.
     [SubscribeLocalEvent]
     private void CalculatePrice(Entity<SpawnTableOnUseComponent> ent, ref PriceCalculationEvent args)
     {
@@ -28,11 +29,10 @@ public sealed partial class SpawnTableOnUseSystem : EntitySystem
 
         foreach (var (proto, amount) in spawns)
         {
-            var uid = Spawn(proto);
+            if (!ProtoMan.TryIndex(proto, out var prototype))
+                continue;
 
-            args.Price += _pricing.GetPrice(uid) * amount * ent.Comp.Uses;
-
-            Del(uid);
+            args.Price += _pricing.GetEstimatedPrice(prototype) * amount * ent.Comp.Uses;
         }
 
         args.Handled = true;

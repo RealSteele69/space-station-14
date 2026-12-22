@@ -46,6 +46,24 @@ public abstract partial class SharedInteractionVerbsSystem : EntitySystem
         SubscribeLocalEvent<InteractionVerbsComponent, GetVerbsEvent<InteractionVerb>>(HandleGetOthersVerbs);
         SubscribeLocalEvent<OwnInteractionVerbsComponent, GetVerbsEvent<InnateVerb>>(HandleGetOwnVerbs);
         SubscribeLocalEvent<InteractionVerbDoAfterEvent>(HandleDoAfterCompleted);
+        SubscribeNetworkEvent<InteractionVerbCooldownEvent>(HandleCooldownEvent); // Claw Command
+    }
+
+    /// <summary>
+    ///     Claw Command - the server started a <see cref="InteractionVerbPrototype.CooldownOnSuccess"/> cooldown;
+    ///     mirror it so the client greys the verb out with the time left.
+    /// </summary>
+    private void HandleCooldownEvent(InteractionVerbCooldownEvent ev, EntitySessionEventArgs args)
+    {
+        // Only ever accepted from the server.
+        if (!_netMgr.IsClient)
+            return;
+
+        var user = GetEntity(ev.User);
+        if (!TryComp<OwnInteractionVerbsComponent>(user, out var comp))
+            return;
+
+        comp.Cooldowns[(ev.Verb, GetEntity(ev.Target))] = ev.ExpiresAt;
     }
 
     private void CacheGlobalVerbs()
@@ -138,7 +156,9 @@ public abstract partial class SharedInteractionVerbsSystem : EntitySystem
         if (proto.ContestCooldown)
             cd /= ctx.ContestAdvantage!.Value;
 
-        BeginCooldown(proto, ctx, cd, ownVerbs);
+        // Claw Command - CooldownOnSuccess verbs only block re-use while the do-after runs; PerformVerb starts the
+        // real cooldown once it succeeds.
+        BeginCooldown(proto, ctx, proto.CooldownOnSuccess ? wait + TimeSpan.FromSeconds(1) : cd, ownVerbs);
 
         // Delay can become zero if the contest advantage is infinity or just really large...
         if (wait <= TimeSpan.Zero)
@@ -186,6 +206,35 @@ public abstract partial class SharedInteractionVerbsSystem : EntitySystem
         }
 
         EmitVerbEffects(proto.EffectSuccess, Success, proto, ctx);
+
+        // Claw Command
+        if (proto.CooldownOnSuccess)
+            BeginSuccessCooldown(proto, ctx);
+    }
+
+    /// <summary>
+    ///     Claw Command - starts the full cooldown of a <see cref="InteractionVerbPrototype.CooldownOnSuccess"/> verb on
+    ///     the server and tells the user's client about it.
+    /// </summary>
+    private void BeginSuccessCooldown(InteractionVerbPrototype proto, InteractionArgs ctx)
+    {
+        if (!TryComp<OwnInteractionVerbsComponent>(ctx.User, out var ownVerbs))
+            return;
+
+        var cd = proto.Cooldown;
+        if (proto.ContestCooldown && ctx.ContestAdvantage is { } advantage)
+            cd /= advantage;
+
+        BeginCooldown(proto, ctx, cd, ownVerbs);
+
+        var cdKey = proto.GlobalCooldown ? EntityUid.Invalid : ctx.Target;
+        RaiseNetworkEvent(new InteractionVerbCooldownEvent
+        {
+            User = GetNetEntity(ctx.User),
+            Target = GetNetEntity(cdKey),
+            Verb = proto.ID,
+            ExpiresAt = _gameTiming.CurTime + cd,
+        }, ctx.User);
     }
 
     #endregion

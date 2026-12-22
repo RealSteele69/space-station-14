@@ -1,0 +1,62 @@
+# Claw Command - size ray. Researched under Experimental (Size Manipulation), printed at the protolathe.
+
+- type: entity
+  parent: [ BaseItem, PowerCellSlotMediumItem ]
+  id: SizeRay
+  name: size ray
+  description: An experimental close-range emitter that grows or shrinks living things. The target has to hold still while it charges. Use it in hand to switch between grow, shrink and restore.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Specific/Research/size_ray.rsi
+    layers:
+    - state: icon
+    - state: mode-grow
+      map: [ "mode" ]
+      shader: unshaded
+  - type: Item
+    size: Normal
+    heldPrefix: grow
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SizeRayVisuals.Mode:
+        mode:
+          Grow: { state: mode-grow }
+          Shrink: { state: mode-shrink }
+          Restore: { state: mode-restore }
+  - type: SizeRay
+  - type: StaticPrice
+    price: 1500
+
+- type: latheRecipe
+  id: SizeRay
+  result: SizeRay
+  categories:
+  - Tools
+  completetime: 8
+  materials:
+    Steel: 800
+    Glass: 500
+    Plastic: 300
+    Silver: 300
+    Plasma: 300
+
+- type: latheRecipePack
+  id: SizeManipulation
+  recipes:
+  - SizeRay
+
+- type: technology
+  id: SizeManipulation
+  name: research-technology-size-manipulation
+  icon:
+    sprite: _ClawCommand/Objects/Specific/Research/size_ray.rsi
+    state: icon
+  discipline: Experimental
+  tier: 2
+  cost: 7500
+  position: 5,10
+  recipeUnlocks:
+  - SizeRay
+  technologyPrerequisites:
+  - AdvancedAnomalyResearch

@@ -40,6 +40,7 @@ namespace Content.Client.IoC
             collection.Register<IParallaxManager, ParallaxManager>();
             collection.Register<GeneratedParallaxCache>();
             collection.Register<IChatManager, ChatManager>();
+            collection.Register<Content.Client._ClawCommand.ReferenceImages.ClientReferenceImageManager>(); // Claw Command
             collection.Register<ISharedChatManager, ChatManager>();
             collection.Register<IClientPreferencesManager, ClientPreferencesManager>();
             collection.Register<IStylesheetManager, StylesheetManager>();

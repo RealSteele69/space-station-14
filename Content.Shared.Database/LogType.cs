@@ -509,4 +509,9 @@ public enum LogType
     /// Hidden from the admin log viewer during a round until the involved players are antag-revealed.
     /// </summary>
     MindRole = 109,
+
+    /// <summary>
+    /// Claw Command - character reference image uploads and removals.
+    /// </summary>
+    CharacterReferenceImage = 110,
 }

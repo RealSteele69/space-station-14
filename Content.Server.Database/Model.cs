@@ -20,6 +20,7 @@ namespace Content.Server.Database
 
         public DbSet<Preference> Preference { get; set; } = null!;
         public DbSet<Profile> Profile { get; set; } = null!;
+        public DbSet<ProfileReferenceImage> ProfileReferenceImage { get; set; } = null!; // Claw Command
         public DbSet<AssignedUserId> AssignedUserId { get; set; } = null!;
         public DbSet<Player> Player { get; set; } = default!;
         public DbSet<Admin> Admin { get; set; } = null!;
@@ -61,6 +62,28 @@ namespace Content.Server.Database
             modelBuilder.Entity<Profile>()
                 .HasIndex(p => new {p.Slot, PrefsId = p.PreferenceId})
                 .IsUnique();
+
+            // Claw Command - one image per (character, image slot); looked up by content hash when served.
+            modelBuilder.Entity<ProfileReferenceImage>()
+                .HasIndex(i => new {i.ProfileId, i.ImageIndex})
+                .IsUnique();
+
+            modelBuilder.Entity<ProfileReferenceImage>()
+                .HasIndex(i => i.Hash);
+
+            // Last line of defence behind the server's own checks: 4 slots, bounded size.
+            modelBuilder.Entity<ProfileReferenceImage>()
+                .ToTable(t =>
+                {
+                    t.HasCheckConstraint("CK_profile_reference_image_index", "image_index >= 0 AND image_index < 4");
+                    t.HasCheckConstraint("CK_profile_reference_image_size", "size > 0 AND size <= 4194304");
+                });
+
+            modelBuilder.Entity<ProfileReferenceImage>()
+                .HasOne(i => i.Profile)
+                .WithMany(p => p.ReferenceImages)
+                .HasForeignKey(i => i.ProfileId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Antag>()
                 .HasIndex(p => new {HumanoidProfileId = p.ProfileId, p.AntagName})
@@ -346,6 +369,8 @@ namespace Content.Server.Database
         public float Width { get; set; } = 1f; // Claw Command
         public float Height { get; set; } = 1f; // Claw Command
         public string CustomSpeciesName { get; set; } = ""; // Claw Command
+        public string CharacterBackground { get; set; } = ""; // Claw Command - lore / personality description
+        public string SexualInterests { get; set; } = ""; // Claw Command
         public int SpawnPriority { get; set; } = 0;
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();
@@ -353,10 +378,52 @@ namespace Content.Server.Database
 
         public List<ProfileRoleLoadout> Loadouts { get; } = new();
 
+        /// <summary>
+        /// Claw Command - character reference images. Deliberately never included when loading
+        /// preferences, so the blobs are only read when they are actually needed.
+        /// </summary>
+        public List<ProfileReferenceImage> ReferenceImages { get; } = new();
+
         [Column("pref_unavailable")] public DbPreferenceUnavailableMode PreferenceUnavailable { get; set; }
 
         public int PreferenceId { get; set; }
         public Preference Preference { get; set; } = null!;
+    }
+
+    /// <summary>
+    /// Claw Command - a sanitized, server re-encoded character reference image (PNG or JPEG).
+    /// Removed together with its character slot.
+    /// </summary>
+    public class ProfileReferenceImage
+    {
+        public int Id { get; set; }
+
+        public int ProfileId { get; set; }
+        public Profile Profile { get; set; } = null!;
+
+        /// <summary>
+        /// 0-1: "Detail" images, 2-3: "NSFW Detail" images.
+        /// </summary>
+        public int ImageIndex { get; set; }
+
+        /// <summary>
+        /// Lowercase hex SHA-256 of <see cref="Data"/>.
+        /// </summary>
+        [MaxLength(64)]
+        public string Hash { get; set; } = null!;
+
+        public byte[] Data { get; set; } = null!;
+
+        /// <summary>
+        /// Length of <see cref="Data"/> in bytes, stored so per-player storage quotas can be summed
+        /// without reading any image data.
+        /// </summary>
+        public int Size { get; set; }
+
+        public int Width { get; set; }
+        public int Height { get; set; }
+
+        public DateTime UploadedAt { get; set; }
     }
 
     public class Job

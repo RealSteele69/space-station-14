@@ -1112,10 +1112,20 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("age");
 
+                    b.Property<string>("CharacterBackground")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("character_background");
+
                     b.Property<string>("CharacterName")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("char_name");
+
+                    b.Property<string>("CustomSpeciesName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("custom_species_name");
 
                     b.Property<string>("EyeColor")
                         .IsRequired()
@@ -1152,6 +1162,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("hair_name");
 
+                    b.Property<float>("Height")
+                        .HasColumnType("real")
+                        .HasColumnName("height");
+
                     b.Property<JsonDocument>("Markings")
                         .HasColumnType("jsonb")
                         .HasColumnName("markings");
@@ -1172,6 +1186,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("sex");
+
+                    b.Property<string>("SexualInterests")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("sexual_interests");
 
                     b.Property<string>("SkinColor")
                         .IsRequired()
@@ -1195,21 +1214,9 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("voice");
 
-                    // Claw Command
                     b.Property<float>("Width")
                         .HasColumnType("real")
                         .HasColumnName("width");
-
-                    // Claw Command
-                    b.Property<float>("Height")
-                        .HasColumnType("real")
-                        .HasColumnName("height");
-
-                    // Claw Command
-                    b.Property<string>("CustomSpeciesName")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("custom_species_name");
 
                     b.HasKey("Id")
                         .HasName("PK_profile");
@@ -1232,7 +1239,6 @@ namespace Content.Server.Database.Migrations.Postgres
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    // CLAW COMMAND: Added.
                     b.Property<string>("CustomName")
                         .HasColumnType("text")
                         .HasColumnName("custom_name");
@@ -1278,6 +1284,66 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.HasIndex("ProfileRoleLoadoutId");
 
                     b.ToTable("profile_loadout_group", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.ProfileReferenceImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("profile_reference_image_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("bytea")
+                        .HasColumnName("data");
+
+                    b.Property<string>("Hash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("hash");
+
+                    b.Property<int>("Height")
+                        .HasColumnType("integer")
+                        .HasColumnName("height");
+
+                    b.Property<int>("ImageIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("image_index");
+
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("profile_id");
+
+                    b.Property<int>("Size")
+                        .HasColumnType("integer")
+                        .HasColumnName("size");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("uploaded_at");
+
+                    b.Property<int>("Width")
+                        .HasColumnType("integer")
+                        .HasColumnName("width");
+
+                    b.HasKey("Id")
+                        .HasName("PK_profile_reference_image");
+
+                    b.HasIndex("Hash");
+
+                    b.HasIndex("ProfileId", "ImageIndex")
+                        .IsUnique();
+
+                    b.ToTable("profile_reference_image", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_profile_reference_image_index", "image_index >= 0 AND image_index < 4");
+
+                            t.HasCheckConstraint("CK_profile_reference_image_size", "size > 0 AND size <= 4194304");
+                        });
                 });
 
             modelBuilder.Entity("Content.Server.Database.ProfileRoleLoadout", b =>
@@ -2034,6 +2100,18 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Navigation("ProfileRoleLoadout");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.ProfileReferenceImage", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", "Profile")
+                        .WithMany("ReferenceImages")
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_profile_reference_image_profile_profile_id");
+
+                    b.Navigation("Profile");
+                });
+
             modelBuilder.Entity("Content.Server.Database.ProfileRoleLoadout", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", "Profile")
@@ -2224,6 +2302,8 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Navigation("Jobs");
 
                     b.Navigation("Loadouts");
+
+                    b.Navigation("ReferenceImages");
 
                     b.Navigation("Traits");
                 });

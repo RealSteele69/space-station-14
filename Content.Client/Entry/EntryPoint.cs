@@ -137,6 +137,7 @@ namespace Content.Client.Entry
             _ghostKick.Initialize();
             _extendedDisconnectInformation.Initialize();
             _jobRequirements.Initialize();
+            IoCManager.Resolve<Content.Client._ClawCommand.ReferenceImages.ClientReferenceImageManager>().Initialize(); // Claw Command
             _playbackMan.Initialize();
             _clientsidePlaytimeManager.Initialize();
 

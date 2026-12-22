@@ -20,7 +20,7 @@
 
   ## Law boards
   <Box>
-    <GuideEntityEmbed Entity="AsimovCircuitBoard" Caption="Crewsimov"/>
+    <GuideEntityEmbed Entity="CrewsimovCircuitBoard" Caption="Crewsimov"/>
     <GuideEntityEmbed Entity="NTDefaultCircuitBoard" Caption="NT Default"/>
     <GuideEntityEmbed Entity="MedicalCircuitBoard" Caption="Medical"/>
   </Box>
@@ -46,6 +46,46 @@
     [italic]Examples of various cyborg types[/italic]
   </Box>
   Once a cyborg chassis has been specialized, it cannot be changed. To change types, a new chassis must be constructed. The brain, power cell, and any modules [italic](if they are compatible with the new chassis)[/italic] can be carried over from the old chassis if desired.
+
+  ## Dogborgs
+  <Box>
+    <GuideEntityEmbed Entity="BorgChassisSecurityK9" Caption="K9"/>
+    <GuideEntityEmbed Entity="BorgChassisMedicalMedihound" Caption="Medihound"/>
+    <GuideEntityEmbed Entity="BorgChassisEngineerPupDozer" Caption="Pup Dozer"/>
+    <GuideEntityEmbed Entity="BorgChassisJanitorScrubpup" Caption="Scrubpup"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="BorgChassisSecurityVale" Caption="Vale (security)"/>
+    <GuideEntityEmbed Entity="BorgChassisMedicalVale" Caption="Vale (medical)"/>
+    <GuideEntityEmbed Entity="BorgChassisEngineerVale" Caption="Vale (engineering)"/>
+    <GuideEntityEmbed Entity="BorgChassisServiceVale" Caption="Vale (service)"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="BorgChassisSecurityK9Dark" Caption="K9 Dark"/>
+    <GuideEntityEmbed Entity="BorgChassisMedicalMedihoundDark" Caption="Medihound Dark"/>
+    <GuideEntityEmbed Entity="BorgChassisMiningBlade" Caption="Blade"/>
+  </Box>
+  <Box>
+    [italic]Every dogborg pattern currently available[/italic]
+  </Box>
+  [color=#a4885c]Dogborgs[/color] are four-legged cyborgs. They work like any other cyborg (same brains, power cells, modules and law boards), but each one comes pre-built for a specific department and can sit, rest and roll over with their own action buttons.
+
+  To build one:
+  - Print a [color=#a4885c]dogborg conversion kit[/color] at the [color=#a4885c]Exosuit Fabricator[/color]. Kits need no research.
+  - Build a normal cyborg from an endoskeleton as described above, up to and including screwing it shut.
+  - [bold]Before the cyborg picks a type[/bold], use the kit on the finished chassis. The kit is used up and the chassis becomes that dogborg.
+  <Box>
+    <GuideEntityEmbed Entity="DogborgKitK9" Caption="Conversion kit"/>
+  </Box>
+  Every dogborg pattern has its own kit:
+  - [color=#DE3A3A]Security[/color]: K9, K9 Dark, Vale. Security dogborgs run the [color=cyan]Silicon Police[/color] lawset, have armored plating, can't be blinded by flashes, and can only be unlocked by Security or Command. Their security modules are printed at the [color=#a4885c]Security techfab[/color].
+  - [color=#52B4E9]Medical[/color]: Medihound, Medihound Dark, Vale. Medical lawset, starting with the medical modules.
+  - [color=#F39F27]Engineering[/color]: Pup Dozer, Vale. Engineering lawset, starting with the engineering modules.
+  - [color=#9FED58]Janitor[/color]: Scrubpup.
+  - [color=#9FED58]Service[/color]: Vale.
+  - [color=#B48B57]Salvage[/color]: Blade.
+
+  Like other cyborgs, a dogborg's laws come from the law board installed in it, so its lawset can be changed the same way. Most stations also have dogborg jobs you can pick at round start.
 
   ## Modules
   <Box>

@@ -137,6 +137,14 @@ public sealed partial class InteractionVerbPrototype : IPrototype, IInheritingPr
     public bool GlobalCooldown = false;
 
     /// <summary>
+    ///     Claw Command - if true, the full <see cref="Cooldown"/> only starts once the verb actually succeeds, so a
+    ///     cancelled or failed attempt doesn't use it up. While the do-after runs, the verb is only blocked for the
+    ///     length of the do-after itself.
+    /// </summary>
+    [DataField]
+    public bool CooldownOnSuccess = false;
+
+    /// <summary>
     ///     Arguments of the do-after shown if <see cref="Delay"/> is greater than zero.
     ///     The user, target, needHand, event, and other required parameters are set up automatically when the do-after is created.
     /// </summary>

@@ -1,3 +1,4 @@
+using Content.Shared._ClawCommand.CCVar; // Claw Command
 using Content.Client.Guidebook;
 using Content.Client.Lobby.UI;
 using Content.Client.Players.PlayTimeTracking;
@@ -59,6 +60,15 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         {
             _profileEditor?.RefreshFlavorText();
         });
+
+        // Claw Command - character description limits / sexual interests toggle.
+        _configurationManager.OnValueChanged(CCVars.MaxFlavorTextLength, _ => _profileEditor?.RefreshFlavorText());
+        _configurationManager.OnValueChanged(ClawCCVars.MaxCharacterBackgroundLength, _ => _profileEditor?.RefreshFlavorText());
+        _configurationManager.OnValueChanged(ClawCCVars.MaxSexualInterestsLength, _ => _profileEditor?.RefreshFlavorText());
+        _configurationManager.OnValueChanged(ClawCCVars.SexualInterestsEnabled, _ => _profileEditor?.RefreshFlavorText());
+        _configurationManager.OnValueChanged(ClawCCVars.ReferenceImagesEnabled, _ => _profileEditor?.RefreshFlavorText());
+        _configurationManager.OnValueChanged(ClawCCVars.ReferenceImagesMinPlaytimeMinutes, _ => _profileEditor?.RefreshFlavorText());
+        _configurationManager.OnValueChanged(ClawCCVars.ReferenceImagesMaxPerPlayer, _ => _profileEditor?.RefreshFlavorText());
 
         _configurationManager.OnValueChanged(CCVars.GameRoleTimers, _ => RefreshProfileEditor());
         _configurationManager.OnValueChanged(CCVars.GameRoleLoadoutTimers, _ => RefreshProfileEditor());

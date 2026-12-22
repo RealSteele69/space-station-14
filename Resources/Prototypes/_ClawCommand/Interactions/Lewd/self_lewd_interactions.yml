@@ -1,0 +1,59 @@
+# Claw Command - ported from Panta-Rhei (_Floof/Interactions/Lewd), adapted: this fork has no lewd organs,
+# so which verb a character gets depends on their genital markings - a penis marking gets LewdSpillPenis,
+# everyone else LewdSpillVagina - and the cooldown stands in for the organ refilling (Panta-Rhei's holds
+# 15u and refills in about five minutes).
+
+# Medium popup for the user and anyone within a few tiles; logged to subtle chat, not shown to ghosts far away.
+- type: InteractionPopup
+  id: ObviousWithLimitsForOthers
+  popupType: Medium
+  logChannel: Subtle
+  visibilityRange: 4
+
+- type: Interaction
+  id: LewdSpillPenis
+  parent: SelfInteractionBase
+  priority: -5
+  delay: 8
+  cooldown: 300
+  cooldownOnSuccess: true # moving or getting interrupted doesn't burn the cooldown
+  requiresHands: false
+  requiresCanInteract: false # (= reach/access check) works while cuffed
+  checkInteractionBlocker: false
+  requirement:
+    !type:ComplexRequirement
+    requirements:
+    - !type:SelfTargetRequirement
+    - !type:HasBodyMarkingRequirement
+      layer: Penis
+    - !type:LowerBodyExposedRequirement
+  effectDelayed:
+    popup: ObviousWithLimitsForOthers
+  effectSuccess:
+    popup: ObviousWithLimitsForOthers
+    sound:
+      path: /Audio/Effects/Fluids/splat.ogg
+      params:
+        volume: -3
+        maxDistance: 2
+  effectFailure: null # don't announce interruptions
+  action:
+    !type:SpillReagentAction
+    reagent: Cum
+    amount: 10
+
+- type: Interaction
+  id: LewdSpillVagina
+  parent: LewdSpillPenis
+  requirement:
+    !type:ComplexRequirement
+    requirements:
+    - !type:SelfTargetRequirement
+    - !type:HasBodyMarkingRequirement
+      layer: Penis
+      inverted: true # everyone without a penis marking
+    - !type:LowerBodyExposedRequirement
+  action:
+    !type:SpillReagentAction
+    reagent: NaturalLubricant
+    amount: 10

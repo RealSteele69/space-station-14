@@ -1,3 +1,4 @@
+using Content.Shared._ClawCommand.CCVar; // Claw Command
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -75,9 +76,22 @@ namespace Content.Shared.Preferences
 
         /// <summary>
         /// Detailed text that can appear for the character if <see cref="CCVars.FlavorText"/> is enabled.
+        /// Claw Command - this is the character's physical appearance description.
         /// </summary>
         [DataField]
         public string FlavorText { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Claw Command - the character's lore and personality background.
+        /// </summary>
+        [DataField]
+        public string CharacterBackground { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Claw Command - the character's sexual interests.
+        /// </summary>
+        [DataField]
+        public string SexualInterests { get; set; } = string.Empty;
 
         /// <summary>
         /// Associated <see cref="SpeciesPrototype"/> for this profile.
@@ -169,7 +183,9 @@ namespace Content.Shared.Preferences
             Dictionary<string, RoleLoadout> loadouts,
             float width = 1f, // Claw Command
             float height = 1f, // Claw Command
-            string? customSpeciesName = null) // Claw Command
+            string? customSpeciesName = null, // Claw Command
+            string? characterBackground = null, // Claw Command
+            string? sexualInterests = null) // Claw Command
         {
             Name = name;
             FlavorText = flavortext;
@@ -181,6 +197,8 @@ namespace Content.Shared.Preferences
             Width = width; // Claw Command
             Height = height; // Claw Command
             CustomSpeciesName = customSpeciesName ?? string.Empty; // Claw Command
+            CharacterBackground = characterBackground ?? string.Empty; // Claw Command
+            SexualInterests = sexualInterests ?? string.Empty; // Claw Command
             Appearance = appearance;
             SpawnPriority = spawnPriority;
             _jobPriorities = jobPriorities;
@@ -222,7 +240,9 @@ namespace Content.Shared.Preferences
                 new Dictionary<string, RoleLoadout>(other.Loadouts),
                 other.Width, // Claw Command
                 other.Height, // Claw Command
-                other.CustomSpeciesName) // Claw Command
+                other.CustomSpeciesName, // Claw Command
+                other.CharacterBackground, // Claw Command
+                other.SexualInterests) // Claw Command
         {
         }
 
@@ -428,6 +448,18 @@ namespace Content.Shared.Preferences
         public HumanoidCharacterProfile WithFlavorText(string flavorText)
         {
             return new(this) { FlavorText = flavorText };
+        }
+
+        // Claw Command
+        public HumanoidCharacterProfile WithCharacterBackground(string characterBackground)
+        {
+            return new(this) { CharacterBackground = characterBackground };
+        }
+
+        // Claw Command
+        public HumanoidCharacterProfile WithSexualInterests(string sexualInterests)
+        {
+            return new(this) { SexualInterests = sexualInterests };
         }
 
         public HumanoidCharacterProfile WithAge(int age)
@@ -822,6 +854,8 @@ namespace Content.Shared.Preferences
             if (!_traitPreferences.SequenceEqual(other._traitPreferences)) return false;
             if (!Loadouts.SequenceEqual(other.Loadouts)) return false;
             if (FlavorText != other.FlavorText) return false;
+            if (CharacterBackground != other.CharacterBackground) return false; // Claw Command
+            if (SexualInterests != other.SexualInterests) return false; // Claw Command
             return Appearance.Equals(other.Appearance);
         }
 
@@ -910,6 +944,9 @@ namespace Content.Shared.Preferences
             // Claw Command - store flavor text verbatim (it is displayed as plain text) instead of stripping markup,
             // which threw on any stray '[' or '\' and made the profile unsavable.
             var flavortext = SanitizeFreeText(FlavorText, configManager.GetCVar(CCVars.MaxFlavorTextLength));
+            // Claw Command - the other two character descriptions get the same treatment.
+            var characterBackground = SanitizeFreeText(CharacterBackground, configManager.GetCVar(ClawCCVars.MaxCharacterBackgroundLength));
+            var sexualInterests = SanitizeFreeText(SexualInterests, configManager.GetCVar(ClawCCVars.MaxSexualInterestsLength));
 
             var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex);
 
@@ -959,6 +996,8 @@ namespace Content.Shared.Preferences
 
             Name = name;
             FlavorText = flavortext;
+            CharacterBackground = characterBackground; // Claw Command
+            SexualInterests = sexualInterests; // Claw Command
             Age = age;
             Sex = sex;
             Voice = voice;
@@ -1153,6 +1192,8 @@ namespace Content.Shared.Preferences
             hashCode.Add(_loadouts);
             hashCode.Add(Name);
             hashCode.Add(FlavorText);
+            hashCode.Add(CharacterBackground); // Claw Command
+            hashCode.Add(SexualInterests); // Claw Command
             hashCode.Add(CustomSpeciesName); // Claw Command
             hashCode.Add(Species);
             hashCode.Add(Age);

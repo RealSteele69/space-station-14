@@ -1,0 +1,40 @@
+# Claw Command - size manipulation chemicals. Purely cosmetic: they change sprite scale only
+# (see Content.Shared/_ClawCommand/SizeManipulation). Each 0.5u metabolized changes size by 2%
+# of normal, so 5u is a 20% change; the total is capped at 50% smaller or larger.
+
+- type: reagent
+  id: MorphogenicBase
+  name: reagent-name-morphogenic-base
+  desc: reagent-desc-morphogenic-base
+  group: Special
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: magical
+  color: "#c8c2a8"
+
+- type: reagent
+  id: GrowthSerum
+  name: reagent-name-growth-serum
+  desc: reagent-desc-growth-serum
+  group: Special
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: magical
+  color: "#48dc60"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AdjustSize
+        amount: 0.02
+
+- type: reagent
+  id: ShrinkingSerum
+  name: reagent-name-shrinking-serum
+  desc: reagent-desc-shrinking-serum
+  group: Special
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: magical
+  color: "#ec56d6"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AdjustSize
+        amount: -0.02

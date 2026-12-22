@@ -100,7 +100,8 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             // CLAW COMMAND - grab intent: being choked stops you drawing breath entirely.
             var choked = TryComp<PullableComponent>(uid, out var chokedPullable)
-                         && chokedPullable.GrabStage == GrabStage.Suffocate;
+                         && chokedPullable.GrabStage == GrabStage.Suffocate
+                         || HasComp<Content.Shared._ClawCommand.MartialArts.KravMagaBlockedBreathingComponent>(uid); // CLAW COMMAND - Krav Maga lung punch
 
             if (!_mobState.IsIncapacitated(uid) && !choked) // cannot breathe in crit.
             {

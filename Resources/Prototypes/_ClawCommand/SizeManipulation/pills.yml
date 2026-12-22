@@ -1,0 +1,61 @@
+# Claw Command - prefilled size pills (5u = 20% size change each).
+
+- type: entity
+  parent: Pill
+  id: PillGrowthSerum
+  components:
+  - type: Pill
+    pillType: 4
+  - type: Sprite
+    state: pill5
+  - type: Label
+    localizedLabel: pill-label-growth-serum-5u
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GrowthSerum
+        Quantity: 5
+
+- type: entity
+  parent: Pill
+  id: PillShrinkingSerum
+  components:
+  - type: Pill
+    pillType: 11
+  - type: Sprite
+    state: pill12
+  - type: Label
+    localizedLabel: pill-label-shrinking-serum-5u
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ShrinkingSerum
+        Quantity: 5
+
+- type: entity
+  name: pill canister
+  parent: PillCanister
+  id: PillCanisterGrowthSerum
+  suffix: Growth serum 5u, 4
+  components:
+  - type: Label
+    localizedLabel: pill-label-growth-serum-5u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillGrowthSerum
+        amount: 4
+
+- type: entity
+  name: pill canister
+  parent: PillCanister
+  id: PillCanisterShrinkingSerum
+  suffix: Shrinking serum 5u, 4
+  components:
+  - type: Label
+    localizedLabel: pill-label-shrinking-serum-5u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillShrinkingSerum
+        amount: 4

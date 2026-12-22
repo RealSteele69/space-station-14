@@ -1,3 +1,4 @@
+using Content.Shared._ClawCommand.MartialArts;
 using Content.Shared._ClawCommand.Traits.Components;
 using Content.Shared.CombatMode;
 using Content.Shared.CombatMode.Pacification;
@@ -132,6 +133,16 @@ public sealed partial class PullingSystem
         };
 
         var newStage = puller.Comp.GrabStage + step;
+
+        // Claw Command - Krav Maga fighters skip the soft grab and go straight to a hard grab,
+        // unless the target can't be held that hard (MaxGrabStage) - then the normal cap check below applies.
+        if (newStage == GrabStage.Soft
+            && step > 0
+            && HasComp<KravMagaComponent>(puller.Owner)
+            && pullable.Comp.MaxGrabStage >= GrabStage.Hard)
+        {
+            newStage = GrabStage.Hard;
+        }
 
         // Claw Command - dangerous hostile mobs cap at Soft, so combat grabs never escalate on them.
         // Swallow the input instead of returning false: false falls through to "let go", which would

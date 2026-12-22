@@ -64,6 +64,12 @@
     children:
     - id: StrangePill
       prob: 0.20
+    # Claw Command - growth/shrinking serum pills (size manipulation)
+    - !type:GroupSelector
+      prob: 0.10
+      children:
+      - id: PillGrowthSerum
+      - id: PillShrinkingSerum
     # Tools
     - !type:NestedSelector
       tableId: MaintToolsTable

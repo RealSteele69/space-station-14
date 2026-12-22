@@ -1,8 +1,10 @@
+using System.Linq;
 using System.Collections.Generic;
 using System.Threading;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
+using Content.Shared._ClawCommand.ReferenceImages;
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -46,6 +48,8 @@ namespace Content.IntegrationTests.Tests.Preferences
             {
                 Name = "Charlie Charlieson",
                 FlavorText = "The biggest boy around.",
+                CharacterBackground = "Grew up on a mining rig. Loud, loyal, terrible at cards.", // Claw Command
+                SexualInterests = "Ask first.", // Claw Command
                 Species = "Human",
                 Age = 21,
                 Appearance = new(
@@ -147,6 +151,77 @@ namespace Content.IntegrationTests.Tests.Preferences
             var db = GetDb(server);
             Assert.That(async () => await db.HasPendingModelChanges(), Is.False,
                 "The database has pending model changes. Add a new migration to apply them. See https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations");
+        }
+
+        // Claw Command - character reference image storage: quotas, replacement, slot checks, cascade delete.
+        [Test]
+        public async Task TestReferenceImageStorage()
+        {
+            var pair = Pair;
+            var db = GetDb(pair.Server);
+            var user = NewUserId();
+            var other = NewUserId();
+
+            await db.InitPrefsAsync(user, CharlieCharlieson());
+            await db.SaveCharacterSlotAsync(user, CharlieCharlieson(), 1);
+            await db.InitPrefsAsync(other, CharlieCharlieson());
+
+            static byte[] Data(int size, byte fill) => Enumerable.Repeat(fill, size).ToArray();
+            static string Hash(char c) => new(c, 64);
+            const long bigQuota = 1_000_000;
+
+            // Four images fill slot 0.
+            for (var i = 0; i < 4; i++)
+            {
+                Assert.That(await db.SetReferenceImageAsync(user, 0, i, Data(100, (byte) i), Hash((char) ('a' + i)), 10, 10, 4, bigQuota),
+                    Is.EqualTo(ReferenceImageError.None));
+            }
+
+            // A fifth image anywhere breaks the per-player count quota...
+            Assert.That(await db.SetReferenceImageAsync(user, 1, 0, Data(100, 9), Hash('f'), 10, 10, 4, bigQuota),
+                Is.EqualTo(ReferenceImageError.QuotaExceeded));
+
+            // ...but replacing an existing one doesn't count twice.
+            Assert.That(await db.SetReferenceImageAsync(user, 0, 0, Data(150, 7), Hash('e'), 10, 10, 4, bigQuota),
+                Is.EqualTo(ReferenceImageError.None));
+
+            var (hashes, used) = await db.GetReferenceImageHashesAsync(user, 0);
+            Assert.That(used, Is.EqualTo(4));
+            Assert.That(hashes[0], Is.EqualTo(Hash('e')));
+
+            // Byte quota: 150 + 3 * 100 = 450 stored; replacing slot 3 with 200 bytes needs 550.
+            Assert.That(await db.SetReferenceImageAsync(user, 0, 3, Data(200, 1), Hash('9'), 10, 10, 4, 500),
+                Is.EqualTo(ReferenceImageError.QuotaExceeded));
+
+            // Only saved characters, only slots 0-3.
+            Assert.That(await db.SetReferenceImageAsync(user, 5, 0, Data(10, 1), Hash('8'), 10, 10, 99, bigQuota),
+                Is.EqualTo(ReferenceImageError.CharacterNotSaved));
+            Assert.That(await db.SetReferenceImageAsync(user, 0, 4, Data(10, 1), Hash('8'), 10, 10, 99, bigQuota),
+                Is.EqualTo(ReferenceImageError.InvalidSlot));
+
+            // Another player's quota is separate, and they can't read this player's images as owner.
+            Assert.That(await db.SetReferenceImageAsync(other, 0, 0, Data(10, 3), Hash('7'), 10, 10, 4, bigQuota),
+                Is.EqualTo(ReferenceImageError.None));
+            Assert.That(await db.GetReferenceImageDataAsync(Hash('e'), other), Is.Null);
+            Assert.That(await db.GetReferenceImageDataAsync(Hash('e'), user), Has.Length.EqualTo(150));
+
+            // Removing one frees quota.
+            Assert.That(await db.DeleteReferenceImageAsync(user, 0, 1), Is.True);
+            Assert.That(await db.DeleteReferenceImageAsync(user, 0, 1), Is.False);
+            Assert.That(await db.SetReferenceImageAsync(user, 1, 0, Data(100, 9), Hash('f'), 10, 10, 4, bigQuota),
+                Is.EqualTo(ReferenceImageError.None));
+
+            // Deleting a character takes its images with it.
+            await db.SaveCharacterSlotAsync(user, null, 1);
+            (_, used) = await db.GetReferenceImageHashesAsync(user, 0);
+            Assert.That(used, Is.EqualTo(3));
+            Assert.That(await db.GetReferenceImageDataAsync(Hash('f'), null), Is.Null);
+
+            // Admin clear removes everything of that player only.
+            var cleared = await db.ClearReferenceImagesAsync(user, null);
+            Assert.That(cleared, Has.Count.EqualTo(3));
+            (_, used) = await db.GetReferenceImageHashesAsync(other, 0);
+            Assert.That(used, Is.EqualTo(1));
         }
 
         private static NetUserId NewUserId()

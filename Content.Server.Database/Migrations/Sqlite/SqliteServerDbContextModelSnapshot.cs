@@ -1047,10 +1047,20 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("age");
 
+                    b.Property<string>("CharacterBackground")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("character_background");
+
                     b.Property<string>("CharacterName")
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("char_name");
+
+                    b.Property<string>("CustomSpeciesName")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("custom_species_name");
 
                     b.Property<string>("EyeColor")
                         .IsRequired()
@@ -1087,6 +1097,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("hair_name");
 
+                    b.Property<float>("Height")
+                        .HasColumnType("REAL")
+                        .HasColumnName("height");
+
                     b.Property<byte[]>("Markings")
                         .HasColumnType("jsonb")
                         .HasColumnName("markings");
@@ -1107,6 +1121,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("sex");
+
+                    b.Property<string>("SexualInterests")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("sexual_interests");
 
                     b.Property<string>("SkinColor")
                         .IsRequired()
@@ -1130,21 +1149,9 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("voice");
 
-                    // Claw Command
                     b.Property<float>("Width")
                         .HasColumnType("REAL")
                         .HasColumnName("width");
-
-                    // Claw Command
-                    b.Property<float>("Height")
-                        .HasColumnType("REAL")
-                        .HasColumnName("height");
-
-                    // Claw Command
-                    b.Property<string>("CustomSpeciesName")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("custom_species_name");
 
                     b.HasKey("Id")
                         .HasName("PK_profile");
@@ -1208,6 +1215,64 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.HasIndex("ProfileRoleLoadoutId");
 
                     b.ToTable("profile_loadout_group", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.ProfileReferenceImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("profile_reference_image_id");
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("BLOB")
+                        .HasColumnName("data");
+
+                    b.Property<string>("Hash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("hash");
+
+                    b.Property<int>("Height")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("height");
+
+                    b.Property<int>("ImageIndex")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("image_index");
+
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("profile_id");
+
+                    b.Property<int>("Size")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("size");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("uploaded_at");
+
+                    b.Property<int>("Width")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("width");
+
+                    b.HasKey("Id")
+                        .HasName("PK_profile_reference_image");
+
+                    b.HasIndex("Hash");
+
+                    b.HasIndex("ProfileId", "ImageIndex")
+                        .IsUnique();
+
+                    b.ToTable("profile_reference_image", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_profile_reference_image_index", "image_index >= 0 AND image_index < 4");
+
+                            t.HasCheckConstraint("CK_profile_reference_image_size", "size > 0 AND size <= 4194304");
+                        });
                 });
 
             modelBuilder.Entity("Content.Server.Database.ProfileRoleLoadout", b =>
@@ -1950,6 +2015,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("ProfileRoleLoadout");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.ProfileReferenceImage", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", "Profile")
+                        .WithMany("ReferenceImages")
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_profile_reference_image_profile_profile_id");
+
+                    b.Navigation("Profile");
+                });
+
             modelBuilder.Entity("Content.Server.Database.ProfileRoleLoadout", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", "Profile")
@@ -2140,6 +2217,8 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Jobs");
 
                     b.Navigation("Loadouts");
+
+                    b.Navigation("ReferenceImages");
 
                     b.Navigation("Traits");
                 });

@@ -22,7 +22,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Database
 {
-    public abstract class ServerDbBase
+    public abstract partial class ServerDbBase
     {
         private readonly ISawmill _opsLog;
         public event Action<DatabaseNotification>? OnNotificationReceived;
@@ -221,6 +221,8 @@ namespace Content.Server.Database
             profile.Width = humanoid.Width; // Claw Command
             profile.Height = humanoid.Height; // Claw Command
             profile.CustomSpeciesName = humanoid.CustomSpeciesName; // Claw Command
+            profile.CharacterBackground = humanoid.CharacterBackground; // Claw Command
+            profile.SexualInterests = humanoid.SexualInterests; // Claw Command
             profile.SpawnPriority = (int) humanoid.SpawnPriority;
             profile.OrganMarkings = JsonSerializer.SerializeToDocument(dataNode.ToJsonNode());
 

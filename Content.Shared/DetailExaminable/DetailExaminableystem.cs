@@ -1,6 +1,8 @@
+using Content.Shared._ClawCommand.CCVar;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Verbs;
+using Robust.Shared.Configuration;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.DetailExaminable;
@@ -8,6 +10,10 @@ namespace Content.Shared.DetailExaminable;
 public sealed partial class DetailExaminableSystem : EntitySystem
 {
     [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // Claw Command
+
+    private static readonly SpriteSpecifier ExamineIcon =
+        new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/examine.svg.192dpi.png"));
 
     public override void Initialize()
     {
@@ -22,24 +28,46 @@ public sealed partial class DetailExaminableSystem : EntitySystem
             return;
 
         var detailsRange = _examine.IsInDetailsRange(args.User, ent);
-
         var user = args.User;
+        var target = ent.Owner;
+        var comp = ent.Comp;
 
-        var verb = new ExamineVerb
+        // Claw Command - "Detail" opens the character details window: physical appearance, lore/personality
+        // and the two Detail reference images. Sexual interests and their two images are deliberately kept
+        // behind a separate "NSFW Detail" button. Both only exist on the client; nothing runs on the server.
+        var hasDetail = !string.IsNullOrWhiteSpace(comp.Content)
+                        || !string.IsNullOrWhiteSpace(comp.Background)
+                        || comp.DetailImages.Count > 0;
+
+        if (hasDetail)
         {
-            Act = () =>
+            args.Verbs.Add(new ExamineVerb
             {
-                var markup = new FormattedMessage();
-                markup.AddText(ent.Comp.Content); // Claw Command - player-written text, show it literally
-                _examine.SendExamineTooltip(user, ent, markup, false, false);
-            },
-            Text = Loc.GetString("detail-examinable-verb-text"),
-            Category = VerbCategory.Examine,
-            Disabled = !detailsRange,
-            Message = detailsRange ? null : Loc.GetString("detail-examinable-verb-disabled"),
-            Icon = new SpriteSpecifier.Texture(new ("/Textures/Interface/VerbIcons/examine.svg.192dpi.png"))
-        };
+                Act = () => RaiseLocalEvent(target, new OpenCharacterDetailsEvent(user, nsfw: false)),
+                ClientExclusive = true,
+                Text = Loc.GetString("detail-examinable-verb-text"),
+                Category = VerbCategory.Examine,
+                Priority = 1,
+                Disabled = !detailsRange,
+                Message = detailsRange ? null : Loc.GetString("detail-examinable-verb-disabled"),
+                Icon = ExamineIcon,
+            });
+        }
 
-        args.Verbs.Add(verb);
+        var hasNsfw = !string.IsNullOrWhiteSpace(comp.SexualInterests) || comp.NsfwImages.Count > 0;
+        if (hasNsfw && _cfg.GetCVar(ClawCCVars.SexualInterestsEnabled))
+        {
+            args.Verbs.Add(new ExamineVerb
+            {
+                Act = () => RaiseLocalEvent(target, new OpenCharacterDetailsEvent(user, nsfw: true)),
+                ClientExclusive = true,
+                Text = Loc.GetString("detail-examinable-verb-sexual-interests"),
+                Category = VerbCategory.Examine,
+                Priority = 0,
+                Disabled = !detailsRange,
+                Message = detailsRange ? null : Loc.GetString("detail-examinable-verb-sexual-interests-disabled"),
+                Icon = ExamineIcon,
+            });
+        }
     }
 }

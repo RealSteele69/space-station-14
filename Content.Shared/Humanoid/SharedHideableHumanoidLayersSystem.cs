@@ -10,6 +10,17 @@ namespace Content.Shared.Humanoid;
 public abstract partial class SharedHideableHumanoidLayersSystem : EntitySystem
 {
     /// <summary>
+    /// Claw Command - whether anything (clothing, undergarments...) currently hides this layer.
+    /// </summary>
+    public bool IsLayerHidden(Entity<HideableHumanoidLayersComponent?> ent, HumanoidVisualLayers layer)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return false;
+
+        return ent.Comp.HiddenLayers.TryGetValue(layer, out var sources) && sources != SlotFlags.NONE;
+    }
+
+    /// <summary>
     /// Toggles a humanoid's sprite layer visibility.
     /// </summary>
     /// <param name="ent">Humanoid entity</param>

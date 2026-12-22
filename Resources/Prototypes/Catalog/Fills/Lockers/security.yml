@@ -32,6 +32,7 @@
     - id: Flash
     - id: ClothingEyesGlassesSecurity
     - id: ClothingHandsGlovesCombat
+    - id: ClothingHandsGlovesKravMaga # Claw Command - Krav Maga gloves
     - id: ClothingShoesBootsJack
     - id: ClothingOuterCoatWarden
     - id: ClothingOuterWinterWarden

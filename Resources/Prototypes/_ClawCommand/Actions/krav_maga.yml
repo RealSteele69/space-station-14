@@ -1,0 +1,60 @@
+# Claw Command - Krav Maga moves, granted by KravMagaComponent (Krav Maga gloves).
+# Each action readies its move; the move is spent on the next unarmed hit on a mob.
+
+- type: entity
+  parent: BaseAction
+  id: ActionKravMagaLegSweep
+  name: Leg Sweep
+  description: Sweeps the legs out from under a target to knock them down for a few seconds.
+  components:
+  - type: Action
+    useDelay: 3
+  - type: Sprite
+    sprite: _ClawCommand/Interface/Actions/kravmaga.rsi
+    layers:
+    - state: legsweep
+  - type: InstantAction
+    event: !type:KravMagaActionEvent
+  - type: KravMagaAction
+    move: LegSweep
+    moveName: krav-maga-move-leg-sweep
+    effectTime: 4
+
+- type: entity
+  parent: BaseAction
+  id: ActionKravMagaNeckChop
+  name: Neck Chop
+  description: A hard swing with the side of your hand that disables the target's ability to speak for twenty seconds.
+  components:
+  - type: Action
+    useDelay: 3
+  - type: Sprite
+    sprite: _ClawCommand/Interface/Actions/kravmaga.rsi
+    layers:
+    - state: neckchop
+  - type: InstantAction
+    event: !type:KravMagaActionEvent
+  - type: KravMagaAction
+    move: NeckChop
+    moveName: krav-maga-move-neck-chop
+    effectTime: 20
+
+- type: entity
+  parent: BaseAction
+  id: ActionKravMagaLungPunch
+  name: Lung Punch
+  description: Deals heavy stamina damage and prevents breathing for ten seconds. A few of those will incapacitate a target less-than-lethally, but beware of the loss of breath you cause.
+  components:
+  - type: Action
+    useDelay: 3
+  - type: Sprite
+    sprite: _ClawCommand/Interface/Actions/kravmaga.rsi
+    layers:
+    - state: lungpunch
+  - type: InstantAction
+    event: !type:KravMagaActionEvent
+  - type: KravMagaAction
+    move: LungPunch
+    moveName: krav-maga-move-lung-punch
+    staminaDamage: 40
+    effectTime: 10

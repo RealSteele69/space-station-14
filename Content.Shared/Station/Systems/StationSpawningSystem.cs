@@ -414,9 +414,15 @@ public sealed partial class StationSpawningSystem : EntitySystem
             _humanoidProfile.ApplyProfileTo(entity.Value, profile);
             _metadata.SetEntityName(entity.Value, profile.Name);
 
-            if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
+            // Claw Command - physical appearance, lore/personality background and sexual interests.
+            if (_configurationManager.GetCVar(CCVars.FlavorText)
+                && (profile.FlavorText != "" || profile.CharacterBackground != "" || profile.SexualInterests != ""))
             {
-                AddComp<DetailExaminableComponent>(entity.Value).Content = profile.FlavorText;
+                var details = EnsureComp<DetailExaminableComponent>(entity.Value);
+                details.Content = profile.FlavorText;
+                details.Background = profile.CharacterBackground;
+                details.SexualInterests = profile.SexualInterests;
+                Dirty(entity.Value, details);
             }
         }
 

@@ -43,6 +43,7 @@ internal static class ServerContentIoC
         deps.Register<ISharedChatManager, ChatManager>();
         deps.Register<IChatSanitizationManager, ChatSanitizationManager>();
         deps.Register<IServerPreferencesManager, ServerPreferencesManager>();
+        deps.Register<Content.Server._ClawCommand.ReferenceImages.ServerReferenceImageManager>(); // Claw Command
         deps.Register<IServerDbManager, ServerDbManager>();
         deps.Register<INodeGroupFactory, NodeGroupFactory>();
         deps.Register<IConnectionManager, ConnectionManager>();

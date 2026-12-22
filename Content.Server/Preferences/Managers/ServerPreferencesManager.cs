@@ -200,7 +200,9 @@ namespace Content.Server.Preferences.Managers
                 loadouts,
                 profile.Width, // Claw Command
                 profile.Height, // Claw Command
-                profile.CustomSpeciesName // Claw Command
+                profile.CustomSpeciesName, // Claw Command
+                profile.CharacterBackground, // Claw Command
+                profile.SexualInterests // Claw Command
             );
         }
 

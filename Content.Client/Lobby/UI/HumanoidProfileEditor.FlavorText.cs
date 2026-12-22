@@ -1,5 +1,5 @@
-using Robust.Client.UserInterface.Controls;
-using Robust.Shared.Utility;
+using Content.Shared._ClawCommand.CCVar;
+using Content.Shared.CCVar;
 
 namespace Content.Client.Lobby.UI;
 
@@ -8,24 +8,38 @@ public sealed partial class HumanoidProfileEditor
     private bool _allowFlavorText;
 
     private FlavorText.FlavorText? _flavorText;
-    private TextEdit? _flavorTextEdit;
 
     /// <summary>
     /// Refreshes the flavor text editor status.
+    /// Claw Command - the tab holds three descriptions: physical appearance, lore/personality and sexual interests.
     /// </summary>
     public void RefreshFlavorText()
     {
+        // Read the CVar here so toggling it at runtime (LobbyUIController) actually takes effect.
+        _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText);
+
         if (_allowFlavorText)
         {
-            if (_flavorText != null)
-                return;
+            if (_flavorText == null)
+            {
+                _flavorText = new FlavorText.FlavorText();
+                TabContainer.AddChild(_flavorText);
+                TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-flavortext-tab"));
 
-            _flavorText = new FlavorText.FlavorText();
-            TabContainer.AddChild(_flavorText);
-            TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-flavortext-tab"));
-            _flavorTextEdit = _flavorText.CFlavorTextInput;
+                _flavorText.OnFlavorTextChanged += OnFlavorTextChange;
+                _flavorText.OnBackgroundChanged += OnBackgroundChange;
+                _flavorText.OnSexualInterestsChanged += OnSexualInterestsChange;
+                HookReferenceImages(_flavorText);
 
-            _flavorText.OnFlavorTextChanged += OnFlavorTextChange;
+                UpdateFlavorTextEdit();
+            }
+
+            _flavorText.SetLimits(
+                _cfgManager.GetCVar(CCVars.MaxFlavorTextLength),
+                _cfgManager.GetCVar(ClawCCVars.MaxCharacterBackgroundLength),
+                _cfgManager.GetCVar(ClawCCVars.MaxSexualInterestsLength));
+            _flavorText.SetSexualInterestsVisible(_cfgManager.GetCVar(ClawCCVars.SexualInterestsEnabled));
+            UpdateReferenceImageUi();
         }
         else
         {
@@ -34,9 +48,9 @@ public sealed partial class HumanoidProfileEditor
 
             TabContainer.RemoveChild(_flavorText);
             _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
+            _flavorText.OnBackgroundChanged -= OnBackgroundChange;
+            _flavorText.OnSexualInterestsChanged -= OnSexualInterestsChange;
             _flavorText.Dispose();
-            _flavorTextEdit?.Dispose();
-            _flavorTextEdit = null;
             _flavorText = null;
         }
     }
@@ -50,11 +64,33 @@ public sealed partial class HumanoidProfileEditor
         SetDirty();
     }
 
+    // Claw Command
+    private void OnBackgroundChange(string content)
+    {
+        if (Profile is null)
+            return;
+
+        Profile = Profile.WithCharacterBackground(content);
+        SetDirty();
+    }
+
+    // Claw Command
+    private void OnSexualInterestsChange(string content)
+    {
+        if (Profile is null)
+            return;
+
+        Profile = Profile.WithSexualInterests(content);
+        SetDirty();
+    }
+
     private void UpdateFlavorTextEdit()
     {
-        if (_flavorTextEdit != null)
-        {
-            _flavorTextEdit.TextRope = new Rope.Leaf(Profile?.FlavorText ?? "");
-        }
+        _flavorText?.SetTexts(
+            Profile?.FlavorText ?? "",
+            Profile?.CharacterBackground ?? "",
+            Profile?.SexualInterests ?? "");
+
+        RefreshReferenceImages();
     }
 }

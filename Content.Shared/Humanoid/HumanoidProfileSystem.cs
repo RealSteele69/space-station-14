@@ -13,6 +13,7 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
 {
     [Dependency] private GrammarSystem _grammar = default!;
     [Dependency] private SharedScaleVisualsSystem _scaleVisuals = default!; // Claw Command
+    [Dependency] private _ClawCommand.SizeManipulation.SizeManipulationSystem _sizeManipulation = default!; // Claw Command
     [Dependency] private _ClawCommand.Body.BodyWeightSystem _bodyWeight = default!; // Claw Command
 
     public override void Initialize()
@@ -86,7 +87,9 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
         // Claw Command - pinBottom: humanoids stand on the floor, so extra height belongs above
         // their feet. Without it the sprite sinks into the tile to the south and sorts in front of
         // things it is standing behind.
-        _scaleVisuals.SetSpriteScale(uid, new Vector2(width, height), pinBottom: true);
+        // Claw Command - keep any growth/shrinking serum or size ray change on top of the profile.
+        var scale = _sizeManipulation.ModifyProfileScale(uid, new Vector2(width, height));
+        _scaleVisuals.SetSpriteScale(uid, scale, pinBottom: true);
     }
 
     private void OnExamined(Entity<HumanoidProfileComponent> ent, ref ExaminedEvent args)

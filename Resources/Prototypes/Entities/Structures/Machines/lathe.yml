@@ -211,6 +211,7 @@
     - ScienceClothing
     - PowerCells
     - ScienceWeapons
+    - SizeManipulation # _ClawCommand: size ray
     - KineticWeaponsLavaland # _ClawCommand: lavaland kinetic weapons
     - Mining
     - MiningLavaland # _ClawCommand: lavaland mining tools

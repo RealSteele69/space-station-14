@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original sprite made for Claw Command (space-station-14 fork), 2026.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "mode-grow"
+    },
+    {
+      "name": "mode-shrink"
+    },
+    {
+      "name": "mode-restore"
+    },
+    {
+      "name": "grow-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "grow-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "shrink-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "shrink-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "restore-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "restore-inhand-right",
+      "directions": 4
+    }
+  ]
+}

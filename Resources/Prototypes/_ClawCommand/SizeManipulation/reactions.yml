@@ -1,0 +1,44 @@
+# Claw Command - size manipulation chemistry. Deliberately long: cognizine needs space carp toxin,
+# phalanximine is a multi-step medicine, and the two serums need opposite extreme temperatures.
+
+- type: reaction
+  id: MorphogenicBase
+  impact: Medium
+  minTemp: 420
+  reactants:
+    Cognizine:
+      amount: 1
+    Phalanximine:
+      amount: 1
+    Plasma:
+      amount: 1
+  products:
+    MorphogenicBase: 1
+
+- type: reaction
+  id: GrowthSerum
+  impact: Medium
+  minTemp: 470
+  reactants:
+    MorphogenicBase:
+      amount: 1
+    Omnizine:
+      amount: 1
+    Ammonia:
+      amount: 1
+  products:
+    GrowthSerum: 2
+
+- type: reaction
+  id: ShrinkingSerum
+  impact: Medium
+  maxTemp: 200
+  reactants:
+    MorphogenicBase:
+      amount: 1
+    Cryoxadone:
+      amount: 1
+    Mercury:
+      amount: 1
+  products:
+    ShrinkingSerum: 2

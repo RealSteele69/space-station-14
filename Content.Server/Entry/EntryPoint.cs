@@ -122,6 +122,7 @@ namespace Content.Server.Entry
             _connection.Initialize();
             _dbManager.Init();
             _preferences.Init();
+            IoCManager.Resolve<Content.Server._ClawCommand.ReferenceImages.ServerReferenceImageManager>().Initialize(); // Claw Command
             _nodeFactory.Initialize();
             _netResMan.Initialize();
             _ghostKick.Initialize();

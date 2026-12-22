@@ -1,0 +1,51 @@
+# Claw Command - ported from Panta-Rhei (_Floof/Reagents/biological.yml).
+- type: reagent
+  id: Cum
+  parent: BaseJuice
+  name: reagent-name-cum
+  group: Biological
+  desc: reagent-desc-cum
+  physicalDesc: reagent-physical-desc-sticky
+  flavor: salty
+  color: "#ffffff"
+  viscosity: 0.15
+  recognizable: true
+  footstepSound: # Panta-Rhei's BaseViscous
+    collection: FootstepSticky
+    params:
+      volume: 3
+  evaporationSpeed: 0.01 # dries up on its own, slowly
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 1 # 3x lower than regular drinks
+
+- type: reagent
+  id: NaturalLubricant
+  parent: BaseJuice
+  name: reagent-name-nat-lube
+  group: Biological
+  desc: reagent-desc-nat-lube
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: funny
+  color: "#d6d6d6"
+  recognizable: true
+  slipData:
+    requiredSlipSpeed: 1
+    superSlippery: true
+  footstepSound:
+    collection: FootstepSticky
+    params:
+      volume: 4
+  tileReactions:
+  - !type:SpillTileReaction
+  friction: 0.05
+  evaporationSpeed: 0.01 # dries up on its own, slowly
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 1 # 3x lower than regular drinks

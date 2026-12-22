@@ -97,6 +97,8 @@ public sealed class CharacterCreationTest : GameTest
             Assert.That(a.PreferenceUnavailable, Is.EqualTo(b.PreferenceUnavailable));
             Assert.That(a.SpawnPriority, Is.EqualTo(b.SpawnPriority));
             Assert.That(a.FlavorText, Is.EqualTo(b.FlavorText));
+            Assert.That(a.CharacterBackground, Is.EqualTo(b.CharacterBackground)); // Claw Command
+            Assert.That(a.SexualInterests, Is.EqualTo(b.SexualInterests)); // Claw Command
             Assert.That(a.JobPriorities, Is.EquivalentTo(b.JobPriorities));
             Assert.That(a.AntagPreferences, Is.EquivalentTo(b.AntagPreferences));
             Assert.That(a.TraitPreferences, Is.EquivalentTo(b.TraitPreferences));

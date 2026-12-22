@@ -1,0 +1,19 @@
+# Claw Command - Krav Maga gloves. Wearing them grants KravMaga (bonus unarmed damage + three move actions);
+# taking them off removes it again. One pair spawns in the warden's locker.
+- type: entity
+  parent: [ ClothingHandsBase, BaseSecurityContraband ]
+  id: ClothingHandsGlovesKravMaga
+  name: Krav Maga gloves
+  description: These gloves can teach you to perform Krav Maga using nanochips for as long as you're wearing them.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Hands/Gloves/kravgloves.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Hands/Gloves/kravgloves.rsi
+  - type: Fiber
+    fiberMaterial: fibers-leather
+    fiberColor: fibers-red
+  - type: FingerprintMask
+  - type: ClothingGrantComponent
+    component:
+    - type: KravMaga

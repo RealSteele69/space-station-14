@@ -461,6 +461,7 @@ namespace Content.Client.Lobby.UI
 
             _loadoutWindow?.Dispose();
             _loadoutWindow = null;
+            UnhookReferenceImages(); // Claw Command
         }
 
         protected override void EnteredTree()

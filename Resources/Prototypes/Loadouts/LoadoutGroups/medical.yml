@@ -55,7 +55,7 @@
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerHead
-  parent: [CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
+  parent: [CCExtraChiefMedicalOfficerHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-chief-medical-officer-head
   minLimit: 0
   loadouts:

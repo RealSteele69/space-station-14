@@ -1,0 +1,205 @@
+# Claw Command - what one partner can do to the other in the intimacy panel.
+# Narration: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-actions.ftl ("intimacy-act-<id>-...").
+# intensity (0..1): how much it tends to get a reaction. feeling: what that reaction expresses, if not the mood's.
+
+- type: intimacyAction
+  id: Caress
+  name: intimacy-action-caress
+  means: Hands
+  order: 1
+  intensity: 0.45
+  zones: [ Face, Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Groin, Thighs, Feet, Tail ]
+
+- type: intimacyAction
+  id: Stroke
+  name: intimacy-action-stroke
+  means: Hands
+  order: 2
+  intensity: 0.4
+  zones: [ Hair, Ears, Face, Arms, Back, Thighs, Tail ]
+
+- type: intimacyAction
+  id: Trace
+  name: intimacy-action-trace
+  means: Hands
+  order: 3
+  intensity: 0.5
+  zones: [ Lips, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Hips, Thighs ]
+
+- type: intimacyAction
+  id: Squeeze
+  name: intimacy-action-squeeze
+  means: Hands
+  order: 4
+  intensity: 0.6
+  zones: [ Shoulders, Arms, Hands, Chest, Waist, Hips, Rear, Thighs ]
+
+- type: intimacyAction
+  id: Massage
+  name: intimacy-action-massage
+  means: Hands
+  order: 5
+  intensity: 0.45
+  feeling: Content
+  zones: [ Neck, Shoulders, Hands, Back, LowerBack, Rear, Thighs, Feet ]
+
+- type: intimacyAction
+  id: Tease
+  name: intimacy-action-tease
+  means: Hands
+  order: 6
+  intensity: 0.7
+  zones: [ Ears, Neck, Chest, Belly, Hips, Rear, Groin, Thighs ]
+
+- type: intimacyAction
+  id: Cup
+  name: intimacy-action-cup
+  means: Hands
+  order: 7
+  intensity: 0.6
+  zones: [ Face, Chest, Rear, Groin ]
+
+- type: intimacyAction
+  id: PullClose
+  name: intimacy-action-pullclose
+  means: Hands
+  order: 8
+  intensity: 0.5
+  zones: [ Waist, Back, LowerBack, Hips, Rear ]
+
+- type: intimacyAction
+  id: Scritch
+  name: intimacy-action-scritch
+  means: Hands
+  order: 9
+  intensity: 0.4
+  feeling: Content
+  zones: [ Hair, Ears, Neck, Back, Tail ]
+
+- type: intimacyAction
+  id: Tickle
+  name: intimacy-action-tickle
+  means: Hands
+  order: 10
+  intensity: 0.45
+  feeling: Playful
+  zones: [ Ears, Neck, Belly, Waist, Feet ]
+
+- type: intimacyAction
+  id: Tug
+  name: intimacy-action-tug
+  means: Hands
+  order: 11
+  intensity: 0.65
+  zones: [ Hair, Waist, Hips, Tail ]
+
+- type: intimacyAction
+  id: Swat
+  name: intimacy-action-swat
+  means: Hands
+  order: 12
+  intensity: 0.6
+  feeling: Surprised
+  sound:
+    collection: IntimacySwat
+  zones: [ Rear, Thighs ]
+
+- type: intimacyAction
+  id: Hold
+  name: intimacy-action-hold
+  means: Hands
+  order: 13
+  intensity: 0.2
+  feeling: Content
+  zones: [ Hands ]
+
+- type: intimacyAction
+  id: Kiss
+  name: intimacy-action-kiss
+  means: Mouth
+  order: 20
+  intensity: 0.55
+  sound:
+    collection: IntimacyKiss
+  zones: [ Lips, Face, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Back, LowerBack, Hips, Rear, Groin, Thighs, Feet, Tail ]
+
+- type: intimacyAction
+  id: Lick
+  name: intimacy-action-lick
+  means: Mouth
+  order: 21
+  intensity: 0.65
+  requiresBare: true
+  sound:
+    collection: IntimacyLick
+  zones: [ Lips, Face, Ears, Neck, Hands, Chest, Belly, Groin, Thighs ]
+
+- type: intimacyAction
+  id: Nibble
+  name: intimacy-action-nibble
+  means: Mouth
+  order: 22
+  intensity: 0.65
+  zones: [ Lips, Ears, Neck, Nape, Shoulders, Hands, Hips, Thighs ]
+
+- type: intimacyAction
+  id: Nuzzle
+  name: intimacy-action-nuzzle
+  means: Mouth
+  order: 23
+  intensity: 0.4
+  feeling: Content
+  zones: [ Hair, Ears, Face, Neck, Nape, Hands, Chest, Belly, Tail ]
+
+- type: intimacyAction
+  id: Whisper
+  name: intimacy-action-whisper
+  means: Mouth
+  order: 24
+  intensity: 0.55
+  usesFirmness: false
+  ignoresMouthCover: true
+  zones: [ Ears, Neck ]
+
+- type: intimacyAction
+  id: LoveBite
+  name: intimacy-action-lovebite
+  means: Mouth
+  order: 25
+  intensity: 0.75
+  requiresBare: true
+  zones: [ Neck, Nape, Shoulders, Thighs ]
+
+- type: intimacyAction
+  id: PressClose
+  name: intimacy-action-pressclose
+  means: Body
+  order: 30
+  intensity: 0.5
+  zones: [ Chest, Belly, Back, Hips, Rear, Thighs ]
+
+- type: intimacyAction
+  id: GrindAgainst
+  name: intimacy-action-grindagainst
+  means: Body
+  order: 31
+  intensity: 0.75
+  zones: [ Hips, Rear, Groin, Thighs ]
+
+- type: intimacyAction
+  id: TailWrap
+  name: intimacy-action-tailwrap
+  means: Tail
+  order: 40
+  intensity: 0.35
+  feeling: Content
+  zones: [ Arms, Hands, Waist, Thighs ]
+
+- type: intimacyAction
+  id: TailTease
+  name: intimacy-action-tailtease
+  means: Tail
+  order: 41
+  intensity: 0.45
+  feeling: Playful
+  zones: [ Face, Neck, Chest, Belly, Thighs ]

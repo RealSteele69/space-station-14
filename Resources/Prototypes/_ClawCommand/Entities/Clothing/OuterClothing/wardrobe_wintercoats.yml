@@ -2,6 +2,40 @@
 # Sprite credits live in each RSI meta.json.
 
 - type: entity
+  parent: [ClothingOuterWinterCoatMantis, BaseFoldable]
+  id: ClothingOuterWinterCoatMantisDark
+  name: dark mantis coat
+  description: "A grand, warm coat with a high collar. You can roll the sleeves up into the shoulders to show off your gloves."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mantis_winter_coat_dark.rsi
+    layers:
+    - state: icon
+      map: ["unfoldedLayer"]
+    - state: icon-rolled
+      map: ["foldedLayer"]
+      visible: false
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mantis_winter_coat_dark.rsi
+  - type: Foldable
+    canFoldInsideContainer: true
+    foldVerbText: cc-fold-rollsleeves-verb
+    unfoldVerbText: cc-fold-unrollsleeves-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: rolled
+
+- type: entity
+  parent: ClothingOuterWinterCoatMantis
+  id: ClothingOuterWinterCoatMantisMu
+  name: mantis mu-metal tabard
+  description: "A warm tabard with an eye motif on its split collar. Mu-metal discs adorn the fabric, said to help the mantis regulate their powers, at least in theory."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mantis_winter_coat_mu.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mantis_winter_coat_mu.rsi
+
+- type: entity
   abstract: true
   parent: ClothingOuterWinterCoat
   id: ClothingOuterArmoredWinterCoat

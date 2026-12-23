@@ -1,0 +1,72 @@
+# Claw Command - sounds of the intimacy panel. All CC0 (public domain). Each file is one moan, sigh or skin
+# contact cut from the source recording, high-passed at 80 Hz, faded, loudness-matched and converted to mono OGG.
+# Every source was checked for background music, speech and pained or distressed sounds; only pleased sounds were kept.
+
+- files:
+  - moan_feminine_soft_01.ogg
+  - moan_feminine_soft_02.ogg
+  - moan_feminine_soft_03.ogg
+  - moan_feminine_soft_04.ogg
+  - moan_feminine_soft_05.ogg
+  - moan_feminine_soft_06.ogg
+  - moan_feminine_soft_07.ogg
+  - moan_feminine_soft_08.ogg
+  - moan_feminine_soft_09.ogg
+  - moan_feminine_heated_01.ogg
+  - moan_feminine_heated_02.ogg
+  - moan_feminine_heated_03.ogg
+  license: "CC0-1.0"
+  copyright: '"feminine moans, gasps, cries" by Elijahbaby on Freesound, cut into single moans for Claw Command'
+  source: "https://freesound.org/people/Elijahbaby/sounds/692783/"
+
+- files:
+  - moan_masculine_soft_01.ogg
+  - moan_masculine_soft_02.ogg
+  - moan_masculine_soft_03.ogg
+  - moan_masculine_soft_04.ogg
+  - moan_masculine_soft_05.ogg
+  - moan_masculine_soft_06.ogg
+  - moan_masculine_heated_01.ogg
+  - moan_masculine_heated_02.ogg
+  - moan_masculine_heated_03.ogg
+  - moan_masculine_heated_04.ogg
+  license: "CC0-1.0"
+  copyright: '"masculine moans, gasps, cries" by Elijahbaby on Freesound, cut into single moans for Claw Command'
+  source: "https://freesound.org/people/Elijahbaby/sounds/692789/"
+
+- files:
+  - moan_masculine_soft_07.ogg
+  license: "CC0-1.0"
+  copyright: '"Moan4_Mono.wav" by johncanyon on Freesound, trimmed for Claw Command'
+  source: "https://freesound.org/people/johncanyon/sounds/646000/"
+
+- files:
+  - plap_01.ogg
+  - plap_02.ogg
+  - plap_03.ogg
+  - plap_04.ogg
+  - plap_05.ogg
+  - plap_06.ogg
+  - plap_07.ogg
+  - plap_08.ogg
+  license: "CC0-1.0"
+  copyright: '"Skin to skin slams and contact" by khenshom on Freesound (foley), cut into single hits for Claw Command'
+  source: "https://freesound.org/people/khenshom/sounds/481202/"
+
+- files:
+  - swat_01.ogg
+  license: "CC0-1.0"
+  copyright: '"Thigh Slap Percussion - Soft Hit" by Pipira_Piraco on Freesound'
+  source: "https://freesound.org/people/Pipira_Piraco/sounds/860388/"
+
+- files:
+  - swat_02.ogg
+  license: "CC0-1.0"
+  copyright: '"Thigh Slap Percussion - Medium Hit" by Pipira_Piraco on Freesound'
+  source: "https://freesound.org/people/Pipira_Piraco/sounds/860387/"
+
+- files:
+  - swat_03.ogg
+  license: "CC0-1.0"
+  copyright: '"Thigh Slap Percussion - Hard (One-shot)" by Pipira_Piraco on Freesound'
+  source: "https://freesound.org/people/Pipira_Piraco/sounds/860386/"

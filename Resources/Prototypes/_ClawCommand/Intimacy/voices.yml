@@ -1,0 +1,117 @@
+# Claw Command - sounds a participant can make in the intimacy panel, by hand or as an automatic reaction.
+# Emote voices play the character's own emote sound (a vulpkanin's whine, a felinid's purr...) and are only offered
+# when their voice has it. Moans have their own sound sets, picked by the voice chosen in the character editor.
+# feelings: the reactions each voice can express.
+# Narration: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-reactions.ftl ("intimacy-voice-<id>-...").
+
+- type: intimacyVoice
+  id: Moan
+  name: intimacy-voice-name-moan
+  order: 1
+  feminine:
+    collection: IntimacyMoanFeminine
+  feminineHeated:
+    collection: IntimacyMoanFeminineHeated
+  masculine:
+    collection: IntimacyMoanMasculine
+  masculineHeated:
+    collection: IntimacyMoanMasculineHeated
+  feelings: [ Pleasure, Needy, Peak ]
+
+- type: intimacyVoice
+  id: Sigh
+  name: intimacy-voice-name-sigh
+  order: 2
+  emote: Sigh
+  feelings: [ Content, Restrained, Pleasure ]
+
+- type: intimacyVoice
+  id: Gasp
+  name: intimacy-voice-name-gasp
+  order: 3
+  emote: Gasp
+  feelings: [ Surprised, Shy, Peak ]
+
+- type: intimacyVoice
+  id: Giggle
+  name: intimacy-voice-name-giggle
+  order: 4
+  emote: Laugh
+  feelings: [ Playful, Shy ]
+
+- type: intimacyVoice
+  id: Purr
+  name: intimacy-voice-name-purr
+  order: 5
+  emote: Purr
+  feelings: [ Content, Pleasure ]
+
+- type: intimacyVoice
+  id: Trill
+  name: intimacy-voice-name-trill
+  order: 6
+  emote: Trill
+  feelings: [ Content, Pleasure ]
+
+- type: intimacyVoice
+  id: Chirp
+  name: intimacy-voice-name-chirp
+  order: 7
+  emote: Chirp
+  feelings: [ Playful, Content ]
+
+- type: intimacyVoice
+  id: Whine
+  name: intimacy-voice-name-whine
+  order: 8
+  emote: Whine
+  feelings: [ Needy, Shy ]
+
+- type: intimacyVoice
+  id: Mew
+  name: intimacy-voice-name-mew
+  order: 9
+  emote: Mew
+  feelings: [ Needy, Shy, Playful ]
+
+- type: intimacyVoice
+  id: Yip
+  name: intimacy-voice-name-yip
+  order: 10
+  emote: Yip
+  feelings: [ Playful, Surprised ]
+
+- type: intimacyVoice
+  id: Squeak
+  name: intimacy-voice-name-squeak
+  order: 11
+  emote: Squeak
+  feelings: [ Shy, Surprised ]
+
+- type: intimacyVoice
+  id: Growl
+  name: intimacy-voice-name-growl
+  order: 12
+  emote: Growl
+  feelings: [ Assertive ]
+
+- type: intimacyVoice
+  id: Snarl
+  name: intimacy-voice-name-snarl
+  order: 13
+  emote: Snarl
+  feelings: [ Assertive ]
+
+- type: intimacyVoice
+  id: Hiss
+  name: intimacy-voice-name-hiss
+  order: 14
+  emote: Hiss
+  feelings: [ Assertive, Pleasure ]
+
+- type: intimacyVoice
+  id: Chitter
+  name: intimacy-voice-name-chitter
+  order: 15
+  emote: Chitter
+  feelings: [ Playful, Pleasure ]

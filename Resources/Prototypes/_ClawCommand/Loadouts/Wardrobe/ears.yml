@@ -1,0 +1,7 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: ClothingHeadsetAltMantis
+  equipment:
+    ears: ClothingHeadsetAltMantis

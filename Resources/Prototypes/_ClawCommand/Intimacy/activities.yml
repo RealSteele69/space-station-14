@@ -1,0 +1,85 @@
+# Claw Command - things two partners do together for a while in the intimacy panel. One suggests it, the other
+# accepts; either can change the pace or stop. Per-pace lists are slow, steady, fast, frantic.
+# Narration: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-activities.ftl ("intimacy-activity-<id>-...").
+
+- type: intimacyActivity
+  id: MakeOut
+  name: intimacy-activity-name-makeout
+  description: intimacy-activity-desc-makeout
+  order: 1
+  mutual: true
+  lineSound:
+    collection: IntimacyKiss
+  lineSoundChance: 0.75
+  reactionChances: [ 0.3, 0.4, 0.5, 0.6 ]
+
+- type: intimacyActivity
+  id: Sway
+  name: intimacy-activity-name-sway
+  description: intimacy-activity-desc-sway
+  order: 2
+  mutual: true
+  feeling: Content
+  paces: [ Slow, Steady ]
+  lineIntervals: [ 13, 11 ]
+  reactionChances: [ 0.25, 0.3 ]
+
+- type: intimacyActivity
+  id: Snuggle
+  name: intimacy-activity-name-snuggle
+  description: intimacy-activity-desc-snuggle
+  order: 3
+  mutual: true
+  feeling: Content
+  paces: [ Slow ]
+  lineIntervals: [ 14 ]
+  reactionChances: [ 0.35 ]
+
+- type: intimacyActivity
+  id: Pamper
+  name: intimacy-activity-name-pamper
+  description: intimacy-activity-desc-pamper
+  order: 4
+  feeling: Content
+  paces: [ Slow, Steady ]
+  lineIntervals: [ 13, 11 ]
+  reactionChances: [ 0.4, 0.45 ]
+
+- type: intimacyActivity
+  id: Grind
+  name: intimacy-activity-name-grind
+  description: intimacy-activity-desc-grind
+  order: 10
+  mutual: true
+  climax: true
+
+- type: intimacyActivity
+  id: MakeLove
+  name: intimacy-activity-name-makelove
+  description: intimacy-activity-desc-makelove
+  order: 11
+  climax: true
+  beatSound:
+    collection: IntimacyPlap
+
+- type: intimacyActivity
+  id: Ride
+  name: intimacy-activity-name-ride
+  description: intimacy-activity-desc-ride
+  order: 12
+  climax: true
+  beatSound:
+    collection: IntimacyPlap
+
+- type: intimacyActivity
+  id: Worship
+  name: intimacy-activity-name-worship
+  description: intimacy-activity-desc-worship
+  order: 13
+  climax: true
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 10, 8.5, 7 ]
+  reactionChances: [ 0.45, 0.55, 0.7 ]
+  lineSound:
+    collection: IntimacyLick
+  lineSoundChance: 0.45

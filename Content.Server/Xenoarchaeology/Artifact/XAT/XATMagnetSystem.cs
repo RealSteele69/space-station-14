@@ -51,10 +51,9 @@ public sealed partial class XATMagnetSystem : BaseQueryUpdateXATSystem<XATMagnet
         var query = EntityQueryEnumerator<XATMagnetComponent, XenoArtifactNodeComponent>();
         while (query.MoveNext(out var uid, out var comp, out var node))
         {
-            if (node.Attached == null)
+            // Claw Command - skip (and clean up) nodes whose artifact is gone instead of throwing.
+            if (!XenoArtifact.TryGetNodeArtifact((uid, node), out var artifact))
                 continue;
-
-            var artifact = _xenoArtifactQuery.Get(node.Attached.Value);
 
             if (!CanTrigger(artifact, (uid, node)))
                 continue;

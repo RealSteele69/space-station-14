@@ -105,7 +105,7 @@
     animation: WeaponArcBite
     damage:
       types:
-        Piercing: 0
+        Piercing: 1 # Claw Command - a small nip (upstream: 0)
   - type: Tag
     tags:
     - Trash
@@ -256,6 +256,11 @@
   components:
   - type: Sprite
     color: LightGreen
+  - type: MeleeWeapon # Claw Command - a small nip with a bit of its radiation in it
+    damage:
+      types:
+        Piercing: 1
+        Radiation: 1
   - type: PointLight
     color: LightGreen
     radius: 5

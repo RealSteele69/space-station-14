@@ -1,0 +1,237 @@
+# Claw Command - body zones of the intimacy panel.
+# Shapes are x0,y0,x1,y1 on the 32x32 body sprite, y growing downwards. Side shapes are for someone facing right
+# (left mirrors them). Measured on the human parts sprite: head y3-9, torso y10-23, arms/hands at x7-10 and x20-23,
+# legs y23-28, feet y29-31. A zone without a shape for a view is still in the zone list, just not drawn.
+# coveredBy: inventory slots whose clothing covers the zone, outermost first.
+
+- type: intimacyZone
+  id: Hair
+  name: intimacy-zone-hair
+  order: 1
+  priority: 1
+  sensitivity: 0.3
+  coveredBy: [ head ]
+  shapes:
+    Front: [ "12,1,20,5" ]
+    Back: [ "11,1,21,10" ]
+    Side: [ "11,1,19,6" ]
+
+- type: intimacyZone
+  id: Ears
+  name: intimacy-zone-ears
+  order: 2
+  priority: 8
+  sensitivity: 0.7
+  coveredBy: [ head ]
+  shapes:
+    Front: [ "9,4,12,8", "20,4,23,8", "10,0,14,4", "18,0,22,4" ]
+    Back: [ "9,4,12,8", "20,4,23,8", "10,0,14,4", "18,0,22,4" ]
+    Side: [ "12,4,16,8", "12,0,17,4" ]
+
+- type: intimacyZone
+  id: Face
+  name: intimacy-zone-face
+  order: 3
+  priority: 4
+  sensitivity: 0.3
+  shapes:
+    Front: [ "12,4,20,10" ]
+    Side: [ "16,4,21,10" ]
+
+- type: intimacyZone
+  id: Lips
+  name: intimacy-zone-lips
+  nameVariants:
+  - layer: Snout
+    name: intimacy-zone-muzzle
+  order: 4
+  priority: 10
+  sensitivity: 0.8
+  mouth: true
+  shapes:
+    Front: [ "14,8,18,10" ]
+    Side: [ "18,8,21,10" ]
+
+- type: intimacyZone
+  id: Neck
+  name: intimacy-zone-neck
+  order: 5
+  priority: 5
+  sensitivity: 0.85
+  coveredBy: [ neck ]
+  shapes:
+    Front: [ "13,10,19,12" ]
+    Side: [ "14,10,19,12" ]
+
+- type: intimacyZone
+  id: Nape
+  name: intimacy-zone-nape
+  order: 6
+  priority: 5
+  sensitivity: 0.75
+  coveredBy: [ neck ]
+  shapes:
+    Back: [ "13,9,19,12" ]
+
+- type: intimacyZone
+  id: Shoulders
+  name: intimacy-zone-shoulders
+  order: 7
+  priority: 3
+  sensitivity: 0.4
+  coveredBy: [ outerClothing, jumpsuit ]
+  shapes:
+    Front: [ "9,10,13,13", "19,10,23,13" ]
+    Back: [ "9,10,13,13", "19,10,23,13" ]
+    Side: [ "12,11,17,13" ]
+
+- type: intimacyZone
+  id: Arms
+  name: intimacy-zone-arms
+  order: 8
+  priority: 2
+  sensitivity: 0.25
+  coveredBy: [ outerClothing, jumpsuit ]
+  shapes:
+    Front: [ "7,13,10,18", "22,13,25,18" ]
+    Back: [ "7,13,10,18", "22,13,25,18" ]
+    Side: [ "11,13,16,18" ]
+
+- type: intimacyZone
+  id: Hands
+  name: intimacy-zone-hands
+  order: 9
+  priority: 6
+  sensitivity: 0.35
+  coveredBy: [ gloves ]
+  shapes:
+    Front: [ "6,18,11,22", "21,18,26,22" ]
+    Back: [ "6,18,11,22", "21,18,26,22" ]
+    Side: [ "11,18,16,22" ]
+
+- type: intimacyZone
+  id: Chest
+  name: intimacy-zone-chest
+  nameVariants:
+  - layer: Breasts
+    name: intimacy-zone-breasts
+  order: 10
+  priority: 3
+  sensitivity: 0.7
+  coveredBy: [ outerClothing, jumpsuit, undergarmentTop ]
+  shapes:
+    Front: [ "12,12,20,16" ]
+    Side: [ "16,12,20,16" ]
+
+- type: intimacyZone
+  id: Belly
+  name: intimacy-zone-belly
+  order: 11
+  priority: 3
+  sensitivity: 0.5
+  coveredBy: [ outerClothing, jumpsuit ]
+  shapes:
+    Front: [ "13,16,19,20" ]
+    Side: [ "16,16,20,20" ]
+
+- type: intimacyZone
+  id: Waist
+  name: intimacy-zone-waist
+  order: 12
+  priority: 3
+  sensitivity: 0.55
+  coveredBy: [ outerClothing, belt, jumpsuit ]
+  shapes:
+    Front: [ "10,15,13,20", "19,15,22,20" ]
+    Back: [ "10,14,13,20", "19,14,22,20" ]
+
+- type: intimacyZone
+  id: Back
+  name: intimacy-zone-back
+  order: 13
+  priority: 3
+  sensitivity: 0.4
+  coveredBy: [ outerClothing, jumpsuit ]
+  shapes:
+    Back: [ "12,12,20,17" ]
+    Side: [ "10,12,13,17" ]
+
+- type: intimacyZone
+  id: LowerBack
+  name: intimacy-zone-lowerback
+  order: 14
+  priority: 4
+  sensitivity: 0.6
+  coveredBy: [ outerClothing, jumpsuit ]
+  shapes:
+    Back: [ "13,17,19,20" ]
+    Side: [ "10,17,13,20" ]
+
+- type: intimacyZone
+  id: Hips
+  name: intimacy-zone-hips
+  order: 15
+  priority: 3
+  sensitivity: 0.6
+  coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  shapes:
+    Front: [ "10,20,13,24", "19,20,22,24" ]
+    Back: [ "10,20,13,24", "19,20,22,24" ]
+    Side: [ "13,20,17,23" ]
+
+- type: intimacyZone
+  id: Rear
+  name: intimacy-zone-rear
+  order: 16
+  priority: 4
+  sensitivity: 0.7
+  coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  shapes:
+    Back: [ "12,20,20,24" ]
+    Side: [ "10,19,13,24" ]
+
+- type: intimacyZone
+  id: Groin
+  name: intimacy-zone-groin
+  order: 17
+  priority: 7
+  sensitivity: 1
+  coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  shapes:
+    Front: [ "14,20,18,24" ]
+    Side: [ "17,20,20,24" ]
+
+- type: intimacyZone
+  id: Thighs
+  name: intimacy-zone-thighs
+  order: 18
+  priority: 3
+  sensitivity: 0.8
+  coveredBy: [ outerClothing, jumpsuit ]
+  shapes:
+    Front: [ "11,24,15,28", "16,24,20,28" ]
+    Back: [ "11,24,15,28", "16,24,20,28" ]
+    Side: [ "13,23,19,28" ]
+
+- type: intimacyZone
+  id: Feet
+  name: intimacy-zone-feet
+  order: 19
+  priority: 4
+  sensitivity: 0.45
+  coveredBy: [ shoes, undergarmentSocks ]
+  shapes:
+    Front: [ "9,28,15,32", "16,28,22,32" ]
+    Back: [ "9,28,15,32", "16,28,22,32" ]
+    Side: [ "12,28,20,32" ]
+
+- type: intimacyZone
+  id: Tail
+  name: intimacy-zone-tail
+  order: 20
+  priority: 9
+  sensitivity: 0.75
+  requiresAnyLayer: [ Tail, TailBehind, TailOversuit ]
+  shapes:
+    Back: [ "14,22,18,31" ]
+    Side: [ "5,17,11,27" ]

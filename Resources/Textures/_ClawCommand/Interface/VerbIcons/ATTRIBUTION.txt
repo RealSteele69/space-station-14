@@ -1,0 +1,4 @@
+examine_nsfw.svg.192dpi.png is Interface/VerbIcons/examine.svg.192dpi.png recoloured red-pink for the "NSFW Detail" examine verb (Claw Command).
+The original icon is public domain, from https://github.com/apancik/public-domain-icons (see Interface/VerbIcons/ATTRIBUTION.txt).
+
+intimacy.svg.192dpi.png is a plain heart drawn for Claw Command (the "Intimacy" examine button), released under CC0-1.0.

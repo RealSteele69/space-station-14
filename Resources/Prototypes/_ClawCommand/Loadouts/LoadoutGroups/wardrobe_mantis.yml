@@ -1,0 +1,145 @@
+# Claw Command - Forensic Mantis wardrobe.
+#
+# The Mantis gets its clothing from its role loadout. The first option of each group is the item its
+# starting gear used to hand out, and groups for slots it always had filled (head, eyes, outer clothing,
+# gloves) pre-select that item, so a new Mantis looks the same as before until the player changes it.
+# The headset and PDA still come from ForensicMantisGear.
+
+- type: loadoutGroup
+  id: MantisHead
+  name: cc-loadout-group-mantis-head
+  minLimit: 0
+  defaultSelected: 1
+  maxLimit: 1
+  parent: [CCPoolHats, AssistantHead]
+  loadouts:
+  - MantisFezHat
+  - ClothingHeadHoodMantisDark
+  - ClothingHeadHatFezMantisInsulative
+  - ClothingHeadHatFezMantisAiry
+  - ClothingHeadHatFezMantisOrnate
+  - ClothingHeadHatMantisShroud
+
+- type: loadoutGroup
+  id: MantisGlasses
+  name: cc-loadout-group-mantis-glasses
+  minLimit: 0
+  defaultSelected: 1
+  maxLimit: 1
+  parent: [Glasses]
+  loadouts:
+  - SecurityGlasses
+  - ClothingEyesGlassesEpistemicsMantis
+  - ClothingEyesGlassesEpistemicsMantisTinted
+  - ClothingEyesGlassesEpistemicsMantisMirrored
+  - ClothingEyesGlassesEpistemicsMantisVeil
+
+- type: loadoutGroup
+  id: MantisMasks
+  name: cc-loadout-group-mantis-masks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingMaskMantisVeil
+  - ClothingMaskMantisRitual
+
+- type: loadoutGroup
+  id: MantisNeck
+  name: cc-loadout-group-mantis-neck
+  minLimit: 0
+  maxLimit: 1
+  parent: [ScientistNeck]
+  loadouts:
+  - ClothingNeckCloakMantisDark
+  - ClothingNeckMantleMantisOrnate
+  - BedsheetSomberMantis
+  - ClothingNeckCloakMantisShroud
+
+- type: loadoutGroup
+  id: MantisJumpsuit
+  name: cc-loadout-group-mantis-jumpsuit
+  minLimit: 1
+  maxLimit: 1
+  parent: [CCPoolJumpsuits]
+  loadouts:
+  - MantisJumpsuit
+  - MantisJumpskirt
+  - ClothingUniformJumpsuitMantisDark
+  - ClothingUniformJumpsuitMantisLoincloth
+  - ClothingUniformSkirtMantisAiry
+  - ClothingUniformSkirtMantisOrnate
+
+- type: loadoutGroup
+  id: MantisBackpack
+  name: cc-loadout-group-mantis-backpack
+  minLimit: 1
+  maxLimit: 1
+  parent: [ScientistBackpack]
+  loadouts:
+  - ScientistBackpack
+  - ClothingBackpackMantis
+  - ClothingBackpackDuffelMantis
+  - ClothingBackpackSatchelMantis
+  - ClothingBackpackSatchelMantisPurse
+  - ClothingBackpackMessengerMantis
+
+- type: loadoutGroup
+  id: MantisOuterClothing
+  name: cc-loadout-group-mantis-outer-clothing
+  minLimit: 0
+  defaultSelected: 1
+  maxLimit: 1
+  parent: [CCPoolOuterClothing]
+  loadouts:
+  - MantisCoat
+  - MantisWintercoat
+  - ClothingOuterCoatMantisAiry
+  - ClothingOuterCoatMantisOrnate
+  - ClothingOuterWinterCoatMantisDark
+  - ClothingOuterWinterCoatMantisMu
+
+- type: loadoutGroup
+  id: MantisShoes
+  name: cc-loadout-group-mantis-shoes
+  minLimit: 1
+  maxLimit: 1
+  parent: [CCPoolShoes]
+  loadouts:
+  - MantisBoots
+  - ClothingShoesSandalsMantisAiry
+  - ClothingShoesSandalsMantisDark
+  - ClothingShoesSandalsMantisOrnate
+
+- type: loadoutGroup
+  id: MantisGloves
+  name: cc-loadout-group-mantis-gloves
+  minLimit: 0
+  defaultSelected: 1
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - TramDriverGlovesWhite
+  - ClothingHandsGlovesMantisAiry
+  - ClothingHandsGlovesMantisChains
+  - ClothingHandsGlovesMantisDark
+  - ClothingHandsGlovesMantisOrnate
+  - ClothingHandsMantisEpiWarmers
+
+- type: loadoutGroup
+  id: MantisHeadSets
+  name: cc-loadout-group-mantis-head-sets
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingHeadsetAltMantis
+
+- type: loadoutGroup
+  id: MantisBelt
+  name: cc-loadout-group-mantis-belt
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - CCMantisBelt
+  - ClothingBeltMantisAiry
+  - ClothingBeltMantisDark
+  - ClothingBeltMantisOrnate

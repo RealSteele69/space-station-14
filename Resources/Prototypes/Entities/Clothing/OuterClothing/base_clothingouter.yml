@@ -6,6 +6,13 @@
   - type: Clothing
     slots:
     - outerClothing
+  - type: SlotBlocker # Claw Command - the jumpsuit can't be changed under a suit (unless it's a shirtless one)
+    blocks:
+      slots:
+      - INNERCLOTHING
+      blacklist:
+        tags:
+        - ShirtlessClothing
   - type: Sprite
     state: icon
 
@@ -140,9 +147,17 @@
   id: ClothingOuterEVASuitBase
   name: base EVA Suit
   components:
-# SlotBlocker blocked until UI change
-#  - type: SlotBlock
-#    slots: [innerclothing, feet]
+  - type: SlotBlocker # Claw Command - a sealed suit covers the jumpsuit, gloves and boots (hardsuits inherit this)
+    blocks:
+      slots:
+      - INNERCLOTHING
+      - GLOVES
+      - LEGS
+      - FEET
+      blacklist: {} # even shirtless outfits are covered
+  - type: Clothing # Claw Command - suiting up takes a bit
+    equipDelay: 1.25
+    unequipDelay: 1
   - type: PressureProtection
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000
@@ -169,6 +184,9 @@
   id: ClothingOuterHardsuitBase
   name: base hardsuit
   components:
+  - type: Clothing # Claw Command - hardsuits take longer to get in and out of
+    equipDelay: 2.5
+    unequipDelay: 2.5
   - type: PressureProtection
     highPressureMultiplier: 0.3
   - type: ClothingSpeedModifier

@@ -68,6 +68,16 @@
     head: ClothingHeadHatFlatBrown
 
 - type: loadout
+  id: CCHeadHatFlowerWreath
+  equipment:
+    head: ClothingHeadHatFlowerWreath
+
+- type: loadout
+  id: CCHeadHatHairflower
+  equipment:
+    head: ClothingHeadHatHairflower
+
+- type: loadout
   id: CaptainBeret
   equipment:
     head: ClothingHeadHatBeretCap
@@ -98,6 +108,21 @@
     head: ClothingHeadHatCircusClown
 
 - type: loadout
+  id: ClothingHeadHatFezMantisAiry
+  equipment:
+    head: ClothingHeadHatFezMantisAiry
+
+- type: loadout
+  id: ClothingHeadHatFezMantisInsulative
+  equipment:
+    head: ClothingHeadHatFezMantisInsulative
+
+- type: loadout
+  id: ClothingHeadHatFezMantisOrnate
+  equipment:
+    head: ClothingHeadHatFezMantisOrnate
+
+- type: loadout
   id: ClothingHeadHatHijabColorable
   groupBy: religious
   equipment:
@@ -108,6 +133,11 @@
   groupBy: religious
   equipment:
     head: ClothingHeadHatKippahColorable
+
+- type: loadout
+  id: ClothingHeadHatMantisShroud
+  equipment:
+    head: ClothingHeadHatMantisShroud
 
 - type: loadout
   id: ClothingHeadHatPilot
@@ -139,6 +169,11 @@
   id: ClothingHeadHatWeldingMaskPainted
   equipment:
     head: ClothingHeadHatWeldingMaskPainted
+
+- type: loadout
+  id: ClothingHeadHoodMantisDark
+  equipment:
+    head: ClothingHeadHoodMantisDark
 
 - type: loadout
   id: CourierHead
@@ -265,6 +300,11 @@
   id: MailCarrierHead
   equipment:
     head: ClothingHeadMailCarrier
+
+- type: loadout
+  id: MantisFezHat
+  equipment:
+    head: ClothingHeadHatFezMantis
 
 - type: loadout
   id: MimeBeretTassledBlack

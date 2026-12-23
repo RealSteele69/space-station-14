@@ -15,6 +15,10 @@ public sealed partial class DetailExaminableSystem : EntitySystem
     private static readonly SpriteSpecifier ExamineIcon =
         new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/examine.svg.192dpi.png"));
 
+    // Claw Command - the same icon in red-pink, so "NSFW Detail" stands apart from "Detail".
+    private static readonly SpriteSpecifier NsfwExamineIcon =
+        new SpriteSpecifier.Texture(new("/Textures/_ClawCommand/Interface/VerbIcons/examine_nsfw.svg.192dpi.png"));
+
     public override void Initialize()
     {
         base.Initialize();
@@ -66,7 +70,7 @@ public sealed partial class DetailExaminableSystem : EntitySystem
                 Priority = 0,
                 Disabled = !detailsRange,
                 Message = detailsRange ? null : Loc.GetString("detail-examinable-verb-sexual-interests-disabled"),
-                Icon = ExamineIcon,
+                Icon = NsfwExamineIcon,
             });
         }
     }

@@ -124,6 +124,16 @@
     outerClothing: ClothingOuterCoatIdrisIncorporatedWindbreaker
 
 - type: loadout
+  id: ClothingOuterCoatMantisAiry
+  equipment:
+    outerClothing: ClothingOuterCoatMantisAiry
+
+- type: loadout
+  id: ClothingOuterCoatMantisOrnate
+  equipment:
+    outerClothing: ClothingOuterCoatMantisOrnate
+
+- type: loadout
   id: ClothingOuterDdCorporateJacket
   groupBy: CorpoCoat
   equipment:
@@ -150,6 +160,16 @@
   groupBy: CorpoCoat
   equipment:
     outerClothing: ClothingOuterGeCorporateJacket
+
+- type: loadout
+  id: ClothingOuterWinterCoatMantisDark
+  equipment:
+    outerClothing: ClothingOuterWinterCoatMantisDark
+
+- type: loadout
+  id: ClothingOuterWinterCoatMantisMu
+  equipment:
+    outerClothing: ClothingOuterWinterCoatMantisMu
 
 - type: loadout
   id: ClothingOuterZhCorporateJacket
@@ -260,6 +280,16 @@
   id: MailCarrierWintercoat
   equipment:
     outerClothing: ClothingOuterWinterCoatMail
+
+- type: loadout
+  id: MantisCoat
+  equipment:
+    outerClothing: ClothingOuterCoatMantis
+
+- type: loadout
+  id: MantisWintercoat
+  equipment:
+    outerClothing: ClothingOuterWinterCoatMantis
 
 - type: loadout
   id: MedicalLabCoat

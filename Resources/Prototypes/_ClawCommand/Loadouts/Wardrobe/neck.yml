@@ -7,6 +7,56 @@
     neck: BedsheetSomberMantis
 
 - type: loadout
+  id: CCClothingNeckScarfStripedAce
+  equipment:
+    neck: ClothingNeckScarfStripedAce
+
+- type: loadout
+  id: CCClothingNeckScarfStripedAro
+  equipment:
+    neck: ClothingNeckScarfStripedAro
+
+- type: loadout
+  id: CCClothingNeckScarfStripedAroace
+  equipment:
+    neck: ClothingNeckScarfStripedAroace
+
+- type: loadout
+  id: CCClothingNeckScarfStripedBiSexual
+  equipment:
+    neck: ClothingNeckScarfStripedBiSexual
+
+- type: loadout
+  id: CCClothingNeckScarfStripedGay
+  equipment:
+    neck: ClothingNeckScarfStripedGay
+
+- type: loadout
+  id: CCClothingNeckScarfStripedInter
+  equipment:
+    neck: ClothingNeckScarfStripedInter
+
+- type: loadout
+  id: CCClothingNeckScarfStripedLesbian
+  equipment:
+    neck: ClothingNeckScarfStripedLesbian
+
+- type: loadout
+  id: CCClothingNeckScarfStripedNonBinary
+  equipment:
+    neck: ClothingNeckScarfStripedNonBinary
+
+- type: loadout
+  id: CCClothingNeckScarfStripedPan
+  equipment:
+    neck: ClothingNeckScarfStripedPan
+
+- type: loadout
+  id: CCClothingNeckScarfStripedRainbow
+  equipment:
+    neck: ClothingNeckScarfStripedRainbow
+
+- type: loadout
   id: CaptainBoatCloak
   equipment:
     neck: ClothingNeckCloakBoat

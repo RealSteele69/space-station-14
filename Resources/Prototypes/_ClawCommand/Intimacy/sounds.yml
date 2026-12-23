@@ -1,0 +1,69 @@
+# Claw Command - sound sets of the intimacy panel (see Audio/_ClawCommand/Intimacy/attributions.yml).
+
+- type: soundCollection
+  id: IntimacyMoanFeminine
+  files:
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_01.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_02.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_03.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_04.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_05.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_06.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_07.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_08.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_soft_09.ogg
+
+- type: soundCollection
+  id: IntimacyMoanFeminineHeated
+  files:
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_heated_01.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_heated_02.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_feminine_heated_03.ogg
+
+- type: soundCollection
+  id: IntimacyMoanMasculine
+  files:
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_01.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_02.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_03.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_04.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_05.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_06.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_soft_07.ogg
+
+- type: soundCollection
+  id: IntimacyMoanMasculineHeated
+  files:
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_heated_01.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_heated_02.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_heated_03.ogg
+  - /Audio/_ClawCommand/Intimacy/moan_masculine_heated_04.ogg
+
+- type: soundCollection
+  id: IntimacyPlap
+  files:
+  - /Audio/_ClawCommand/Intimacy/plap_01.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_02.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_03.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_04.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_05.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_06.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_07.ogg
+  - /Audio/_ClawCommand/Intimacy/plap_08.ogg
+
+- type: soundCollection
+  id: IntimacySwat
+  files:
+  - /Audio/_ClawCommand/Intimacy/swat_01.ogg
+  - /Audio/_ClawCommand/Intimacy/swat_02.ogg
+  - /Audio/_ClawCommand/Intimacy/swat_03.ogg
+
+- type: soundCollection
+  id: IntimacyKiss
+  files:
+  - /Audio/_ClawCommand/Cute/kiss.ogg
+
+- type: soundCollection
+  id: IntimacyLick
+  files:
+  - /Audio/_ClawCommand/Cute/lick.ogg

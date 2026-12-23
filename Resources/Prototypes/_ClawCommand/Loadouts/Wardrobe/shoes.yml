@@ -147,6 +147,21 @@
     shoes: ClothingShoesHighheelShoes
 
 - type: loadout
+  id: ClothingShoesSandalsMantisAiry
+  equipment:
+    shoes: ClothingShoesSandalsMantisAiry
+
+- type: loadout
+  id: ClothingShoesSandalsMantisDark
+  equipment:
+    shoes: ClothingShoesSandalsMantisDark
+
+- type: loadout
+  id: ClothingShoesSandalsMantisOrnate
+  equipment:
+    shoes: ClothingShoesSandalsMantisOrnate
+
+- type: loadout
   id: ClownGeiruShoes
   equipment:
     shoes: ClothingShoesGeiru
@@ -170,6 +185,11 @@
   id: LeatherShoes
   equipment:
     shoes: ClothingShoesLeather
+
+- type: loadout
+  id: MantisBoots
+  equipment:
+    shoes: ClothingShoesBootsMantis
 
 - type: loadout
   id: MimeFurBoots

@@ -11,8 +11,6 @@ public sealed partial class XATDeathSystem : BaseXATSystem<XATDeathComponent>
 {
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    [Dependency] private EntityQuery<XenoArtifactComponent> _xenoArtifactQuery = default!;
-
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -31,10 +29,9 @@ public sealed partial class XATDeathSystem : BaseXATSystem<XATDeathComponent>
         var query = EntityQueryEnumerator<XATDeathComponent, XenoArtifactNodeComponent>();
         while (query.MoveNext(out var uid, out var comp, out var node))
         {
-            if (node.Attached == null)
+            // Claw Command - skip nodes whose artifact is gone (or not received yet on a client) instead of throwing.
+            if (!XenoArtifact.TryGetNodeArtifact((uid, node), out var artifact))
                 continue;
-
-            var artifact = _xenoArtifactQuery.Get(node.Attached.Value);
 
             if (!CanTrigger(artifact, (uid, node)))
                 continue;

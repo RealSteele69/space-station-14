@@ -514,4 +514,9 @@ public enum LogType
     /// Claw Command - character reference image uploads and removals.
     /// </summary>
     CharacterReferenceImage = 110,
+
+    /// <summary>
+    /// Claw Command - the intimacy panel: sessions, positions, activities and every narrated line.
+    /// </summary>
+    Intimacy = 111,
 }

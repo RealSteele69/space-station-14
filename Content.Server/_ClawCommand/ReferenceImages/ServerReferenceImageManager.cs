@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
@@ -52,10 +53,23 @@ public sealed partial class ServerReferenceImageManager
 
     private ISawmill _sawmill = default!;
 
-    private static readonly TimeSpan UploadCooldown = TimeSpan.FromSeconds(3);
-    private static readonly TimeSpan UploadWindow = TimeSpan.FromHours(1);
-    private const int MaxUploadsPerWindow = 30;
+    // Upload limits (cooldown, per 10 minutes, per hour, server-wide) are CVars: ic.reference_images_upload_*.
+    private static readonly TimeSpan ShortUploadWindow = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan LongUploadWindow = TimeSpan.FromHours(1);
+    private static readonly TimeSpan ServerUploadWindow = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan ProcessingTimeout = TimeSpan.FromSeconds(15);
+
+    /// <summary>
+    /// Per-account upload history. Kept across disconnects on purpose: reconnecting must not reset the limits.
+    /// Entries with nothing in the last hour are dropped.
+    /// </summary>
+    private readonly Dictionary<NetUserId, UploadHistory> _uploadHistory = new();
+
+    /// <summary>
+    /// Server-wide: uploads accepted in the last minute, and how many are being processed right now.
+    /// </summary>
+    private readonly Queue<TimeSpan> _serverUploads = new();
+    private int _processingNow;
 
     // Image fetches: token bucket per player.
     private const float RequestBucketSize = 24f;
@@ -143,8 +157,8 @@ public sealed partial class ServerReferenceImageManager
         }
 
         state.Busy = true;
-        state.NextUpload = _timing.RealTime + UploadCooldown;
-        state.RecentUploads.Enqueue(_timing.RealTime);
+        RecordUpload(session.UserId);
+        _processingNow++;
 
         try
         {
@@ -194,6 +208,7 @@ public sealed partial class ServerReferenceImageManager
         finally
         {
             state.Busy = false;
+            _processingNow--;
         }
     }
 
@@ -221,15 +236,65 @@ public sealed partial class ServerReferenceImageManager
             return ReferenceImageError.Busy;
 
         var now = _timing.RealTime;
-        while (state.RecentUploads.TryPeek(out var time) && now - time > UploadWindow)
+
+        // Per account (survives reconnects).
+        if (_uploadHistory.TryGetValue(session.UserId, out var history))
         {
-            state.RecentUploads.Dequeue();
+            history.Prune(now, LongUploadWindow);
+
+            var cooldown = TimeSpan.FromSeconds(Math.Max(0, _cfg.GetCVar(ClawCCVars.ReferenceImagesUploadCooldownSeconds)));
+            if (history.Uploads.Count > 0 && now - history.Uploads.Last() < cooldown)
+                return ReferenceImageError.RateLimited;
+
+            if (history.CountSince(now - ShortUploadWindow) >= Math.Max(1, _cfg.GetCVar(ClawCCVars.ReferenceImagesUploadsPer10Minutes))
+                || history.Uploads.Count >= Math.Max(1, _cfg.GetCVar(ClawCCVars.ReferenceImagesUploadsPerHour)))
+            {
+                return ReferenceImageError.RateLimited;
+            }
         }
 
-        if (now < state.NextUpload || state.RecentUploads.Count >= MaxUploadsPerWindow)
-            return ReferenceImageError.RateLimited;
+        // Server-wide, so many players at once can't pile up decoding work.
+        while (_serverUploads.TryPeek(out var time) && now - time > ServerUploadWindow)
+        {
+            _serverUploads.Dequeue();
+        }
+
+        if (_processingNow >= Math.Max(1, _cfg.GetCVar(ClawCCVars.ReferenceImagesMaxConcurrentProcessing))
+            || _serverUploads.Count >= Math.Max(1, _cfg.GetCVar(ClawCCVars.ReferenceImagesServerUploadsPerMinute)))
+        {
+            return ReferenceImageError.ServerBusy;
+        }
 
         return ReferenceImageError.None;
+    }
+
+    /// <summary>
+    /// Counts an upload attempt against the account and the server, whether or not the image turns out valid:
+    /// a stream of broken files costs decoding time too.
+    /// </summary>
+    private void RecordUpload(NetUserId userId)
+    {
+        var now = _timing.RealTime;
+
+        if (!_uploadHistory.TryGetValue(userId, out var history))
+        {
+            // Keep the table small: forget accounts with nothing in the last hour.
+            if (_uploadHistory.Count >= 256)
+            {
+                foreach (var (id, old) in _uploadHistory.ToArray())
+                {
+                    old.Prune(now, LongUploadWindow);
+                    if (old.Uploads.Count == 0)
+                        _uploadHistory.Remove(id);
+                }
+            }
+
+            history = new UploadHistory();
+            _uploadHistory[userId] = history;
+        }
+
+        history.Uploads.Enqueue(now);
+        _serverUploads.Enqueue(now);
     }
 
     private async void OnDelete(MsgReferenceImageDelete msg)
@@ -487,11 +552,34 @@ public sealed partial class ServerReferenceImageManager
 
     #endregion
 
+    private sealed class UploadHistory
+    {
+        public readonly Queue<TimeSpan> Uploads = new();
+
+        public void Prune(TimeSpan now, TimeSpan window)
+        {
+            while (Uploads.TryPeek(out var time) && now - time > window)
+            {
+                Uploads.Dequeue();
+            }
+        }
+
+        public int CountSince(TimeSpan since)
+        {
+            var count = 0;
+            foreach (var time in Uploads)
+            {
+                if (time >= since)
+                    count++;
+            }
+
+            return count;
+        }
+    }
+
     private sealed class UserState
     {
         public bool Busy;
-        public TimeSpan NextUpload;
-        public readonly Queue<TimeSpan> RecentUploads = new();
         public int PendingFetches;
         public TokenBucket Requests = default!;
         public TokenBucket SmallRequests = default!;

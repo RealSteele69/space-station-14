@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Actions;
 using Content.Shared.Popups;
 using Content.Shared.Xenoarchaeology.Artifact.Components;
@@ -48,6 +49,16 @@ public abstract partial class SharedXenoArtifactSystem : EntitySystem
         foreach (var entity in ent.Comp.AttachedEntities)
         {
             RaiseLocalEvent(entity, ref removedEvent);
+        }
+
+        // Claw Command - an entity that stops being an artifact without being deleted would otherwise keep its
+        // nodes, still pointing at it, and every trigger walking them threw. Deleting the entity deletes them anyway.
+        if (_net.IsServer && !TerminatingOrDeleted(ent) && ent.Comp.NodeContainer is { } nodes)
+        {
+            foreach (var node in nodes.ContainedEntities.ToArray())
+            {
+                QueueDel(node);
+            }
         }
     }
 

@@ -66,7 +66,6 @@
         - ReagentId: Fiber
           Quantity: 5
   - type: Butcherable
-    butcheringType: Knife
     spawned:
     - id: MaterialCloth1 # Very little
       amount: 1

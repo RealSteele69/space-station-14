@@ -2,6 +2,11 @@
 # _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
 
 - type: loadout
+  id: CCMantisBelt
+  equipment:
+    belt: ClothingBeltMantis
+
+- type: loadout
   id: CCSecurityBelt
   equipment:
     belt: ClothingBeltSecurityBeltCustom
@@ -10,6 +15,21 @@
   id: CCSecurityWebbing
   equipment:
     belt: ClothingBeltSecurityWebbingCustom
+
+- type: loadout
+  id: ClothingBeltMantisAiry
+  equipment:
+    belt: ClothingBeltMantisAiry
+
+- type: loadout
+  id: ClothingBeltMantisDark
+  equipment:
+    belt: ClothingBeltMantisDark
+
+- type: loadout
+  id: ClothingBeltMantisOrnate
+  equipment:
+    belt: ClothingBeltMantisOrnate
 
 - type: loadout
   id: ClothingBeltMedical

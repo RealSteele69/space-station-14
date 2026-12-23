@@ -19,6 +19,20 @@
   - AtmosphericTechnicianJumpskirtCasual
   - StationEngineerLongJumpskirt
   - UniformEngiCatsuit
+  - StationEngineerJumpskirt
+  - SeniorEngineerJumpskirt
+  - StationEngineerJumpsuit
+  - StationEngineerHazardsuit
+  - SeniorEngineerJumpsuit
+
+- type: loadoutGroup
+  id: CCExtraAtmosphericTechnicianOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BomberEngineering
+  - StationEngineerOuterVest
+  - StationEngineerWintercoat
 
 - type: loadoutGroup
   id: CCExtraAtmosphericTechnicianShoes
@@ -27,6 +41,9 @@
   loadouts:
   - AtmosWinterBoots
   - BootsWorkWorn
+  - BlueShoes
+  - LoadoutShoesOrange
+  - LoadoutShoesRed
 
 - type: loadoutGroup
   id: CCExtraBartenderHead
@@ -34,6 +51,11 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - SodaJerkCap
+  - SkullBandana
+  - MimeHead
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
   - LoadoutServiceHeadBartenderNt
   - LoadoutServiceHeadBartenderIdris
   - LoadoutServiceHeadBartenderOrion
@@ -74,6 +96,18 @@
   - LoadoutNapsackDuffel
 
 - type: loadoutGroup
+  id: CCExtraBotanistHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
+
+- type: loadoutGroup
   id: CCExtraBotanistJumpsuit
   abstract: true
   name: cc-loadout-group-wardrobe-pool
@@ -100,6 +134,28 @@
   - ClothingHandsSecurityWarmers
 
 - type: loadoutGroup
+  id: CCExtraCCWardrobeFootwear
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlackShoes
+  - BlueShoes
+  - BrownShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesPurple
+  - LoadoutShoesRed
+  - WhiteShoes
+  - LoadoutShoesYellow
+
+- type: loadoutGroup
+  id: CCExtraCCWardrobeNeckwear
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - Mantle
+
+- type: loadoutGroup
   id: CCExtraCaptainBackpack
   abstract: true
   name: cc-loadout-group-wardrobe-pool
@@ -114,6 +170,12 @@
   loadouts:
   - CaptainBeret
   - CaptainCavalier
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraCaptainJumpsuit
@@ -164,6 +226,12 @@
   - ClothingHeadHatPilot
   - MailCarrierHead
   - CourierHead
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraCargoTechnicianJumpsuit
@@ -189,6 +257,7 @@
   - MailCarrierWintercoat
   - ClothingOuterDevy
   - ClothingOuterExpressBuffCourierCoat
+  - BomberLogistic
 
 - type: loadoutGroup
   id: CCExtraCargoTechnicianShoes
@@ -205,6 +274,11 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - ChaplainHaloLustro
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
 
 - type: loadoutGroup
   id: CCExtraChaplainJumpsuit
@@ -243,12 +317,26 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - ChaplainLustroSandals
+  - BlueShoes
+  - BrownShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesPurple
+  - LoadoutShoesRed
+  - WhiteShoes
+  - LoadoutShoesYellow
 
 - type: loadoutGroup
   id: CCExtraChefHead
   abstract: true
   name: cc-loadout-group-wardrobe-pool
   loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
   - LoadoutServiceHeadChefNt
   - LoadoutServiceHeadChefIdris
   - LoadoutServiceHeadChefOrion
@@ -275,6 +363,7 @@
   - RedBandanaMask
   - SkullBandanaMask
   - BrownBandanaMask
+  - PassengerFace
 
 - type: loadoutGroup
   id: CCExtraChefOuterClothing
@@ -327,6 +416,15 @@
   - ClothingHeadHatWeldingMaskPainted
   - ClothingHeadHatWeldingMaskFlame
   - ClothingHeadHatWeldingMaskFlameBlue
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - StationEngineerHardhatOrange
+  - StationEngineerHardhatRed
+  - StationEngineerHardhatYellow
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraChiefEngineerJumpsuit
@@ -336,6 +434,11 @@
   - ChiefEngineerLegacyJumpsuit
   - StationEngineerLongJumpskirt
   - UniformEngiCatsuit
+  - StationEngineerJumpskirt
+  - SeniorEngineerJumpskirt
+  - StationEngineerJumpsuit
+  - StationEngineerHazardsuit
+  - SeniorEngineerJumpsuit
 
 - type: loadoutGroup
   id: CCExtraChiefEngineerNeck
@@ -353,6 +456,8 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - ChiefEngineerLongcoat
+  - StationEngineerOuterVest
+  - StationEngineerWintercoat
 
 - type: loadoutGroup
   id: CCExtraChiefEngineerShoes
@@ -362,6 +467,23 @@
   - AtmosWinterBoots
   - ChiefEngineerWinterBoots
   - BootsWorkWorn
+  - BlueShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesRed
+  - LoadoutShoesYellow
+
+- type: loadoutGroup
+  id: CCExtraChiefMedicalOfficerHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraChiefMedicalOfficerJumpsuit
@@ -382,6 +504,13 @@
   - MedicalApronJumpsuit
   - MedicalApronJumpskirt
   - UniformMedCatsuit
+  - MedicalDoctorJumpskirt
+  - SeniorPhysicianJumpskirt
+  - MedicalDoctorJumpsuit
+  - SeniorPhysicianJumpsuit
+  - MedicalBlueScrubs
+  - MedicalGreenScrubs
+  - MedicalPurpleScrubs
 
 - type: loadoutGroup
   id: CCExtraChiefMedicalOfficerNeck
@@ -426,6 +555,12 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - CircusClownHat
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraClownJumpsuit
@@ -448,6 +583,7 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - ClownGeiruShoes
+  - WhiteShoes
 
 - type: loadoutGroup
   id: CCExtraCommonBackpack
@@ -463,6 +599,10 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - DetBeret
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraDetectiveJumpsuit
@@ -490,6 +630,7 @@
   - DuraVest
   - DetPlatedCoat
   - OuterCoatDetective
+  - ArmorVestSlim
   - LoadoutClothingOuterCoatGreatcoat
 
 - type: loadoutGroup
@@ -507,6 +648,12 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - HeadofSecurityCavalier
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraHeadofSecurityJumpsuit
@@ -525,6 +672,10 @@
   - SeniorSecOfficerFormalSuit
   - SeniorSecOfficerFormalSkirt
   - UniformSecCatsuit
+  - SecurityJumpskirt
+  - SecurityJumpskirtGrey
+  - SecurityJumpsuit
+  - SecurityJumpsuitGrey
 
 - type: loadoutGroup
   id: CCExtraHeadofSecurityNeck
@@ -544,6 +695,7 @@
   - HeadofSecurityLongcoat
   - StasecWinterCoatHoS
   - BomberSecurity
+  - ArmorVestSlim
   - LoadoutClothingOuterCoatGreatcoat
 
 - type: loadoutGroup
@@ -570,6 +722,12 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - HoPBeret
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraHoPJumpsuit
@@ -606,6 +764,20 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - ClothingHandsJanitorWarmers
+  - TramDriverGlovesWhite
+  - PassengerGloves
+
+- type: loadoutGroup
+  id: CCExtraJanitorHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraJanitorJumpsuit
@@ -692,6 +864,13 @@
   - PinkSurgeryCap
   - WhiteSurgeryCap
   - RainbowSurgeryCap
+  - SkullBandana
+  - MimeHead
+  - SeniorPhysicianBeret
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraMedicalDoctorJumpsuit
@@ -707,6 +886,8 @@
   - MedicalApronJumpsuit
   - MedicalApronJumpskirt
   - UniformMedCatsuit
+  - SeniorPhysicianJumpskirt
+  - SeniorPhysicianJumpsuit
 
 - type: loadoutGroup
   id: CCExtraMedicalDoctorOuterClothing
@@ -717,6 +898,8 @@
   - LongLabCoat
   - MedicalLongLabCoat
   - OuterCoatCybersunWindbreaker
+  - BomberMedical
+  - SeniorPhysicianLabCoat
 
 - type: loadoutGroup
   id: CCExtraMedicalInternJumpsuit
@@ -725,6 +908,7 @@
   loadouts:
   - MedicalApronJumpskirt
   - MedicalApronJumpsuit
+  - MedicalBlueScrubs
 
 - type: loadoutGroup
   id: CCExtraMedicalShoes
@@ -751,6 +935,11 @@
   - MimeBeretTassledBlack
   - MimeBeretTassledWhite
   - MimeBowler
+  - SkullBandana
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraMimeJumpsuit
@@ -797,6 +986,12 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - ParamedicBeret
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraParamedicJumpsuit
@@ -823,6 +1018,7 @@
   loadouts:
   - LeatherShoes
   - ParamedicWinterBoots
+  - BlackShoes
 
 - type: loadoutGroup
   id: CCExtraPassengerFace
@@ -836,6 +1032,15 @@
   - RedBandanaMask
   - SkullBandanaMask
   - BrownBandanaMask
+
+- type: loadoutGroup
+  id: CCExtraPassengerGloves
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
 
 - type: loadoutGroup
   id: CCExtraPassengerJumpsuit
@@ -887,6 +1092,12 @@
   - BlueTurtleneckDress
   - YellowTurtleneckDress
   - OldYellowDress
+  - RedJumpskirt
+  - WhiteJumpskirt
+  - YellowJumpskirt
+  - RedJumpsuit
+  - WhiteJumpsuit
+  - YellowJumpsuit
 
 - type: loadoutGroup
   id: CCExtraPassengerNeck
@@ -918,6 +1129,7 @@
   - WhiteWinterCoat
   - YellowWinterCoat
   - ProsecutorOvercoat
+  - BomberJacket
 
 - type: loadoutGroup
   id: CCExtraPassengerShoes
@@ -925,6 +1137,20 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - LeatherShoes
+
+- type: loadoutGroup
+  id: CCExtraPrisonerShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlueShoes
+  - BrownShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesPurple
+  - LoadoutShoesRed
+  - WhiteShoes
+  - LoadoutShoesYellow
 
 - type: loadoutGroup
   id: CCExtraPsychologistJumpsuit
@@ -940,6 +1166,12 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - LogiOfficerBeret
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraQuartermasterJumpsuit
@@ -952,6 +1184,8 @@
   - ClothingUniformJumpskirtCargoTechRomper
   - CargoTechLongJumpskirt
   - ClothingUniformJumpsuitPilot
+  - CargoTechnicianJumpskirt
+  - CargoTechnicianJumpsuit
 
 - type: loadoutGroup
   id: CCExtraQuartermasterNeck
@@ -974,6 +1208,18 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - QuartermasterWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraReporterHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraReporterJumpsuit
@@ -1002,6 +1248,8 @@
   - OrangeWinterCoat
   - WhiteWinterCoat
   - YellowWinterCoat
+  - BomberJacket
+  - PassengerWintercoat
 
 - type: loadoutGroup
   id: CCExtraResearchDirectorHead
@@ -1010,6 +1258,12 @@
   loadouts:
   - ResearchDirectorHood
   - MystagogueBeret
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraResearchDirectorJumpsuit
@@ -1019,6 +1273,10 @@
   - ScientistLongJumpskirt
   - FormalScientistJumpsuit
   - FormalScientistJumpskirt
+  - ScientistJumpskirt
+  - SeniorResearcherJumpskirt
+  - ScientistJumpsuit
+  - SeniorResearcherJumpsuit
 
 - type: loadoutGroup
   id: CCExtraResearchDirectorNeck
@@ -1083,6 +1341,11 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - CardborgHelmet
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraScientistJumpsuit
@@ -1094,6 +1357,8 @@
   - FormalScientistJumpskirt
   - InterfacingRoboticistAltJumpsuit
   - InterfacingRoboticistJumpsuit
+  - SeniorResearcherJumpskirt
+  - SeniorResearcherJumpsuit
 
 - type: loadoutGroup
   id: CCExtraScientistNeck
@@ -1111,6 +1376,8 @@
   loadouts:
   - LongLabCoat
   - CardborgCostume
+  - BomberEpistemic
+  - SeniorResearcherLabCoat
 
 - type: loadoutGroup
   id: CCExtraScientistShoes
@@ -1151,6 +1418,12 @@
   loadouts:
   - SecurityCap
   - SecurityBeretGrey
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraSecurityJumpsuit
@@ -1183,7 +1456,6 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - JackHeels
-  - ClothingShoesBootsJack
 
 - type: loadoutGroup
   id: CCExtraSeniorEngineerJumpsuit
@@ -1216,6 +1488,12 @@
   - PinkSurgeryCap
   - WhiteSurgeryCap
   - RainbowSurgeryCap
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraSeniorPhysicianJumpsuit
@@ -1241,6 +1519,7 @@
   - LongLabCoat
   - MedicalLongLabCoat
   - OuterCoatCybersunWindbreaker
+  - BomberMedical
 
 - type: loadoutGroup
   id: CCExtraSeniorResearcherJumpsuit
@@ -1257,6 +1536,7 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - LongLabCoat
+  - BomberEpistemic
 
 - type: loadoutGroup
   id: CCExtraStationEngineerBackpack
@@ -1275,6 +1555,12 @@
   - ClothingHeadHatWeldingMaskPainted
   - ClothingHeadHatWeldingMaskFlame
   - ClothingHeadHatWeldingMaskFlameBlue
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraStationEngineerJumpsuit
@@ -1283,6 +1569,15 @@
   loadouts:
   - StationEngineerLongJumpskirt
   - UniformEngiCatsuit
+  - SeniorEngineerJumpskirt
+  - SeniorEngineerJumpsuit
+
+- type: loadoutGroup
+  id: CCExtraStationEngineerOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BomberEngineering
 
 - type: loadoutGroup
   id: CCExtraStationEngineerShoes
@@ -1290,6 +1585,9 @@
   name: cc-loadout-group-wardrobe-pool
   loadouts:
   - BootsWorkWorn
+  - LoadoutShoesOrange
+  - LoadoutShoesRed
+  - LoadoutShoesYellow
 
 - type: loadoutGroup
   id: CCExtraTechnicalAssistantJumpsuit
@@ -1311,6 +1609,18 @@
   - ClothingNeckRingOnChain
   - ClothingShoesSkates
   - ClothingMaskBubblePipe
+
+- type: loadoutGroup
+  id: CCExtraWardenHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: CCExtraWardenJumpsuit
@@ -1335,4 +1645,5 @@
   - WardenLongcoat
   - StasecWinterCoatWarden
   - BomberSecurity
+  - ArmorVestSlim
   - LoadoutClothingOuterCoatGreatcoat

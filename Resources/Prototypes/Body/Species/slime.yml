@@ -91,6 +91,10 @@
   id: MobSlimePerson
   name: Urist McWobble
   components:
+  - type: StorageBlockedByClothing # Claw Command - others can't reach into a slime under a jumpsuit (shirtless outfits excepted)
+    slots: INNERCLOTHING
+    allowedTags:
+    - ShirtlessClothing
   - type: Storage
     clickInsert: false
     grid:

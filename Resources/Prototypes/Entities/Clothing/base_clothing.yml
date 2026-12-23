@@ -3,6 +3,9 @@
   parent: BaseItem
   id: Clothing
   components:
+  - type: Clothing # Claw Command - putting clothes on or taking them off takes a moment (a short progress bar)
+    equipDelay: 0.5
+    unequipDelay: 0.5
   - type: Item
     size: Normal
   - type: Sprite

@@ -10,7 +10,13 @@
   minLimit: 0
   maxLimit: 1
   parent: [CCPoolHatsCasual]
-  loadouts: []
+  loadouts:
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: AtmosphericTechnicianHead
@@ -25,6 +31,16 @@
   - ClothingHeadHatWeldingMaskPainted
   - ClothingHeadHatWeldingMaskFlame
   - ClothingHeadHatWeldingMaskFlameBlue
+  - SkullBandana
+  - MimeHead
+  - ChiefEngineerBeret
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - StationEngineerHardhatOrange
+  - StationEngineerHardhatRed
+  - StationEngineerHardhatYellow
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: AtmosphericTechnicianNeck
@@ -58,18 +74,26 @@
   name: cc-loadout-group-bartender-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsBartenderWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: CCBotanistGloves
   name: cc-loadout-group-botanist-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsServiceWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: CCCargoEyewear
@@ -84,28 +108,40 @@
   name: cc-loadout-group-cargo-technician-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsLogisWarmers
   - ClothingHandsGlovesPilot
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: CCChaplainGloves
   name: cc-loadout-group-chaplain-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsChaplainWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: CCChefGloves
   name: cc-loadout-group-chef-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsChefWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: CCChefShoes
@@ -116,6 +152,15 @@
   - ChefShoes
   - ClothingShoesBootsWinterChef
   - ChefSandals
+  - BlackShoes
+  - BlueShoes
+  - BrownShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesPurple
+  - LoadoutShoesRed
+  - WhiteShoes
+  - LoadoutShoesYellow
 
 - type: loadoutGroup
   id: CCCourierGloves
@@ -145,6 +190,8 @@
   loadouts:
   - ClothingEyesGlassesMeson
   - GlassesCheapSunglasses
+  - Glasses
+  - GlassesJensen
 
 - type: loadoutGroup
   id: CCJanitorShoes
@@ -153,6 +200,15 @@
   maxLimit: 1
   loadouts:
   - ClothingShoesGaloshes
+  - BlackShoes
+  - BlueShoes
+  - BrownShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesPurple
+  - LoadoutShoesRed
+  - WhiteShoes
+  - LoadoutShoesYellow
 
 - type: loadoutGroup
   id: CCLawyerOuterClothing
@@ -161,6 +217,7 @@
   maxLimit: 1
   loadouts:
   - ClerkVest
+  - BomberJacket
 
 - type: loadoutGroup
   id: CCMedicalInternShoes
@@ -176,9 +233,13 @@
   name: cc-loadout-group-musician-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsMusicianWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: CCParamedicBelts
@@ -199,6 +260,7 @@
   - ClothingHandsParaMedicWarmers
   - NitrileGloves
   - ClothingHandsMedicWarmers
+  - LatexGloves
 
 - type: loadoutGroup
   id: CCQuartermasterEyewear
@@ -213,10 +275,22 @@
   name: cc-loadout-group-quartermaster-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - HoPGloves
   - HandsLOLogisWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
+
+- type: loadoutGroup
+  id: CCResearchAssistantShoes
+  name: cc-loadout-group-research-assistant-shoes
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScienceWinterBoots
 
 - type: loadoutGroup
   id: CCSalvageSpecialistBelts
@@ -296,6 +370,7 @@
   - NitrileGloves
   - ChemistGloves
   - ClothingHandsChemistsWarmers
+  - LatexGloves
 
 - type: loadoutGroup
   id: ChemistHead
@@ -306,6 +381,13 @@
   loadouts:
   - BlueMedicalBeret
   - SeniorChemistBeret
+  - SkullBandana
+  - MimeHead
+  - MedicalBeret
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: ChemistNeck
@@ -337,6 +419,7 @@
   parent: [CCPoolGloves]
   loadouts:
   - ClownGeiruGloves
+  - TramDriverGlovesWhite
 
 - type: loadoutGroup
   id: ClownMask
@@ -388,30 +471,6 @@
   - ClothingBeltPaperworkFilled
 
 - type: loadoutGroup
-  id: MantisMasks
-  name: cc-loadout-group-mantis-masks
-  minLimit: 0
-  maxLimit: 1
-  loadouts:
-  - ClothingMaskMantisVeil
-  - ClothingMaskMantisRitual
-
-- type: loadoutGroup
-  id: MantisNeck
-  name: cc-loadout-group-mantis-neck
-  minLimit: 0
-  maxLimit: 1
-  parent: [CCPoolNeck]
-  loadouts:
-  - ClothingNeckCloakMantisDark
-  - ClothingNeckMantleMantisOrnate
-  - BedsheetSomberMantis
-  - ClothingNeckCloakMantisShroud
-  - ScarfPurple
-  - ClothingNeckCollarEpi
-  - NeckNeckerchiefScience
-
-- type: loadoutGroup
   id: MedicalDoctorBelts
   name: cc-loadout-group-medical-doctor-belts
   minLimit: 0
@@ -442,6 +501,9 @@
   loadouts:
   - PrescriptionMedHud
   - EyesGlassesChemicalInterdyne
+  - LoadoutEyesHudMedicalEyepatch
+  - LoadoutEyesHudChemical
+  - LoadoutEyesHudMedical
 
 - type: loadoutGroup
   id: MedicalGloves
@@ -452,6 +514,7 @@
   loadouts:
   - NitrileGloves
   - ClothingHandsMedicWarmers
+  - LatexGloves
 
 - type: loadoutGroup
   id: MimeNeck
@@ -473,6 +536,15 @@
   loadouts:
   - MimeWinterBoots
   - MimeFurBoots
+  - BlackShoes
+  - BlueShoes
+  - BrownShoes
+  - LoadoutShoesGreen
+  - LoadoutShoesOrange
+  - LoadoutShoesPurple
+  - LoadoutShoesRed
+  - WhiteShoes
+  - LoadoutShoesYellow
 
 - type: loadoutGroup
   id: MusicianNeck
@@ -499,6 +571,14 @@
   parent: [CCPoolHatsCasual]
   loadouts:
   - BlueMedicalBeret
+  - SkullBandana
+  - MimeHead
+  - MimeFrenchBeret
+  - MedicalBeret
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: PsychologistOuterClothing
@@ -508,6 +588,9 @@
   parent: [CCPoolOuterClothing]
   loadouts:
   - WinterCoatPlaid
+  - BomberMedical
+  - PassengerWintercoat
+  - MedicalDoctorWintercoat
 
 - type: loadoutGroup
   id: PsychologistShoes
@@ -516,6 +599,7 @@
   maxLimit: 1
   loadouts:
   - LeatherShoes
+  - MedicalWinterBoots
 
 - type: loadoutGroup
   id: SalvageSpecialistJumpsuit
@@ -549,6 +633,8 @@
   - SecurityEyePatchHud
   - PrescriptionSecurityHud
   - GlassesCheapSunglasses
+  - Glasses
+  - GlassesJensen
 
 - type: loadoutGroup
   id: SecurityNeck
@@ -563,9 +649,13 @@
   name: cc-loadout-group-service-worker-gloves
   minLimit: 0
   maxLimit: 1
-  parent: [CCPoolGloves, CCPoolGlovesColored]
+  parent: [CCPoolGloves, CCPoolGlovesColored, CCPoolGlovesBasic]
   loadouts:
   - ClothingHandsServiceWarmers
+  - OrangeGloves
+  - PurpleGloves
+  - TramDriverGlovesWhite
+  - PassengerGloves
 
 - type: loadoutGroup
   id: ServiceWorkerHead
@@ -576,6 +666,12 @@
   loadouts:
   - ServiceWorkerCap
   - ServiceWorkerCapFlip
+  - SkullBandana
+  - MimeHead
+  - BartenderBowler
+  - DetectiveFedora
+  - DetectiveFedoraGrey
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: ServiceWorkerNeck
@@ -587,6 +683,7 @@
   - ScarfPurple
   - ScarfOrange
   - ScarfZebra
+  - Mantle
 
 - type: loadoutGroup
   id: StationEngineerBelts
@@ -609,6 +706,7 @@
   loadouts:
   - InsulatedGloves
   - ClothingHandsEngiWarmers
+  - LoadoutSecGlovesCombat
 
 - type: loadoutGroup
   id: StationEngineerNeck

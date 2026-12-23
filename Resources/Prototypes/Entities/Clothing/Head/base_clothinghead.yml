@@ -151,9 +151,13 @@
   name: base hardsuit helmet
   categories: [ HideSpawnMenu ]
   components:
-# SlotBlocker blocked until UI change
-#  - type: SlotBlock
-#    slots: [ears, eyes, mask]
+  - type: SlotBlocker # Claw Command - a sealed helmet covers the headset, glasses and mask (pulling a mask down still works)
+    blocks:
+      slots:
+      - HEAD
+      - EYES
+      - EARS
+      - MASK
   - type: BreathMask
   - type: Sprite
     state: icon # default state used by most inheritors

@@ -26,8 +26,8 @@ game-ticker-get-info-preround-text = Hi and welcome to [color=white]Space Statio
                             The current game mode is: [color=white]{$gmTitle}[/color]
                             >[color=yellow]{$desc}[/color]
 game-ticker-no-map-selected = [color=yellow]Map not yet selected![/color]
-# Claw Command - lobby alert level before any station exists
-game-ticker-alert-level-unknown = [color=white]None yet[/color]
+# Claw Command - lobby alert level before the round starts (plain text, no colour)
+game-ticker-alert-level-none = None
 game-ticker-player-no-jobs-available-when-joining = When attempting to join to the game, no jobs were available.
 
 # Displayed in chat to admins when a player joins

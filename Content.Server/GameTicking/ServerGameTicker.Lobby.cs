@@ -56,7 +56,7 @@ public sealed partial class ServerGameTicker
     }
 
     /// <summary>
-    /// The alert level of every station, coloured like the level itself; "unknown" before there are stations.
+    /// The alert level of every station, coloured like the level itself; plain "None" when there is no station.
     /// </summary>
     private string GetLobbyAlertLevelText(List<EntityUid> stations)
     {
@@ -80,7 +80,7 @@ public sealed partial class ServerGameTicker
             text.Append($"[color={color.ToHex()}]{FormattedMessage.EscapeText(level.LocalizedName)}[/color]");
         }
 
-        return text.Length > 0 ? text.ToString() : Loc.GetString("game-ticker-alert-level-unknown");
+        return text.Length > 0 ? text.ToString() : Loc.GetString("game-ticker-alert-level-none");
     }
     // Claw Command end
 
@@ -138,7 +138,9 @@ public sealed partial class ServerGameTicker
             ("mapName", stationNames.ToString()),
             ("gmTitle", gmTitle),
             ("desc", desc),
-            ("alertLevel", GetLobbyAlertLevelText(stations))); // Claw Command
+            ("alertLevel", RunLevel == GameRunLevel.PreRoundLobby // Claw Command - no alert level before the round starts
+                ? Loc.GetString("game-ticker-alert-level-none")
+                : GetLobbyAlertLevelText(stations)));
     }
 
     private TickerConnectionStatusEvent GetConnectionStatusMsg()

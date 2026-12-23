@@ -43,7 +43,7 @@
 
 - type: loadoutGroup
   id: CCWardrobeNeckwear
-  parent: [CCPoolNeck] # Claw Command - wardrobe port
+  parent: [CCExtraCCWardrobeNeckwear, CCPoolNeck] # Claw Command - wardrobe port
   name: cc-loadout-group-wardrobe-neckwear
   minLimit: 0
   maxLimit: 1
@@ -130,7 +130,7 @@
 
 - type: loadoutGroup
   id: CCWardrobeFootwear
-  parent: [CCPoolShoes] # Claw Command - wardrobe port
+  parent: [CCExtraCCWardrobeFootwear, CCPoolShoes] # Claw Command - wardrobe port
   name: cc-loadout-group-wardrobe-footwear
   minLimit: 0
   maxLimit: 1

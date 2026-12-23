@@ -37,14 +37,39 @@
     back: ClothingBackpackDuffelCourierDevy
 
 - type: loadout
+  id: ClothingBackpackDuffelMantis
+  equipment:
+    back: ClothingBackpackDuffelMantis
+
+- type: loadout
   id: ClothingBackpackDuffelPilot
   equipment:
     back: ClothingBackpackDuffelPilot
 
 - type: loadout
+  id: ClothingBackpackMantis
+  equipment:
+    back: ClothingBackpackMantis
+
+- type: loadout
+  id: ClothingBackpackMessengerMantis
+  equipment:
+    back: ClothingBackpackMessengerMantis
+
+- type: loadout
   id: ClothingBackpackPilot
   equipment:
     back: ClothingBackpackPilot
+
+- type: loadout
+  id: ClothingBackpackSatchelMantis
+  equipment:
+    back: ClothingBackpackSatchelMantis
+
+- type: loadout
+  id: ClothingBackpackSatchelMantisPurse
+  equipment:
+    back: ClothingBackpackSatchelMantisPurse
 
 - type: loadout
   id: ClothingBackpackSatchelPilot

@@ -73,4 +73,6 @@ public enum ReferenceImageError : byte
     Busy,
     QuotaExceeded,
     ServerError,
+    /// <summary>The server is already processing as many images as it allows (from everyone together).</summary>
+    ServerBusy,
 }

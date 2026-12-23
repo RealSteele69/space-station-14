@@ -46,6 +46,38 @@ public sealed partial class ClawCCVars
     /// Once at server start, accounts that haven't connected for at least this many days lose their character
     /// reference images (only the images; characters and descriptions stay). 0 or less disables it.
     /// </summary>
+    /// <summary>
+    /// Seconds one player has to wait between two reference image uploads (failed ones count too).
+    /// </summary>
+    public static readonly CVarDef<int> ReferenceImagesUploadCooldownSeconds =
+        CVarDef.Create("ic.reference_images_upload_cooldown_seconds", 10, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Most reference image uploads one player may make in any 10 minutes. Filling a character's four slots,
+    /// with a couple of retries, fits.
+    /// </summary>
+    public static readonly CVarDef<int> ReferenceImagesUploadsPer10Minutes =
+        CVarDef.Create("ic.reference_images_uploads_per_10_minutes", 8, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Most reference image uploads one player may make in any hour. Survives reconnecting.
+    /// </summary>
+    public static readonly CVarDef<int> ReferenceImagesUploadsPerHour =
+        CVarDef.Create("ic.reference_images_uploads_per_hour", 20, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Server-wide: how many uploaded images may be decoded and re-encoded at the same time. More waiting uploads
+    /// are refused with "server busy" instead of piling up.
+    /// </summary>
+    public static readonly CVarDef<int> ReferenceImagesMaxConcurrentProcessing =
+        CVarDef.Create("ic.reference_images_max_concurrent_processing", 2, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Server-wide: most reference image uploads accepted per minute from all players together.
+    /// </summary>
+    public static readonly CVarDef<int> ReferenceImagesServerUploadsPerMinute =
+        CVarDef.Create("ic.reference_images_server_uploads_per_minute", 30, CVar.SERVERONLY);
+
     public static readonly CVarDef<int> ReferenceImagesPurgeInactiveDays =
         CVarDef.Create("ic.reference_images_purge_inactive_days", 365, CVar.SERVERONLY);
 

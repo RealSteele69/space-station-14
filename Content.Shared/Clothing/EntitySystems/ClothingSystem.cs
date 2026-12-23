@@ -43,6 +43,11 @@ public abstract partial class ClothingSystem : EntitySystem
         // First pass: try to find an empty slot that can accept the item.
         foreach (var slotDef in userEnt.Comp1.Slots)
         {
+            // Claw Command - quick-equipping clothing never puts it in a pocket (e.g. a second mask in your pocket
+            // instead of swapping it with the one you're wearing).
+            if ((slotDef.SlotFlags & SlotFlags.POCKET) != 0)
+                continue;
+
             if (!_invSystem.CanEquip(userEnt, toEquipEnt, slotDef.Name, out _, slotDef, userEnt, toEquipEnt, assumeEmpty: true))
                 continue;
 
@@ -57,6 +62,11 @@ public abstract partial class ClothingSystem : EntitySystem
         // Second pass: no empty slot found — swap with the first occupied slot whose item allows quick-equip.
         foreach (var slotDef in userEnt.Comp1.Slots)
         {
+            // Claw Command - quick-equipping clothing never puts it in a pocket (e.g. a second mask in your pocket
+            // instead of swapping it with the one you're wearing).
+            if ((slotDef.SlotFlags & SlotFlags.POCKET) != 0)
+                continue;
+
             if (!_invSystem.CanEquip(userEnt, toEquipEnt, slotDef.Name, out _, slotDef, userEnt, toEquipEnt, assumeEmpty: true))
                 continue;
 

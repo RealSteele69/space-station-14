@@ -286,7 +286,6 @@
       undergarmentSocks:
       - state: pantyhose
   - type: Butcherable # fuck it lets make them butcherable into the ripped version
-    butcheringType: Knife
     spawned:
     - id: ClothingUnderSockPanthoseRipped
 

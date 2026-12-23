@@ -1,14 +1,34 @@
 # Claw Command - loadout for the Forensic Mantis, which had no role loadout.
 #
-# Its starting gear already fills the jumpsuit, head, shoes, back, eyes, ears, gloves, outer clothing and
-# belt slots, so only slots the starting gear leaves empty are offered here; anything picked for an
-# occupied slot would just be dropped at spawn.
+# The Mantis* groups (wardrobe_mantis.yml) replace what ForensicMantisGear used to put on; the other
+# groups are the ones every science job gets.
 
 - type: roleLoadout
   id: JobForensicMantis
   groups:
+  - GroupTankHarness
+  - MantisHead
+  - MantisGlasses
   - MantisMasks
   - MantisNeck
+  - MantisJumpsuit
+  - MantisBackpack
+  - MantisOuterClothing
+  - MantisShoes
+  - MantisGloves
+  - MantisHeadSets
+  - MantisBelt
   - CCUndergarmentTop
   - CCUndergarmentBottomMantis
   - CCUndergarmentSocksMantis
+  - AssistiveItems
+  - Survival
+  - Rations
+  - Trinkets
+  - Instruments
+  - CCEmergencyGear
+  - CCFoodDrink
+  - CCMiscItems
+  - CCPlushiesToys
+  - CCPets
+  - GroupSpeciesBreathTool

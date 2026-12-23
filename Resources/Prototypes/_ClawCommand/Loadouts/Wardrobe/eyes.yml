@@ -34,6 +34,26 @@
     eyes: ClothingEyesEyepatchWhite
 
 - type: loadout
+  id: ClothingEyesGlassesEpistemicsMantis
+  equipment:
+    eyes: ClothingEyesGlassesEpistemicsMantis
+
+- type: loadout
+  id: ClothingEyesGlassesEpistemicsMantisMirrored
+  equipment:
+    eyes: ClothingEyesGlassesEpistemicsMantisMirrored
+
+- type: loadout
+  id: ClothingEyesGlassesEpistemicsMantisTinted
+  equipment:
+    eyes: ClothingEyesGlassesEpistemicsMantisTinted
+
+- type: loadout
+  id: ClothingEyesGlassesEpistemicsMantisVeil
+  equipment:
+    eyes: ClothingEyesGlassesEpistemicsMantisVeil
+
+- type: loadout
   id: ClothingEyesGlassesGar
   groupBy: silly glasses
   equipment:

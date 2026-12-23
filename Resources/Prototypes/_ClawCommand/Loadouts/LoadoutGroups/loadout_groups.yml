@@ -386,7 +386,7 @@
 
 - type: loadoutGroup
   id: PrisonerShoes
-  parent: [CCPoolShoes] # Claw Command - wardrobe port
+  parent: [CCExtraPrisonerShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-prisoner-shoes
   minLimit: 0
   defaultSelected: 1

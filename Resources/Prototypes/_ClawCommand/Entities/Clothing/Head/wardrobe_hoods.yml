@@ -1,0 +1,20 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingHeadHatFezMantis
+  id: ClothingHeadHoodMantisDark
+  name: dark mantis hood
+  description: "A gloomy hood that sits low on the head, ornamented with magenta tassles. It matches your cloak nicely, though it can be worn on its own."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hoods/mantis_hood_dark.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hoods/mantis_hood_dark.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - HeadTop
+    - HeadSide
+    #clothingSlots:
+    #- ears

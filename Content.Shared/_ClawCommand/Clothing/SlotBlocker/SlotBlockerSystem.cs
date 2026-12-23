@@ -189,7 +189,7 @@ public sealed partial class SlotBlockerSystem : EntitySystem
         {
             CheckType.Equip => blocks.PreventsEquip,
             CheckType.Unequip => blocks.PreventsUnequip,
-            _ => true,
+            _ => true, // CheckType.Any: covered at all, whatever is being attempted
         };
 
         if (blocked)
@@ -209,5 +209,10 @@ public sealed partial class SlotBlockerSystem : EntitySystem
     {
         Equip,
         Unequip,
+
+        /// <summary>
+        /// Is the slot covered at all (e.g. can anyone reach a body storage under it)?
+        /// </summary>
+        Any,
     }
 }

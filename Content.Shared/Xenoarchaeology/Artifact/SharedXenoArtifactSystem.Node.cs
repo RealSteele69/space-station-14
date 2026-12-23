@@ -377,13 +377,12 @@ public abstract partial class SharedXenoArtifactSystem
     public void UpdateNodeResearchValue(Entity<XenoArtifactNodeComponent> node)
     {
         XenoArtifactNodeComponent nodeComponent = node;
-        if (nodeComponent.Attached == null)
+        // Claw Command - a node whose artifact is gone has nothing to research (was an unchecked Get).
+        if (!TryGetNodeArtifact(node, out var artifact))
         {
             nodeComponent.ResearchValue = 0;
             return;
         }
-
-        var artifact = _xenoArtifactQuery.Get(nodeComponent.Attached.Value);
 
         var nonactiveNodes = GetActiveNodes(artifact);
         var durabilityEffect = MathF.Pow((float)nodeComponent.Durability / nodeComponent.MaxDurability, 2);
@@ -393,5 +392,37 @@ public abstract partial class SharedXenoArtifactSystem
 
         var predecessorNodes = GetPredecessorNodes((artifact, artifact), node);
         nodeComponent.ResearchValue = (int)(Math.Pow(1.25, Math.Pow(predecessorNodes.Count, 1.5f)) * nodeComponent.BasePointValue * durabilityMultiplier);
+    }
+
+    /// <summary>
+    /// Claw Command - the artifact a node is attached to, if it still is an artifact.
+    /// </summary>
+    /// <remarks>
+    /// A node can end up pointing at something that is no longer an artifact: its artifact was destroyed in a way
+    /// that spilled the nodes out, or lost its artifact component. On a client, a node can also arrive a moment
+    /// before its artifact does. Looking those up with an unchecked Get threw on every tick (or on every death
+    /// nearby), flooding the server log and breaking entity state handling on clients. Such nodes are now skipped;
+    /// on the server a node whose artifact is gone for good is deleted once, with a warning naming both.
+    /// </remarks>
+    public bool TryGetNodeArtifact(Entity<XenoArtifactNodeComponent> node, out Entity<XenoArtifactComponent> artifact)
+    {
+        artifact = default;
+        if (node.Comp.Attached is not { } attached)
+            return false;
+
+        if (_xenoArtifactQuery.TryComp(attached, out var artifactComp))
+        {
+            artifact = (attached, artifactComp);
+            return true;
+        }
+
+        if (_net.IsServer && !TerminatingOrDeleted(node))
+        {
+            Log.Warning($"Deleting xenoartifact node {ToPrettyString(node)}: it is attached to {ToPrettyString(attached)}, which is not an artifact (anymore).");
+            node.Comp.Attached = null;
+            QueueDel(node);
+        }
+
+        return false;
     }
 }

@@ -2,6 +2,52 @@
 # Sprite credits live in each RSI meta.json.
 
 - type: entity
+  parent: [ClothingOuterCoatMantis, BaseFoldable]
+  id: ClothingOuterCoatMantisAiry
+  name: airy mantis sash
+  description: "A colorful sash with swinging tassles. You can wear it over either shoulder."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/mantis_jacket_airy.rsi
+    layers:
+    - state: icon
+      map: ["unfoldedLayer"]
+    - state: icon-flipped
+      map: ["foldedLayer"]
+      visible: false
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/mantis_jacket_airy.rsi
+  - type: Foldable
+    canFoldInsideContainer: true
+    foldVerbText: fold-flip-verb
+    unfoldVerbText: fold-flip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: flipped
+
+- type: entity
+  parent: [ClothingOuterCoatMantis, BaseFoldable]
+  id: ClothingOuterCoatMantisOrnate
+  name: ornate mantis waistplate # It's outerwear by design, not a belt
+  description: "A reinforced wrap fitted with a heavy Greek psi, built to protect your middle. You can fold the top down further, if you like."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/mantis_jacket_ornate.rsi
+    layers:
+    - state: icon
+      map: ["unfoldedLayer"]
+    - state: icon-folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/mantis_jacket_ornate.rsi
+  - type: Foldable
+    canFoldInsideContainer: true
+    foldVerbText: fold-verb
+    unfoldVerbText: unfold-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: folded
+
+- type: entity
   parent: ClothingOuterStorageBase
   id: ClothingOuterCoatHoPArmored
   name: head of personnel's armored coat

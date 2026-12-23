@@ -215,6 +215,7 @@ public sealed partial class HumanoidProfileEditor
             ReferenceImageError.UnsupportedFormat => Loc.GetString("reference-image-error-format"),
             ReferenceImageError.BadDimensions => Loc.GetString("reference-image-error-dimensions"),
             ReferenceImageError.RateLimited => Loc.GetString("reference-image-error-rate-limited"),
+            ReferenceImageError.ServerBusy => Loc.GetString("reference-image-error-server-busy"), // Claw Command
             ReferenceImageError.Busy => Loc.GetString("reference-image-error-busy"),
             ReferenceImageError.QuotaExceeded => Loc.GetString("reference-image-error-quota",
                 ("mb", Math.Max(1, _cfgManager.GetCVar(ClawCCVars.ReferenceImagesMaxStoredKbPerPlayer) / 1024))),

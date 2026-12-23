@@ -438,6 +438,16 @@
     jumpsuit: ClothingUniformJumpsuitLoungewear
 
 - type: loadout
+  id: ClothingUniformJumpsuitMantisDark
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMantisDark
+
+- type: loadout
+  id: ClothingUniformJumpsuitMantisLoincloth
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMantisLoincloth
+
+- type: loadout
   id: ClothingUniformJumpsuitPilot
   equipment:
     jumpsuit: ClothingUniformJumpsuitPilot
@@ -619,6 +629,16 @@
     proto: SeniorBar
   equipment:
     jumpsuit: ClothingUniformSeniorBartenderSkirt
+
+- type: loadout
+  id: ClothingUniformSkirtMantisAiry
+  equipment:
+    jumpsuit: ClothingUniformSkirtMantisAiry
+
+- type: loadout
+  id: ClothingUniformSkirtMantisOrnate
+  equipment:
+    jumpsuit: ClothingUniformSkirtMantisOrnate
 
 - type: loadout
   id: ClothingUniformSkirtTurtle
@@ -1007,6 +1027,16 @@
   id: MailCarrierJumpsuit
   equipment:
     jumpsuit: ClothingUniformMailCarrier
+
+- type: loadout
+  id: MantisJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformSkirtMantis
+
+- type: loadout
+  id: MantisJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMantis
 
 - type: loadout
   id: MaroonJumpskirt

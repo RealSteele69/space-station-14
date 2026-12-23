@@ -287,7 +287,13 @@ namespace Content.Shared.Storage
     }
 
     [ByRefEvent]
-    public record struct StorageInteractAttemptEvent(bool Silent, bool Cancelled = false);
+    public record struct StorageInteractAttemptEvent(bool Silent, bool Cancelled = false)
+    {
+        /// <summary>
+        /// Claw Command - who is trying to use the storage (so a wearer can reach their own covered body storage).
+        /// </summary>
+        public EntityUid User { get; init; }
+    }
 
     [ByRefEvent]
     public record struct StorageInteractUsingAttemptEvent(bool Cancelled = false);

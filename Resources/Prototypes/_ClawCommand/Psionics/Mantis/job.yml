@@ -48,16 +48,10 @@
 - type: startingGear
   id: ForensicMantisGear
   equipment:
-    jumpsuit: ClothingUniformJumpsuitMantis
-    back: ClothingBackpackScience
-    shoes: ClothingShoesBootsMantis
-    head: ClothingHeadHatFezMantis
+    # Claw Command - wardrobe port: jumpsuit, back, shoes, head, eyes, gloves, outer clothing and
+    # belt come from the JobForensicMantis role loadout now (Mantis* groups, same items by default).
     id: ForensicMantisPDA
-    eyes: ClothingEyesGlassesSunglasses
     ears: ClothingHeadsetMantis
-    gloves: ClothingHandsGlovesColorWhite
-    outerClothing: ClothingOuterCoatMantis
-    belt: ClothingBeltMantis
   # Claw Command - StartingGearPrototype only has equipment/inhand/storage in this codebase. Upstream's
   # innerClothingSkirt / satchel / duffelbag fields no longer exist; the jumpskirt and bag variants are
   # offered through the loadout system instead, so those lines are dropped rather than silently ignored.

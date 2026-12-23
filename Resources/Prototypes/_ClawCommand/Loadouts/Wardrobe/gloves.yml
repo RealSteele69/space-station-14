@@ -150,6 +150,26 @@
     gloves: ClothingHandsGlovesLeather
 
 - type: loadout
+  id: ClothingHandsGlovesMantisAiry
+  equipment:
+    gloves: ClothingHandsGlovesMantisAiry
+
+- type: loadout
+  id: ClothingHandsGlovesMantisChains
+  equipment:
+    gloves: ClothingHandsGlovesMantisChains
+
+- type: loadout
+  id: ClothingHandsGlovesMantisDark
+  equipment:
+    gloves: ClothingHandsGlovesMantisDark
+
+- type: loadout
+  id: ClothingHandsGlovesMantisOrnate
+  equipment:
+    gloves: ClothingHandsGlovesMantisOrnate
+
+- type: loadout
   id: ClothingHandsGlovesPilot
   equipment:
     gloves: ClothingHandsGlovesPilot
@@ -163,6 +183,11 @@
   id: ClothingHandsLogisWarmers
   equipment:
     gloves: ClothingHandsLogisWarmers
+
+- type: loadout
+  id: ClothingHandsMantisEpiWarmers
+  equipment:
+    gloves: ClothingHandsMantisEpiWarmers
 
 - type: loadout
   id: ClothingHandsMedicWarmers

@@ -25,6 +25,7 @@
   - ClothingEyesGlassesGarGiga
   - ClothingEyesGlassesGarOrange
   - TajaranVeil
+  - GlassesJamjar
   - LoadoutEyesThermalBudget
   - LoadoutEyesMesonBudget
   - LoadoutEyesChemicalBudget
@@ -50,6 +51,15 @@
   - ClothingHandsMittens
   - ClothingHandsMittensBall
   - ClothingHandsMittensKittenMitten
+
+- type: loadoutGroup
+  id: CCPoolGlovesBasic
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutSecGlovesBlack
+  - LoadoutSecGlovesRed
+  - LoadoutSecGlovesFingerless
 
 - type: loadoutGroup
   id: CCPoolGlovesColored
@@ -85,6 +95,10 @@
   - ClothingHeadHatHijabColorable
   - ClothingHeadHatTurbanColorable
   - ClothingHeadHatKippahColorable
+  - CCHeadHatHairflower
+  - CCHeadHatFlowerWreath
+  - BartenderHead
+  - RoboticistCap
   - LoadoutHeadBandWhite
   - LoadoutHeadBeretWhite
 
@@ -217,6 +231,9 @@
   - ClothingUniformBlackPetticoatDress
   - ClothingUniformJumpskirtBlazer
   - ClothingUniformJumpskirtDressGothic
+  - ClothingUniformJumpskirtJanimaid
+  - ClothingUniformJumpskirtJanimaidmini
+  - ClothingUniformJumpskirtTacticalMaid
 
 - type: loadoutGroup
   id: CCPoolMasks
@@ -235,6 +252,7 @@
   - ClothingMaskGasDroneHoodless
   - ClothingMaskOniBlue
   - ClothingMaskOniRed
+  - ChaplainMask
   - LoadoutMaskBandWhite
 
 - type: loadoutGroup
@@ -285,6 +303,17 @@
   - ClothingNeckCrucifixSilverSaintPeter
   - ClothingNeckScapular
   - ClothingNeckTallit
+  - ScientistTie
+  - CCClothingNeckScarfStripedAce
+  - CCClothingNeckScarfStripedAro
+  - CCClothingNeckScarfStripedAroace
+  - CCClothingNeckScarfStripedBiSexual
+  - CCClothingNeckScarfStripedGay
+  - CCClothingNeckScarfStripedInter
+  - CCClothingNeckScarfStripedLesbian
+  - CCClothingNeckScarfStripedNonBinary
+  - CCClothingNeckScarfStripedPan
+  - CCClothingNeckScarfStripedRainbow
   - LoadoutNeckOldMantle
 
 - type: loadoutGroup
@@ -327,6 +356,25 @@
   - ClothingUniformFishnetSleeves
   - ClothingUniformFishnetSleevesGloves
   - ClothingUniformFishnetSimpleTop
+  - BomberCheckered
+  - MNKWhiteHoodie
+  - ChaplainBlackHoodie
+  - MNKBlackJacket
+  - BomberPunkRed
+  - JacketLeather
+  - JacketBiker
+  - JacketJamrock
+  - BomberAerostatic
+  - JacketLettermanBlue
+  - JacketLettermanBrown
+  - JacketLettermanRed
+  - JacketLettermanMagenta
+  - BomberPinkSleeves
+  - CorporateJacket
+  - CsCorporateJacket
+  - HICorporateJacket
+  - HMCorporateJacket
+  - IdCorporateJacket
 
 - type: loadoutGroup
   id: CCPoolSecurityJumpsuits
@@ -338,6 +386,8 @@
   - SeniorSecOfficerJumpskirt
   - SeniorSecOfficerTurtlesuit
   - SeniorSecOfficerTurtleskirt
+  - SeniorOfficerJumpsuit
+  - SeniorOfficerJumpskirt
 
 - type: loadoutGroup
   id: CCPoolSecurityNeck
@@ -354,6 +404,7 @@
   name: cc-loadout-group-wardrobe-pool
   parent: [CCPoolShoesFashion]
   loadouts:
+  - ClothingShoesBootsJack
   - ClothingShoesBootsCowboyFancy
   - ClothingShoesBootsCowboyBlack
   - ClothingShoesBootsCowboyBrown
@@ -361,6 +412,9 @@
   - ClothingShoesHighheelBoots
   - ShoesBootsFishing
   - ClothingClothWrap
+  - LoadoutCaptainShoesLaceup
+  - WorkBoots
+  - WinterBoots
   - LoadoutShoesBootsJackFake
 
 - type: loadoutGroup

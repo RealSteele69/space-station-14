@@ -12,6 +12,10 @@ namespace Content.Client._ClawCommand.ReferenceImages;
 /// without stretching. Fetches the image by hash and releases it again when it changes or is disposed.
 /// Clickable when it has an image.
 /// </summary>
+/// <remarks>
+/// <see cref="Plain"/> frames drop the dark fill and draw just the picture, for layouts that size the frame to the
+/// picture's own shape (<see cref="ReferenceImageGallery"/>), so there are no letterbox bars.
+/// </remarks>
 public sealed class ReferenceImageFrame : ContainerButton
 {
     private static readonly Color Background = Color.FromHex("#141418");
@@ -26,6 +30,13 @@ public sealed class ReferenceImageFrame : ContainerButton
     private string? _hash;
     private bool _holding;
     private bool _loading;
+    private bool _plain;
+    private bool _hovered;
+
+    /// <summary>
+    /// Width over height of a picture that hasn't loaded yet (a typical portrait reference).
+    /// </summary>
+    public const float DefaultAspectRatio = 0.75f;
 
     /// <summary>
     /// Bumped whenever the current request becomes stale (hash changed, left the UI tree), so a late answer to an
@@ -39,6 +50,33 @@ public sealed class ReferenceImageFrame : ContainerButton
     public Texture? Texture => _picture.Texture;
 
     public string? Hash => _hash;
+
+    /// <summary>
+    /// Width over height of the picture, or <see cref="DefaultAspectRatio"/> until it has loaded.
+    /// </summary>
+    public float AspectRatio => _picture.Texture is { Height: > 0 } texture
+        ? (float) texture.Width / texture.Height
+        : DefaultAspectRatio;
+
+    /// <summary>
+    /// Raised when the picture appears or goes away, so a layout sized by it can update.
+    /// </summary>
+    public event Action? TextureChanged;
+
+    /// <summary>
+    /// Just the picture, edge to edge: no dark fill behind it and a border only on hover. Use where the frame is
+    /// sized to the picture's own shape; elsewhere the picture would float in empty space.
+    /// </summary>
+    public bool Plain
+    {
+        get => _plain;
+        set
+        {
+            _plain = value;
+            _picture.Margin = value ? new Thickness(0) : new Thickness(4);
+            ApplyStyle();
+        }
+    }
 
     /// <summary>
     /// Text shown when there is no image at all.
@@ -135,6 +173,8 @@ public sealed class ReferenceImageFrame : ContainerButton
             _loading = false;
             _picture.Texture = texture;
             UpdateStatus();
+            ApplyStyle();
+            TextureChanged?.Invoke();
         });
     }
 
@@ -154,13 +194,28 @@ public sealed class ReferenceImageFrame : ContainerButton
     protected override void MouseEntered()
     {
         base.MouseEntered();
-        _style.BorderColor = _picture.Texture != null ? BorderHover : Border;
+        _hovered = true;
+        ApplyStyle();
     }
 
     protected override void MouseExited()
     {
         base.MouseExited();
-        _style.BorderColor = Border;
+        _hovered = false;
+        ApplyStyle();
+    }
+
+    private void ApplyStyle()
+    {
+        var hasPicture = _picture.Texture != null;
+
+        // Plain frames keep the dark box only while there's no picture yet, so "loading" still has a place.
+        _style.BackgroundColor = _plain && hasPicture ? Color.Transparent : Background;
+
+        if (_hovered && hasPicture)
+            _style.BorderColor = BorderHover;
+        else
+            _style.BorderColor = _plain && hasPicture ? Color.Transparent : Border;
     }
 
     private void UpdateStatus()
@@ -193,9 +248,13 @@ public sealed class ReferenceImageFrame : ContainerButton
         if (_hash != null && _holding)
             _images.Release(_hash);
 
+        var had = _picture.Texture != null;
         _generation++;
         _holding = false;
         _loading = false;
         _picture.Texture = null;
+        ApplyStyle();
+        if (had)
+            TextureChanged?.Invoke();
     }
 }

@@ -18,8 +18,8 @@ namespace Content.Client._ClawCommand.ReferenceImages;
 /// </summary>
 /// <remarks>
 /// Every piece of player-written text is added with <see cref="FormattedMessage.AddText"/>, so it is shown
-/// literally and can't inject markup. Images are letterboxed, so any aspect ratio fits; clicking one opens
-/// it full size.
+/// literally and can't inject markup. Images sit side by side at one height, each at its own aspect ratio
+/// (no letterbox bars); clicking one opens it full size.
 /// </remarks>
 [GenerateTypedNameReferences]
 public sealed partial class CharacterDetailsWindow : FancyWindow
@@ -75,7 +75,7 @@ public sealed partial class CharacterDetailsWindow : FancyWindow
 
     private void UpdateGalleryHeight()
     {
-        Gallery.SetHeight = Math.Clamp(Height * GalleryHeightShare, GalleryMinHeight, GalleryMaxHeight);
+        Gallery.MaxRowHeight = Math.Clamp(Height * GalleryHeightShare, GalleryMinHeight, GalleryMaxHeight);
     }
 
     private void PopulateGallery(IReadOnlyList<string> images)
@@ -94,11 +94,10 @@ public sealed partial class CharacterDetailsWindow : FancyWindow
 
         foreach (var hash in images)
         {
+            // Plain: the gallery sizes each frame to its picture's own shape, so there's nothing to fill.
             var frame = new ReferenceImageFrame
             {
-                HorizontalExpand = true,
-                VerticalExpand = true,
-                MinSize = new Vector2(120, 0),
+                Plain = true,
                 ToolTip = Loc.GetString("character-details-image-tooltip"),
             };
             frame.SetHash(hash);

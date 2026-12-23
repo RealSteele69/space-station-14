@@ -1,0 +1,98 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckTieWhite
+  name: white tie
+  description: An ivory-white tie.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Neck/Ties/whitetie.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Neck/Ties/whitetie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckTieBlack
+  name: black tie
+  description: A charcoal-black tie.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Neck/Ties/blacktie.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Neck/Ties/blacktie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckTieBrown
+  name: brown tie
+  description: A chocolate-brown tie.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Neck/Ties/browntie.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Neck/Ties/browntie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckTieBlue
+  name: blue tie
+  description: A cerulean-blue tie.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Neck/Ties/bluetie.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Neck/Ties/bluetie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckTieGreen
+  name: green tie
+  description: A grass-green tie.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Neck/Ties/greentie.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Neck/Ties/greentie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckTieChem
+  name: chemistry tie
+  description: An safety-orange tie.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Ties/chemtie.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Ties/chemtie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckLanyard
+  name: lanyard
+  description: Use this to display information about yourself to others, or brag about your captain-stamped paperwork!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Misc/lanyard.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Misc/lanyard.rsi
+  - type: PaperLabel
+    labelSlot:
+      insertVerbText: comp-paper-label-insert
+      ejectVerbText: comp-paper-label-eject
+      whitelist:
+        components:
+        - Paper
+      blacklist:
+        components:
+          - DevilContract # Prevent Devils from hiding paperwork
+          - RevivalContract # Prevent Devils from hiding paperwork
+          - Access # Prevents PaperSlipSpareID (Emergency Access Biscuit)
+        tags:
+        - Book
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+      paper_label: !type:ContainerSlot
+  - type: ItemSlots

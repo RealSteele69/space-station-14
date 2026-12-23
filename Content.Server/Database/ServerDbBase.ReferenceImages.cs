@@ -141,8 +141,7 @@ public abstract partial class ServerDbBase
     /// <summary>
     /// Admin moderation: removes all of a player's images, or only those of one character slot.
     /// </summary>
-    /// <returns>The hashes of the removed images.</returns>
-    public async Task<List<string>> ClearReferenceImagesAsync(NetUserId userId, int? slot)
+    public async Task<ReferenceImageRemoval> ClearReferenceImagesAsync(NetUserId userId, int? slot)
     {
         await using var db = await GetDb();
 
@@ -152,8 +151,70 @@ public abstract partial class ServerDbBase
         if (slot is { } s)
             query = query.Where(i => i.Profile.Slot == s);
 
-        var hashes = await query.Select(i => i.Hash).ToListAsync();
+        return await RemoveReferenceImagesAsync(db.DbContext, query);
+    }
+
+    /// <summary>
+    /// Removes every reference image of accounts that have not connected since <paramref name="lastSeenBefore"/>.
+    /// Only the images go; characters, descriptions and everything else stay. Accounts without a player record
+    /// are never touched.
+    /// </summary>
+    public async Task<ReferenceImageRemoval> PurgeInactiveReferenceImagesAsync(DateTime lastSeenBefore)
+    {
+        await using var db = await GetDb();
+
+        var inactive = db.DbContext.Player
+            .Where(p => p.LastSeenTime < lastSeenBefore)
+            .Select(p => p.UserId);
+
+        var query = db.DbContext.ProfileReferenceImage
+            .Where(i => inactive.Contains(i.Profile.Preference.UserId));
+
+        return await RemoveReferenceImagesAsync(db.DbContext, query);
+    }
+
+    /// <summary>
+    /// Deletes the images matched by <paramref name="query"/> in one statement and reports what went. Hashes are
+    /// content addresses, so two players can share one: only hashes no remaining row uses are reported as orphaned,
+    /// which is what callers may drop from caches and from characters in the round.
+    /// </summary>
+    private static async Task<ReferenceImageRemoval> RemoveReferenceImagesAsync(
+        ServerDbContext context,
+        IQueryable<ProfileReferenceImage> query)
+    {
+        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+
+        var rows = await query
+            .Select(i => new { i.Hash, i.Size, i.Profile.Preference.UserId })
+            .ToListAsync();
+
+        if (rows.Count == 0)
+            return new ReferenceImageRemoval(Images: 0, Users: 0, Bytes: 0, OrphanedHashes: new List<string>());
+
         await query.ExecuteDeleteAsync();
-        return hashes;
+
+        var hashes = rows.Select(r => r.Hash).Distinct().ToList();
+        var stillUsed = await context.ProfileReferenceImage
+            .Where(i => hashes.Contains(i.Hash))
+            .Select(i => i.Hash)
+            .Distinct()
+            .ToListAsync();
+
+        await transaction.CommitAsync();
+
+        return new ReferenceImageRemoval(
+            Images: rows.Count,
+            Users: rows.Select(r => r.UserId).Distinct().Count(),
+            Bytes: rows.Sum(r => (long) r.Size),
+            OrphanedHashes: hashes.Except(stillUsed).ToList());
     }
 }
+
+/// <summary>
+/// Claw Command - what a reference image removal deleted.
+/// </summary>
+/// <param name="Images">Image rows deleted.</param>
+/// <param name="Users">Distinct accounts they belonged to.</param>
+/// <param name="Bytes">Stored bytes freed.</param>
+/// <param name="OrphanedHashes">Removed hashes that no remaining image uses.</param>
+public sealed record ReferenceImageRemoval(int Images, int Users, long Bytes, List<string> OrphanedHashes);

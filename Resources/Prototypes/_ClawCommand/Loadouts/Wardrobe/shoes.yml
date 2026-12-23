@@ -1,0 +1,222 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: AtmosWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterAtmos
+
+- type: loadout
+  id: BootsWorkWorn
+  equipment:
+    shoes: ClothingShoesBootsWorkWorn
+
+- type: loadout
+  id: CaptainWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterCap
+
+- type: loadout
+  id: ChaplainLustroSandals
+  equipment:
+    shoes: ClothingShoesLustroEcclesiaSandals
+
+- type: loadout
+  id: ChefSandals
+  equipment:
+    shoes: ClothingShoesGeta
+
+- type: loadout
+  id: ChefShoes
+  equipment:
+    shoes: ClothingShoesChef
+
+- type: loadout
+  id: ChemistShoes
+  equipment:
+    shoes: ClothingShoesEnclosedChem
+
+- type: loadout
+  id: ChemistWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterChem
+
+- type: loadout
+  id: ChiefEngineerWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterChiefEngineer
+
+- type: loadout
+  id: ChiefMedicalOfficerWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterChiefMedicalOfficer
+
+- type: loadout
+  id: ClothingClothWrap
+  equipment:
+    shoes: ClothingClothWrap
+
+- type: loadout
+  id: ClothingShoesBootsCowboyBlack
+  groupBy: cowboy boots
+  equipment:
+    shoes: ClothingShoesBootsCowboyBlack
+
+- type: loadout
+  id: ClothingShoesBootsCowboyBrown
+  groupBy: cowboy boots
+  equipment:
+    shoes: ClothingShoesBootsCowboyBrown
+
+- type: loadout
+  id: ClothingShoesBootsCowboyFancy
+  groupBy: cowboy boots
+  equipment:
+    shoes: ClothingShoesBootsCowboyFancy
+
+- type: loadout
+  id: ClothingShoesBootsCowboyWhite
+  groupBy: cowboy boots
+  equipment:
+    shoes: ClothingShoesBootsCowboyWhite
+
+- type: loadout
+  id: ClothingShoesBootsJack
+  equipment:
+    shoes: ClothingShoesBootsJack
+
+- type: loadout
+  id: ClothingShoesBootsPilot
+  equipment:
+    shoes: ClothingShoesBootsPilot
+
+- type: loadout
+  id: ClothingShoesBootsWinterChef
+  equipment:
+    shoes: ClothingShoesBootsWinterChef
+
+- type: loadout
+  id: ClothingShoesCourierDevy
+  equipment:
+    shoes: ClothingShoesCourierDevy
+
+- type: loadout
+  id: ClothingShoesGaloshes
+  equipment:
+    shoes: ClothingShoesGaloshes
+
+- type: loadout
+  id: ClothingShoesHeelsBallet
+  groupBy: heels
+  equipment:
+    shoes: ClothingShoesHeelsBallet
+
+- type: loadout
+  id: ClothingShoesHeelsKitten
+  groupBy: heels
+  equipment:
+    shoes: ClothingShoesHeelsKitten
+
+- type: loadout
+  id: ClothingShoesHeelsKittenBlack
+  groupBy: heels
+  equipment:
+    shoes: ClothingShoesHeelsKittenBlack
+
+- type: loadout
+  id: ClothingShoesHeelsKittenCrimson
+  groupBy: heels
+  equipment:
+    shoes: ClothingShoesHeelsKittenCrimson
+
+- type: loadout
+  id: ClothingShoesHeelsKittenRose
+  groupBy: heels
+  equipment:
+    shoes: ClothingShoesHeelsKittenRose
+
+- type: loadout
+  id: ClothingShoesHighheelBoots
+  equipment:
+    shoes: ClothingShoesHighheelBoots
+
+- type: loadout
+  id: ClothingShoesHighheelShoes
+  groupBy: heels
+  equipment:
+    shoes: ClothingShoesHighheelShoes
+
+- type: loadout
+  id: ClownGeiruShoes
+  equipment:
+    shoes: ClothingShoesGeiru
+
+- type: loadout
+  id: HeadOfSecurityWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterHeadOfSecurity
+
+- type: loadout
+  id: HoPWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterHeadOfPersonel
+
+- type: loadout
+  id: JackHeels
+  equipment:
+    shoes: ClothingShoesBootsJackHeelsFilled
+
+- type: loadout
+  id: LeatherShoes
+  equipment:
+    shoes: ClothingShoesLeather
+
+- type: loadout
+  id: MimeFurBoots
+  equipment:
+    shoes: ClothingShoesFurBootsMime
+
+- type: loadout
+  id: MimeWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterMime
+
+- type: loadout
+  id: ParamedicWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterParamedic
+
+- type: loadout
+  id: QuartermasterWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterLogisticsOfficer
+
+- type: loadout
+  id: ResearchDirectorWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterMystagogue
+
+- type: loadout
+  id: RoboticsWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterRobo
+
+- type: loadout
+  id: RollerSkates
+  equipment:
+    shoes: ClothingShoesSkates
+
+- type: loadout
+  id: SalvageWinterBoots
+  equipment:
+    shoes: ClothingShoesBootsWinterMiner
+
+- type: loadout
+  id: ShoesBootsFishing
+  equipment:
+    shoes: ClothingShoesBootsFishing
+
+- type: loadout
+  id: WhiteLeatherShoes
+  equipment:
+    shoes: ClothingShoesMiscWhite

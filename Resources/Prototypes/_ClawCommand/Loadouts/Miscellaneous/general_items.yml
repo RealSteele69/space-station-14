@@ -327,6 +327,35 @@
     back:
     - Magic9Ball
 
+# Playing cards
+- type: loadout
+  id: LoadoutCardBoxNanotrasen
+  groupBy: "toys"
+  storage:
+    back:
+    - CardBoxNanotrasen
+
+- type: loadout
+  id: LoadoutCardBoxSyndicate
+  groupBy: "toys"
+  storage:
+    back:
+    - CardBoxSyndicate
+
+- type: loadout
+  id: LoadoutCardBoxBlack
+  groupBy: "toys"
+  storage:
+    back:
+    - CardBoxBlack
+
+- type: loadout
+  id: LoadoutCardBoxTarot
+  groupBy: "toys"
+  storage:
+    back:
+    - CardBoxTarot
+
 - type: loadout
   id: LoadoutBeachBall
   groupBy: "toys"

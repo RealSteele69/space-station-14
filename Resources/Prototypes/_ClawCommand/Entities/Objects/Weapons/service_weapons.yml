@@ -449,6 +449,8 @@
   parent: WeaponPistolMk58
   suffix: Non-lethal
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: Objects/Weapons/Guns/Pistols/mk58nl.rsi
   - type: ItemSlots

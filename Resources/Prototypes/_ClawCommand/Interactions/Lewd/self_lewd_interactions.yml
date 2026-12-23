@@ -1,7 +1,7 @@
 # Claw Command - ported from Panta-Rhei (_Floof/Interactions/Lewd), adapted: this fork has no lewd organs,
 # so which verb a character gets depends on their genital markings - a penis marking gets LewdSpillPenis,
-# everyone else LewdSpillVagina - and the cooldown stands in for the organ refilling (Panta-Rhei's holds
-# 15u and refills in about five minutes).
+# everyone else LewdSpillVagina. What comes out is limited by the character's fluid reservoir
+# (LewdReservoirComponent): each use releases 60% of what's left, and it refills over ~10 minutes.
 
 # Medium popup for the user and anyone within a few tiles; logged to subtle chat, not shown to ghosts far away.
 - type: InteractionPopup
@@ -14,9 +14,9 @@
   id: LewdSpillPenis
   parent: SelfInteractionBase
   priority: -5
-  delay: 8
-  cooldown: 300
-  cooldownOnSuccess: true # moving or getting interrupted doesn't burn the cooldown
+  delay: 4 # twice as fast as Panta-Rhei's 8
+  cooldown: 1 # the reservoir is the real limit
+  cooldownOnSuccess: true
   requiresHands: false
   requiresCanInteract: false # (= reach/access check) works while cuffed
   checkInteractionBlocker: false
@@ -38,9 +38,7 @@
         maxDistance: 2
   effectFailure: null # don't announce interruptions
   action:
-    !type:SpillReagentAction
-    reagent: Cum
-    amount: 10
+    !type:LewdReleaseAction
 
 - type: Interaction
   id: LewdSpillVagina
@@ -53,7 +51,3 @@
       layer: Penis
       inverted: true # everyone without a penis marking
     - !type:LowerBodyExposedRequirement
-  action:
-    !type:SpillReagentAction
-    reagent: NaturalLubricant
-    amount: 10

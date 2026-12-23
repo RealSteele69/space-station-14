@@ -3,6 +3,6 @@
                       MinSize="200 200">
     <!-- Claw Command - a single reference image, as large as the window allows, aspect ratio kept. -->
     <PanelContainer Name="Backdrop" Margin="6" VerticalExpand="True" HorizontalExpand="True">
-        <TextureRect Name="Picture" Stretch="KeepAspectCentered" VerticalExpand="True" HorizontalExpand="True" />
+        <TextureRect Name="Picture" Stretch="KeepAspectCentered" CanShrink="True" VerticalExpand="True" HorizontalExpand="True" />
     </PanelContainer>
 </controls:FancyWindow>

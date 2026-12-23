@@ -26,7 +26,12 @@ public partial interface IServerDbManager
 
     Task<bool> DeleteReferenceImageAsync(NetUserId userId, int slot, int imageIndex);
 
-    Task<List<string>> ClearReferenceImagesAsync(NetUserId userId, int? slot);
+    Task<ReferenceImageRemoval> ClearReferenceImagesAsync(NetUserId userId, int? slot);
+
+    /// <summary>
+    /// Removes the reference images of every account not seen since <paramref name="lastSeenBefore"/>.
+    /// </summary>
+    Task<ReferenceImageRemoval> PurgeInactiveReferenceImagesAsync(DateTime lastSeenBefore);
 }
 
 public sealed partial class ServerDbManager
@@ -65,9 +70,15 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.DeleteReferenceImageAsync(userId, slot, imageIndex));
     }
 
-    public Task<List<string>> ClearReferenceImagesAsync(NetUserId userId, int? slot)
+    public Task<ReferenceImageRemoval> ClearReferenceImagesAsync(NetUserId userId, int? slot)
     {
         DbWriteOpsMetric.Inc();
         return RunDbCommand(() => _db.ClearReferenceImagesAsync(userId, slot));
+    }
+
+    public Task<ReferenceImageRemoval> PurgeInactiveReferenceImagesAsync(DateTime lastSeenBefore)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.PurgeInactiveReferenceImagesAsync(lastSeenBefore));
     }
 }

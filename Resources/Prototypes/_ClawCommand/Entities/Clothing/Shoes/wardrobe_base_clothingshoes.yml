@@ -1,0 +1,19 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  abstract: true
+  id: ClothingShoesBaseHeelsNoisy
+  parent: ClothingShoesBase
+  components:
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels
+      params:
+        volume: -6
+        variation: 0.09
+
+- type: entity
+  abstract: true
+  id: ClothingShoesBaseButcherableHeelsNoisy
+  parent: [ClothingShoesBaseButcherable, ClothingShoesBaseHeelsNoisy]

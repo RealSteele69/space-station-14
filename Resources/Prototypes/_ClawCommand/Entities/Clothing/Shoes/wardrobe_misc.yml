@@ -1,0 +1,106 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesGeta
+  name: geta sandals
+  description: A pair of traditional japanese sandals.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Shoes/Misc/geta.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Shoes/Misc/geta.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesMiscWhite
+  name: white leather shoes
+  description: Impeccably shined white leather shoes. Don't tread on these tootsies.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Shoes/Misc/whiteleather.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Shoes/Misc/whiteleather.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesLustroEcclesiaSandals
+  name: brimstone sandals
+  description: A pair of brimstone, worn by devotees of Lustro Ecclesia.
+  components:
+    - type: Sprite
+      sprite: _ClawCommand/Clothing/Shoes/Misc/lustrosandals.rsi
+    - type: Clothing
+      sprite: _ClawCommand/Clothing/Shoes/Misc/lustrosandals.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherableHeelsNoisy
+  id: ClothingShoesHeelsKitten
+  name: kitten heels
+  description: A pair of cute kitten heels with a dainty ankle strap.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten.rsi
+
+- type: entity
+  parent: ClothingShoesHeelsKitten
+  id: ClothingShoesHeelsKittenBlack
+  name: black kitten heels
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten_black.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten_black.rsi
+
+- type: entity
+  parent: ClothingShoesHeelsKitten
+  id: ClothingShoesHeelsKittenCrimson
+  name: crimson kitten heels
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten_crimson.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten_crimson.rsi
+
+- type: entity
+  parent: ClothingShoesHeelsKitten
+  id: ClothingShoesHeelsKittenRose
+  name: rose kitten heels
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten_rose.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_kitten_rose.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherableHeelsNoisy
+  id: ClothingShoesHeelsBallet
+  name: ballet heels
+  description: A pair of extreme heels that force you to walk en pointe.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_ballet.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Misc/heels_ballet.rsi
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET
+        offset: "0, -0.0275"
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 6
+
+- type: entity
+  parent: ClothingShoesJester
+  id: ClothingShoesGeiru
+  name: pretty clown shoes
+  description: Go on you clown! There is more to see! More courtrooms to walk down!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Misc/geiru_clown_shoes.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Misc/geiru_clown_shoes.rsi

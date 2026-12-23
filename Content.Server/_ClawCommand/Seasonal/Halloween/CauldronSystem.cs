@@ -74,7 +74,7 @@ public sealed partial class CauldronSystem : EntitySystem
     private bool IsProtected(EntityUid used)
     {
         if (HasComp<UnremoveableComponent>(used)          // borg modules, implants, cursed gear
-            || HasComp<StealTargetComponent>(used)        // objective items
+            || TryComp<StealTargetComponent>(used, out var stealTarget) && stealTarget.StealGroup.Count > 0 // objective items (an empty group switches an inherited target off)
             || HasComp<NukeDiskComponent>(used)
             || HasComp<BorgModuleComponent>(used)
             || HasComp<MobStateComponent>(used))          // held mice and other critters

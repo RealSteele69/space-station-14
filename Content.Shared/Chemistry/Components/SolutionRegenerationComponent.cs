@@ -18,6 +18,13 @@ public sealed partial class SolutionRegenerationComponent : Component
     public Solution Generated = default!;
 
     /// <summary>
+    /// Claw Command - name of the solution to refill when this sits on an item or mob (whose solutions live in
+    /// child entities). Leave unset when the component is on the solution entity itself.
+    /// </summary>
+    [DataField]
+    public string? Solution;
+
+    /// <summary>
     /// How long it takes to regenerate once.
     /// </summary>
     [DataField]

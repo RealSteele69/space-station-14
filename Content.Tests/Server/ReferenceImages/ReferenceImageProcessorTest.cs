@@ -38,27 +38,75 @@ public sealed class ReferenceImageProcessorTest
         return stream.ToArray();
     }
 
-    private static bool IsJpeg(byte[] data) => data.Length > 3 && data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF;
-    private static bool IsPng(byte[] data) => data.Length > 8 && data[0] == 0x89 && data[1] == (byte) 'P' && data[2] == (byte) 'N' && data[3] == (byte) 'G';
+    private static bool IsWebp(byte[] data) => data.Length > 12
+        && Encoding.ASCII.GetString(data, 0, 4) == "RIFF"
+        && Encoding.ASCII.GetString(data, 8, 4) == "WEBP";
 
     [Test]
-    public async Task OpaqueImageBecomesJpeg()
+    public async Task OutputIsWebp()
     {
         var result = await Process(MakePng(64, 48));
 
         Assert.That(result.Error, Is.EqualTo(ReferenceImageError.None));
-        Assert.That(IsJpeg(result.Data), Is.True);
+        Assert.That(IsWebp(result.Data), Is.True);
         Assert.That((result.Width, result.Height), Is.EqualTo((64, 48)));
         Assert.That(CharacterReferenceImages.IsValidHash(result.Hash), Is.True);
     }
 
     [Test]
-    public async Task TransparentImageStaysPng()
+    public async Task TransparencyIsKept()
     {
         var result = await Process(MakePng(64, 64, alpha: 100));
 
         Assert.That(result.Error, Is.EqualTo(ReferenceImageError.None));
-        Assert.That(IsPng(result.Data), Is.True);
+        Assert.That(IsWebp(result.Data), Is.True);
+
+        using var decoded = Image.Load<Rgba32>(result.Data);
+        Assert.That(decoded[10, 10].A, Is.EqualTo(100));
+    }
+
+    [Test]
+    public async Task NoisyImageStaysWellUnderBudget()
+    {
+        // Worst case for compression: pure noise at full storage size.
+        byte[] input;
+        using (var image = new Image<Rgba32>(1024, 1024))
+        {
+            var random = new Random(7);
+            image.ProcessPixelRows(accessor =>
+            {
+                for (var y = 0; y < accessor.Height; y++)
+                {
+                    foreach (ref var pixel in accessor.GetRowSpan(y))
+                    {
+                        pixel = new Rgba32((byte) random.Next(256), (byte) random.Next(256), (byte) random.Next(256), 255);
+                    }
+                }
+            });
+            using var stream = new MemoryStream();
+            image.SaveAsPng(stream);
+            input = stream.ToArray();
+        }
+
+        var result = await Process(input);
+        Assert.That(result.Error, Is.EqualTo(ReferenceImageError.None));
+        Assert.That(result.Data.Length, Is.LessThan(MaxOutput));
+    }
+
+    [Test]
+    public async Task WebpUploadIsRejected()
+    {
+        // Clients only ever upload PNG/JPEG, so the server does not even carry a WebP decoder for uploads.
+        byte[] webp;
+        using (var image = new Image<Rgba32>(32, 32, new Rgba32(1, 2, 3, 255)))
+        using (var stream = new MemoryStream())
+        {
+            image.SaveAsWebp(stream);
+            webp = stream.ToArray();
+        }
+
+        var result = await Process(webp);
+        Assert.That(result.Error, Is.EqualTo(ReferenceImageError.UnsupportedFormat));
     }
 
     [Test]

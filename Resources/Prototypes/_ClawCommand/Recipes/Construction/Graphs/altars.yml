@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Convert altar: build it from steel and cloth, then place an offering on it to dedicate it to a god.
+# Convert altar: build it from 3 steel and 3 cloth, then place an offering on it to dedicate it to a god.
 # Each dedicated altar reforges the chaplain's null rod into a different holy weapon.
 # Prying a dedicated altar returns the offering and turns it back into a convert altar.
 # The honkmother altar keeps its own BananiumAltarGraph.
@@ -19,7 +19,7 @@
         amount: 3
         doAfter: 3
       - material: Cloth
-        amount: 1
+        amount: 3 # destroyed altars drop up to 3 cloth, so building must cost at least that (no arbitrage)
         doAfter: 1
 
   - node: AltarConvertNode
@@ -32,7 +32,7 @@
         amount: 3
       - !type:SpawnPrototype
         prototype: MaterialCloth1
-        amount: 1
+        amount: 3
       - !type:DeleteEntity {}
       conditions:
       - !type:EntityAnchored
@@ -54,7 +54,7 @@
         southRotation: true
       steps:
       - material: WoodPlank
-        amount: 1
+        amount: 5 # wooden altars drop up to 5 planks when destroyed (no arbitrage)
         doAfter: 3
     - to: FangedAltarNode
       completed:
@@ -192,7 +192,7 @@
       completed:
       - !type:SpawnPrototype
         prototype: MaterialWoodPlank1
-        amount: 1
+        amount: 5
       steps:
       - tool: Prying
         doAfter: 1

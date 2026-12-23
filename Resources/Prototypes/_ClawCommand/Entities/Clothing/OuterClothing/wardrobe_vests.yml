@@ -1,0 +1,13 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterClerkVest
+  name: clerk's vest
+  description: a silken magenta vest with a pocket to put your notary stamp.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/OuterClothing/Vests/clerkvest.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/OuterClothing/Vests/clerkvest.rsi

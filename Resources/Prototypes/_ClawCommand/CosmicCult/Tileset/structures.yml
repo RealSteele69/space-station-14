@@ -414,6 +414,8 @@
   name: cosmic altar
   description: Altar of.. Something.
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _DV/CosmicCult/Tileset/altar.rsi
     layers:

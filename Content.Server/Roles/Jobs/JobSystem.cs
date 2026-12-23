@@ -55,6 +55,10 @@ public sealed partial class JobSystem : SharedJobSystem
             _chat.DispatchServerMessage(session, Loc.GetString("job-greet-important-disconnect-admin-notify"));
 
         _chat.DispatchServerMessage(session, Loc.GetString("job-greet-supervisors-warning", ("jobName", prototype.LocalizedName), ("supervisors", Loc.GetString(prototype.Supervisors))));
+
+        // Claw Command - job-specific instructions
+        if (prototype.ExtraGreeting is { } extraGreeting)
+            _chat.DispatchServerMessage(session, Loc.GetString(extraGreeting));
     }
 
     public void MindAddJob(EntityUid mindId, string jobPrototypeId)

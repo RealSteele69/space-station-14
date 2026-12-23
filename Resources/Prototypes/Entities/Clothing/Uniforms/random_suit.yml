@@ -145,6 +145,12 @@
           base_leg_short: Sixteen
           base_leg_skirt: Sixteen
           base_leg_skirt_long: Sixteen
+  - type: Tag # Claw Command - undergarment access (repeats the inherited tags)
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - ShirtlessClothing
 
 - type: entity
   parent: ClothingUniformRandom

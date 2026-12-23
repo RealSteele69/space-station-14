@@ -25,6 +25,7 @@
   - OreProcessorIndustrialMachineCircuitboard
   - ClothingMaskWeldingGas
   - ClothingShoesBootsJump
+  - SalvageExpeditionsComputerCircuitboard # Claw Command - from Panta-Rhei
 
 - type: technology
   id: SpaceScanning
@@ -118,6 +119,7 @@
   recipeUnlocks:
   - ThermomachineFreezerMachineCircuitBoard
   - GasRecyclerMachineCircuitboard
+  - AlertsComputerCircuitboard # Claw Command - from Panta-Rhei
 
 - type: technology
   id: RipleyAPLU
@@ -174,6 +176,8 @@
   - HellfireFreezerMachineCircuitBoard
   - PortableScrubberMachineCircuitBoard
   - HolofanProjector
+  - FireExtinguisherBluespace # Claw Command - from Panta-Rhei
+  - HandheldAtmosMonitor # Claw Command - from Panta-Rhei
   technologyPrerequisites:
   - AtmosphericTech
 

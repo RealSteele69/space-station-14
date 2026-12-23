@@ -127,6 +127,8 @@
   description: It lights the way to freedom.
   suffix: EMP
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: ItemSlots
     slots:
       cell_slot:

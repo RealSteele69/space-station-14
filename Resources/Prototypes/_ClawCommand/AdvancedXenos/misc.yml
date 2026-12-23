@@ -22,15 +22,17 @@
     sprite: /Textures/_ClawCommand/Interface/AdvancedXenos/alerts.rsi
     layers:
     - map: [ "enum.AlertVisualLayers.Base" ]
+    # The digit glyphs already sit at the bottom of their 32px canvas (rows 19-30), so no vertical offset:
+    # anything lower is clipped by the alert box. The plasma/larva art sits above them in alerts.rsi.
     - map: [ "1" ]
       sprite: /Textures/Interface/Alerts/essence_counter.rsi
-      offset: 0.25, -0.3
+      offset: 0.25, 0
     - map: [ "10" ]
       sprite: /Textures/Interface/Alerts/essence_counter.rsi
-      offset: 0.125, -0.3
+      offset: 0.125, 0
     - map: [ "100" ]
       sprite: /Textures/Interface/Alerts/essence_counter.rsi
-      offset: 0, -0.3
+      offset: 0, 0
 
 - type: alert
   id: AdvXenoGrowth

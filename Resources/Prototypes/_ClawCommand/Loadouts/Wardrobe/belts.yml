@@ -1,0 +1,110 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: CCSecurityBelt
+  equipment:
+    belt: ClothingBeltSecurityBeltCustom
+
+- type: loadout
+  id: CCSecurityWebbing
+  equipment:
+    belt: ClothingBeltSecurityWebbingCustom
+
+- type: loadout
+  id: ClothingBeltMedical
+  equipment:
+    belt: ClothingBeltMedicalFilled
+
+- type: loadout
+  id: ClothingBeltMedicalAdvancedFilled
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCBeltMedicalAdvancedTimer
+  equipment:
+    belt: ClothingBeltMedicalAdvancedFilled
+
+- type: loadout
+  id: ClothingBeltMedicalEMTAdvancedFilled
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCBeltMedicalAdvancedTimer
+  equipment:
+    belt: ClothingBeltMedicalEMTAdvancedFilled
+
+- type: loadout
+  id: ClothingBeltMedicalEMTFilled
+  equipment:
+    belt: ClothingBeltMedicalEMTFilled
+
+- type: loadout
+  id: ClothingBeltMercWebbingSalvage
+  equipment:
+    belt: ClothingBeltMercWebbingSalvage
+
+- type: loadout
+  id: ClothingBeltMilitaryWebbingSalvage
+  equipment:
+    belt: ClothingBeltMilitaryWebbingSalvage
+
+- type: loadout
+  id: ClothingBeltPaperworkFilled
+  equipment:
+    belt: ClothingBeltPaperworkFilled
+
+- type: loadout
+  id: ClothingBeltUtility
+  equipment:
+    belt: ClothingBeltUtilityEngineering
+
+- type: loadout
+  id: ClothingBeltUtilityAdvancedToolsAtmos
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCAdvancedAtmosTimer
+  equipment:
+    belt: ClothingBeltUtilityAdvancedToolsAtmos
+
+- type: loadout
+  id: ClothingBeltUtilityAdvancedToolsEngineering
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCAdvancedEngineeringTimer
+  equipment:
+    belt: ClothingBeltUtilityAdvancedToolsEngineering
+
+- type: loadout
+  id: ClothingBeltUtilityAtmos
+  equipment:
+    belt: ClothingBeltUtilityAtmos
+
+- type: loadout
+  id: ClothingBeltUtilitySalvage
+  equipment:
+    belt: ClothingBeltUtilitySalvage
+
+- type: loadout
+  id: ClothingHarnessSafetyAdvancedToolsAtmos
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCAdvancedAtmosTimer
+  equipment:
+    belt: ClothingHarnessSafetyAdvancedToolsAtmos
+
+- type: loadout
+  id: ClothingHarnessSafetyAdvancedToolsEngineering
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCAdvancedEngineeringTimer
+  equipment:
+    belt: ClothingHarnessSafetyAdvancedToolsEngineering
+
+- type: loadout
+  id: PaperworkBelt
+  equipment:
+    belt: ClothingBeltPaperwork
+
+- type: loadout
+  id: ShoulderHolster
+  equipment:
+    belt: ClothingBeltHolster

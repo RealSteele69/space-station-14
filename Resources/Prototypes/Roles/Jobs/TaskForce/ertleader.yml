@@ -7,6 +7,7 @@
   startingGear: ERTLeaderGearEVA
   icon: "JobIconERTLeader"
   supervisors: job-supervisors-centcom
+  extraGreeting: ert-greeting-gear-up # Claw Command - where to gear up and how to get to the station
   accessGroups:
   - AllAccess
   access:

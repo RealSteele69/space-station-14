@@ -1,0 +1,13 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingHandsStripePurpleWarmers
+  id: ClothingHandsGeiru
+  name: pretty clown arm-warmers
+  description: Perfect for giving a testimony!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Under/Gloves/geiru_clown_gloves.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Under/Gloves/geiru_clown_gloves.rsi

@@ -49,7 +49,7 @@
   - type: MeleeBatteryHitsLeft
   - type: StaminaDamageOnHitRequiresToggle
   - type: StaminaDamageOnHitRequiresCharge
-    requiredCharge: 40
+    requiredCharge: 50 # ClawCommand - old EE fork's energyPerUse (20 hits per charge), upstream 40
   - type: StaminaDamageOnHit
     damage: 35 # ClawCommand - old EE fork's value (3 hits to stamcrit), upstream 23
     sound: /Audio/Weapons/egloves.ogg

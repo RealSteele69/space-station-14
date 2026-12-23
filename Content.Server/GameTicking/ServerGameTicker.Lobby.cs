@@ -4,6 +4,8 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using System.Text;
 using Content.Shared.Station.Components;
+using Content.Shared.AlertLevel;
+using Robust.Shared.Utility;
 
 namespace Content.Server.GameTicking;
 
@@ -35,6 +37,53 @@ public sealed partial class ServerGameTicker
     /// </summary>
     public IReadOnlyDictionary<NetUserId, PlayerGameStatus> PlayerGameStatuses => _playerGameStatuses;
 
+    // Claw Command - the station alert level is part of the lobby's server info
+    [Dependency] private AlertLevelSystem _alertLevel = default!;
+
+    /// <summary>
+    /// Alert colours darker than this are lightened, so every level reads on the dark lobby background.
+    /// </summary>
+    private const float LobbyAlertMinLightness = 0.5f;
+
+    private void InitializeLobbyAlertLevel()
+    {
+        SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
+    }
+
+    private void OnAlertLevelChanged(ref AlertLevelChangedEvent args)
+    {
+        UpdateInfoText();
+    }
+
+    /// <summary>
+    /// The alert level of every station, coloured like the level itself; "unknown" before there are stations.
+    /// </summary>
+    private string GetLobbyAlertLevelText(List<EntityUid> stations)
+    {
+        var text = new StringBuilder();
+        foreach (var station in stations)
+        {
+            if (!_alertLevel.TryGetLevel(station, out var levelId)
+                || !ProtoMan.TryIndex(levelId.Value, out AlertLevelPrototype? level))
+            {
+                continue;
+            }
+
+            var hsl = Color.ToHsl(level.Color);
+            var color = hsl.Z < LobbyAlertMinLightness
+                ? Color.FromHsl(hsl with { Z = LobbyAlertMinLightness })
+                : level.Color;
+
+            if (text.Length > 0)
+                text.Append(", ");
+
+            text.Append($"[color={color.ToHex()}]{FormattedMessage.EscapeText(level.LocalizedName)}[/color]");
+        }
+
+        return text.Length > 0 ? text.ToString() : Loc.GetString("game-ticker-alert-level-unknown");
+    }
+    // Claw Command end
+
     public void UpdateInfoText()
     {
         RaiseNetworkEvent(GetInfoMsg(), Filter.Empty().AddPlayers(_playerManager.NetworkedSessions));
@@ -59,10 +108,12 @@ public sealed partial class ServerGameTicker
             EntityQueryEnumerator<StationJobsComponent, StationSpawningComponent, MetaDataComponent>();
 
         var foundOne = false;
+        var stations = new List<EntityUid>(); // Claw Command
 
-        while (query.MoveNext(out _, out _, out var meta))
+        while (query.MoveNext(out var stationUid, out _, out _, out var meta))
         {
             foundOne = true;
+            stations.Add(stationUid); // Claw Command
             if (stationNames.Length > 0)
                 stationNames.Append('\n');
 
@@ -86,7 +137,8 @@ public sealed partial class ServerGameTicker
             ("readyCount", readyCount),
             ("mapName", stationNames.ToString()),
             ("gmTitle", gmTitle),
-            ("desc", desc));
+            ("desc", desc),
+            ("alertLevel", GetLobbyAlertLevelText(stations))); // Claw Command
     }
 
     private TickerConnectionStatusEvent GetConnectionStatusMsg()

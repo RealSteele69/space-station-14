@@ -16,4 +16,3 @@ guide-entry-glimmer-creatures = Glimmer Creatures
 
 materials-bluespace = bluespace
 materials-normality = normality
-steal-target-groups-anti-psychic-knife = anti-psychic knife

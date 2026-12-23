@@ -1,14 +1,15 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       MinSize="420 300"
-                      SetSize="640 600">
-    <!-- Claw Command - a character's "Detail" / "NSFW Detail": reference images on top, descriptions below. -->
-    <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
-        <BoxContainer Name="Gallery" Orientation="Horizontal" SeparationOverride="10" MinHeight="280" Margin="0 0 0 6" />
-        <Label Name="GalleryHint" StyleClasses="LabelSubText" HorizontalAlignment="Center" Margin="0 0 0 8" />
-        <controls:Separator Name="GallerySeparator" StyleClasses="LowDivider" Margin="0 0 0 8" />
-        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
-            <BoxContainer Name="Sections" Orientation="Vertical" Margin="0 0 10 0" />
-        </ScrollContainer>
-    </BoxContainer>
+                      SetSize="640 620">
+    <!-- Claw Command - a character's "Detail" / "NSFW Detail": reference images on top, descriptions below.
+         Everything scrolls together, so long text or tall images never hide the rest behind the window edge. -->
+    <ScrollContainer Name="Scroll" HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True" Margin="10 10 4 10">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 0 10 0">
+            <BoxContainer Name="Gallery" Orientation="Horizontal" SeparationOverride="10" SetHeight="260" Margin="0 0 0 6" />
+            <Label Name="GalleryHint" StyleClasses="LabelSubText" HorizontalAlignment="Center" Margin="0 0 0 8" />
+            <controls:Separator Name="GallerySeparator" StyleClasses="LowDivider" Margin="0 0 0 8" />
+            <BoxContainer Name="Sections" Orientation="Vertical" HorizontalExpand="True" />
+        </BoxContainer>
+    </ScrollContainer>
 </controls:FancyWindow>

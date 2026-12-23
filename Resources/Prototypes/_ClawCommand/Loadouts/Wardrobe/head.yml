@@ -1,0 +1,386 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: AtmosBeret
+  equipment:
+    head: ClothingHeadHatBeretAtmospherics
+
+- type: loadout
+  id: AtmosHardHatBlue
+  equipment:
+    head: ClothingHeadHatHardhatBlue
+
+- type: loadout
+  id: BlackBandana
+  equipment:
+    head: ClothingHeadBandBlack
+
+- type: loadout
+  id: BlackCowboyHat
+  equipment:
+    head: ClothingHeadHatCowboyBlack
+
+- type: loadout
+  id: BlackFedora
+  equipment:
+    head: ClothingHeadHatFedoraBlack
+
+- type: loadout
+  id: BlackFlatCap
+  equipment:
+    head: ClothingHeadHatFlatBlack
+
+- type: loadout
+  id: BlackSurgeryCap
+  groupBy: surgicalcaps
+  equipment:
+    head: ClothingHeadHatSurgcapBlack
+
+- type: loadout
+  id: BlueBandana
+  equipment:
+    head: ClothingHeadBandBlue
+
+- type: loadout
+  id: BlueMedicalBeret
+  equipment:
+    head: ClothingHeadHatBeretMedical
+
+- type: loadout
+  id: BountyHunterHat
+  equipment:
+    head: ClothingHeadHatCowboyBountyHunter
+
+- type: loadout
+  id: BrownBandana
+  equipment:
+    head: ClothingHeadBandBrown
+
+- type: loadout
+  id: BrownCowboyHat
+  equipment:
+    head: ClothingHeadHatCowboyBrown
+
+- type: loadout
+  id: BrownFlatCap
+  equipment:
+    head: ClothingHeadHatFlatBrown
+
+- type: loadout
+  id: CaptainBeret
+  equipment:
+    head: ClothingHeadHatBeretCap
+
+- type: loadout
+  id: CaptainCavalier
+  equipment:
+    head: ClothingHeadHatCaptainCavalier
+
+- type: loadout
+  id: CardborgHelmet
+  equipment:
+    head: ClothingHeadHatCardborg
+
+- type: loadout
+  id: ChaplainHaloLustro
+  equipment:
+    head: ClothingHeadLustroEcclesiaHalo
+
+- type: loadout
+  id: ChocFedora
+  equipment:
+    head: ClothingHeadHatFedoraChoc
+
+- type: loadout
+  id: CircusClownHat
+  equipment:
+    head: ClothingHeadHatCircusClown
+
+- type: loadout
+  id: ClothingHeadHatHijabColorable
+  groupBy: religious
+  equipment:
+    head: ClothingHeadHatHijabColorable
+
+- type: loadout
+  id: ClothingHeadHatKippahColorable
+  groupBy: religious
+  equipment:
+    head: ClothingHeadHatKippahColorable
+
+- type: loadout
+  id: ClothingHeadHatPilot
+  equipment:
+    head: ClothingHeadHatPilot
+
+- type: loadout
+  id: ClothingHeadHatTurbanColorable
+  groupBy: religious
+  equipment:
+    head: ClothingHeadHatTurbanColorable
+
+- type: loadout
+  id: ClothingHeadHatWelding
+  equipment:
+    head: ClothingHeadHatWelding
+
+- type: loadout
+  id: ClothingHeadHatWeldingMaskFlame
+  equipment:
+    head: ClothingHeadHatWeldingMaskFlame
+
+- type: loadout
+  id: ClothingHeadHatWeldingMaskFlameBlue
+  equipment:
+    head: ClothingHeadHatWeldingMaskFlameBlue
+
+- type: loadout
+  id: ClothingHeadHatWeldingMaskPainted
+  equipment:
+    head: ClothingHeadHatWeldingMaskPainted
+
+- type: loadout
+  id: CourierHead
+  equipment:
+    head: ClothingHeadCourier
+
+- type: loadout
+  id: CyanSurgeryCap
+  groupBy: surgicalcaps
+  equipment:
+    head: ClothingHeadHatSurgcapCyan
+
+- type: loadout
+  id: DetBeret
+  equipment:
+    head: ClothingHeadHatBeretDet
+
+- type: loadout
+  id: GoldBandana
+  equipment:
+    head: ClothingHeadBandGold
+
+- type: loadout
+  id: GreenBandana
+  equipment:
+    head: ClothingHeadBandGreen
+
+- type: loadout
+  id: GreyBandana
+  equipment:
+    head: ClothingHeadBandGrey
+
+- type: loadout
+  id: GreyCowboyHat
+  equipment:
+    head: ClothingHeadHatCowboyGrey
+
+- type: loadout
+  id: HeadFishCap
+  equipment:
+    head: ClothingHeadFishCap
+
+- type: loadout
+  id: HeadHatAnimalHeadslime
+  equipment:
+    head: ClothingHeadHatAnimalHeadslime
+
+- type: loadout
+  id: HeadHatBlacksoft
+  equipment:
+    head: ClothingHeadHatBlacksoft
+
+- type: loadout
+  id: HeadHatBrownFlatcap
+  equipment:
+    head: ClothingHeadHatBrownFlatcap
+
+- type: loadout
+  id: HeadHatCatEarsCosmetic
+  equipment:
+    head: ClothingHeadHatCatEarsCosmetic
+
+- type: loadout
+  id: HeadHatDogEarsCosmetic
+  equipment:
+    head: ClothingHeadHatDogEarsCosmetic
+
+- type: loadout
+  id: HeadHatGreyFlatcap
+  equipment:
+    head: ClothingHeadHatGreyFlatcap
+
+- type: loadout
+  id: HeadHatLilly
+  equipment:
+    head: FoodLily
+
+- type: loadout
+  id: HeadHatPirateTricord
+  equipment:
+    head: ClothingHeadHatPirateTricord
+
+- type: loadout
+  id: HeadHatSolidHeadband
+  equipment:
+    head: ClothingHeadHatSolidHeadband
+
+- type: loadout
+  id: HeadHatUshanka
+  equipment:
+    head: ClothingHeadHatUshanka
+
+- type: loadout
+  id: HeadPaperSack
+  equipment:
+    head: ClothingHeadPaperSack
+
+- type: loadout
+  id: HeadPaperSackSmile
+  equipment:
+    head: ClothingHeadPaperSackSmile
+
+- type: loadout
+  id: HeadRastaHat
+  equipment:
+    head: ClothingHeadRastaHat
+
+- type: loadout
+  id: HeadofSecurityCavalier
+  equipment:
+    head: ClothingHeadHatHeadOfSecurityCavalier
+
+- type: loadout
+  id: HoPBeret
+  equipment:
+    head: ClothingHeadHatBeretHop
+
+- type: loadout
+  id: LogiOfficerBeret
+  equipment:
+    head: ClothingHeadHatBeretLogi
+
+- type: loadout
+  id: MailCarrierHead
+  equipment:
+    head: ClothingHeadMailCarrier
+
+- type: loadout
+  id: MimeBeretTassledBlack
+  equipment:
+    head: ClothingHeadHatBeretMimeTassledBlack
+
+- type: loadout
+  id: MimeBeretTassledWhite
+  equipment:
+    head: ClothingHeadHatBeretMimeTassledWhite
+
+- type: loadout
+  id: MimeBowler
+  equipment:
+    head: ClothingHeadHatMimeBowler
+
+- type: loadout
+  id: MystagogueBeret
+  equipment:
+    head: ClothingHeadHatBeretMysta
+
+- type: loadout
+  id: OutlawHat
+  equipment:
+    head: ClothingHeadHatOutlawHat
+
+- type: loadout
+  id: ParamedicBeret
+  equipment:
+    head: ClothingHeadHatBeretParamedic
+
+- type: loadout
+  id: PinkSurgeryCap
+  groupBy: surgicalcaps
+  equipment:
+    head: ClothingHeadHatSurgcapPink
+
+- type: loadout
+  id: PirateHat
+  equipment:
+    head: ClothingHeadHatPirate
+
+- type: loadout
+  id: RainbowSurgeryCap
+  groupBy: surgicalcaps
+  equipment:
+    head: ClothingHeadHatSurgcapRainbow
+
+- type: loadout
+  id: RedBandana
+  equipment:
+    head: ClothingHeadBandRed
+
+- type: loadout
+  id: RedCowboyHat
+  equipment:
+    head: ClothingHeadHatCowboyRed
+
+- type: loadout
+  id: ResearchDirectorHood
+  equipment:
+    head: ClothingHeadHoodMysta
+
+- type: loadout
+  id: SecurityBeretGrey
+  equipment:
+    head: ClothingHeadHatBeretSecurityGrey
+
+- type: loadout
+  id: SecurityCap
+  equipment:
+    head: ClothingHeadHatCapSec
+
+- type: loadout
+  id: SeniorChemistBeret
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 60h
+  equipment:
+    head: ClothingHeadHatBeretSeniorChemistry
+
+- type: loadout
+  id: ServiceWorkerCap
+  equipment:
+    head: ClothingHeadHatGreensoft
+
+- type: loadout
+  id: ServiceWorkerCapFlip
+  equipment:
+    head: ClothingHeadHatGreensoftFlipped
+
+- type: loadout
+  id: SodaJerkCap
+  equipment:
+    head: ClothingHeadHatSodaJerkCap
+
+- type: loadout
+  id: StrawHat
+  equipment:
+    head: ClothingHeadHatStrawHat
+
+- type: loadout
+  id: WhiteCowboyHat
+  equipment:
+    head: ClothingHeadHatCowboyWhite
+
+- type: loadout
+  id: WhiteFedora
+  equipment:
+    head: ClothingHeadHatFedoraWhite
+
+- type: loadout
+  id: WhiteSurgeryCap
+  groupBy: surgicalcaps
+  equipment:
+    head: ClothingHeadHatSurgcapWhite

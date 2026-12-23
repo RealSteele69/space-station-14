@@ -23,13 +23,15 @@ public sealed partial class SizeManipulatedComponent : Component
     public float Multiplier = 1f;
 
     /// <summary>
-    ///     Smallest allowed <see cref="Multiplier"/>.
+    ///     Smallest allowed <see cref="Multiplier"/>. Can only narrow the hard limit
+    ///     (<see cref="SizeManipulationSystem.AbsoluteMinMultiplier"/>, 50% of normal), never widen it.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float MinMultiplier = SizeManipulationSystem.DefaultMinMultiplier;
 
     /// <summary>
-    ///     Largest allowed <see cref="Multiplier"/>.
+    ///     Largest allowed <see cref="Multiplier"/>. Can only narrow the hard limit
+    ///     (<see cref="SizeManipulationSystem.AbsoluteMaxMultiplier"/>, 150% of normal), never widen it.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float MaxMultiplier = SizeManipulationSystem.DefaultMaxMultiplier;

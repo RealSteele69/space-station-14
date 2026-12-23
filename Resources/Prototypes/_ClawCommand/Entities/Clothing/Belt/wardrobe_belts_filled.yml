@@ -1,0 +1,196 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  id: ClothingBeltSecurityBeltCustom
+  parent: ClothingBeltSecurity
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Stunbaton
+        - id: Handcuffs
+
+- type: entity
+  id: ClothingBeltSecurityWebbingCustom
+  parent: ClothingBeltSecurityWebbing
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Stunbaton
+        - id: Handcuffs
+
+- type: entity
+  id: ClothingBeltMedicalEMTAdvancedFilled
+  name: EMT belt Advanced
+  parent: ClothingBeltMedicalEMT
+  suffix: Paramedic,Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MedicatedSuture
+        - id: RegenerativeMesh
+        - id: Bloodpack
+        - id: Gauze
+          # all this may be a bit strong we shall see but one of each pen to be onpar with regular doctor belts
+        - id: EmergencyMedipen
+        - id: BruteAutoInjector
+        - id: BurnAutoInjector
+        - id: AntiPoisonMedipen
+
+- type: entity
+  id: ClothingBeltMedicalAdvancedFilled
+  parent: ClothingBeltMedical
+  suffix: Filled
+  name: advanced medical belt
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MedicatedSuture
+          amount: 2
+        - id: RegenerativeMesh
+        - id: Bloodpack
+        - id: Gauze
+        - id: EmergencyMedipen #You never know what people are going to latejoin into
+        - id: BruteAutoInjector
+        - id: BurnAutoInjector
+
+- type: entity
+  id: ClothingBeltUtilityAdvancedToolsEngineering
+  parent: ClothingBeltUtility
+  suffix: Engineering
+  name: utility belt power tools
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrowbarYellow
+        - id: PowerDrill
+        - id: Wirecutter
+        - id: Welder
+        - id: Multitool
+        - id: CableApcStack
+        - id: TRayScanner
+
+- type: entity
+  id: ClothingBeltUtilityAdvancedToolsAtmos
+  parent: ClothingBeltUtility
+  suffix: Engineering
+  name: utility belt power tools atmos
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrowbarYellow
+        - id: PowerDrill
+        - id: Wirecutter
+        - id: Welder
+        - id: Multitool
+        - id: GasAnalyzer
+        - id: TRayScanner
+        - id: HolofanProjector
+
+- type: entity
+  id: ClothingHarnessSafetyAdvancedToolsEngineering
+  parent: ClothingUncategorizedHarnessSafety
+  suffix: Engineering
+  name: saftey harness power tools
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrowbarYellow
+        - id: PowerDrill
+        - id: Wirecutter
+        - id: Welder
+        - id: Multitool
+        - id: CableApcStack
+        - id: TRayScanner
+
+- type: entity
+  id: ClothingHarnessSafetyAdvancedToolsAtmos
+  parent: ClothingUncategorizedHarnessSafety
+  suffix: Engineering
+  name: saftey harness power tools atmos
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrowbarYellow
+        - id: PowerDrill
+        - id: Wirecutter
+        - id: Welder
+        - id: Multitool
+        - id: GasAnalyzer
+        - id: TRayScanner
+        - id: HolofanProjector
+
+- type: entity
+  id: ClothingBeltUtilitySalvage
+  parent: ClothingBeltUtility
+  name: salvage utility belt
+  suffix: Salvage
+  components:
+  - type: StorageFill
+    contents:
+    - id: Crowbar
+    - id: Wrench
+    - id: Wirecutter
+    - id: Screwdriver
+    - id: Welder
+    - id: NetworkConfigurator
+
+- type: entity
+  id: ClothingBeltMilitaryWebbingSalvage
+  parent: ClothingBeltMilitaryWebbing
+  suffix: Salvage
+  name: salvage chest rig
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Crowbar
+        - id: Wrench
+        - id: Wirecutter
+        - id: Screwdriver
+        - id: Welder
+        - id: NetworkConfigurator
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+
+- type: entity
+  id: ClothingBeltMercWebbingSalvage
+  parent: ClothingBeltMercWebbing
+  suffix: Salvage
+  name: salvage chest rig
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Crowbar
+        - id: Wrench
+        - id: Wirecutter
+        - id: Screwdriver
+        - id: Welder
+        - id: NetworkConfigurator
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []

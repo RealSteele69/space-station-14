@@ -1,0 +1,13 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingEyesEyepatch
+  id: ClothingEyesEyepatchWhite
+  name: white eyepatch
+  description: For pirate fashionistas. Yarr.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Eyes/Misc/eyepatchwhite.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Eyes/Misc/eyepatchwhite.rsi

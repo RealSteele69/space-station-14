@@ -1,0 +1,95 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: [ClothingUniformNakedBase, ClothingUniformBase]
+  id: ClothingUniformNudityPermit
+  name: public nudity permit
+  description: This permit entitles the bearer to conduct their duties without a uniform. Normally issued to furred crewmembers or those with nothing to hide.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/nuditypermit.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/nuditypermit.rsi
+    equipDelay: 0
+    unequipDelay: 0
+
+- type: entity
+  parent: [ClothingUniformShirtlessAccessibleBase, ClothingUniformBaseSwitch]
+  id: ClothingUniformLoinClothBlack
+  name: black loin-cloth
+  description: A piece of cloth wrapped around the waist.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/loinclothblack.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/loinclothblack.rsi
+
+- type: entity
+  parent: ClothingUniformLoinClothBlack
+  id: ClothingUniformLoinClothWhite
+  name: loin-cloth
+  description: A piece of cloth wrapped around the waist.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/loinclothwhite.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/loinclothwhite.rsi
+    unequipDelay: 0
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformThongBee
+  name: bee thong
+  description: Is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/beethong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/beethong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformThongCoder
+  name: coder thong
+  description: Is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/coderthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/coderthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformThongCoderValid
+  name: coder valid thong
+  description: Is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/codervalidthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/codervalidthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformStripedThongRainbow
+  name: striped rainbow thong
+  description: Is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Uniforms/stripethongrainbow.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Uniforms/stripethongrainbow.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, BaseCommandContraband, ClothingUniformFoldableJacketBase]
+  id: ClothingUniformJumpsuitChiefEngineerLegacy
+  name: chief engineer's legacy jumpsuit
+  description: It's a high visibility jumpsuit given to those engineers insane enough to achieve the rank of Chief Engineer, that can say they've seen it all.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Departmental/Engineering/ceuniformlegacy.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Departmental/Engineering/ceuniformlegacy.rsi

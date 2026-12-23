@@ -28,6 +28,8 @@
   name: permanent prisoner ID card
   description: A prisoner ID card for long-term inmates. This card does not expire.
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: ExpireIdCard # No expire time means it never expires; if one is ever set, expiring still grants nothing.
     expiredAccess: []
 

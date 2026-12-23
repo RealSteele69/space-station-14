@@ -31,6 +31,15 @@
   - CCServiceEquipment # Claw Command - service weapons
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - SecurityEyewear
+  - PassengerFace
+  - SecurityNeck
+  - CCSecurityMasks
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomSecurity
+  - CCUndergarmentSocksSecurity
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
   # the five-cost guns (Viper, Python, Viper Wood) permanently unselectable.
@@ -59,6 +68,16 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - StationEngineerBelts
+  - CCEngineeringGlasses
+  - StationEngineerGloves
+  - PassengerFace
+  - StationEngineerNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomEngineering
+  - CCUndergarmentSocksEngineering
 
 - type: roleLoadout
   id: JobSeniorPhysician
@@ -85,6 +104,15 @@
   - GroupSpeciesBreathToolMedical
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - MedicalDoctorBelts
+  - MedicalGloves
+  - MedicalDoctorNeck
+  - MedicalEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomMedical
+  - CCUndergarmentSocksMedical
 
 - type: roleLoadout
   id: JobSeniorResearcher
@@ -110,6 +138,12 @@
   - CCPlushiesToys # CC14
   - CCPets # CC14
   - GroupSpeciesBreathTool
+  # Claw Command - wardrobe port
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomScience
+  - CCUndergarmentSocksScience
   # Claw Command - imported wardrobe
 
 - type: roleLoadout
@@ -136,3 +170,10 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - CCCourierGloves
+  - CourierNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCourier
+  - CCUndergarmentSocksCourier

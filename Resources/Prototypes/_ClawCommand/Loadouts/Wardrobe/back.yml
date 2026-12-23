@@ -1,0 +1,74 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: BackpackDuffelParamed
+  equipment:
+    back: ClothingBackpackDuffelParamed
+
+- type: loadout
+  id: BackpackHoP
+  equipment:
+    back: ClothingBackpackHoP
+
+- type: loadout
+  id: BackpackParamedic
+  equipment:
+    back: ClothingBackpackParamedic
+
+- type: loadout
+  id: BackpackSatchelLeather
+  equipment:
+    back: ClothingBackpackSatchelLeather
+
+- type: loadout
+  id: BackpackSatchelParamed
+  equipment:
+    back: ClothingBackpackSatchelParamed
+
+- type: loadout
+  id: ClothingBackpackClippy
+  equipment:
+    back: ClothingBackpackClippy
+
+- type: loadout
+  id: ClothingBackpackDuffelCourierDevy
+  equipment:
+    back: ClothingBackpackDuffelCourierDevy
+
+- type: loadout
+  id: ClothingBackpackDuffelPilot
+  equipment:
+    back: ClothingBackpackDuffelPilot
+
+- type: loadout
+  id: ClothingBackpackPilot
+  equipment:
+    back: ClothingBackpackPilot
+
+- type: loadout
+  id: ClothingBackpackSatchelPilot
+  equipment:
+    back: ClothingBackpackSatchelPilot
+
+- type: loadout
+  id: HopDuffel
+  equipment:
+    back: ClothingHopDuffel
+
+- type: loadout
+  id: LoadoutNapsack
+  groupBy: napsack
+  equipment:
+    back: ClothingBackpackNapsack
+
+- type: loadout
+  id: LoadoutNapsackDuffel
+  groupBy: napsack
+  equipment:
+    back: ClothingBackpackNapsackDuffel
+
+- type: loadout
+  id: SatchelHoP
+  equipment:
+    back: ClothingSatchelHoP

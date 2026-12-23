@@ -1,0 +1,26 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesBootsWorkWorn
+  name: well-worn workboots
+  description: Engineering lace-up work boots for the especially blue-collar.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Under/Boots/workboots.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Under/Boots/workboots.rsi
+  - type: Matchbox
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesBootsPilot
+  name: pilot boots
+  description: Stylish boots for running in circles on a deck during emergencies.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Boots/pilot.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Boots/pilot.rsi
+  - type: Matchbox

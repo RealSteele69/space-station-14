@@ -2,6 +2,7 @@
 
 - type: loadoutGroup
   id: MedicalMask
+  parent: [CCPoolMasks] # Claw Command - wardrobe port
   name: loadout-group-medical-mask
   minLimit: 0
   loadouts:
@@ -13,6 +14,7 @@
 
 - type: loadoutGroup
   id: MedicalBackpack
+  parent: [CCExtraMedicalBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-medical-doctor-backpack
   loadouts:
   - MedicalDoctorBackpack
@@ -23,6 +25,7 @@
 
 - type: loadoutGroup
   id: MedicalShoes
+  parent: [CCExtraMedicalShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-medical-doctor-shoes
   loadouts:
   - WhiteShoes
@@ -52,6 +55,7 @@
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerHead
+  parent: [CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-chief-medical-officer-head
   minLimit: 0
   loadouts:
@@ -83,6 +87,7 @@
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerJumpsuit
+  parent: [CCExtraChiefMedicalOfficerJumpsuit, CCPoolJumpsuits, CCPoolMedicalJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-chief-medical-officer-jumpsuit
   loadouts:
   - ChiefMedicalOfficerJumpsuit
@@ -127,6 +132,7 @@
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerOuterClothing
+  parent: [CCExtraChiefMedicalOfficerOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-chief-medical-officer-outerclothing
   minLimit: 0
   loadouts:
@@ -143,6 +149,7 @@
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerNeck
+  parent: [CCExtraChiefMedicalOfficerNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-chief-medical-officer-neck
   minLimit: 0
   loadouts:
@@ -190,6 +197,7 @@
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerShoes
+  parent: [CCExtraChiefMedicalOfficerShoes, CCPoolShoes] # Claw Command - wardrobe port
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
   name: loadout-group-chief-medical-officer-shoes
@@ -217,6 +225,7 @@
 
 - type: loadoutGroup
   id: MedicalDoctorHead
+  parent: [CCExtraMedicalDoctorHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-medical-doctor-head
   minLimit: 0
   loadouts:
@@ -252,6 +261,7 @@
 
 - type: loadoutGroup
   id: MedicalDoctorJumpsuit
+  parent: [CCExtraMedicalDoctorJumpsuit, CCPoolJumpsuits, CCPoolMedicalJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-medical-doctor-jumpsuit
   loadouts:
   - MedicalDoctorJumpsuit
@@ -297,6 +307,7 @@
 
 - type: loadoutGroup
   id: MedicalDoctorOuterClothing
+  parent: [CCExtraMedicalDoctorOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-medical-doctor-outerclothing
   minLimit: 0
   loadouts:
@@ -321,6 +332,7 @@
 
 - type: loadoutGroup
   id: MedicalInternJumpsuit
+  parent: [CCExtraMedicalInternJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-medical-intern-jumpsuit
   loadouts:
   - WhiteJumpsuit
@@ -370,6 +382,7 @@
 
 - type: loadoutGroup
   id: ChemistJumpsuit
+  parent: [CCExtraChemistJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-chemist-jumpsuit
   loadouts:
   - ChemistJumpsuit
@@ -412,6 +425,7 @@
 
 - type: loadoutGroup
   id: ChemistOuterClothing
+  parent: [CCExtraChemistOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-chemist-outerclothing
   minLimit: 0
   loadouts:
@@ -428,6 +442,7 @@
 
 - type: loadoutGroup
   id: ChemistBackpack
+  parent: [CCExtraChemistBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-chemist-backpack
   loadouts:
   - ChemistBackpack
@@ -446,6 +461,7 @@
 
 - type: loadoutGroup
   id: ParamedicHead
+  parent: [CCExtraParamedicHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-paramedic-head
   minLimit: 0
   loadouts:
@@ -476,6 +492,7 @@
 
 - type: loadoutGroup
   id: ParamedicJumpsuit
+  parent: [CCExtraParamedicJumpsuit, CCPoolJumpsuits, CCPoolMedicalJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-paramedic-jumpsuit
   loadouts:
   - ParamedicJumpsuit
@@ -518,6 +535,7 @@
 
 - type: loadoutGroup
   id: ParamedicOuterClothing
+  parent: [CCExtraParamedicOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-paramedic-outerclothing
   minLimit: 0
   loadouts:
@@ -528,6 +546,7 @@
 
 - type: loadoutGroup
   id: ParamedicShoes
+  parent: [CCExtraParamedicShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-paramedic-shoes
   loadouts:
   - BlueShoes

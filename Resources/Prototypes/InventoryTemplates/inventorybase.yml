@@ -4,6 +4,7 @@
   components:
     - type: Inventory
     - type: InventorySlots
+    - type: InventorySlotBlocking # Claw Command - worn clothing can block other slots (underwear under a jumpsuit)
 
 - type: entity
   abstract: true

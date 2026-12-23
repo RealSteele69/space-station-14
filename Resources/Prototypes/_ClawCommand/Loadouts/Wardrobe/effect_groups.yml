@@ -1,0 +1,46 @@
+# Claw Command - playtime gates for some wardrobe loadouts.
+
+- type: loadoutEffectGroup
+  id: CCAdvancedAtmosTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAtmosphericTechnician
+      time: 15h
+
+- type: loadoutEffectGroup
+  id: CCAdvancedEngineeringTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobStationEngineer
+      time: 15h
+
+- type: loadoutEffectGroup
+  id: CCBeltMedicalAdvancedTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Medical
+      time: 20h
+
+- type: loadoutEffectGroup
+  id: CCChemistGogglesTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 20h
+
+- type: loadoutEffectGroup
+  id: CheapSunglassesTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMusician
+      time: 2h

@@ -1,0 +1,12 @@
+# Claw Command - playing cards and decks, ported from Panta-Rhei. Art/sound credits are in the RSI
+# meta.json and Audio/_ClawCommand/Effects/Cards/attributions.yml.
+
+- type: listing
+  id: UplinkSyndicateDeck
+  name: uplink-syndicate-deck-name
+  description: uplink-syndicate-deck-desc
+  productEntity: CardBoxSyndicate
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkPointless

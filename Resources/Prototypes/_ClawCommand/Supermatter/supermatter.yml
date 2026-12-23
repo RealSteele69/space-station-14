@@ -71,6 +71,3 @@
     - type: WarpPoint
       follow: true
       location: supermatter-warp-point
-    - type: StealTarget
-      stealGroup:
-      - SupermatterSliver # uses to verify sm existence on map

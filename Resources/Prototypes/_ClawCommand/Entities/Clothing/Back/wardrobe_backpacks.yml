@@ -1,0 +1,33 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackHoP
+  name: HoP's Backpack
+  description: To store all your stamps and paperwork
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Backpacks/hop.rsi
+    state: icon
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackClippy
+  name: Clippy's backpack
+  description: Made from a real Clippy.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Backpacks/clippy.rsi
+  - type: Storage
+    storageOpenSound:
+      collection: CatMeows
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackPilot
+  name: pilot backpack
+  description: A backpack for a True Ace.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Backpacks/pilot.rsi

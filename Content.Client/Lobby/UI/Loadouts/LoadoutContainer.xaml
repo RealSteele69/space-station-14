@@ -10,6 +10,10 @@
             <SpriteView Name="Sprite" Scale="4 4" MouseFilter="Stop"/>
         </PanelContainer>
     </BoxContainer>
-    <!-- Claw Command - custom loadout item naming (items and pets); saved in profile_loadout.custom_name -->
-    <LineEdit Name="CustomNameEdit" PlaceHolder="{Loc 'loadout-custom-name-placeholder'}" Visible="False" HorizontalExpand="True" Margin="0 2 0 0"/>
+    <!-- Claw Command - custom loadout item name (items and pets), plus description and colour behind Customize;
+         saved in profile_loadout.custom_name / custom_description / custom_color -->
+    <BoxContainer Name="CustomRow" Orientation="Horizontal" HorizontalExpand="True" Visible="False" Margin="0 2 0 0">
+        <LineEdit Name="CustomNameEdit" PlaceHolder="{Loc 'loadout-custom-name-placeholder'}" HorizontalExpand="True"/>
+        <Button Name="CustomizeButton" Text="{Loc 'loadout-customize-button'}" ToolTip="{Loc 'loadout-customize-tooltip'}" Margin="4 0 0 0"/>
+    </BoxContainer>
 </BoxContainer>

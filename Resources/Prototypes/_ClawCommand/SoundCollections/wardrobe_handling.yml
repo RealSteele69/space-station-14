@@ -1,0 +1,9 @@
+# Claw Command - equip sounds for undergarments.
+- type: soundCollection
+  id: CCGenericEquip
+  files:
+  - /Audio/_ClawCommand/Items/Handling/generic_equip1.ogg
+  - /Audio/_ClawCommand/Items/Handling/generic_equip2.ogg
+  - /Audio/_ClawCommand/Items/Handling/generic_equip3.ogg
+  - /Audio/_ClawCommand/Items/Handling/generic_equip4.ogg
+  - /Audio/_ClawCommand/Items/Handling/generic_equip5.ogg

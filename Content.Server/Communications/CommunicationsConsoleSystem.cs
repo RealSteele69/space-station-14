@@ -1,10 +1,7 @@
 using System.Linq; // Claw Command
 using Content.Server.Administration.Logs;
-using Content.Server.Administration.Managers; // Claw Command
-using Content.Server.Chat.Managers; // Claw Command
 using Content.Server.Chat.Systems;
 using Content.Shared.DeviceNetwork.Systems;
-using Content.Server.Discord; // Claw Command
 using Content.Server.Popups;
 using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Systems;
@@ -21,7 +18,6 @@ using Content.Shared.Popups;
 using Content.Shared.Screens;
 using Content.Shared.Station.Systems;
 using Robust.Server.GameObjects;
-using Robust.Server.Player; // Claw Command
 using Robust.Shared.Configuration;
 
 namespace Content.Server.Communications
@@ -40,16 +36,9 @@ namespace Content.Server.Communications
         [Dependency] private RoundEndSystem _roundEndSystem = default!;
         [Dependency] private StationSystem _stationSystem = default!;
         [Dependency] private UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private IChatManager _chatManager = default!; // Claw Command
-        [Dependency] private IAdminManager _adminManager = default!; // Claw Command
-        [Dependency] private DiscordWebhook _discord = default!; // Claw Command
-        [Dependency] private IPlayerManager _playerManager = default!; // Claw Command
+        [Dependency] private Content.Server._ClawCommand.Ert.ErtVoteSystem _ertVote = default!; // Claw Command
 
         private const float UIUpdateInterval = 5.0f;
-
-        // Claw Command - global ERT request cooldown (15 minutes)
-        private const float ERTRequestCooldown = 900f;
-        private float _ertRequestCooldownRemaining;
 
         public override void Initialize()
         {
@@ -72,10 +61,6 @@ namespace Content.Server.Communications
 
         public override void Update(float frameTime)
         {
-            // Claw Command - tick global ERT request cooldown
-            if (_ertRequestCooldownRemaining > 0f)
-                _ertRequestCooldownRemaining -= frameTime;
-
             var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
             while (query.MoveNext(out var uid, out var comp))
             {
@@ -165,6 +150,17 @@ namespace Content.Server.Communications
             return (station.Value.Valid || ent.Comp.Global) && ent.Comp.AnnouncementCooldownRemaining <= 0f;
         }
 
+        /// <summary>
+        /// Claw Command - <see cref="Content.Shared._ClawCommand.Communications.OpenAnnouncementsComponent"/>: the user
+        /// carries an ID with at least one access, and the console is a station (not global) console.
+        /// </summary>
+        private bool CanAnnounceWithAnyId(Entity<CommunicationsConsoleComponent> console, EntityUid user)
+        {
+            return !console.Comp.Global
+                   && HasComp<Content.Shared._ClawCommand.Communications.OpenAnnouncementsComponent>(console)
+                   && _accessReaderSystem.FindAccessTags(user).Count > 0;
+        }
+
         private bool CanUse(EntityUid user, EntityUid console)
         {
             if (TryComp<AccessReaderComponent>(console, out var accessReaderComponent))
@@ -228,7 +224,8 @@ namespace Content.Server.Communications
                 if (!CanAnnounce((uid, comp)))
                     return;
 
-                if (!CanUse(mob, uid))
+                // Claw Command - on station consoles any ID-carrying crew member may announce (not change alert levels)
+                if (!CanUse(mob, uid) && !CanAnnounceWithAnyId((uid, comp), mob))
                 {
                     _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
                     return;
@@ -324,79 +321,14 @@ _roundEndSystem.CancelRoundEndCountdown(mob, uid);
             _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(mob):player} has recalled the shuttle.");
         }
 
-        // Claw Command - ERT request from comms console
+        // Claw Command - an ERT request starts a 30 second crew vote; see ErtVoteSystem.
         private void OnRequestERTMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleRequestERTMessage message)
         {
-            var mob = message.Actor;
-
-            if (_ertRequestCooldownRemaining > 0f)
-            {
-                var minutes = (int) Math.Ceiling(_ertRequestCooldownRemaining / 60f);
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-ert-request-cooldown", ("minutes", minutes)), uid, message.Actor, PopupType.Medium);
+            if (message.Actor is not { Valid: true } mob)
                 return;
-            }
 
-            var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob, false);
-            RaiseLocalEvent(tryGetIdentityShortInfoEvent);
-            var charName = tryGetIdentityShortInfoEvent.Title ?? Loc.GetString("comms-console-announcement-unknown-sender");
-
-            // Get the player's SS14 account name
-            var accountName = "Unknown";
-            if (_playerManager.TryGetSessionByEntity(mob, out var session))
-                accountName = session.Name;
-
-            var adminCount = _adminManager.ActiveAdmins.Count();
-
-            _ertRequestCooldownRemaining = ERTRequestCooldown;
-
-            _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(mob):player} has requested an ERT from the comms console.");
-
-            // Notify in-game admins via chat
-            _chatManager.SendAdminAlert(Loc.GetString("comms-console-ert-request-admin", ("sender", charName)));
-
-            // Notify Discord
-            SendERTRequestDiscordMessage(charName, accountName, adminCount);
-
-            _popupSystem.PopupEntity(Loc.GetString("comms-console-ert-request-sent"), uid, message.Actor, PopupType.Medium);
-        }
-
-        // Claw Command
-        private async void SendERTRequestDiscordMessage(string charName, string accountName, int adminCount)
-        {
-            try
-            {
-                var webhookUrl = _cfg.GetCVar(CCVars.DiscordERTRequestWebhook);
-                if (string.IsNullOrEmpty(webhookUrl))
-                    return;
-
-                if (await _discord.GetWebhook(webhookUrl) is not { } identifier)
-                    return;
-
-                var roleId = _cfg.GetCVar(CCVars.DiscordERTRequestRoleWebhook);
-
-                var adminStatus = adminCount > 0
-                    ? $"**{adminCount}** admin(s) currently online."
-                    : "**No admins** currently online.";
-
-                var message = $"An ERT has been requested by **{charName}** (account: `{accountName}`) from the communications console. {adminStatus} An admin is needed to approve and deploy the team.";
-
-                // Only ping the role if no admins are online
-                string content;
-                if (adminCount == 0 && !string.IsNullOrEmpty(roleId))
-                    content = $"<@&{roleId}> {message}";
-                else
-                    content = message;
-
-                var payload = new WebhookPayload { Content = content };
-                if (adminCount == 0 && !string.IsNullOrEmpty(roleId))
-                    payload.AllowedMentions.AllowRoleMentions();
-
-                await _discord.CreateMessage(identifier.ToIdentifier(), payload);
-            }
-            catch (Exception e)
-            {
-                Log.Error($"Error while sending ERT request Discord message:\n{e}");
-            }
+            _ertVote.TryRequestErt(mob, uid, out var reply);
+            _popupSystem.PopupEntity(reply, uid, mob, PopupType.Medium);
         }
     }
 

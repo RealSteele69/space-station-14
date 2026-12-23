@@ -1,0 +1,27 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckCollarBase
+  abstract: true
+  components:
+  - type: Clothing
+    equipDelay: 1.5
+    unequipDelay: 1.5
+    equipSound:
+      path: /Audio/Items/belt_equip.ogg # no more wshlooup sound
+      params:
+        volume: -4
+  - type: EmitSoundOnPickup
+    sound: &collarPickUpSound
+      path: /Audio/Items/belt_equip.ogg # no more wshlooup sound
+      params:
+        volume: -4
+  - type: EmitSoundOnDrop
+    sound: &collarDropSound
+      path: /Audio/Items/belt_equip.ogg # no more wshlooup sound
+      params:
+        volume: -4
+  - type: EmitSoundOnLand
+    sound: *collarDropSound

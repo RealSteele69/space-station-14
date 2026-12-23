@@ -1,0 +1,58 @@
+# Claw Command - research-unlocked recipe packs for _ClawCommand/Research/ported_techs.yml.
+# Each pack is listed in one lathe's dynamicPacks (Entities/Structures/Machines/lathe.yml).
+
+# Protolathe
+- type: latheRecipePack
+  id: PortedResearchProtolathe
+  recipes:
+  - ClothingOuterHardsuitEngineering
+  - ClothingOuterHardsuitAtmos
+  - ClothingOuterSuitAtmosFire
+  - ClothingHeadHelmetAtmosFire
+  - ClothingOuterHardsuitSpatio
+  - ClothingOuterHardsuitSalvage
+  - WeaponCrusher
+  - WeaponCrusherDagger
+  - WeaponCrusherGlaive
+  - RCDRecharging
+  - RPDRecharging
+  - PlantBagOfHolding
+  - ConstructionBagOfHolding
+  - FireExtinguisherBluespace
+  - HandheldAtmosMonitor
+
+# Circuit imprinter
+- type: latheRecipePack
+  id: PortedResearchBoards
+  recipes:
+  - AlertsComputerCircuitboard
+  - SalvageExpeditionsComputerCircuitboard
+  - CloningConsoleComputerCircuitboard
+  - MedicalScannerMachineCircuitboard
+  - CloningPodMachineCircuitboard
+  - CrewMonitoringComputerCircuitboard
+  - CrewMonitoringServerMachineCircuitboard
+
+# Security techfab
+- type: latheRecipePack
+  id: PortedResearchSecurity
+  recipes:
+  - MagazinePistolHighCapacity
+  - MagazinePistolHighCapacityPractice
+  - MagazinePistolHighCapacityRubber
+  - WeaponEnergyGun
+  - WeaponEnergyGunMini
+  - WeaponEnergyGunPistol
+
+# Medical techfab
+- type: latheRecipePack
+  id: PortedResearchMedical
+  recipes:
+  - ClothingOuterHardsuitVoidParamed
+  - HandheldCrewMonitor
+
+# Exosuit fabricator
+- type: latheRecipePack
+  id: PortedResearchRobotics
+  recipes:
+  - ClothingEyesHudDiagnostic

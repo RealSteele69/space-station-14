@@ -1,0 +1,16 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: [ClothingOuterArmorCaptainCarapace, BaseCommandContraband, ClothingOuterStorageBase]
+  id: ClothingLongcoatCaptainArmored
+  name: captain's armored longcoat
+  description: A navy blue double-breasted longcoat with gold embelleshments, specifically designed for the captain. It's been reinforced with a special alloy for some added protection.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/longcoatCap.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/longcoatCap.rsi
+  - type: TemperatureProtection # Doesn't inherit ClothingOuterWinterCoat because we don't want pockets on this
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1

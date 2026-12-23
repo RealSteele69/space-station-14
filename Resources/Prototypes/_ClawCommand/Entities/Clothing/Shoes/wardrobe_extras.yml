@@ -1,0 +1,13 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsJackFake
+  name: jackboots
+  description: Civilian-grade replica of Nanotrasen Security combat boots. Looks the part but lacks the performance—ideal for the heated situations.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Boots/jackboots.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Boots/jackboots.rsi

@@ -4,6 +4,8 @@
   name: M.D.G. Eyewear
   description: Upgraded sunglasses that provide flash immunity with both medical and security HUDs.
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _ClawCommand/Clothing/Eyes/Glasses/medsecglasses.rsi
   - type: Clothing

@@ -28,28 +28,6 @@
   color: DarkRed
   emergencyLightColor: Orange
 
-# Steal objective
-
-- type: stealTargetGroup
-  id: SupermatterSliver
-  name: steal-target-groups-cargo-supermatter-sliver
-  sprite:
-    sprite: _ClawCommand/Objects/Misc/supermatter_sliver.rsi
-    state: icon
-
-- type: entity
-  categories: [ HideSpawnMenu ]
-  parent: BaseTraitorStealObjective
-  id: StealSupermatterSliverObjective
-  components:
-  - type: Objective
-    difficulty: 3.5
-  - type: StealCondition
-    verifyMapExistence: true
-    stealGroup: SupermatterSliver
-    objectiveNoOwnerText: objective-condition-steal-smsliver-title
-    descriptionText: objective-condition-steal-smsliver-description
-
 # Guidebook
 
 - type: guideEntry

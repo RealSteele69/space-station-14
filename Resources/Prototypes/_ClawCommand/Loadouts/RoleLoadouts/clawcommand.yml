@@ -22,6 +22,10 @@
   - CCServiceEquipment # Claw Command - service weapons
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCommand
+  - CCUndergarmentSocksCommand
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
   # the five-cost guns (Viper, Python, Viper Wood) permanently unselectable.
@@ -44,6 +48,15 @@
   # Claw Command - imported wardrobe
   - CCWardrobeHats
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - PassengerGloves
+  - AssistantHead
+  - PassengerFace
+  - PassengerOuterClothing
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottom
+  - CCUndergarmentSocks
 
 - type: roleLoadout
   id: JobClawCommandMaid
@@ -69,3 +82,7 @@
   - GroupSpeciesBreathToolSecurity
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCommand
+  - CCUndergarmentSocksCommand

@@ -17,7 +17,11 @@
     MysteryFigureBox: 2
     BooksBag: 3
     Magic9Ball: 2
+    CardBoxNanotrasen: 2 # Claw Command - playing cards
+    CardBoxBlack: 2 # Claw Command
+    CardBoxTarot: 2 # Claw Command
   contrabandInventory:
     Basketball: 1
     FoodSnackBoritos: 3
     DrinkSpaceMountainWindCan: 3
+    CardBoxSyndicate: 1 # Claw Command

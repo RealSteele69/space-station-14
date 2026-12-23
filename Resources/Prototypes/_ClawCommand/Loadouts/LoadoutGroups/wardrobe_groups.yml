@@ -1,0 +1,621 @@
+# Claw Command - wardrobe groups for slots a job had no category for.
+#
+# Every group here starts empty (minLimit 0), so adding it to a job changes nothing until a player picks
+# something. Groups whose id matches an existing upstream naming pattern (ChemistHead, SecurityEyewear,
+# ...) follow that pattern; CC-prefixed ones are fork-specific.
+
+- type: loadoutGroup
+  id: AssistantHead
+  name: cc-loadout-group-assistant-head
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolHatsCasual]
+  loadouts: []
+
+- type: loadoutGroup
+  id: AtmosphericTechnicianHead
+  name: cc-loadout-group-atmospheric-technician-head
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolHatsCasual]
+  loadouts:
+  - AtmosHardHatBlue
+  - AtmosBeret
+  - ClothingHeadHatWelding
+  - ClothingHeadHatWeldingMaskPainted
+  - ClothingHeadHatWeldingMaskFlame
+  - ClothingHeadHatWeldingMaskFlameBlue
+
+- type: loadoutGroup
+  id: AtmosphericTechnicianNeck
+  name: cc-loadout-group-atmospheric-technician-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfLightBlue
+  - ScarfOrange
+  - ClothingNeckCollarEngi
+  - NeckNeckerchiefEngineering
+
+- type: loadoutGroup
+  id: BartenderGlasses
+  name: cc-loadout-group-bartender-glasses
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - BartenderGlasses
+
+- type: loadoutGroup
+  id: BartenderNeck
+  name: cc-loadout-group-bartender-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfPurple
+
+- type: loadoutGroup
+  id: CCBartenderGloves
+  name: cc-loadout-group-bartender-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsBartenderWarmers
+
+- type: loadoutGroup
+  id: CCBotanistGloves
+  name: cc-loadout-group-botanist-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsServiceWarmers
+
+- type: loadoutGroup
+  id: CCCargoEyewear
+  name: cc-loadout-group-cargo-eyewear
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingEyesGlassesPilot
+
+- type: loadoutGroup
+  id: CCCargoTechnicianGloves
+  name: cc-loadout-group-cargo-technician-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsLogisWarmers
+  - ClothingHandsGlovesPilot
+
+- type: loadoutGroup
+  id: CCChaplainGloves
+  name: cc-loadout-group-chaplain-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsChaplainWarmers
+
+- type: loadoutGroup
+  id: CCChefGloves
+  name: cc-loadout-group-chef-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsChefWarmers
+
+- type: loadoutGroup
+  id: CCChefShoes
+  name: cc-loadout-group-chef-shoes
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ChefShoes
+  - ClothingShoesBootsWinterChef
+  - ChefSandals
+
+- type: loadoutGroup
+  id: CCCourierGloves
+  name: cc-loadout-group-courier-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsCourierWarmers
+
+- type: loadoutGroup
+  id: CCDetectiveBelt
+  name: cc-loadout-group-detective-belt
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ShoulderHolster
+  - CCSecurityBelt
+  - CCSecurityWebbing
+
+- type: loadoutGroup
+  id: CCEngineeringGlasses
+  name: cc-loadout-group-engineering-glasses
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGlasses]
+  loadouts:
+  - ClothingEyesGlassesMeson
+  - GlassesCheapSunglasses
+
+- type: loadoutGroup
+  id: CCJanitorShoes
+  name: cc-loadout-group-janitor-shoes
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingShoesGaloshes
+
+- type: loadoutGroup
+  id: CCLawyerOuterClothing
+  name: cc-loadout-group-lawyer-outer-clothing
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClerkVest
+
+- type: loadoutGroup
+  id: CCMedicalInternShoes
+  name: cc-loadout-group-medical-intern-shoes
+  minLimit: 0
+  maxLimit: 1
+  parent: [MedicalShoes]
+  loadouts:
+  - LeatherShoes
+
+- type: loadoutGroup
+  id: CCMusicianGloves
+  name: cc-loadout-group-musician-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsMusicianWarmers
+
+- type: loadoutGroup
+  id: CCParamedicBelts
+  name: cc-loadout-group-paramedic-belts
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingBeltMedicalEMTFilled
+  - ClothingBeltMedicalEMTAdvancedFilled
+
+- type: loadoutGroup
+  id: CCParamedicGloves
+  name: cc-loadout-group-paramedic-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - ClothingHandsParaMedicWarmers
+  - NitrileGloves
+  - ClothingHandsMedicWarmers
+
+- type: loadoutGroup
+  id: CCQuartermasterEyewear
+  name: cc-loadout-group-quartermaster-eyewear
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingEyesGlassesLOsShades
+
+- type: loadoutGroup
+  id: CCQuartermasterGloves
+  name: cc-loadout-group-quartermaster-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - HoPGloves
+  - HandsLOLogisWarmers
+
+- type: loadoutGroup
+  id: CCSalvageSpecialistBelts
+  name: cc-loadout-group-salvage-specialist-belts
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingBeltUtilitySalvage
+  - ClothingBeltMilitaryWebbingSalvage
+  - ClothingBeltMercWebbingSalvage
+
+- type: loadoutGroup
+  id: CCScienceEyewear
+  name: cc-loadout-group-science-eyewear
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingEyesHudDiagnostic
+  - ClothingEyesPrescriptionDiagHud
+  - ClothingEyesEyepatchHudDiag
+
+- type: loadoutGroup
+  id: CCSecurityCadetOuterClothing
+  name: cc-loadout-group-security-cadet-outer-clothing
+  minLimit: 0
+  maxLimit: 1
+  parent: [SecurityOuterClothing, CCPoolOuterClothing]
+  loadouts:
+  - PlateCarrier
+  - DuraVest
+  - StasecSweater
+  - LongcoatSecurity
+  - StasecWinterCoat
+  - BomberSecurity
+
+- type: loadoutGroup
+  id: CCSecurityMasks
+  name: cc-loadout-group-security-masks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - MaskSecGasMask
+  - MaskSecGasCombat
+  - MaskSecDrone
+  - MaskSecDroneHoodless
+  - MaskSecSwat
+  - MaskSecSwatOpen
+
+- type: loadoutGroup
+  id: CaptainGloves
+  name: cc-loadout-group-captain-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - CaptainGloves
+  - InspectionGloves
+  - HandsCaptainWarmers
+
+- type: loadoutGroup
+  id: CargoTechnicianNeck
+  name: cc-loadout-group-cargo-technician-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingNeckScarfPilot
+  - ClothingNeckCollarLogi
+  - NeckNeckerchiefCargo
+
+- type: loadoutGroup
+  id: ChemistGloves
+  name: cc-loadout-group-chemist-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - NitrileGloves
+  - ChemistGloves
+  - ClothingHandsChemistsWarmers
+
+- type: loadoutGroup
+  id: ChemistHead
+  name: cc-loadout-group-chemist-head
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolHatsCasual]
+  loadouts:
+  - BlueMedicalBeret
+  - SeniorChemistBeret
+
+- type: loadoutGroup
+  id: ChemistNeck
+  name: cc-loadout-group-chemist-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfOrange
+  - ScarfLightBlue
+  - ClothingNeckCollarMed
+  - NeckNeckerchiefMedical
+
+- type: loadoutGroup
+  id: ChiefEngineerGloves
+  name: cc-loadout-group-chief-engineer-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - InsulatedGloves
+  - ChiefEngineerInsulativeGloves
+  - HandsChiefEngiWarmers
+
+- type: loadoutGroup
+  id: ClownGloves
+  name: cc-loadout-group-clown-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - ClownGeiruGloves
+
+- type: loadoutGroup
+  id: ClownMask
+  name: cc-loadout-group-clown-mask
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolMasks]
+  loadouts:
+  - ClownMask
+  - BlushingClownMask
+  - ClownNose
+
+- type: loadoutGroup
+  id: CourierNeck
+  name: cc-loadout-group-courier-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingNeckScarfPilot
+  - ClothingNeckCollarLogi
+  - NeckNeckerchiefCargo
+
+- type: loadoutGroup
+  id: HoPGloves
+  name: cc-loadout-group-hop-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - HoPGloves
+  - InspectionGloves
+  - HandsCommandWarmers
+
+- type: loadoutGroup
+  id: JanitorNeck
+  name: cc-loadout-group-janitor-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfPurple
+  - LoadoutClothingNeckCloakJanitor
+
+- type: loadoutGroup
+  id: JusticePaperworkBelt
+  name: cc-loadout-group-justice-paperwork-belt
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingBeltPaperworkFilled
+
+- type: loadoutGroup
+  id: MantisMasks
+  name: cc-loadout-group-mantis-masks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingMaskMantisVeil
+  - ClothingMaskMantisRitual
+
+- type: loadoutGroup
+  id: MantisNeck
+  name: cc-loadout-group-mantis-neck
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolNeck]
+  loadouts:
+  - ClothingNeckCloakMantisDark
+  - ClothingNeckMantleMantisOrnate
+  - BedsheetSomberMantis
+  - ClothingNeckCloakMantisShroud
+  - ScarfPurple
+  - ClothingNeckCollarEpi
+  - NeckNeckerchiefScience
+
+- type: loadoutGroup
+  id: MedicalDoctorBelts
+  name: cc-loadout-group-medical-doctor-belts
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingBeltMedical
+  - ClothingBeltMedicalAdvancedFilled
+
+- type: loadoutGroup
+  id: MedicalDoctorNeck
+  name: cc-loadout-group-medical-doctor-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - Stethoscope
+  - ScarfLightBlue
+  - ClothingNeckCollarMed
+  - NeckNeckerchiefMedical
+  - ScarfPurple
+  - ScarfOrange
+  - ScarfZebra
+
+- type: loadoutGroup
+  id: MedicalEyewear
+  name: cc-loadout-group-medical-eyewear
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - PrescriptionMedHud
+  - EyesGlassesChemicalInterdyne
+
+- type: loadoutGroup
+  id: MedicalGloves
+  name: cc-loadout-group-medical-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves]
+  loadouts:
+  - NitrileGloves
+  - ClothingHandsMedicWarmers
+
+- type: loadoutGroup
+  id: MimeNeck
+  name: cc-loadout-group-mime-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfZebra
+  - MimeMantle
+  - MimeCloak
+  - MimeMantleOffShoulder
+  - MimeStole
+
+- type: loadoutGroup
+  id: MimeShoes
+  name: cc-loadout-group-mime-shoes
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - MimeWinterBoots
+  - MimeFurBoots
+
+- type: loadoutGroup
+  id: MusicianNeck
+  name: cc-loadout-group-musician-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfPurple
+  - ScarfZebra
+
+- type: loadoutGroup
+  id: PsychologistBelt
+  name: cc-loadout-group-psychologist-belt
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - PaperworkBelt
+
+- type: loadoutGroup
+  id: PsychologistHead
+  name: cc-loadout-group-psychologist-head
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolHatsCasual]
+  loadouts:
+  - BlueMedicalBeret
+
+- type: loadoutGroup
+  id: PsychologistOuterClothing
+  name: cc-loadout-group-psychologist-outer-clothing
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolOuterClothing]
+  loadouts:
+  - WinterCoatPlaid
+
+- type: loadoutGroup
+  id: PsychologistShoes
+  name: cc-loadout-group-psychologist-shoes
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - LeatherShoes
+
+- type: loadoutGroup
+  id: SalvageSpecialistJumpsuit
+  name: cc-loadout-group-salvage-specialist-jumpsuit
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - SalvageJumpsuit
+  - SalvageJumpskirt
+
+- type: loadoutGroup
+  id: SalvageSpecialistNeck
+  name: cc-loadout-group-salvage-specialist-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - SalvageCloak
+  - SalvageMantle
+  - ClothingNeckCollarLogi
+  - NeckNeckerchiefCargo
+
+- type: loadoutGroup
+  id: SecurityEyewear
+  name: cc-loadout-group-security-eyewear
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGlasses]
+  loadouts:
+  - SecurityGlasses
+  - SecurityHud
+  - SecurityEyePatchHud
+  - PrescriptionSecurityHud
+  - GlassesCheapSunglasses
+
+- type: loadoutGroup
+  id: SecurityNeck
+  name: cc-loadout-group-security-neck
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolSecurityNeck]
+  loadouts: []
+
+- type: loadoutGroup
+  id: ServiceWorkerGloves
+  name: cc-loadout-group-service-worker-gloves
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolGloves, CCPoolGlovesColored]
+  loadouts:
+  - ClothingHandsServiceWarmers
+
+- type: loadoutGroup
+  id: ServiceWorkerHead
+  name: cc-loadout-group-service-worker-head
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCPoolHatsCasual]
+  loadouts:
+  - ServiceWorkerCap
+  - ServiceWorkerCapFlip
+
+- type: loadoutGroup
+  id: ServiceWorkerNeck
+  name: cc-loadout-group-service-worker-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfLightBlue
+  - ScarfPurple
+  - ScarfOrange
+  - ScarfZebra
+
+- type: loadoutGroup
+  id: StationEngineerBelts
+  name: cc-loadout-group-station-engineer-belts
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingBeltUtility
+  - ClothingBeltUtilityAtmos
+  - ClothingBeltUtilityAdvancedToolsEngineering
+  - ClothingBeltUtilityAdvancedToolsAtmos
+  - ClothingHarnessSafetyAdvancedToolsEngineering
+  - ClothingHarnessSafetyAdvancedToolsAtmos
+
+- type: loadoutGroup
+  id: StationEngineerGloves
+  name: cc-loadout-group-station-engineer-gloves
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - InsulatedGloves
+  - ClothingHandsEngiWarmers
+
+- type: loadoutGroup
+  id: StationEngineerNeck
+  name: cc-loadout-group-station-engineer-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ScarfOrange
+  - ClothingNeckCollarEngi
+  - NeckNeckerchiefEngineering

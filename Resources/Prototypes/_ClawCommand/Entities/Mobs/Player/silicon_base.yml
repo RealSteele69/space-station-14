@@ -118,6 +118,9 @@
           visible: false
         - map: ["enum.HumanoidVisualLayers.LFoot"]
         - map: ["enum.HumanoidVisualLayers.RFoot"]
+        - map: ["undergarmentSocks"]
+        - map: ["undergarmentBottom"]
+        - map: ["undergarmentTop"]
         - map: ["jumpsuit"]
         - map: ["enum.HumanoidVisualLayers.LHand"]
         - map: ["enum.HumanoidVisualLayers.RHand"]

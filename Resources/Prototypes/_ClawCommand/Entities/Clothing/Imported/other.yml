@@ -246,6 +246,8 @@
   parent: ClothingBeltChiefEngineer
   suffix: "DeathSquad, Filled"
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: Imperial/Other/ErtCall/deadsquadBelt.rsi
   - type: Clothing
@@ -852,9 +854,6 @@
   components:
   - type: Sprite
     sprite: Imperial/Other/ImperialClothes/hoscloakformal.rsi
-  - type: StealTarget
-    stealGroup:
-    - HeadCloak
 
 - type: entity
   id: ClothingNeckCloakNanotrasenBlack

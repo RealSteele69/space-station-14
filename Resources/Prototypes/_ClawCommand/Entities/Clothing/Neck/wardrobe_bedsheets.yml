@@ -1,0 +1,17 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: BedsheetBase
+  id: BedsheetSomberMantis
+  name: mantis bedsheet
+  description: "A psionically-charged bedsheet that will make any garbage bed seem like the height of luxury."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Misc/bedsheets.rsi
+    state: sheetmantis
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Bedsheets/mantis.rsi
+  - type: Tag
+    tags:
+    - Bedsheet

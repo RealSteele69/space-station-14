@@ -1,5 +1,7 @@
 using System.Linq;
 using Content.Shared.Spawners.Components; //claw command
+using Content.Shared._ClawCommand.Paint;
+using Content.Shared.Item;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Body;
@@ -47,6 +49,14 @@ public sealed partial class StationSpawningSystem : EntitySystem
     [Dependency] private SharedAccessSystem _accessSystem = default!;
     [Dependency] private SharedIdCardSystem _cardSystem = default!;
     [Dependency] private SharedPdaSystem _pdaSystem = default!;
+    [Dependency] private ColorPaintSystem _colorPaint = default!; // Claw Command
+
+    /// <summary>
+    /// Claw Command - true while <see cref="SpawnPlayerMob"/> equips a player's gear. Only players get the
+    /// "no backpack: put the items on the floor" fallback; NPCs, corpses and spawned prototypes behave like upstream
+    /// (backpack contents are skipped when there's no backpack), so nothing they spawn outlives them.
+    /// </summary>
+    private bool _equippingPlayer;
 
     [Dependency] private EntityQuery<HandsComponent> _handsQuery;
     [Dependency] private EntityQuery<InventoryComponent> _inventoryQuery;
@@ -70,7 +80,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
                     continue;
                 }
 
-                EquipStartingGear(entity, loadoutProto, raiseEvent: false, customName: items.CustomName); // Claw Command
+                EquipStartingGear(entity, loadoutProto, raiseEvent: false, customization: LoadoutItemCustomization.From(items)); // Claw Command
             }
         }
 
@@ -101,29 +111,48 @@ public sealed partial class StationSpawningSystem : EntitySystem
         }
     }
 
-    public void EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true, string? customName = null) // Claw Command - customName
+    /// <summary>
+    /// Claw Command - applies a player's loadout customisation to a spawned item: name, description, and a colour
+    /// tint on items (not on mobs or structures).
+    /// </summary>
+    private void ApplyCustomization(EntityUid item, LoadoutItemCustomization? customization)
     {
-        EquipStartingGear(entity, loadout.StartingGear, raiseEvent, customName);
-        EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent, customName);
+        if (customization == null || TerminatingOrDeleted(item))
+            return;
+
+        if (!string.IsNullOrEmpty(customization.Name))
+            _metadata.SetEntityName(item, customization.Name);
+
+        if (!string.IsNullOrEmpty(customization.Description))
+            _metadata.SetEntityDescription(item, customization.Description);
+
+        if (customization.Color is { } color && HasComp<ItemComponent>(item))
+            _colorPaint.Paint(item, color);
+    }
+
+    public void EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true, LoadoutItemCustomization? customization = null) // Claw Command - customization
+    {
+        EquipStartingGear(entity, loadout.StartingGear, raiseEvent, customization);
+        EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent, customization);
     }
 
     /// <summary>
     /// <see cref="EquipStartingGear(Robust.Shared.GameObjects.EntityUid,System.Nullable{Robust.Shared.Prototypes.ProtoId{Content.Shared.Roles.StartingGearPrototype}},bool)"/>
     /// </summary>
     [PublicAPI]
-    public void EquipStartingGear(EntityUid entity, ProtoId<StartingGearPrototype>? startingGear, bool raiseEvent = true, string? customName = null) // Claw Command - customName
+    public void EquipStartingGear(EntityUid entity, ProtoId<StartingGearPrototype>? startingGear, bool raiseEvent = true, LoadoutItemCustomization? customization = null) // Claw Command - customization
     {
         ProtoMan.Resolve(startingGear, out var gearProto);
-        EquipStartingGear(entity, gearProto, raiseEvent, customName);
+        EquipStartingGear(entity, gearProto, raiseEvent, customization);
     }
 
     /// <summary>
     /// <see cref="EquipStartingGear(Robust.Shared.GameObjects.EntityUid,System.Nullable{Robust.Shared.Prototypes.ProtoId{Content.Shared.Roles.StartingGearPrototype}},bool)"/>
     /// </summary>
     [PublicAPI]
-    public void EquipStartingGear(EntityUid entity, StartingGearPrototype? startingGear, bool raiseEvent = true, string? customName = null) // Claw Command - customName
+    public void EquipStartingGear(EntityUid entity, StartingGearPrototype? startingGear, bool raiseEvent = true, LoadoutItemCustomization? customization = null) // Claw Command - customization
     {
-        EquipStartingGear(entity, (IEquipmentLoadout?) startingGear, raiseEvent, customName);
+        EquipStartingGear(entity, (IEquipmentLoadout?) startingGear, raiseEvent, customization);
     }
 
     /// <summary>
@@ -133,7 +162,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
     /// <param name="startingGear">Starting gear to use.</param>
     /// <param name="raiseEvent">Should we raise the event for equipped. Set to false if you will call this manually</param>
     [PublicAPI]
-    public void EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true, string? customName = null) // Claw Command - customName
+    public void EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true, LoadoutItemCustomization? customization = null) // Claw Command - customization
     {
         if (startingGear == null)
             return;
@@ -149,8 +178,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
                 {
                     var equipmentEntity = Spawn(equipmentStr, xform.Coordinates);
 
-                    if (!string.IsNullOrEmpty(customName)) // Claw Command
-                        _metadata.SetEntityName(equipmentEntity, customName);
+                    ApplyCustomization(equipmentEntity, customization); // Claw Command
 
                     _inventory.TryEquip(entity, equipmentEntity, slot.Name, silent: true, force: true);
                 }
@@ -165,8 +193,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             {
                 var inhandEntity = Spawn(prototype, coords);
 
-                if (!string.IsNullOrEmpty(customName)) // Claw Command
-                    _metadata.SetEntityName(inhandEntity, customName);
+                ApplyCustomization(inhandEntity, customization); // Claw Command
 
                 if (_handsSystem.TryGetEmptyHand((entity, handsComponent), out var emptyHand) &&
                     _handsSystem.TryPickup(entity, inhandEntity, emptyHand, checkActionBlocker: false, handsComp: handsComponent))
@@ -200,12 +227,15 @@ public sealed partial class StationSpawningSystem : EntitySystem
                     storage = slotStorage;
                 }
 
+                // Not a player: like upstream, no storage to put them in means no items.
+                if (slotEnt == null && !_equippingPlayer)
+                    continue;
+
                 foreach (var entProto in entProtos)
                 {
                     var spawnedEntity = Spawn(entProto, coords);
 
-                    if (!string.IsNullOrEmpty(customName)) // Claw Command
-                        _metadata.SetEntityName(spawnedEntity, customName);
+                    ApplyCustomization(spawnedEntity, customization); // Claw Command
 
                     if (slotEnt != null &&
                         _storage.Insert(slotEnt.Value, spawnedEntity, out _, storageComp: storage, playSound: false))
@@ -426,15 +456,23 @@ public sealed partial class StationSpawningSystem : EntitySystem
             }
         }
 
-        if (loadout != null)
+        _equippingPlayer = true; // Claw Command
+        try
         {
-            EquipRoleLoadout(entity.Value, loadout, roleProto!);
-        }
+            if (loadout != null)
+            {
+                EquipRoleLoadout(entity.Value, loadout, roleProto!);
+            }
 
-        if (prototype?.StartingGear != null)
+            if (prototype?.StartingGear != null)
+            {
+                var startingGear = ProtoMan.Index<StartingGearPrototype>(prototype.StartingGear);
+                EquipStartingGear(entity.Value, startingGear, raiseEvent: false);
+            }
+        }
+        finally
         {
-            var startingGear = ProtoMan.Index<StartingGearPrototype>(prototype.StartingGear);
-            EquipStartingGear(entity.Value, startingGear, raiseEvent: false);
+            _equippingPlayer = false; // Claw Command
         }
 
         var gearEquippedEv = new StartingGearEquippedEvent(entity.Value);

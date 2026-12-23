@@ -1,0 +1,14 @@
+# Claw Command - loadout for the Forensic Mantis, which had no role loadout.
+#
+# Its starting gear already fills the jumpsuit, head, shoes, back, eyes, ears, gloves, outer clothing and
+# belt slots, so only slots the starting gear leaves empty are offered here; anything picked for an
+# occupied slot would just be dropped at spawn.
+
+- type: roleLoadout
+  id: JobForensicMantis
+  groups:
+  - MantisMasks
+  - MantisNeck
+  - CCUndergarmentTop
+  - CCUndergarmentBottomMantis
+  - CCUndergarmentSocksMantis

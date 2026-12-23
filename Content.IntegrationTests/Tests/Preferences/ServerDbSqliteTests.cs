@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Net;
 using System.Collections.Generic;
 using System.Threading;
 using Content.IntegrationTests.Fixtures;
@@ -219,9 +220,62 @@ namespace Content.IntegrationTests.Tests.Preferences
 
             // Admin clear removes everything of that player only.
             var cleared = await db.ClearReferenceImagesAsync(user, null);
-            Assert.That(cleared, Has.Count.EqualTo(3));
+            Assert.That(cleared.Images, Is.EqualTo(3));
+            Assert.That(cleared.OrphanedHashes, Has.Count.EqualTo(3));
             (_, used) = await db.GetReferenceImageHashesAsync(other, 0);
             Assert.That(used, Is.EqualTo(1));
+        }
+
+        [Test]
+        public async Task TestReferenceImageInactivePurge()
+        {
+            var pair = Pair;
+            var db = GetDb(pair.Server);
+            var stale = NewUserId();
+            var active = NewUserId();
+            var neverSeen = NewUserId();
+
+            static byte[] Data(int size) => new byte[size];
+            static string Hash(char c) => new(c, 64);
+
+            foreach (var user in new[] { stale, active, neverSeen })
+            {
+                await db.InitPrefsAsync(user, CharlieCharlieson());
+            }
+
+            // The stale account was seen before the cutoff, the active one after it.
+            await db.UpdatePlayerRecord(stale, "stale", IPAddress.Loopback, null);
+            await Task.Delay(50);
+            var cutoff = DateTime.UtcNow;
+            await Task.Delay(50);
+            await db.UpdatePlayerRecord(active, "active", IPAddress.Loopback, null);
+
+            // The stale player and the active player uploaded the very same picture (same hash).
+            Assert.That(await db.SetReferenceImageAsync(stale, 0, 0, Data(100), Hash('a'), 10, 10, 4, 10_000), Is.EqualTo(ReferenceImageError.None));
+            Assert.That(await db.SetReferenceImageAsync(stale, 0, 1, Data(50), Hash('b'), 10, 10, 4, 10_000), Is.EqualTo(ReferenceImageError.None));
+            Assert.That(await db.SetReferenceImageAsync(active, 0, 0, Data(100), Hash('a'), 10, 10, 4, 10_000), Is.EqualTo(ReferenceImageError.None));
+            Assert.That(await db.SetReferenceImageAsync(neverSeen, 0, 0, Data(10), Hash('c'), 10, 10, 4, 10_000), Is.EqualTo(ReferenceImageError.None));
+
+            var removed = await db.PurgeInactiveReferenceImagesAsync(cutoff);
+            Assert.That(removed.Images, Is.EqualTo(2));
+            Assert.That(removed.Users, Is.EqualTo(1));
+            Assert.That(removed.Bytes, Is.EqualTo(150));
+            // 'a' is still used by the active player, so only 'b' may be forgotten.
+            Assert.That(removed.OrphanedHashes, Is.EquivalentTo(new[] { Hash('b') }));
+
+            var (_, staleUsed) = await db.GetReferenceImageHashesAsync(stale, 0);
+            var (activeHashes, activeUsed) = await db.GetReferenceImageHashesAsync(active, 0);
+            var (_, neverSeenUsed) = await db.GetReferenceImageHashesAsync(neverSeen, 0);
+            Assert.That(staleUsed, Is.EqualTo(0));
+            Assert.That(activeUsed, Is.EqualTo(1));
+            Assert.That(activeHashes[0], Is.EqualTo(Hash('a')));
+            Assert.That(neverSeenUsed, Is.EqualTo(1), "accounts without a player record are left alone");
+
+            // The characters themselves stay.
+            Assert.That(await db.GetPlayerPreferencesAsync(stale, CancellationToken.None), Is.Not.Null);
+
+            // Nothing more to do on a second run.
+            Assert.That((await db.PurgeInactiveReferenceImagesAsync(cutoff)).Images, Is.EqualTo(0));
         }
 
         private static NetUserId NewUserId()

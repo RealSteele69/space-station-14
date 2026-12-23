@@ -33,7 +33,7 @@
   - Service
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, GetUpImplant ] # ClawCommand - get up implant
+    implants: [ MindShieldImplant ] # Claw Command - the get up implant is for security jobs only
 
 - type: startingGear
   id: ClawCommandOfficerGear
@@ -90,7 +90,7 @@
   - ClawCommand
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, GetUpImplant ] # ClawCommand - get up implant
+    implants: [ MindShieldImplant ] # Claw Command - the get up implant is for security jobs only
 
 - type: startingGear
   id: ClawCommandMaidGear

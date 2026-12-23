@@ -1,0 +1,21 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingHopDuffel
+  name: HoP's duffel bag
+  description: For those that HoPe more carry space will help them.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Duffels/hop.rsi
+    state: icon
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelPilot
+  name: pilot duffel
+  description: A duffelbag produced for a True Ace.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Duffels/pilot.rsi

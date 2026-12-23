@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._ClawCommand.ReferenceImages;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -38,6 +39,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     [Dependency] private IEntitySystemManager _systems = default!;
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private UserDbDataManager _userDbData = default!;
+    [Dependency] private ServerReferenceImageManager _referenceImages = default!; // Claw Command
 
     private ISawmill _sawmill = default!;
 
@@ -169,6 +171,34 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         _chat.SendAdminAlert(logMessage);
 
         KickMatchingConnectedPlayers(banDef, "newly placed ban");
+
+        await PurgeReferenceImagesForLongBan(banInfo); // Claw Command
+    }
+
+    /// <summary>
+    /// Claw Command - a permanent ban, or one at least ic.reference_images_purge_ban_days long, deletes every
+    /// character reference image the banned players uploaded and takes them off any character in the round.
+    /// </summary>
+    private async Task PurgeReferenceImagesForLongBan(CreateServerBanInfo banInfo)
+    {
+        var days = _cfg.GetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ReferenceImagesPurgeBanDays);
+        var permanent = banInfo.Duration is not { } duration || duration <= TimeSpan.Zero;
+        if (!permanent && (days <= 0 || banInfo.Duration < TimeSpan.FromDays(days)))
+            return;
+
+        foreach (var (userId, userName) in banInfo.Users)
+        {
+            try
+            {
+                var removed = await _referenceImages.ClearImages(userId, null);
+                if (removed > 0)
+                    _sawmill.Info($"Removed {removed} reference image(s) of {userName} ({userId}) because of a long server ban.");
+            }
+            catch (Exception e)
+            {
+                _sawmill.Error($"Failed to remove reference images of banned player {userName} ({userId}): {e}");
+            }
+        }
     }
 
     private NoteSeverity GetSeverityForServerBan(CreateBanInfo banInfo, CVarDef<string> defaultCVar)

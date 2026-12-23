@@ -1,0 +1,143 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  abstract: true
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterArmoredWinterCoat
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterDenimJacket
+  name: denim jacket
+  description: A jean jacket with a warm inner lining.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/OuterClothing/WinterCoats/denim_jacket.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/OuterClothing/WinterCoats/denim_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterArmoredWinterCoat
+  id: ClothingOuterStasecSweater
+  name: station security sweater
+  description: A thick synthetic sweater with reinforced shoulders and elbows, enough to warm even the harshest security officer's cold heart.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/stasecsweater.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/stasecsweater.rsi
+
+- type: entity
+  parent: ClothingOuterArmoredWinterCoat
+  id: ClothingOuterCoatStasec
+  name: station security winter coat
+  description: A warm and comfortable winter coat, reinforced with durathread and compliant with Station Security uniform standards.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/staseccoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/staseccoat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterHoS
+  id: ClothingOuterCoatStasecHoS
+  name: head of security's winter coat
+  description: A warm and comfortable winter coat, reinforced with durathread and compliant with Station Security uniform standards. This version is a dark blue with adorned gold trim.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/hoscoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/hoscoat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterWarden
+  id: ClothingOuterCoatStasecWarden
+  name: warden's winter coat
+  description: A warm and comfortable winter coat, reinforced with durathread and compliant with Station Security uniform standards. This version is a bright blue and features an ice-white trim.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/armourercoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/armourercoat.rsi
+
+- type: entity
+  parent: ClothingOuterArmoredWinterCoat
+  id: ClothingOuterCoatStasecDet
+  name: detective's winter coat
+  description: A warm and comfortable winter coat, reinforced with durathread and compliant with Station Security uniform standards. This version is detective plum.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/detcoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/detcoat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoatLong
+  id: ClothingOuterWinterLongMime
+  name: mime's long winter coat
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mimelongcoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mimelongcoat.rsi
+
+- type: entity
+  parent: [ClothingOuterArmorCaptainCarapace, BaseCommandContraband]
+  id: ClothingOuterWinterCapArmored
+  name: captain's armored winter coat
+  description: A sturdy, utilitarian winter coat with a built-in carapace designed to protect a captain from any station-bound threats and hypothermic events.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/cap_armored_winter_coat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/cap_armored_winter_coat.rsi
+  - type: TemperatureProtection # Doesn't inherit ClothingOuterWinterCoat because we don't want pockets on this
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoatLong
+  id: ClothingOuterFurCoatMime
+  name: mime's furred coat
+  description: A warm coat designed for mimes with expensive taste.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mimefurcoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/mimefurcoat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterLustroEcclesiaChaplainWinterCoat
+  name: lustro ecclesia regal coat
+  description: A beautifully crafted coat for a high ranking devotee of Lustro Ecclesia.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/lustrochap.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/lustrochap.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING_lighting
+        shader: unshaded
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterLustroEcclesiaWinterCoat
+  name: lustro ecclesia coat
+  description: A coat generally worn by a devotee of Lustro Ecclesia.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/lustrocoat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/WinterCoats/lustrocoat.rsi

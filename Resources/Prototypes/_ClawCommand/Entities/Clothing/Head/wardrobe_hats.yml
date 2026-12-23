@@ -1,0 +1,230 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretHop
+  name: head of personnel's beret
+  description: A dark blue beret with a ruby inserted in the center, for true connoisseurs of bureaucracy!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_hop.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_hop.rsi
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHatFezMantis
+  id: ClothingHeadHatMantisShroud
+  name: mantis mati
+  description: "A broad traveler's hat with a hanging veil, keeping sun and rain at bay while the world fades at the edges. So named for the watchful eye engraved into its crown."
+  #categories: [ HideSpawnMenu ] # Really should only come from ClothingNeckCloakMantisShroud
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/mantis_shroud_hat.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/mantis_shroud_hat.rsi
+  - type: IdentityBlocker
+  - type: HideLayerClothing
+    slots:
+    - Hair
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretDet
+  name: detective's beret
+  description: For forensic specialists and dogged investigators.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_det.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_det.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretAtmospherics
+  name: atmospherics beret
+  description: A yellow and blue beret that encourages you to make canister bombs. Do not listen.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_atmos.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_atmos.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatCapSec
+  name: security cap
+  description: A cap worn by security personnel.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/cap_sec.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/cap_sec.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretSecurityGrey
+  name: grey security beret
+  description: A light grey beret worn by security personnel.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_security_grey.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_security_grey.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretMedical
+  name: medical beret
+  description: A light blue beret with a white cross.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_medical.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_medical.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretSeniorChemistry
+  name: chemist senior beret
+  description: A white beret with blue and orange accents, a sign of skill and prestige within the chemistry lab.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_senior_chemist.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_senior_chemist.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretParamedic
+  name: paramedic beret
+  description: A dark blue beret with a white cross.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_paramedic.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_paramedic.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHeadOfSecurityCavalier
+  name: head of security cavalier hat
+  description: A well-made cavalier hat made of the finest materials for all your flamboyant needs..
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/hoscavalier.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/hoscavalier.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.12"
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatCaptainCavalier
+  name: captain cavalier hat
+  description: A well-made cavalier hat made of the finest materials for all your flamboyant needs..
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/captaincavalier.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/captaincavalier.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.12"
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatSodaJerkCap
+  name: soda jerk cap
+  description: I was a wimp before the soda jerk.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/SodaJerkCap.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/SodaJerkCap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretMimeTassledBlack
+  name: mime's black tassled beret
+  description: A black tassled beret for a mime.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_mime_tassled_black.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_mime_tassled_black.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretMimeTassledWhite
+  name: mime's white tassled beret
+  description: A white tassled beret for a mime.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_mime_tassled_white.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/beret_mime_tassled_white.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatCircusClown
+  name: circus clown hat
+  description: "Rumors suggest that the pointed end represents the narrowing path all clowns walk to their Last Laugh."
+  components:
+  - type: Icon
+    sprite: _ClawCommand/Clothing/Head/Hats/circusclownhat.rsi
+    state: "icon"
+  - type: Sprite
+    state: "icon"
+    sprite: _ClawCommand/Clothing/Head/Hats/circusclownhat.rsi
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.15" #this shit is so fiddly and i don't understand it at all
+    sprite: _ClawCommand/Clothing/Head/Hats/circusclownhat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatMimeBowler
+  name: mime bowler
+  description: Un chapeau melon élégant.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/mimebowler.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/mimebowler.rsi
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBaseButcherable
+  id: ClothingHeadHatPilot
+  name: pilot's helmet
+  description: Can't hear the voices in my headset with these earflaps over my ears. And it feels good.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Hats/pilot.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Head/Hats/pilot.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair

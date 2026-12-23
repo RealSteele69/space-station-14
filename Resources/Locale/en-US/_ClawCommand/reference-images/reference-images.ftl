@@ -19,7 +19,7 @@ reference-image-remove = Remove
 reference-images-playtime = {$hours}h {$minutes}m
 reference-images-locked = You can add reference images after {$required} of total playtime. You have {$current} so far.
 reference-images-save-first = Save this character first, then you can add reference images to it.
-reference-images-usage = {$used} / {$max} reference images used across all your characters. Images are saved as soon as they upload.
+reference-images-usage = {$used} / {$max} reference images on this character. Images are saved as soon as they upload.
 
 reference-image-error-disabled = Reference images are turned off on this server.
 reference-image-error-playtime = You don't have enough playtime to upload reference images yet.
@@ -28,7 +28,7 @@ reference-image-error-format = That file isn't a supported image. Use a PNG, JPE
 reference-image-error-dimensions = That image is too small, too large or too stretched. Use something at least 16 pixels wide and no more than 6 times wider than tall (or the other way around).
 reference-image-error-rate-limited = You're uploading too fast. Wait a few seconds and try again.
 reference-image-error-busy = Another upload is still being processed. Wait for it to finish.
-reference-image-error-quota = You've used all {$max} of your reference images across your characters. Remove one first.
+reference-image-error-quota = Your reference image storage is full ({$mb} MB across all your characters). Remove some images first.
 reference-image-error-server = Something went wrong storing that image. Try again later.
 
 # Examine windows

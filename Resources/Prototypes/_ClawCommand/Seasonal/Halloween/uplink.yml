@@ -1,5 +1,5 @@
 # Spooky season novelty uplink items. Mechanically unchanged cosmetic reskins of existing gear,
-# using the two items' real dedicated holiday sprites.
+# using the two items' real dedicated holiday sprites. Only sold during JacquelineWeek (24 October - 7 November).
 
 - type: entity
   parent: Emag
@@ -38,6 +38,10 @@
     Telecrystal: 2
   categories:
   - UplinkPointless
+  conditions: # Claw Command - only around Halloween, the same window Jacqueline visits in
+  - !type:HolidayCondition
+    holidays:
+    - JacquelineWeek
 
 - type: listing
   id: UplinkCandyCornCrossbow
@@ -48,3 +52,7 @@
     Telecrystal: 5
   categories:
   - UplinkPointless
+  conditions: # Claw Command - only around Halloween, the same window Jacqueline visits in
+  - !type:HolidayCondition
+    holidays:
+    - JacquelineWeek

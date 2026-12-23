@@ -1,0 +1,31 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  id: ClothingShoesBootsJackHeelsFilled
+  parent:
+  - ClothingShoesBootsJackHeels
+  - ClothingShoesBootsSecFilled
+
+- type: entity
+  parent: [ClothingShoesMilitaryBase, ClothingShoesBaseHeelsNoisy, BaseSecurityContraband]
+  id: ClothingShoesBootsJackHeels
+  name: high-heeled jackboots
+  description: Specialized high-heeled boots intended for use in combat scenarios, while somehow passing equipment standards. Now, you can kick ass in style!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/high-heeled-jackboots.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/high-heeled-jackboots.rsi
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET
+        offset: "0, -0.0275"
+      shoes-vox:
+      - state: equipped-FEET-vox
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 6

@@ -1,0 +1,27 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: [ClothingEyesGlassesChemical, ShowMedicalIcons]
+  id: ClothingEyesGlassesChemicalInterdyne
+  name: interdyne chemical analysis goggles
+  description: Goggles engineered to be unable to get a stain on the lenses. It comes with a medical HUD incorporated.
+  components:
+    - type: Sprite
+      sprite: _ClawCommand/Clothing/Eyes/Glasses/interdynechemgoogles.rsi
+    - type: Clothing
+      sprite: _ClawCommand/Clothing/Eyes/Glasses/interdynechemgoogles.rsi
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesGlassesPilot
+  name: pilot goggles
+  description: I'm sorry, but you can't pilot a ship without cool glasses. Those are the Rules. Has a GPS built in them too.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Eyes/Glasses/pilot.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Eyes/Glasses/pilot.rsi
+  - type: HandheldGPS
+  - type: VisionCorrection
+    correctionPower: 8

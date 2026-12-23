@@ -301,7 +301,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (!stealth)
         {
-            if (IsStripHidden(slotDef, user))
+            if (IsStripHidden(slotDef, user, target)) // Claw Command - pass the inventory owner
             {
                 _popupSystem.PopupEntity(
                     Loc.GetString("strippable-component-alert-owner-hidden",
@@ -709,7 +709,20 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
     public bool IsStripHidden(SlotDefinition definition, EntityUid? viewer)
     {
-        if (!definition.StripHidden)
+        return IsStripHidden(definition, viewer, null);
+    }
+
+    /// <summary>
+    /// Claw Command - also hides slots whose <see cref="SlotDefinition.HiddenBySlot"/> is occupied on
+    /// <paramref name="inventoryEnt"/> (e.g. underwear under a jumpsuit).
+    /// </summary>
+    public bool IsStripHidden(SlotDefinition definition, EntityUid? viewer, Entity<InventoryComponent?>? inventoryEnt)
+    {
+        var hiddenByOtherSlot = definition.HiddenBySlot is { } coveringSlot
+                                && inventoryEnt is { } inv
+                                && _inventorySystem.TryGetSlotEntity(inv.Owner, coveringSlot, out _, inv.Comp);
+
+        if (!definition.StripHidden && !hiddenByOtherSlot)
             return false;
 
         if (viewer == null)

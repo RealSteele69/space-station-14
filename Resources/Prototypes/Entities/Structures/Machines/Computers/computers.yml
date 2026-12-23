@@ -613,6 +613,7 @@
     stateScreen: comm
   - type: AccessReader
     access: [[ "Command" ]]
+  - type: OpenAnnouncements # Claw Command - any crew member with an ID may announce; alert levels stay Command-only
   - type: CommunicationsConsole
     title: comms-console-announcement-title-station
   - type: DeviceNetwork

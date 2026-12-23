@@ -13,6 +13,7 @@
 
 - type: loadoutGroup
   id: CCWardrobeHats
+  parent: [CCPoolHats] # Claw Command - wardrobe port
   name: cc-loadout-group-wardrobe-hats
   minLimit: 0
   maxLimit: 1
@@ -42,6 +43,7 @@
 
 - type: loadoutGroup
   id: CCWardrobeNeckwear
+  parent: [CCPoolNeck] # Claw Command - wardrobe port
   name: cc-loadout-group-wardrobe-neckwear
   minLimit: 0
   maxLimit: 1
@@ -87,6 +89,7 @@
 
 - type: loadoutGroup
   id: CCWardrobeOutfits
+  parent: [CCPoolJumpsuits] # Claw Command - wardrobe port
   name: cc-loadout-group-wardrobe-outfits
   minLimit: 0
   maxLimit: 1
@@ -127,6 +130,7 @@
 
 - type: loadoutGroup
   id: CCWardrobeFootwear
+  parent: [CCPoolShoes] # Claw Command - wardrobe port
   name: cc-loadout-group-wardrobe-footwear
   minLimit: 0
   maxLimit: 1
@@ -160,6 +164,7 @@
 
 - type: loadoutGroup
   id: WardenNeck
+  parent: [CCPoolNeck, CCPoolSecurityNeck] # Claw Command - wardrobe port
   name: loadout-group-warden-neck
   minLimit: 0
   maxLimit: 1

@@ -126,9 +126,6 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
-  - type: StealTarget
-    stealGroup:
-    - OfficerHandgun
 
 - type: entity
   parent: WeaponPistolMk58CCIssued
@@ -137,6 +134,8 @@
   description: Designed by Nanotrasen’s Small Arms Division, the Mk58 is a conventional semi-automatic pistol with a simple recoil-operated action and excellent reliability. The standard sidearm of Nanotrasen’s station security and emergency response teams. Feeds from .35 pistol magazines. Issued to a Claw Command service member; carrying it on duty is authorised.
   suffix: CC Issued
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: Objects/Weapons/Guns/Pistols/mk58nl.rsi
   - type: ItemSlots
@@ -175,9 +174,6 @@
     capacity: 6
     chambers: [ True, True, True, True, True, True ]
     ammoSlots: [ null, null, null, null, null, null ]
-  - type: StealTarget
-    stealGroup:
-    - OfficerHandgun
 
 - type: entity
   parent: BaseWeaponRevolver
@@ -201,9 +197,6 @@
         - CartridgeMagnum
         - SpeedLoaderMagnum
     proto: CartridgeMagnumRubber
-  - type: StealTarget
-    stealGroup:
-    - OfficerHandgun
 - type: entity
   parent: BaseWeaponRevolver
   id: WeaponRevolverDeckardCCIssued

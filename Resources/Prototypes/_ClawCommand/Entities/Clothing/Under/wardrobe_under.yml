@@ -1,0 +1,147 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformCowprintBikini
+  name: Cow Print Bikini
+  description: Moo
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Uniforms/cowprintbikini.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Uniforms/cowprintbikini.rsi
+    equipDelay: 0
+    unequipDelay: 0
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUnderCowprintsocks
+  name: Cow Print Thigh Highs
+  description: For some reason, these are a little tighter at the top.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Under/Socks/cowprintsock.rsi
+    state: icon
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Under/Socks/cowprintsock.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksCoderValid
+  suffix: Undergarment
+  name: blood-red coder socks
+  description: "It's time to code maliciously while petting a syndicat!!! :3 :3"
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/codervalid.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/codervalid.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksStripedRainbow
+  suffix: Undergarment
+  name: striped rainbow thigh-high socks
+  description: Just a plain pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/stripesocksrainbow.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/stripesocksrainbow.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideAce
+  suffix: Undergarment
+  name: asexual thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/ace.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/ace.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideAro
+  suffix: Undergarment
+  name: aromantic thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/aro.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/aro.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideBi
+  suffix: Undergarment
+  name: bisexual thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/bi.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/bi.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideGay
+  suffix: Undergarment
+  name: gay thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/gay.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/gay.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideLesbian
+  suffix: Undergarment
+  name: lesbian thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/lesbian.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/lesbian.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideNon
+  suffix: Undergarment
+  name: non-binary thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/non.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/non.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPridePan
+  suffix: Undergarment
+  name: pansexual thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/pan.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/pan.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksPrideTrans
+  suffix: Undergarment
+  name: transgender thigh-high socks
+  description: Just a pride pair of thigh-high socks.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Under/Socks/Pride/trans.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Under/Socks/Pride/trans.rsi

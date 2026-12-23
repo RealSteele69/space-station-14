@@ -1,0 +1,16 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingMaskMuzzle
+  id: ClothingMaskMuzzleBasket
+  name: basket muzzle
+  description: A muzzle used to prevent an animal from biting while still allowing it to breathe, pant, and make noises through the mouth.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Mask/muzzle_basket.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Mask/muzzle_basket.rsi
+  - type: EmoteBlocker
+    blocksEmotes: []
+    blocksCategories: [] # Allows emotes unlike the regular muzzle.

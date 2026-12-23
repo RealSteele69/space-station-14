@@ -225,7 +225,8 @@
   parent: ClothingEyesBase
   id: ClothingEyesGlassesThermal
   name: optical thermal scanner
-  description: Thermals in the shape of glasses.
+  # Claw Command - upstream's text read like thermal vision; these only show air temperature.
+  description: Glasses with a built-in thermal scanner that highlights dangerously hot or cold air. They don't show anyone through walls - that's what researched thermal vision goggles are for.
   components:
   - type: Sprite
     sprite: Clothing/Eyes/Glasses/thermal.rsi

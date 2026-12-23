@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "Modified from eyepatch.rsi by Paper Shadow Ported via Panta-Rhei (https://github.com/Floof-Station/Panta-Rhei) at commit 5d6133ebffb7e6eec71479cce5d0eb58f9f3dda4.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "equipped-EYES",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-moth",
+            "directions": 4
+        }
+    ]
+}

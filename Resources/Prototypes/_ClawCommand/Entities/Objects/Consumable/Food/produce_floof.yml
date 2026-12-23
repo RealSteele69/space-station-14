@@ -36,13 +36,17 @@
       - mushroom
   - type: Solution
     solution:
-      maxVol: 30
+      maxVol: 34
       reagents:
       - ReagentId: Libidozenithizine
         Quantity: 2
+      - ReagentId: Cum # Claw Command - restored now that the reagent exists
+        Quantity: 20
       - ReagentId: Philterex
         Quantity: 4
       - ReagentId: Happiness
+        Quantity: 4
+      - ReagentId: Fecundine # Claw Command - refill booster
         Quantity: 4
   - type: Sprite
     sprite: _Floof/Objects/Specific/Hydroponics/breedshroom.rsi

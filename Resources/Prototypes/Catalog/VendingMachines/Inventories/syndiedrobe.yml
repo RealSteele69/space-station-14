@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: SyndieDrobeInventory
   startingInventory:
+    CardBoxSyndicate: 2 # Claw Command - playing cards
     ClothingHeadHatOutlawHat: 3
     ClothingHeadHatSyndie: 5
     ClothingMaskNeckGaiter: 5

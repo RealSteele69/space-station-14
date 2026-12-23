@@ -20,9 +20,23 @@ public sealed partial class SizeManipulationSystem : EntitySystem
     public const float DefaultMaxMultiplier = 1.5f;
 
     /// <summary>
-    ///     Anything closer to normal size than this snaps back to exactly normal.
+    ///     Hard limits, relative to the entity's own (base) scale: at most 50% smaller or 50% bigger. Nothing can
+    ///     widen these; a component's own limits can only narrow them.
+    /// </summary>
+    public const float AbsoluteMinMultiplier = 0.5f;
+    public const float AbsoluteMaxMultiplier = 1.5f;
+
+    /// <summary>
+    ///     How close to a limit counts as "at the limit" (nothing more to grow / shrink).
     /// </summary>
     private const float Epsilon = 0.005f;
+
+    /// <summary>
+    ///     Only rounding noise this close to normal size snaps back to exactly normal (and removes the component).
+    ///     Must stay far below one metabolism tick's change: an eaten pill changes size in small steps, and a larger
+    ///     snap used to swallow every one of them.
+    /// </summary>
+    private const float SnapToNormalEpsilon = 0.0005f;
 
     public override void Initialize()
     {
@@ -36,7 +50,11 @@ public sealed partial class SizeManipulationSystem : EntitySystem
     /// </summary>
     public float GetMultiplier(EntityUid uid)
     {
-        return TryComp<SizeManipulatedComponent>(uid, out var comp) ? comp.Multiplier : 1f;
+        if (!TryComp<SizeManipulatedComponent>(uid, out var comp) || !float.IsFinite(comp.Multiplier))
+            return 1f;
+
+        // Clamped on read as well, so a value edited in by hand can't escape the limits either.
+        return Math.Clamp(comp.Multiplier, AbsoluteMinMultiplier, AbsoluteMaxMultiplier);
     }
 
     /// <summary>
@@ -79,7 +97,7 @@ public sealed partial class SizeManipulationSystem : EntitySystem
         GetLimits(uid, out var min, out var max);
         multiplier = Math.Clamp(multiplier, min, max);
 
-        if (MathF.Abs(multiplier - 1f) < Epsilon)
+        if (MathF.Abs(multiplier - 1f) < SnapToNormalEpsilon)
         {
             ResetSize(uid);
             return true;
@@ -128,15 +146,18 @@ public sealed partial class SizeManipulationSystem : EntitySystem
 
     private void GetLimits(EntityUid uid, out float min, out float max)
     {
+        min = DefaultMinMultiplier;
+        max = DefaultMaxMultiplier;
+
         if (TryComp<SizeManipulatedComponent>(uid, out var comp))
         {
             min = comp.MinMultiplier;
             max = comp.MaxMultiplier;
-            return;
         }
 
-        min = DefaultMinMultiplier;
-        max = DefaultMaxMultiplier;
+        // Component limits can narrow the range but never widen it past +-50%.
+        min = float.IsFinite(min) ? Math.Clamp(min, AbsoluteMinMultiplier, 1f) : AbsoluteMinMultiplier;
+        max = float.IsFinite(max) ? Math.Clamp(max, 1f, AbsoluteMaxMultiplier) : AbsoluteMaxMultiplier;
     }
 
     private Vector2 GetBaseScale(EntityUid uid, SizeManipulatedComponent comp)

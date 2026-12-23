@@ -21,6 +21,7 @@ public sealed partial class LoadoutWindow : FancyWindow
     public event Action<ProtoId<LoadoutGroupPrototype>, ProtoId<LoadoutPrototype>>? OnLoadoutPressed;
     public event Action<ProtoId<LoadoutGroupPrototype>, ProtoId<LoadoutPrototype>>? OnLoadoutUnpressed;
     public event Action<ProtoId<LoadoutGroupPrototype>, ProtoId<LoadoutPrototype>, string?>? OnLoadoutCustomNameChanged; // Claw Command
+    public event Action<ProtoId<LoadoutGroupPrototype>, ProtoId<LoadoutPrototype>, string?, string?>? OnLoadoutCustomizationChanged; // Claw Command
 
     private List<LoadoutGroupContainer> _groups = new();
 
@@ -92,6 +93,11 @@ public sealed partial class LoadoutWindow : FancyWindow
                 container.OnLoadoutCustomNameChanged += (loadoutProto, name) => // Claw Command
                 {
                     OnLoadoutCustomNameChanged?.Invoke(group, loadoutProto, name);
+                };
+
+                container.OnLoadoutCustomizationChanged += (loadoutProto, description, color) => // Claw Command
+                {
+                    OnLoadoutCustomizationChanged?.Invoke(group, loadoutProto, description, color);
                 };
             }
         }

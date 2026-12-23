@@ -1,0 +1,24 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: [ ClothingOuterStorageFoldableBase, ClothingOuterArmoredWinterCoat ]
+  id: ClothingOuterCoatBomberSecurity
+  name: security bomber jacket
+  description: An armored, well-worn vintage leather bomber jacket brandishing security flair. It features a shield patch on the back.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/Bombers/sec.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/Bombers/sec.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageFoldableBase, ClothingOuterWinterCoat ]
+  id: ClothingOuterCoatBomberService
+  name: service bomber jacket
+  description: A thick, well-worn vintage leather bomber jacket brandishing service flair. It features blue hook-and-loop fastener around the waist, but it seems to be non-functional.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/Bombers/service.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Coats/Bombers/service.rsi

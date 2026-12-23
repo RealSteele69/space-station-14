@@ -104,13 +104,32 @@ public sealed partial class HumanoidProfileEditor
 
             // Replace rather than mutate: RoleLoadout.Clone() shares Loadout instances with the saved profile,
             // so editing in place would also change the cached saved copy and the Save button would never light.
-            groupLoadouts[index] = new Loadout
-            {
-                Prototype = loadoutProto,
-                CustomName = name,
-            };
+            // Clone keeps the description and colour.
+            var renamed = groupLoadouts[index].Clone();
+            renamed.CustomName = name;
+            groupLoadouts[index] = renamed;
             Profile = Profile?.WithLoadout(roleLoadout);
             SetDirty();
+        };
+
+        // Claw Command - custom loadout item description and colour (profile_loadout.custom_description / custom_color).
+        _loadoutWindow.OnLoadoutCustomizationChanged += (loadoutGroup, loadoutProto, description, color) =>
+        {
+            if (!roleLoadout.SelectedLoadouts.TryGetValue(loadoutGroup, out var groupLoadouts))
+                return;
+
+            var index = groupLoadouts.FindIndex(e => e.Prototype == loadoutProto);
+            if (index < 0)
+                return;
+
+            var customized = groupLoadouts[index].Clone();
+            customized.CustomDescription = description;
+            customized.CustomColor = color;
+            RoleLoadout.SanitizeCustomization(customized); // the server does the same; this keeps the UI honest
+            groupLoadouts[index] = customized;
+            Profile = Profile?.WithLoadout(roleLoadout);
+            SetDirty();
+            ReloadPreview();
         };
 
         JobOverride = jobProto;

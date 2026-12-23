@@ -261,7 +261,7 @@
         min: 1
         max: 2
         potencyDivisor: 4
-      Milk: # Claw Command - substitute (no Cum reagent in this fork)
+      Cum:
         min: 1
         max: 20
         potencyDivisor: 20
@@ -270,6 +270,10 @@
         max: 4
         potencyDivisor: 5
       Happiness:
+        min: 1
+        max: 4
+        potencyDivisor: 5
+      Fecundine: # Claw Command - refill booster
         min: 1
         max: 4
         potencyDivisor: 5

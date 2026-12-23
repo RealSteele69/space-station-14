@@ -17,6 +17,3 @@
   - type: Tag
     tags:
     - CannotSuicide
-  - type: StealTarget
-    stealGroup:
-    - AnimalNamedCat

@@ -18,6 +18,7 @@
   position: 0,10
   recipeUnlocks:
   - ProximitySensor
+  - ClothingEyesHudDiagnostic # Claw Command - from Panta-Rhei
 
 - type: technology
   id: BasicAnomalousResearch

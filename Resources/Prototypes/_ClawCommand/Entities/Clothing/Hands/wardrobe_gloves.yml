@@ -1,0 +1,54 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: ClothingHandsGlovesInspection
+  name: inspection gloves
+  description: A fancy pair of white gloves, both durable and delicate.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Hands/Gloves/inspection.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Hands/Gloves/inspection.rsi
+  - type: Fiber
+    fiberMaterial: fibers-leather
+    fiberColor: fibers-white
+
+- type: entity
+  parent: [ ClothingHandsGlovesColorBlack, BaseCommandContraband ]
+  id: ClothingHandsGlovesCEInsuls
+  name: advanced insulative gloves
+  description: These gloves provide excellent heat and electric insulation.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Under/Gloves/ceinsuls.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Under/Gloves/ceinsuls.rsi
+  - type: Insulated
+  - type: Fiber
+    fiberMaterial: fibers-insulative
+
+- type: entity
+  parent: ClothingHandsBase
+  id: IntRoboHands
+  name: roboticist's tekkou gloves
+  description: Tekkou-styled fingerless gloves with a fingerloop. Won't protect you from live wires, but will look GREAT doing it.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Gloves/int_robohands.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Gloves/int_robohands.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesLeather
+  id: ClothingHandsGlovesPilot
+  name: pilot gloves
+  description: Driving gloves, but for spaceships!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Hands/Gloves/pilot.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Hands/Gloves/pilot.rsi
+  - type: Fiber
+    fiberColor: fibers-brown

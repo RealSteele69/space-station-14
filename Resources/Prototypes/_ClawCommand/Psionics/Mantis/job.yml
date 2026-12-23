@@ -5,7 +5,7 @@
 #     Science role reporting to the Research Director.
 #   - Its playtime requirements are rewritten for this codebase's requirement types (RoleTimeRequirement /
 #     DepartmentTimeRequirement with `time:`, not `min:`).
-#   - `AddImplantSpecial [MindShieldImplant, GetUpImplant]` is kept (GetUpImplant: _ClawCommand get_up_implant.yml).
+#   - `AddImplantSpecial [MindShieldImplant]` is kept; the get up implant stays a security-only perk.
 #   - Upstream also barred IPCs unless they had Anomalous Positronics. There is no species requirement type on
 #     jobs in this codebase, so that gate is not reproduced; an IPC Mantis will simply have their psionics
 #     suppressed by their own PsionicInsulation until they take the Anomalous Positronics trait.
@@ -43,7 +43,7 @@
     - TelepathyPower
     - AssayPower
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, GetUpImplant ] # ClawCommand - get up implant
+    implants: [ MindShieldImplant ] # Claw Command - the get up implant is for security jobs only
 
 - type: startingGear
   id: ForensicMantisGear
@@ -61,6 +61,19 @@
   # Claw Command - StartingGearPrototype only has equipment/inhand/storage in this codebase. Upstream's
   # innerClothingSkirt / satchel / duffelbag fields no longer exist; the jumpskirt and bag variants are
   # offered through the loadout system instead, so those lines are dropped rather than silently ignored.
+
+# Claw Command - what agent chameleon gear turns into when set to "Forensic Mantis" (needed now that the job
+# has a role loadout).
+- type: chameleonOutfit
+  id: ForensicMantisChameleonOutfit
+  job: ForensicMantis
+  equipment:
+    head: ClothingHeadHatFezMantis
+    eyes: ClothingEyesGlassesSunglasses
+    gloves: ClothingHandsGlovesColorWhite
+    jumpsuit: ClothingUniformJumpsuitMantis
+    outerClothing: ClothingOuterCoatMantis
+    shoes: ClothingShoesBootsMantis
 
 - type: playTimeTracker
   id: JobForensicMantis
@@ -98,6 +111,8 @@
   id: ForensicMantisIDCard
   name: mantis ID card
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     layers:
     - state: default

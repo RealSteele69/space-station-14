@@ -109,6 +109,39 @@ internal sealed partial class ErtSystem : EntitySystem
 
         if (type == "security")
         {
+            ICommonSession? admiralAs = null;
+            if (admiral && admiralMe)
+            {
+                if (shell.Player is not { } player)
+                {
+                    shell.WriteError(Loc.GetString("shell-only-players-can-run-this-command"));
+                    return;
+                }
+
+                admiralAs = player;
+            }
+
+            DispatchSecurityErt(amount, discordNotify, admiral, admiralAs, shell.WriteLine, shell.WriteError);
+        }
+    }
+
+    /// <summary>
+    /// Claw Command - spawns a security ERT at the CentComm ERT spawn points (ghost roles), announces it to the
+    /// station and optionally pings Discord. Used by the <c>ert</c> command and by the crew ERT vote.
+    /// </summary>
+    /// <param name="amount">Team size including the leader (1-14).</param>
+    /// <param name="admiralAs">With <paramref name="admiral"/>: spawn the admiral as this player's character.</param>
+    /// <returns>False if there was no station to send the team to.</returns>
+    public bool DispatchSecurityErt(
+        int amount,
+        bool discordNotify,
+        bool admiral,
+        ICommonSession? admiralAs,
+        Action<string>? info = null,
+        Action<string>? error = null)
+    {
+        amount = Math.Clamp(amount, 1, 14);
+        {
             // Reset counts
             int securityAmount = 0;
             int medicalAmount = 0;
@@ -137,6 +170,33 @@ internal sealed partial class ErtSystem : EntitySystem
                 }
             }
 
+            // Claw Command — robust station lookup. Prefer the station with
+            // CaptainStateComponent (the "main" station). If no station has it
+            // (e.g. on maps where the captain state cabinet wasn't placed),
+            // fall back to ANY StationDataComponent so the ERT announcement
+            // still fires for players.
+            // Looked up before anything spawns, so a failure leaves no orphaned ghost roles behind.
+            var mainStation = EntityQueryEnumerator<CaptainStateComponent>();
+            EntityUid? station = null;
+            while (mainStation.MoveNext(out var stationUid, out var _))
+            {
+                station = stationUid;
+                break;
+            }
+            if (station is null)
+            {
+                var anyStation = EntityQueryEnumerator<StationDataComponent>();
+                while (anyStation.MoveNext(out var stationUid, out var _))
+                {
+                    station = stationUid;
+                    break;
+                }
+            }
+            if (station is null)
+            {
+                error?.Invoke("No station found to broadcast the ERT announcement to.");
+                return false;
+            }
             var points = EntityQueryEnumerator<SpawnPointComponent, TransformComponent>();
             var unitName = SecurityUnitNameGenerator.Generate();
 
@@ -167,26 +227,16 @@ internal sealed partial class ErtSystem : EntitySystem
                 }
                 else if (isMatchingAdmiralJob && admiral)
                 {
-                    if (admiralMe)
+                    if (admiralAs is { } player)
                     {
-                        if (shell.Player is null)
+                        if (player.AttachedEntity is null)
                         {
-                            shell.WriteLine("You must be Player.");
+                            info?.Invoke("You must be attached to an entity, observe as ghost.");
                             continue;
                         }
-                        if (shell.Player is not ICommonSession player)
+                        if (!_mindSystem.TryGetMind(player.AttachedEntity.Value, out var mindId, out var mind))
                         {
-                            shell.WriteError(Loc.GetString("shell-only-players-can-run-this-command"));
-                            return;
-                        }
-                        if (shell.Player.AttachedEntity is null)
-                        {
-                            shell.WriteLine("You must be attached to an entity, observe as ghost.");
-                            continue;
-                        }
-                        if (!_mindSystem.TryGetMind(shell.Player.AttachedEntity.Value, out var mindId, out var mind))
-                        {
-                            shell.WriteLine("You must have a mind, try observe as ghost.");
+                            info?.Invoke("You must have a mind, try observe as ghost.");
                             continue;
 
                         }
@@ -194,7 +244,7 @@ internal sealed partial class ErtSystem : EntitySystem
                         var data = player.ContentData();
                         if (data?.UserId == null)
                         {
-                            shell.WriteError(Loc.GetString("shell-entity-is-not-mob"));
+                            error?.Invoke(Loc.GetString("shell-entity-is-not-mob"));
                             continue;
                         }
 
@@ -219,33 +269,7 @@ internal sealed partial class ErtSystem : EntitySystem
             {
                 admiralText = " and 1 admiral";
             }
-            // Claw Command — robust station lookup. Prefer the station with
-            // CaptainStateComponent (the "main" station). If no station has it
-            // (e.g. on maps where the captain state cabinet wasn't placed),
-            // fall back to ANY StationDataComponent so the ERT announcement
-            // still fires for players.
-            var mainStation = EntityQueryEnumerator<CaptainStateComponent>();
-            EntityUid? station = null;
-            while (mainStation.MoveNext(out var uid, out var _))
-            {
-                station = uid;
-                break;
-            }
-            if (station is null)
-            {
-                var anyStation = EntityQueryEnumerator<StationDataComponent>();
-                while (anyStation.MoveNext(out var uid, out var _))
-                {
-                    station = uid;
-                    break;
-                }
-            }
-            if (station is null)
-            {
-                shell.WriteError("No station found to broadcast the ERT announcement to.");
-                return;
-            }
-            shell.WriteLine($"{unitName} detached. Spawning {securityI} security staff, {medicalI} medical staff, 1 leader" + admiralText + ".");
+            info?.Invoke($"{unitName} detached. Spawning {securityI} security staff, {medicalI} medical staff, 1 leader" + admiralText + ".");
             _chatSystem.DispatchStationAnnouncement(station.Value, "Emergency Response: " + unitName + " is being detached and briefed at centcomm. ETA 10 minutes.",
                 sender: "Claw Command",
                 announcementSound: new SoundPathSpecifier("/Audio/Misc/redalert.ogg"),
@@ -262,8 +286,8 @@ internal sealed partial class ErtSystem : EntitySystem
                 }
             }
 
+            return true;
         }
-
     }
 
     private async void SendERTDiscordMessage(int amount)

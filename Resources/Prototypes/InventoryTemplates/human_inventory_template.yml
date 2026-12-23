@@ -1,5 +1,6 @@
 - type: inventoryTemplate
   id: human
+  parent: BaseHumanoidUndergarments # Claw Command - underwear and socks slots
   slots:
     - name: shoes
       slotTexture: shoes

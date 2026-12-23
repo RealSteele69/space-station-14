@@ -1,0 +1,566 @@
+# Claw Command - undergarment loadout groups (top / bottom / socks).
+#
+# Tops are the same for every job. Bottoms and socks share a common base and add the department's own
+# thong or socks on top. Every crew role gets one group of each kind.
+
+- type: loadoutGroup
+  id: CCUndergarmentBottom
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingThongCoder
+  - ClothingThongBee
+  - ClothingThongRainbow
+  - ClothingThongCoderValid
+  - ClothingUniformFishnetThong
+  - ClothingUnderUnderwearBoxers
+  - ClothingUnderUnderwearBoxersBlueGreen
+  - ClothingUnderUnderwearBoxersHeart
+  - ClothingUnderUnderwearBoxerHyper
+  - ClothingUnderUnderwearBoxerBrief
+  - ClothingUnderUnderwearBoxerBriefHyper
+  - ClothingUnderUnderwearBoxerBriefCompression
+  - ClothingUnderUnderwearPanties
+  - ClothingUnderUnderwearPantiesAlt
+  - ClothingUnderUnderwearPantiesNeko
+  - ClothingUnderUnderwearPantiesStriped
+  - ClothingUnderUnderwearPantiesThin
+  - ClothingUnderUnderwearThongLacy
+  - ClothingUnderUnderwearThongLacyAlt
+  - ClothingUnderUnderwearThongPlain
+  - ClothingUnderUnderwearJockstrap
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomBartender
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformBartenderThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomBotanist
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformServiceThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomCaptain
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottomCommand]
+  loadouts:
+  - UniformCaptainThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomCargo
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformLogisThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomChaplain
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformChaplainThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomChef
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformChefThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomChemist
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformChemistsThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomChiefEngineer
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottomEngineering]
+  loadouts:
+  - UniformChiefEngiThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomChiefMedicalOfficer
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformCMOThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomCommand
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformCommandThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomCourier
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformCourierThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomDetective
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformDetectiveThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomEngineering
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformEngiThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomHeadOfSecurity
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformHeadSecurityThong
+  - UniformSecurityThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomJanitor
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformJanitorThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomMantis
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottomScience]
+  loadouts:
+  - UniformMantisEpiThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomMedical
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformMedicThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomMusician
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformMusicianThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomParamedic
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformParaMedicThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomQuartermaster
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformLOLogisThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomResearchDirector
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottomScience]
+  loadouts:
+  - UniformEpiHeadThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomScience
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformEpiThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomSecurity
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformSecurityThong
+
+- type: loadoutGroup
+  id: CCUndergarmentBottomService
+  name: cc-loadout-group-undergarment-bottom
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentBottom]
+  loadouts:
+  - UniformServiceThong
+
+- type: loadoutGroup
+  id: CCUndergarmentSocks
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingSocksRainbow
+  - ClothingSocksAce
+  - ClothingSocksAro
+  - ClothingSocksBi
+  - ClothingSocksGay
+  - ClothingSocksLesbian
+  - ClothingSocksNon
+  - ClothingSocksPan
+  - ClothingSocksTrans
+  - ClothingSocksCoderValid
+  - ClothingSocksCowprint
+  - ClothingUnderSocksFishnets
+  - ClothingUnderThighHighsAssBlastUSA
+  - ClothingUnderThighHighsUK
+  - ClothingUnderSocksKneehighStriped
+  - ClothingUnderSocksKneehighAssBlastUSA
+  - ClothingUnderSocksKneehighUK
+  - ClothingUnderSocksKneehighBee
+  - ClothingUnderSocksKneehighBlack
+  - ClothingUnderSocksKneehighRainbow
+  - ClothingUnderSocksKneehighPlain
+  - ClothingUnderSocksKneehighPlainStir
+  - ClothingUnderSocksKneehighThin
+  - ClothingUnderSocksKneehighTrans
+  - ClothingUnderSocksKneehighAce
+  - ClothingUnderSocksKneehighWhite
+  - ClothingUnderSocksNormalBlack
+  - ClothingUnderSocksNormalPlain
+  - ClothingUnderSocksNormalPlainStir
+  - ClothingUnderSocksNormalWhite
+  - ClothingUnderSocksShortBlack
+  - ClothingUnderSocksShortPlain
+  - ClothingUnderSocksShortWhite
+  - ClothingUnderSocksThighhighPlain
+  - ClothingUnderSocksThocks
+  - ClothingUnderStockingsBlue
+  - ClothingUnderStockingsCyan
+  - ClothingUnderStockingsDarkPink
+  - ClothingUnderStockingsGreen
+  - ClothingUnderStockingsLightPink
+  - ClothingUnderStockingsOrange
+  - ClothingUnderStockingsPurple
+  - ClothingUnderStockingsYellow
+  - ClothingUnderSockPanthoseLeggings
+  - ClothingUnderSockPanthoseLjonb
+  - ClothingUnderSockPanthose
+  - ClothingUnderSockPanthoseStir
+  - ClothingUnderSockPanthoseRipped
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksBartender
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksBartender
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksBotanist
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksService
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksCaptain
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocksCommand]
+  loadouts:
+  - UnderSocksCaptain
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksCargo
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksLogis
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksChaplain
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksChaplain
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksChef
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksChef
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksChemist
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksChemists
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksChiefEngineer
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocksEngineering]
+  loadouts:
+  - UnderSocksChiefEngi
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksChiefMedicalOfficer
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - UnderSocksCMO
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksCommand
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - UnderSocksCommand
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksCourier
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksCourier
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksDetective
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksDetective
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksEngineering
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksEngi
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksHeadOfSecurity
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - UnderSocksHeadSecurity
+  - ClothingUnderSocksSecurity
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksJanitor
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksJanitor
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksMantis
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocksScience]
+  loadouts:
+  - ClothingUnderSocksMantisEpi
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksMedical
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksMedic
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksMusician
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksMusician
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksParamedic
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksParaMedic
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksQuartermaster
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - UnderSocksLOLogis
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksResearchDirector
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocksScience]
+  loadouts:
+  - UnderSocksEpiHead
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksScience
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksEpi
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksSecurity
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksSecurity
+
+- type: loadoutGroup
+  id: CCUndergarmentSocksService
+  name: cc-loadout-group-undergarment-socks
+  minLimit: 0
+  maxLimit: 1
+  parent: [CCUndergarmentSocks]
+  loadouts:
+  - ClothingUnderSocksService
+
+- type: loadoutGroup
+  id: CCUndergarmentTop
+  name: cc-loadout-group-undergarment-top
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ClothingUniformFishnet
+  - ClothingUniformFishnetAlt
+  - ClothingUniformFishnetSleeves
+  - ClothingUniformFishnetSleevesGloves
+  - ClothingUniformFishnetSimpleTop
+  - ClothingUnderTopBra
+  - ClothingUnderTopBraNeko
+  - ClothingUnderTopBraHalterneck
+  - ClothingUnderTopBraLacy
+  - ClothingUnderTopBraLacyAlt
+  - ClothingUnderTopBraLacyAltStriped
+  - ClothingUnderTopBraSports
+  - ClothingUnderTopBraSportsAlt
+  - ClothingUnderTopBraStriped
+  - ClothingUnderTopMiscSwimTop
+  - ClothingUnderTopMiscBinder
+  - ClothingUnderTopMiscStraplessBinder
+  - ClothingUnderTopMiscHyperBinder
+  - ClothingUnderTopMiscTubeTop
+  - ClothingUnderTopMiscLeotard
+  - ClothingUnderTopMiscLeotardTurtleneck
+  - ClothingUnderTopMiscLeotardSleevless
+  - ClothingUnderTopMiscUndershirt
+  - ClothingUnderTopMiscUndershirtDress
+  - ClothingUnderTopMiscUndershirtDressAlt
+  - ClothingUnderTopMiscUndershirtMidRiffShoulders
+  - ClothingUnderTopMiscUndershirtTurtleneck
+  - ClothingUnderTopMiscUndershirtTurtleneckSleevless
+  - ClothingUnderTopMiscUndershirtTurtleneckSmooth
+  - ClothingUnderTopMiscPasties
+  - ClothingUnderTopMiscShibari
+  - ClothingCowprintBikini
+  - ClothingUnderTopBustySleeveless
+  - ClothingUnderTopBustyLongsleeve
+  - ClothingUnderTopBustyWindowedTop
+  - ClothingUnderTopBustyBra
+  - ClothingUnderTopBustySportsBra
+  - ClothingUnderTopBustyHalterneck

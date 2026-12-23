@@ -67,8 +67,8 @@ public sealed partial class ServerReferenceImageManager
     private const float SmallRequestRefillPerSecond = 2f;
 
     /// <summary>
-    /// Stored images are a little larger than the upload limit would suggest only if PNG re-encoding grows
-    /// them; we never store more than this per image.
+    /// Hard ceiling for one stored image. Re-encoded WebP is normally a fraction of this (~100 KB for a
+    /// 1024px picture); the cap only guards against pathological input.
     /// </summary>
     private const int MaxStoredImageBytes = 2 * 1024 * 1024;
 
@@ -87,6 +87,35 @@ public sealed partial class ServerReferenceImageManager
         _net.RegisterNetMessage<MsgReferenceImageData>();
 
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
+
+        PurgeInactiveAccounts();
+    }
+
+    /// <summary>
+    /// Once per server start: drop the images of accounts that have not connected for
+    /// ic.reference_images_purge_inactive_days. Only images are removed; the characters stay.
+    /// </summary>
+    private async void PurgeInactiveAccounts()
+    {
+        var days = _cfg.GetCVar(ClawCCVars.ReferenceImagesPurgeInactiveDays);
+        if (days <= 0)
+            return;
+
+        var cutoff = DateTime.UtcNow - TimeSpan.FromDays(days);
+        try
+        {
+            var removed = await _db.PurgeInactiveReferenceImagesAsync(cutoff);
+            if (removed.Images == 0)
+                return;
+
+            ForgetImages(removed.OrphanedHashes);
+            _sawmill.Info($"Removed {removed.Images} reference image(s) ({removed.Bytes / 1024} KB) of "
+                          + $"{removed.Users} account(s) not seen in {days} days.");
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Failed to remove reference images of inactive accounts: {e}");
+        }
     }
 
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs e)
@@ -397,10 +426,20 @@ public sealed partial class ServerReferenceImageManager
     public async Task<int> ClearImages(NetUserId userId, int? slot)
     {
         var removed = await _db.ClearReferenceImagesAsync(userId, slot);
-        if (removed.Count == 0)
-            return 0;
+        ForgetImages(removed.OrphanedHashes);
+        return removed.Images;
+    }
 
-        var set = new HashSet<string>(removed);
+    /// <summary>
+    /// Drops images that no longer exist in the database from the cache and from every character in the round.
+    /// Only pass hashes no remaining image uses: another player may have uploaded the exact same picture.
+    /// </summary>
+    private void ForgetImages(List<string> orphanedHashes)
+    {
+        if (orphanedHashes.Count == 0)
+            return;
+
+        var set = new HashSet<string>(orphanedHashes);
         foreach (var hash in set)
         {
             _cache.Remove(hash);
@@ -414,8 +453,6 @@ public sealed partial class ServerReferenceImageManager
             if (changed)
                 _entMan.Dirty(uid, comp);
         }
-
-        return removed.Count;
     }
 
     private bool HasEnoughPlaytime(ICommonSession session)

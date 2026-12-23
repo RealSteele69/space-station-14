@@ -1,0 +1,15 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckPinBase
+  id: ClothingNeckNoviceMark
+  name: novice's mark
+  description: A mark in CentComm's green and gold, for identifying yourself as unskilled to others. Take it (as a trinket) if you need to! # the rest of the description is handled by WearerGetsExamineText
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Misc/novicemark.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Misc/novicemark.rsi
+  - type: WearerGetsExamineText
+    examineText: cc-obvious-x-pin-novice

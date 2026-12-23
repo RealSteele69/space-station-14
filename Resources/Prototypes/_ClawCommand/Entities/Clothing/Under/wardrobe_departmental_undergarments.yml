@@ -1,0 +1,541 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksCaptain
+  suffix: Undergarment
+  name: captain's thigh-high socks
+  description: A pair of thigh-high socks, styled for a captain.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Command/captsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Command/captsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformCaptainThong
+  name: captain's thong
+  description: Styled for a captain, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Command/captthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Command/captthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksCommand
+  suffix: Undergarment
+  name: command's thigh-high socks
+  description: A pair of thigh-high socks, styled for command roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Command/commandsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Command/commandsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformCommandThong
+  name: command's thong
+  description: Styled for a commanding officer, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Command/commandthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Command/commandthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksEngi
+  suffix: Undergarment
+  name: engineering thigh-high socks
+  description: A pair of thigh-high socks, styled for Engineering roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Engineering/engisocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Engineering/engisocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformEngiThong
+  name: engineering thong
+  description: Styled for a engineering, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Engineering/engithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Engineering/engithong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksChiefEngi
+  suffix: Undergarment
+  name: chief engineer's thigh-high socks
+  description: A pair of thigh-high socks, styled for Logistic roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Engineering/chiefengisocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Engineering/chiefengisocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformChiefEngiThong
+  name: chief engineer's thong
+  description: Styled for a Logistics, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Engineering/chiefengithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Engineering/chiefengithong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksEpi
+  suffix: Undergarment
+  name: epistemics thigh-high socks
+  description: A pair of thigh-high socks, styled for Epistemic roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/episocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/episocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformEpiThong
+  name: epistemics thong
+  description: Styled for a Epistemics, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/epithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/epithong.rsi
+  - type: Tag
+    tags:
+    - Skirt
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksChaplain
+  suffix: Undergarment
+  name: chaplain thigh-high socks
+  description: A pair of thigh-high socks, oddly, styled for a Chaplain.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/chaplainsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/chaplainsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformChaplainThong
+  name: chaplain thong
+  description: Oddly, styled for a Chaplain, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/chaplainthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/chaplainthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksEpiHead
+  suffix: Undergarment
+  name: research director's thigh-high socks
+  description: A pair of thigh-high socks, styled for the research director.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/directorepisocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/directorepisocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformEpiHeadThong
+  name: research director's thong
+  description: Oddly, styled for the research director, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/directorepithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/directorepithong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksMantisEpi
+  suffix: Undergarment
+  name: psionic mantis' thigh-high socks
+  description: A pair of thigh-high socks, styled for a Psionic Mantis.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/mantisepisocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/mantisepisocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformMantisEpiThong
+  name: psionic mantis' thong
+  description: Styled for a Psionic Mantis, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Epistemics/mantisepithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Epistemics/mantisepithong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksLogis
+  suffix: Undergarment
+  name: logistics thigh-high socks
+  description: A pair of thigh-high socks, styled for Logistic roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Logistics/logisocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Logistics/logisocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformLogisThong
+  name: logistics thong
+  description: Styled for a Logistics, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Logistics/logithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Logistics/logithong.rsi
+  - type: Tag
+    tags:
+    - Skirt
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksLOLogis
+  suffix: Undergarment
+  name: logistics officer thigh-high socks
+  description: A pair of thigh-high socks, styled for Logistic roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Logistics/qmlogisocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Logistics/qmlogisocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformLOLogisThong
+  name: logistics officer thong
+  description: Styled for a Logistics, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Logistics/qmlogithong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Logistics/qmlogithong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksCourier
+  suffix: Undergarment
+  name: courier thigh-high socks
+  description: A pair of thigh-high socks, styled for Couriers.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Logistics/mailcarriersocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Logistics/mailcarriersocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformCourierThong
+  name: courier thong
+  description: Styled for a Couriers, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Logistics/mailcarrierthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Logistics/mailcarrierthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksMedic
+  suffix: Undergarment
+  name: medical thigh-high socks
+  description: A pair of thigh-high socks, styled for Medic roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/medicalsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/medicalsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformMedicThong
+  name: medical thong
+  description: Styled for a Medics, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/medicalthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/medicalthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksChemists
+  suffix: Undergarment
+  name: chemist thigh-high socks
+  description: A pair of thigh-high socks, styled for Chemists.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/chemistsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/chemistsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformChemistsThong
+  name: chemist thong
+  description: Styled for a Chemists, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/chemistthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/chemistthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksParaMedic
+  suffix: Undergarment
+  name: paramedic thigh-high socks
+  description: A pair of thigh-high socks, styled for Paramedic roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/paramedsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/paramedsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformParaMedicThong
+  name: paramedic thong
+  description: Styled for a Paramedics, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/paramedthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/paramedthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksCMO
+  suffix: Undergarment
+  name: chief med officer's thigh-high socks
+  description: A pair of thigh-high socks, styled for the CMO.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/cmosocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/cmosocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformCMOThong
+  name: chief med officer's thong
+  description: Styled for the CMO, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Medical/cmothong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Medical/cmothong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksSecurity
+  suffix: Undergarment
+  name: security thigh-high socks
+  description: A pair of thigh-high socks, styled for Security roles.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Security/secsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Security/secsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformSecurityThong
+  name: security thong
+  description: Styled for a Security, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Security/secthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Security/secthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksHeadSecurity
+  suffix: Undergarment
+  name: HoS thigh-high socks
+  description: A pair of thigh-high socks, styled for the HoS.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Security/hossocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Security/hossocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformHeadSecurityThong
+  name: HoS thong
+  description: Styled for the HoS, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Security/hosthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Security/hosthong.rsi
+
+  #Detective
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksDetective
+  suffix: Undergarment
+  name: detective's thigh-high socks
+  description: A pair of thigh-high socks, styled for a Detective.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Security/detectsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Security/detectsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformDetectiveThong
+  name: detective's thong
+  description: Styled for a Detective, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Security/detectthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Security/detectthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksService
+  suffix: Undergarment
+  name: service thigh-high socks
+  description: A pair of thigh-high socks, styled for Service workers.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/servicesocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/servicesocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformServiceThong
+  name: service thong
+  description: Styled for a Service workers, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/servicethong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/servicethong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksJanitor
+  suffix: Undergarment
+  name: rubber thigh-high socks
+  description: A pair of thigh-high socks, styled for Janitorial.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/janitorsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/janitorsocks.rsi
+  - type: NoSlip
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformJanitorThong
+  name: rubber thong
+  description: Styled for a Janitorial, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/janitorthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/janitorthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksBartender
+  suffix: Undergarment
+  name: bartender thigh-high socks
+  description: A pair of thigh-high socks, styled for Bartenders.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/bartendersocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/bartendersocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformBartenderThong
+  name: bartender thong
+  description: Styled for a Bartenders, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/bartenderthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/bartenderthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksMusician
+  suffix: Undergarment
+  name: musician thigh-high socks
+  description: A pair of thigh-high socks, styled for musicians.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/musiciansocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/musiciansocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUndergarmentMusicianThong
+  suffix: Undergarment
+  name: musician thong
+  description: Styled for a musicians, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/musicianthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/musicianthong.rsi
+
+- type: entity
+  parent: ClothingUndergarmentSocksBase
+  id: ClothingUndergarmentSocksChef
+  suffix: Undergarment
+  name: chef thigh-high socks
+  description: A pair of thigh-high socks, styled for a Chef.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/chefsocks.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/chefsocks.rsi
+
+- type: entity
+  parent: ClothingUndergarmentBottomBase
+  id: ClothingUniformChefThong
+  name: chef thong
+  description: Styled for a Chef, but is this even considered a piece of clothing?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Departmental/Service/chefthong.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Departmental/Service/chefthong.rsi

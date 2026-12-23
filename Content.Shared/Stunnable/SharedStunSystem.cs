@@ -275,7 +275,7 @@ public abstract partial class SharedStunSystem : EntitySystem
             // lying down still gets them back up automatically. Lying down by choice / dive-leaps pass autoStand false.
             if (autoStand && !component.AutoStand)
             {
-                var getUpEv = new GetStunDurationModifierEvent();
+                var getUpEv = new GetStunDurationModifierEvent(Modifier: 1f, ForceAutoStand: false);
                 RaiseLocalEvent(uid, ref getUpEv);
                 if (getUpEv.ForceAutoStand)
                     SetAutoStand((uid, component), true);
@@ -345,7 +345,7 @@ public abstract partial class SharedStunSystem : EntitySystem
     /// </summary>
     public TimeSpan ModifyStunDuration(EntityUid uid, TimeSpan duration)
     {
-        var ev = new GetStunDurationModifierEvent();
+        var ev = new GetStunDurationModifierEvent(Modifier: 1f, ForceAutoStand: false);
         RaiseLocalEvent(uid, ref ev);
         return duration * ev.Modifier;
     }

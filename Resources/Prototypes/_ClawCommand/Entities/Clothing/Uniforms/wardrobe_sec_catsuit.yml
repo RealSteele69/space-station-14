@@ -1,0 +1,13 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformSecCatsuit
+  name: security catsuit
+  description: This catsuit is made with various clips and straps which serve an unknown purpose, probably webbing and gear, right? Imprinted with a security emblem on it's back.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Uniforms/sec_catsuit.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Uniforms/sec_catsuit.rsi

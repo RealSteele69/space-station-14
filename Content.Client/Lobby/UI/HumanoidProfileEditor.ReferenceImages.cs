@@ -112,8 +112,18 @@ public sealed partial class HumanoidProfileEditor
         }
         else
         {
-            notice = Loc.GetString("reference-images-usage", ("used", _imagesUsed), ("max", maxImages));
-            color = _imagesUsed >= maxImages ? NoticeWarning : NoticeInfo;
+            // Per character: every character has its own 4 slots.
+            var onThisCharacter = 0;
+            foreach (var hash in _imageHashes)
+            {
+                if (!string.IsNullOrEmpty(hash))
+                    onThisCharacter++;
+            }
+
+            notice = Loc.GetString("reference-images-usage",
+                ("used", onThisCharacter),
+                ("max", CharacterReferenceImages.SlotCount));
+            color = NoticeInfo;
         }
 
         _flavorText.SetImagesNotice(false, _detailImagesError ?? notice, _detailImagesError != null ? NoticeError : color);
@@ -207,7 +217,7 @@ public sealed partial class HumanoidProfileEditor
             ReferenceImageError.RateLimited => Loc.GetString("reference-image-error-rate-limited"),
             ReferenceImageError.Busy => Loc.GetString("reference-image-error-busy"),
             ReferenceImageError.QuotaExceeded => Loc.GetString("reference-image-error-quota",
-                ("max", _cfgManager.GetCVar(ClawCCVars.ReferenceImagesMaxPerPlayer))),
+                ("mb", Math.Max(1, _cfgManager.GetCVar(ClawCCVars.ReferenceImagesMaxStoredKbPerPlayer) / 1024))),
             _ => Loc.GetString("reference-image-error-server"),
         };
     }

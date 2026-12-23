@@ -30,11 +30,31 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
         base.Update(frameTime);
 
         // TODO: SolutionRegenerationComponent on Solution Entities!
-        var query = EntityQueryEnumerator<SolutionRegenerationComponent, SolutionComponent>();
-        while (query.MoveNext(out var uid, out var regen, out var solution))
+        // Claw Command - also handle the component sitting on an item/mob with a named solution (Solution field).
+        var query = EntityQueryEnumerator<SolutionRegenerationComponent>();
+        while (query.MoveNext(out var uid, out var regen))
         {
             if (_timing.CurTime < regen.NextRegenTime)
                 continue;
+
+            Entity<SolutionComponent> target;
+            if (regen.Solution is { } name)
+            {
+                if (!_solutionContainer.TryGetSolution(uid, name, out var named))
+                    continue;
+
+                target = named.Value;
+            }
+            else if (TryComp<SolutionComponent>(uid, out var own))
+            {
+                target = (uid, own);
+            }
+            else
+            {
+                continue;
+            }
+
+            var solution = target.Comp;
 
             // timer ignores if its full, it's just a fixed cycle
             regen.NextRegenTime += regen.Duration;
@@ -49,7 +69,7 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
                 ? regen.Generated
                 : regen.Generated.Clone().SplitSolution(amount);
 
-            _solutionContainer.TryAddSolution((uid, solution), generated);
+            _solutionContainer.TryAddSolution(target, generated);
         }
     }
 }

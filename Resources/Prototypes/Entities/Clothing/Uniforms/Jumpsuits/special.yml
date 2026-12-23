@@ -71,7 +71,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Special/mercenary.rsi
 
 - type: entity
-  parent: UnsensoredClothingUniformBase
+  parent: [UnsensoredClothingUniformBase, ClothingUniformFoldableJacketBase] # Claw Command - take off jacket (folded-* states)
   id: ClothingUniformJumpsuitNinja
   name: ninja jumpsuit
   description: Comfortable ninja suit, for convenience when relaxing and when you need to practice.

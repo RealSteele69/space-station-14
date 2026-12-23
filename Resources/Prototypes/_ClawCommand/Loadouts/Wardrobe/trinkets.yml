@@ -1,0 +1,52 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: ClothingHeadHatUshanka
+  storage:
+    back:
+    - ClothingHeadHatUshanka
+
+- type: loadout
+  id: ClothingMaskBubblePipe
+  storage:
+    back:
+    - ClothingMaskBubblePipe
+
+- type: loadout
+  id: ClothingMaskMuzzle
+  groupBy: muzzle
+  storage:
+    back:
+    - ClothingMaskMuzzle
+
+- type: loadout
+  id: ClothingMaskMuzzleBasket
+  groupBy: muzzle
+  storage:
+    back:
+    - ClothingMaskMuzzleBasket
+
+- type: loadout
+  id: ClothingNeckLanyard
+  storage:
+    back:
+    - ClothingNeckLanyard
+
+- type: loadout
+  id: ClothingNeckRingOnChain
+  storage:
+    back:
+    - ClothingNeckRingOnChain
+
+- type: loadout
+  id: ClothingShoesSkates
+  storage:
+    back:
+    - ClothingShoesSkates
+
+- type: loadout
+  id: NoviceMark
+  storage:
+    back:
+    - ClothingNeckNoviceMark

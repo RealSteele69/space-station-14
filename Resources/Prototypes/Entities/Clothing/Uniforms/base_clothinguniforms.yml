@@ -66,6 +66,12 @@
   - type: Clothing
     slots: [innerclothing]
     femaleMask: UniformTop
+  - type: Tag # Claw Command - undergarment access (repeats the inherited tags)
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - BottomAccessibleClothing
 
 - type: entity
   abstract: true

@@ -1,0 +1,62 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: [ClothingNeckBase, BaseFoldable]
+  id: ClothingNeckMantleMantisOrnate
+  name: ornate mantis mantle
+  description: "A long, finely-woven mantle generously decorated with tassles. It can easily be worn on either shoulder."
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Mantles/mantis_mantle_airy.rsi
+    layers:
+    - state: icon
+      map: ["unfoldedLayer"]
+    - state: icon-flipped
+      map: ["foldedLayer"]
+      visible: false
+  - type: Appearance
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Mantles/mantis_mantle_airy.rsi
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+  - type: Foldable
+    canFoldInsideContainer: true
+    foldVerbText: fold-flip-verb
+    unfoldVerbText: fold-flip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: flipped
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMantleSalvage
+  name: salvager's mantle
+  description: A salvager wears their scars with pride. Their attire is no different.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Mantles/salvagemantle.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Mantles/salvagemantle.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMimeMantle
+  name: mime's mantle
+  description: A collared mantle designed for a mime.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Mantles/mimemantle.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Mantles/mimemantle.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMimeMantleOffShoulder
+  name: mime's off-shoulder mantle
+  description: An off-shoulder mantle made for mimes.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Mantles/mimeoffshouldermantle.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Mantles/mimeoffshouldermantle.rsi

@@ -1,0 +1,129 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: BartenderGlasses
+  equipment:
+    eyes: ClothingEyesHudBeer
+
+- type: loadout
+  id: ClothingEyesBlindfold
+  equipment:
+    eyes: ClothingEyesBlindfold
+
+- type: loadout
+  id: ClothingEyesBlindfoldFake
+  equipment:
+    eyes: ClothingEyesBlindfoldFake
+
+- type: loadout
+  id: ClothingEyesEyepatch
+  groupBy: eyepatches
+  equipment:
+    eyes: ClothingEyesEyepatch
+
+- type: loadout
+  id: ClothingEyesEyepatchHudDiag
+  equipment:
+    eyes: ClothingEyesEyepatchHudDiag
+
+- type: loadout
+  id: ClothingEyesEyepatchWhite
+  groupBy: eyepatches
+  equipment:
+    eyes: ClothingEyesEyepatchWhite
+
+- type: loadout
+  id: ClothingEyesGlassesGar
+  groupBy: silly glasses
+  equipment:
+    eyes: ClothingEyesGlassesGar
+
+- type: loadout
+  id: ClothingEyesGlassesGarGiga
+  groupBy: silly glasses
+  equipment:
+    eyes: ClothingEyesGlassesGarGiga
+
+- type: loadout
+  id: ClothingEyesGlassesGarOrange
+  groupBy: silly glasses
+  equipment:
+    eyes: ClothingEyesGlassesGarOrange
+
+- type: loadout
+  id: ClothingEyesGlassesLOsShades
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobQuartermaster
+      time: 20h
+  equipment:
+    eyes: ClothingEyesGlassesLOsShades
+
+- type: loadout
+  id: ClothingEyesGlassesMeson
+  equipment:
+    eyes: ClothingEyesGlassesMeson
+
+- type: loadout
+  id: ClothingEyesGlassesPilot
+  equipment:
+    eyes: ClothingEyesGlassesPilot
+
+- type: loadout
+  id: ClothingEyesHudDiagnostic
+  equipment:
+    eyes: ClothingEyesHudDiagnostic
+
+- type: loadout
+  id: ClothingEyesPrescriptionDiagHud
+  equipment:
+    eyes: ClothingEyesPrescriptionDiagHud
+
+- type: loadout
+  id: EyesGlassesChemicalInterdyne
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CCChemistGogglesTimer
+  equipment:
+    eyes: ClothingEyesGlassesChemicalInterdyne
+
+- type: loadout
+  id: GlassesCheapSunglasses
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CheapSunglassesTimer
+  equipment:
+    eyes: ClothingEyesGlassesCheapSunglasses
+
+- type: loadout
+  id: PrescriptionMedHud
+  equipment:
+    eyes: ClothingEyesPrescriptionMedHud
+
+- type: loadout
+  id: PrescriptionSecurityHud
+  equipment:
+    eyes: ClothingEyesPrescriptionHudSecurity
+
+- type: loadout
+  id: SecurityEyePatchHud
+  equipment:
+    eyes: ClothingEyesEyepatchHudSecurity
+
+- type: loadout
+  id: SecurityGlasses
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+
+- type: loadout
+  id: SecurityHud
+  equipment:
+    eyes: ClothingEyesHudSecurity
+
+- type: loadout
+  id: TajaranVeil
+  equipment:
+    eyes: TajaranVeilBase

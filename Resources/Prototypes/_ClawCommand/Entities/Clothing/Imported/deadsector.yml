@@ -1237,6 +1237,8 @@
   name: "foldapbe light post"
   description: "Gudies you trough the abyss of darkness!"
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Item
     storedRotation: -90
     size: Large

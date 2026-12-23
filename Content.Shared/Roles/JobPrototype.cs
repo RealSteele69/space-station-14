@@ -27,6 +27,13 @@ public sealed partial class JobPrototype : IPrototype
     public LocId Supervisors = "job-supervisors-nobody";
 
     /// <summary>
+    /// Claw Command - an extra line sent to the player when they get this job, after the usual greeting
+    /// (e.g. where an ERT gears up and how it gets to the station).
+    /// </summary>
+    [DataField]
+    public LocId? ExtraGreeting;
+
+    /// <summary>
     /// The name of this job as displayed to players.
     /// </summary>
     [DataField]

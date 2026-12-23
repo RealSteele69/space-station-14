@@ -170,6 +170,7 @@
 - type: reaction
   id: CreateCrystals
   quantized: true
+  priority: 1 # Claw Command - our Vodka (ethanol + water) needs no stirring, so it must not win over this
   minTemp: 374
   reactants:
     Sugar:

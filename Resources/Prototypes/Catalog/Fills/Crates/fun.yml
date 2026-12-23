@@ -253,6 +253,9 @@
         - id: SandBattlemap
         - id: MoonBattlemap
         - id: GrassBattlemap
+        - id: CardBoxNanotrasen # Claw Command - playing cards
+        - id: CardBoxBlack # Claw Command
+        - id: CardBoxTarot # Claw Command
         - id: DiceBag
           amount: 6
         - id: PaperCNCSheet

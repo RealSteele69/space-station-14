@@ -10,3 +10,6 @@
   id: SyringeGun
   name: syringe gun
   description: A pistol that fires syringes. (Stub — fires conventional pistol rounds for now.)
+  components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []

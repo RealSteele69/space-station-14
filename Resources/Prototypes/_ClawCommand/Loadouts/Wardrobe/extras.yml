@@ -1,0 +1,232 @@
+# Claw Command - more wardrobe loadouts (corporate uniforms, plain extras).
+
+- type: loadout
+  id: LoadoutHeadBandWhite
+  equipment:
+    head: ClothingHeadBandWhite
+
+- type: loadout
+  id: LoadoutHeadBeretWhite
+  equipment:
+    head: ClothingHeadHatBeretWhite
+
+- type: loadout
+  id: LoadoutMaskBandWhite
+  equipment:
+    mask: ClothingMaskBandWhite
+
+- type: loadout
+  id: LoadoutNeckOldMantle
+  equipment:
+    neck: ClothingNeckOldMantle
+
+- type: loadout
+  id: LoadoutShoesBootsJackFake
+  equipment:
+    shoes: ClothingShoesBootsJackFake
+
+- type: loadout
+  id: LoadoutEyesThermalBudget
+  equipment:
+    eyes: ClothingEyesGlassesThermalBudget
+
+- type: loadout
+  id: LoadoutEyesMesonBudget
+  equipment:
+    eyes: ClothingEyesGlassesMesonBudget
+
+- type: loadout
+  id: LoadoutEyesChemicalBudget
+  equipment:
+    eyes: ClothingEyesGlassesChemicalBudget
+
+- type: loadout
+  id: LoadoutBackpackSatchelRobotics
+  equipment:
+    back: ClothingBackpackSatchelRobotics
+
+- type: loadout
+  id: LoadoutBackpackDuffelRobotics
+  equipment:
+    back: ClothingBackpackDuffelRobotics
+
+- type: loadout
+  id: LoadoutClothingNeckCloakJanitor
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobJanitor
+      time: 2.5h
+  equipment:
+    neck: ClothingNeckCloakJanitor
+
+- type: loadout
+  id: LoadoutChaplainNeckScarfChaplainStole
+  equipment:
+    neck: ClothingNeckScarfChaplainStole
+
+- type: loadout
+  id: LoadoutChaplainNeckCrucifix
+  equipment:
+    neck: ClothingNeckCrucifix
+
+- type: loadout
+  id: LoadoutClothingOuterCoatGreatcoat
+  equipment:
+    outerClothing: ClothingOuterCoatGreatcoat
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianNt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianNt
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianIdris
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianIdris
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianOrion
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianOrion
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianHeph
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianHeph
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianPMCG
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianPMCG
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianZav
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianZav
+
+- type: loadout
+  id: LoadoutScienceJumpsuitLibrarianZeng
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarianZeng
+
+- type: loadout
+  id: LoadoutServiceHeadBartenderNt
+  equipment:
+    head: ClothingHeadHatFlatcapBartenderNanotrasen
+
+- type: loadout
+  id: LoadoutServiceOuterBartenderNt
+  equipment:
+    outerClothing: ClothingOuterVestNt
+
+- type: loadout
+  id: LoadoutServiceJumpsuitBartenderNt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartenderNt
+
+- type: loadout
+  id: LoadoutServiceJumpsuitHydroponicsNt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHydroponicsNt
+
+- type: loadout
+  id: LoadoutServiceHeadChefNt
+  equipment:
+    head: ClothingHeadHatChefNt
+
+- type: loadout
+  id: LoadoutServiceOuterChefNt
+  equipment:
+    outerClothing: ClothingOuterJacketChefNt
+
+- type: loadout
+  id: LoadoutServiceJumpsuitChefNt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChefNt
+
+- type: loadout
+  id: LoadoutServiceJumpsuitJanitorNt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJanitorNt
+
+- type: loadout
+  id: LoadoutServiceHeadBartenderIdris
+  equipment:
+    head: ClothingHeadHatFlatcapBartenderIdris
+
+- type: loadout
+  id: LoadoutServiceOuterBartenderIdris
+  equipment:
+    outerClothing: ClothingOuterVestIdris
+
+- type: loadout
+  id: LoadoutServiceJumpsuitBartenderIdris
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartenderIdris
+
+- type: loadout
+  id: LoadoutServiceJumpsuitHydroponicsIdris
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHydroponicsIdris
+
+- type: loadout
+  id: LoadoutServiceHeadChefIdris
+  equipment:
+    head: ClothingHeadHatChefIdris
+
+- type: loadout
+  id: LoadoutServiceOuterChefIdris
+  equipment:
+    outerClothing: ClothingOuterJacketChefIdris
+
+- type: loadout
+  id: LoadoutServiceJumpsuitChefIdris
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChefIdris
+
+- type: loadout
+  id: LoadoutServiceJumpsuitJanitorIdris
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJanitorIdris
+
+- type: loadout
+  id: LoadoutServiceHeadBartenderOrion
+  equipment:
+    head: ClothingHeadHatFlatcapBartenderOrion
+
+- type: loadout
+  id: LoadoutServiceOuterBartenderOrion
+  equipment:
+    outerClothing: ClothingOuterVestOrion
+
+- type: loadout
+  id: LoadoutServiceJumpsuitBartenderOrion
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartenderOrion
+
+- type: loadout
+  id: LoadoutServiceJumpsuitHydroponicsOrion
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHydroponicsOrion
+
+- type: loadout
+  id: LoadoutServiceHeadChefOrion
+  equipment:
+    head: ClothingHeadHatChefOrion
+
+- type: loadout
+  id: LoadoutServiceOuterChefOrion
+  equipment:
+    outerClothing: ClothingOuterJacketChefOrion
+
+- type: loadout
+  id: LoadoutServiceJumpsuitChefOrion
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChefOrion
+
+- type: loadout
+  id: LoadoutServiceJumpsuitJanitorOrion
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJanitorOrion

@@ -1,6 +1,7 @@
 # Miscellaneous
 - type: loadoutGroup
   id: Glasses
+  parent: [CCExtraGlasses, CCPoolGlasses] # Claw Command - wardrobe port
   name: loadout-group-glasses
   minLimit: 0
   loadouts:
@@ -10,6 +11,7 @@
 
 - type: loadoutGroup
   id: Trinkets
+  parent: [CCExtraTrinkets] # Claw Command - wardrobe port
   name: loadout-group-trinkets
   minLimit: 0
   maxLimit: 3
@@ -184,6 +186,7 @@
 # Command
 - type: loadoutGroup
   id: CaptainHead
+  parent: [CCExtraCaptainHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-captain-head
   minLimit: 0
   loadouts:
@@ -235,6 +238,7 @@
 
 - type: loadoutGroup
   id: CaptainJumpsuit
+  parent: [CCExtraCaptainJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-captain-jumpsuit
   loadouts:
   - CaptainJumpsuit
@@ -283,6 +287,7 @@
 
 - type: loadoutGroup
   id: CaptainNeck
+  parent: [CCExtraCaptainNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-captain-neck
   minLimit: 0
   loadouts:
@@ -334,6 +339,7 @@
 
 - type: loadoutGroup
   id: CaptainBackpack
+  parent: [CCExtraCaptainBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-captain-backpack
   loadouts:
   - CaptainBackpack
@@ -344,6 +350,7 @@
 
 - type: loadoutGroup
   id: CaptainOuterClothing
+  parent: [CCExtraCaptainOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-captain-outerclothing
   loadouts:
   - CaptainOuterClothing
@@ -369,6 +376,7 @@
 
 - type: loadoutGroup
   id: HoPHead
+  parent: [CCExtraHoPHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-hop-head
   minLimit: 0
   loadouts:
@@ -399,6 +407,7 @@
 
 - type: loadoutGroup
   id: HoPJumpsuit
+  parent: [CCExtraHoPJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-hop-jumpsuit
   loadouts:
   - HoPJumpsuit
@@ -440,6 +449,7 @@
 
 - type: loadoutGroup
   id: HoPNeck
+  parent: [CCExtraHoPNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-hop-neck
   minLimit: 0
   loadouts:
@@ -487,6 +497,7 @@
 
 - type: loadoutGroup
   id: HoPBackpack
+  parent: [CCExtraHoPBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-hop-backpack
   loadouts:
   - CommonBackpack
@@ -498,6 +509,7 @@
 
 - type: loadoutGroup
   id: HoPOuterClothing
+  parent: [CCExtraHoPOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-hop-outerclothing
   minLimit: 0
   loadouts:
@@ -519,6 +531,7 @@
 # Civilian
 - type: loadoutGroup
   id: PassengerJumpsuit
+  parent: [CCExtraPassengerJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-passenger-jumpsuit
   loadouts:
   - GreyJumpsuit
@@ -579,6 +592,7 @@
 
 - type: loadoutGroup
   id: PassengerFace
+  parent: [CCExtraPassengerFace, CCPoolMasks] # Claw Command - wardrobe port
   name: loadout-group-passenger-mask
   minLimit: 0
   loadouts:
@@ -590,6 +604,7 @@
 
 - type: loadoutGroup
   id: PassengerGloves
+  parent: [CCPoolGloves, CCPoolGlovesColored] # Claw Command - wardrobe port
   name: loadout-group-passenger-gloves
   minLimit: 0
   loadouts:
@@ -601,6 +616,7 @@
 
 - type: loadoutGroup
   id: CommonBackpack
+  parent: [CCExtraCommonBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-backpack
   loadouts:
   - CommonBackpack
@@ -611,6 +627,7 @@
 
 - type: loadoutGroup
   id: PassengerNeck
+  parent: [CCExtraPassengerNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-passenger-neck
   minLimit: 0
   loadouts:
@@ -657,6 +674,7 @@
 
 - type: loadoutGroup
   id: PassengerOuterClothing
+  parent: [CCExtraPassengerOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-passenger-outerclothing
   minLimit: 0
   loadouts:
@@ -666,6 +684,7 @@
 
 - type: loadoutGroup
   id: PassengerShoes
+  parent: [CCExtraPassengerShoes, CCPoolShoes] # Claw Command - wardrobe port
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
   name: loadout-group-passenger-shoes
@@ -697,6 +716,7 @@
 
 - type: loadoutGroup
   id: BartenderHead
+  parent: [CCExtraBartenderHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-bartender-head
   minLimit: 0
   loadouts:
@@ -728,6 +748,7 @@
 
 - type: loadoutGroup
   id: BartenderJumpsuit
+  parent: [CCExtraBartenderJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-bartender-jumpsuit
   loadouts:
   - BartenderJumpsuit
@@ -770,6 +791,7 @@
 
 - type: loadoutGroup
   id: BartenderOuterClothing
+  parent: [CCExtraBartenderOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-bartender-outerclothing
   minLimit: 0
   loadouts:
@@ -816,6 +838,7 @@
 
 - type: loadoutGroup
   id: ChefHead
+  parent: [CCExtraChefHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-chef-head
   minLimit: 0
   loadouts:
@@ -846,6 +869,7 @@
 
 - type: loadoutGroup
   id: ChefMask
+  parent: [CCExtraChefMask, CCPoolMasks] # Claw Command - wardrobe port
   name: loadout-group-chef-mask
   minLimit: 0
   loadouts:
@@ -857,6 +881,7 @@
 
 - type: loadoutGroup
   id: ChefJumpsuit
+  parent: [CCExtraChefJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-chef-jumpsuit
   loadouts:
   - ChefJumpsuit
@@ -898,6 +923,7 @@
 
 - type: loadoutGroup
   id: ChefOuterClothing
+  parent: [CCExtraChefOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-chef-outerclothing
   minLimit: 0
   loadouts:
@@ -915,6 +941,7 @@
 
 - type: loadoutGroup
   id: LibrarianJumpsuit
+  parent: [CCExtraLibrarianJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-librarian-jumpsuit
   loadouts:
   - LibrarianJumpsuit
@@ -964,6 +991,7 @@
 
 - type: loadoutGroup
   id: LawyerJumpsuit
+  parent: [CCExtraLawyerJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-lawyer-jumpsuit
   loadouts:
   - LawyerJumpsuit
@@ -1013,6 +1041,7 @@
 
 - type: loadoutGroup
   id: LawyerNeck
+  parent: [CCExtraLawyerNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-lawyer-neck
   minLimit: 0
   loadouts:
@@ -1065,6 +1094,7 @@
 
 - type: loadoutGroup
   id: ChaplainHead
+  parent: [CCExtraChaplainHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-chaplain-head
   minLimit: 0
   loadouts:
@@ -1099,6 +1129,7 @@
 
 - type: loadoutGroup
   id: ChaplainMask
+  parent: [CCPoolMasks] # Claw Command - wardrobe port
   name: loadout-group-chaplain-mask
   minLimit: 0
   loadouts:
@@ -1110,6 +1141,7 @@
 
 - type: loadoutGroup
   id: ChaplainJumpsuit
+  parent: [CCExtraChaplainJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-chaplain-jumpsuit
   loadouts:
   - ChaplainJumpsuit
@@ -1153,6 +1185,7 @@
 
 - type: loadoutGroup
   id: ChaplainOuterClothing
+  parent: [CCExtraChaplainOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-chaplain-outerclothing
   minLimit: 0
   loadouts:
@@ -1165,6 +1198,7 @@
 
 - type: loadoutGroup
   id: ChaplainNeck
+  parent: [CCExtraChaplainNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-chaplain-neck
   minLimit: 0
   loadouts:
@@ -1211,6 +1245,7 @@
 
 - type: loadoutGroup
   id: ChaplainShoes
+  parent: [CCExtraChaplainShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-chaplain-shoes
   loadouts:
   - BlackShoes
@@ -1237,6 +1272,7 @@
 
 - type: loadoutGroup
   id: JanitorHead
+  parent: [CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-janitor-head
   minLimit: 0
   loadouts:
@@ -1267,6 +1303,7 @@
 
 - type: loadoutGroup
   id: JanitorJumpsuit
+  parent: [CCExtraJanitorJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-janitor-jumpsuit
   loadouts:
   - JanitorJumpsuit
@@ -1308,6 +1345,7 @@
 
 - type: loadoutGroup
   id: JanitorGloves
+  parent: [CCExtraJanitorGloves, CCPoolGloves, CCPoolGlovesColored] # Claw Command - wardrobe port
   name: loadout-group-janitor-gloves
   minLimit: 0
   loadouts:
@@ -1321,6 +1359,7 @@
 
 - type: loadoutGroup
   id: JanitorOuterClothing
+  parent: [CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-janitor-outerclothing
   minLimit: 0
   loadouts:
@@ -1337,6 +1376,7 @@
 
 - type: loadoutGroup
   id: BotanistHead
+  parent: [CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-botanist-head
   minLimit: 0
   loadouts:
@@ -1368,6 +1408,7 @@
 
 - type: loadoutGroup
   id: BotanistJumpsuit
+  parent: [CCExtraBotanistJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-botanist-jumpsuit
   loadouts:
   - BotanistJumpsuit
@@ -1411,6 +1452,7 @@
 
 - type: loadoutGroup
   id: BotanistBackpack
+  parent: [CCExtraBotanistBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-botanist-backpack
   loadouts:
   - BotanistBackpack
@@ -1421,6 +1463,7 @@
 
 - type: loadoutGroup
   id: BotanistOuterClothing
+  parent: [CCExtraBotanistOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-botanist-outerclothing
   minLimit: 0
   loadouts:
@@ -1437,6 +1480,7 @@
 
 - type: loadoutGroup
   id: ClownHead
+  parent: [CCExtraClownHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-clown-head
   minLimit: 0
   loadouts:
@@ -1469,6 +1513,7 @@
 
 - type: loadoutGroup
   id: ClownJumpsuit
+  parent: [CCExtraClownJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-clown-jumpsuit
   loadouts:
   - ClownSuit
@@ -1512,6 +1557,7 @@
 
 - type: loadoutGroup
   id: ClownBackpack
+  parent: [CCExtraClownBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-clown-backpack
   loadouts:
   - ClownBackpack
@@ -1522,6 +1568,7 @@
 
 - type: loadoutGroup
   id: ClownOuterClothing
+  parent: [CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-clown-outerclothing
   minLimit: 0
   loadouts:
@@ -1532,6 +1579,7 @@
 
 - type: loadoutGroup
   id: ClownShoes
+  parent: [CCExtraClownShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-clown-shoes
   loadouts:
   - ClownShoes
@@ -1566,6 +1614,7 @@
 
 - type: loadoutGroup
   id: MimeHead
+  parent: [CCExtraMimeHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-mime-head
   minLimit: 0
   loadouts:
@@ -1598,6 +1647,7 @@
 
 - type: loadoutGroup
   id: MimeMask
+  parent: [CCExtraMimeMask, CCPoolMasks] # Claw Command - wardrobe port
   name: loadout-group-mime-mask
   loadouts:
   - MimeMask
@@ -1610,6 +1660,7 @@
 
 - type: loadoutGroup
   id: MimeJumpsuit
+  parent: [CCExtraMimeJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-mime-jumpsuit
   loadouts:
   - MimeJumpsuit
@@ -1651,6 +1702,7 @@
 
 - type: loadoutGroup
   id: MimeBackpack
+  parent: [CCExtraMimeBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-mime-backpack
   loadouts:
   - MimeBackpack
@@ -1661,6 +1713,7 @@
 
 - type: loadoutGroup
   id: MimeOuterClothing
+  parent: [CCExtraMimeOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-mime-outerclothing
   minLimit: 0
   loadouts:
@@ -1689,6 +1742,7 @@
 
 - type: loadoutGroup
   id: MusicianJumpsuit
+  parent: [CCExtraMusicianJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-musician-jumpsuit
   loadouts:
   - MusicianJumpsuit
@@ -1730,6 +1784,7 @@
 
 - type: loadoutGroup
   id: MusicianOuterClothing
+  parent: [CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-musician-outerclothing
   minLimit: 0
   loadouts:
@@ -1781,6 +1836,7 @@
 # Cargo
 - type: loadoutGroup
   id: QuartermasterHead
+  parent: [CCExtraQuartermasterHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-quartermaster-head
   minLimit: 0
   loadouts:
@@ -1812,6 +1868,7 @@
 
 - type: loadoutGroup
   id: QuartermasterJumpsuit
+  parent: [CCExtraQuartermasterJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-quartermaster-jumpsuit
   loadouts:
   - QuartermasterJumpsuit
@@ -1858,6 +1915,7 @@
 
 - type: loadoutGroup
   id: QuartermasterNeck
+  parent: [CCExtraQuartermasterNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-quartermaster-neck
   minLimit: 0
   loadouts:
@@ -1905,6 +1963,7 @@
 
 - type: loadoutGroup
   id: QuartermasterOuterClothing
+  parent: [CCExtraQuartermasterOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-quartermaster-outerclothing
   minLimit: 0
   loadouts:
@@ -1919,6 +1978,7 @@
 
 - type: loadoutGroup
   id: QuartermasterShoes
+  parent: [CCExtraQuartermasterShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-quartermaster-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -1942,6 +2002,7 @@
 
 - type: loadoutGroup
   id: CargoTechnicianHead
+  parent: [CCExtraCargoTechnicianHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-cargo-technician-head
   minLimit: 0
   loadouts:
@@ -1972,6 +2033,7 @@
 
 - type: loadoutGroup
   id: CargoTechnicianJumpsuit
+  parent: [CCExtraCargoTechnicianJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-cargo-technician-jumpsuit
   loadouts:
   - CargoTechnicianJumpsuit
@@ -2014,6 +2076,7 @@
 
 - type: loadoutGroup
   id: CargoTechnicianBackpack
+  parent: [CCExtraCargoTechnicianBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-cargo-technician-backpack
   loadouts:
   - CargoTechnicianBackpack
@@ -2024,6 +2087,7 @@
 
 - type: loadoutGroup
   id: CargoTechnicianOuterClothing
+  parent: [CCExtraCargoTechnicianOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-cargo-technician-outerclothing
   minLimit: 0
   loadouts:
@@ -2033,6 +2097,7 @@
 
 - type: loadoutGroup
   id: CargoTechnicianShoes
+  parent: [CCExtraCargoTechnicianShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-cargo-technician-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2062,6 +2127,7 @@
 
 - type: loadoutGroup
   id: SalvageSpecialistBackpack
+  parent: [CCExtraSalvageSpecialistBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-salvage-specialist-backpack
   loadouts:
   - SalvageSpecialistBackpack
@@ -2072,6 +2138,7 @@
 
 - type: loadoutGroup
   id: SalvageSpecialistOuterClothing
+  parent: [CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-salvage-specialist-outerclothing
   minLimit: 0
   loadouts:
@@ -2081,6 +2148,7 @@
 
 - type: loadoutGroup
   id: SalvageSpecialistShoes
+  parent: [CCExtraSalvageSpecialistShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-salvage-specialist-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2105,6 +2173,7 @@
 # Engineering
 - type: loadoutGroup
   id: ChiefEngineerHead
+  parent: [CCExtraChiefEngineerHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-chief-engineer-head
   minLimit: 0
   loadouts:
@@ -2136,6 +2205,7 @@
 
 - type: loadoutGroup
   id: ChiefEngineerJumpsuit
+  parent: [CCExtraChiefEngineerJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-chief-engineer-jumpsuit
   loadouts:
   - ChiefEngineerJumpsuit
@@ -2180,6 +2250,7 @@
 
 - type: loadoutGroup
   id: ChiefEngineerNeck
+  parent: [CCExtraChiefEngineerNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-chief-engineer-neck
   minLimit: 0
   loadouts:
@@ -2227,6 +2298,7 @@
 
 - type: loadoutGroup
   id: ChiefEngineerOuterClothing
+  parent: [CCExtraChiefEngineerOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-chief-engineer-outerclothing
   minLimit: 0
   loadouts:
@@ -2240,6 +2312,7 @@
 
 - type: loadoutGroup
   id: ChiefEngineerShoes
+  parent: [CCExtraChiefEngineerShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-chief-engineer-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2263,6 +2336,7 @@
 
 - type: loadoutGroup
   id: TechnicalAssistantJumpsuit
+  parent: [CCExtraTechnicalAssistantJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-technical-assistant-jumpsuit
   loadouts:
   - YellowJumpsuit
@@ -2310,6 +2384,7 @@
 
 - type: loadoutGroup
   id: StationEngineerHead
+  parent: [CCExtraStationEngineerHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-station-engineer-head
   minLimit: 0
   loadouts:
@@ -2343,6 +2418,7 @@
 
 - type: loadoutGroup
   id: StationEngineerJumpsuit
+  parent: [CCExtraStationEngineerJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-station-engineer-jumpsuit
   loadouts:
   - StationEngineerJumpsuit
@@ -2386,6 +2462,7 @@
 
 - type: loadoutGroup
   id: StationEngineerBackpack
+  parent: [CCExtraStationEngineerBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-station-engineer-backpack
   loadouts:
   - StationEngineerBackpack
@@ -2396,6 +2473,7 @@
 
 - type: loadoutGroup
   id: StationEngineerOuterClothing
+  parent: [CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-station-engineer-outerclothing
   minLimit: 0
   loadouts:
@@ -2406,6 +2484,7 @@
 
 - type: loadoutGroup
   id: StationEngineerShoes
+  parent: [CCExtraStationEngineerShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-station-engineer-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2435,6 +2514,7 @@
 
 - type: loadoutGroup
   id: AtmosphericTechnicianJumpsuit
+  parent: [CCExtraAtmosphericTechnicianJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-atmospheric-technician-jumpsuit
   loadouts:
   - AtmosphericTechnicianJumpsuit
@@ -2478,6 +2558,7 @@
 
 - type: loadoutGroup
   id: AtmosphericTechnicianOuterClothing
+  parent: [CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-atmospheric-technician-outerclothing
   minLimit: 0
   loadouts:
@@ -2487,6 +2568,7 @@
 
 - type: loadoutGroup
   id: AtmosphericTechnicianBackpack
+  parent: [CCExtraAtmosphericTechnicianBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-atmospheric-technician-backpack
   loadouts:
   - AtmosphericTechnicianBackpack
@@ -2497,6 +2579,7 @@
 
 - type: loadoutGroup
   id: AtmosphericTechnicianShoes
+  parent: [CCExtraAtmosphericTechnicianShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-atmospheric-technician-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2533,6 +2616,7 @@
 # Science
 - type: loadoutGroup
   id: ResearchDirectorHead
+  parent: [CCExtraResearchDirectorHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-research-director-head
   minLimit: 0
   loadouts:
@@ -2540,6 +2624,7 @@
 
 - type: loadoutGroup
   id: ResearchDirectorNeck
+  parent: [CCExtraResearchDirectorNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-research-director-neck
   minLimit: 0
   loadouts:
@@ -2587,6 +2672,7 @@
 
 - type: loadoutGroup
   id: ResearchDirectorJumpsuit
+  parent: [CCExtraResearchDirectorJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-research-director-jumpsuit
   loadouts:
   - ResearchDirectorJumpsuit
@@ -2629,6 +2715,7 @@
 
 - type: loadoutGroup
   id: ResearchDirectorOuterClothing
+  parent: [CCExtraResearchDirectorOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-research-director-outerclothing
   minLimit: 0
   loadouts:
@@ -2647,6 +2734,7 @@
 
 - type: loadoutGroup
   id: ResearchDirectorShoes
+  parent: [CCExtraResearchDirectorShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-research-director-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2670,6 +2758,7 @@
 
 - type: loadoutGroup
   id: ScientistHead
+  parent: [CCExtraScientistHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-scientist-head
   minLimit: 0
   loadouts:
@@ -2702,6 +2791,7 @@
 
 - type: loadoutGroup
   id: ScientistNeck
+  parent: [CCExtraScientistNeck, CCPoolNeck] # Claw Command - wardrobe port
   name: loadout-group-scientist-neck
   minLimit: 0
   loadouts:
@@ -2748,6 +2838,7 @@
 
 - type: loadoutGroup
   id: ScientistJumpsuit
+  parent: [CCExtraScientistJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-scientist-jumpsuit
   loadouts:
   - ScientistJumpsuit
@@ -2792,6 +2883,7 @@
 
 - type: loadoutGroup
   id: ScientistBackpack
+  parent: [CCExtraScientistBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-scientist-backpack
   loadouts:
   - ScientistBackpack
@@ -2802,6 +2894,7 @@
 
 - type: loadoutGroup
   id: ScientistOuterClothing
+  parent: [CCExtraScientistOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-scientist-outerclothing
   minLimit: 0
   loadouts:
@@ -2815,6 +2908,7 @@
 
 - type: loadoutGroup
   id: ScientistShoes
+  parent: [CCExtraScientistShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-scientist-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -2833,6 +2927,7 @@
 
 - type: loadoutGroup
   id: ScientistGloves
+  parent: [CCExtraScientistGloves, CCPoolGloves] # Claw Command - wardrobe port
   name: loadout-group-scientist-gloves
   minLimit: 0
   loadouts:
@@ -2858,6 +2953,7 @@
 
 - type: loadoutGroup
   id: ResearchAssistantJumpsuit
+  parent: [CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-research-assistant-jumpsuit
   loadouts:
   - WhiteJumpsuit
@@ -2906,6 +3002,7 @@
 # Security
 - type: loadoutGroup
   id: HeadofSecurityHead
+  parent: [CCExtraHeadofSecurityHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-head-of-security-head
   minLimit: 0
   loadouts:
@@ -2952,6 +3049,7 @@
 
 - type: loadoutGroup
   id: HeadofSecurityJumpsuit
+  parent: [CCExtraHeadofSecurityJumpsuit, CCPoolJumpsuits, CCPoolSecurityJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-head-of-security-jumpsuit
   loadouts:
   - HeadofSecurityJumpsuit
@@ -2997,6 +3095,7 @@
 
 - type: loadoutGroup
   id: HeadofSecurityNeck
+  parent: [CCExtraHeadofSecurityNeck, CCPoolNeck, CCPoolSecurityNeck] # Claw Command - wardrobe port
   name: loadout-group-head-of-security-neck
   minLimit: 0
   loadouts:
@@ -3046,6 +3145,7 @@
 
 - type: loadoutGroup
   id: HeadofSecurityOuterClothing
+  parent: [CCExtraHeadofSecurityOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-head-of-security-outerclothing
   loadouts:
   - HeadofSecurityCoat
@@ -3065,6 +3165,7 @@
 
 - type: loadoutGroup
   id: HeadofSecurityShoes
+  parent: [CCExtraHeadofSecurityShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-head-of-security-shoes
   minLimit: 0
   defaultSelected: 1
@@ -3091,6 +3192,7 @@
 
 - type: loadoutGroup
   id: WardenHead
+  parent: [CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-warden-head
   minLimit: 0
   loadouts:
@@ -3137,6 +3239,7 @@
 
 - type: loadoutGroup
   id: WardenJumpsuit
+  parent: [CCExtraWardenJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-warden-jumpsuit
   loadouts:
   - WardenJumpsuit
@@ -3178,6 +3281,7 @@
 
 - type: loadoutGroup
   id: WardenOuterClothing
+  parent: [CCExtraWardenOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-warden-outerclothing
   loadouts:
   - WardenCoat
@@ -3204,6 +3308,7 @@
 
 - type: loadoutGroup
   id: SecurityHead
+  parent: [CCExtraSecurityHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-security-head
   minLimit: 0
   loadouts:
@@ -3253,6 +3358,7 @@
 
 - type: loadoutGroup
   id: SecurityJumpsuit
+  parent: [CCExtraSecurityJumpsuit, CCPoolJumpsuits, CCPoolSecurityJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-security-jumpsuit
   loadouts:
   - SecurityJumpsuit
@@ -3297,6 +3403,7 @@
 
 - type: loadoutGroup
   id: SecurityBackpack
+  parent: [CCExtraSecurityBackpack, CCPoolBackpacks] # Claw Command - wardrobe port
   name: loadout-group-security-backpack
   loadouts:
   - SecurityBackpack
@@ -3307,6 +3414,7 @@
 
 - type: loadoutGroup
   id: SecurityBelt
+  parent: [CCExtraSecurityBelt] # Claw Command - wardrobe port
   name: loadout-group-security-belt
   loadouts:
   - SecurityBelt
@@ -3322,6 +3430,7 @@
 
 - type: loadoutGroup
   id: SecurityOuterClothing
+  parent: [CCExtraSecurityOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-security-outerclothing
   loadouts:
   - ArmorVest
@@ -3342,6 +3451,7 @@
 
 - type: loadoutGroup
   id: SecurityShoes
+  parent: [CCExtraSecurityShoes, CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-security-shoes
   minLimit: 0 # CC14
   defaultSelected: 1 # CC14
@@ -3373,6 +3483,7 @@
 
 - type: loadoutGroup
   id: DetectiveHead
+  parent: [CCExtraDetectiveHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-detective-head
   minLimit: 0
   loadouts:
@@ -3419,6 +3530,7 @@
 
 - type: loadoutGroup
   id: DetectiveNeck
+  parent: [CCPoolNeck, CCPoolSecurityNeck] # Claw Command - wardrobe port
   name: loadout-group-detective-neck
   minLimit: 0
   loadouts:
@@ -3465,6 +3577,7 @@
 
 - type: loadoutGroup
   id: DetectiveJumpsuit
+  parent: [CCExtraDetectiveJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-detective-jumpsuit
   loadouts:
   - DetectiveJumpsuit
@@ -3508,6 +3621,7 @@
 
 - type: loadoutGroup
   id: DetectiveOuterClothing
+  parent: [CCExtraDetectiveOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-detective-outerclothing
   loadouts:
   - DetectiveArmorVest
@@ -3536,6 +3650,7 @@
 
 - type: loadoutGroup
   id: SecurityCadetJumpsuit
+  parent: [CCExtraSecurityCadetJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-security-cadet-jumpsuit
   loadouts:
   - RedJumpsuit
@@ -3596,6 +3711,7 @@
 # Wildcards
 - type: loadoutGroup
   id: ReporterJumpsuit
+  parent: [CCExtraReporterJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-reporter-jumpsuit
   loadouts:
   - ReporterJumpsuit
@@ -3638,6 +3754,7 @@
 
 - type: loadoutGroup
   id: ReporterHead
+  parent: [CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-reporter-head
   minLimit: 0
   loadouts:
@@ -3668,6 +3785,7 @@
 
 - type: loadoutGroup
   id: ReporterOuterClothing
+  parent: [CCExtraReporterOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-reporter-outerclothing
   minLimit: 0
   loadouts:
@@ -3683,6 +3801,7 @@
 
 - type: loadoutGroup
   id: PsychologistJumpsuit
+  parent: [CCExtraPsychologistJumpsuit, CCPoolJumpsuits, CCPoolMedicalJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-psychologist-jumpsuit
   loadouts:
   - PsychologistJumpsuit

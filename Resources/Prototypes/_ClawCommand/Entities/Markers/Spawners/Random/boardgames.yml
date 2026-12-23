@@ -1,0 +1,60 @@
+# Claw Command - random board/card game spawners for mappers, ported from Panta-Rhei.
+
+- type: entity
+  parent: MarkerBase
+  id: BoardGameSpawner
+  name: random board game spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Fun/Tabletop/chessboard.rsi
+      state: chessboard
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: BackgammonBoard
+      - id: CheckerBoard
+      - id: ChessBoard
+      - id: ParchisBoard
+      - id: BattlemapBoardSpawner
+      - id: CardDeckBoxSpawner
+
+- type: entity
+  parent: MarkerBase
+  id: BattlemapBoardSpawner
+  name: random battlemap spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Fun/Tabletop/Battlemaps/grassbm.rsi
+      state: icon
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: GrassBattlemap
+      - id: MoonBattlemap
+      - id: SandBattlemap
+      - id: SnowBattlemap
+      - id: ShipBattlemap
+
+- type: entity
+  parent: MarkerBase
+  id: CardDeckBoxSpawner
+  name: random deck of cards spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _ClawCommand/Objects/Fun/cards.rsi
+      state: nanotrasen_box
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: CardBoxNanotrasen
+      - id: CardBoxBlack
+      - id: CardBoxTarot

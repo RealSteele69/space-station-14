@@ -1,0 +1,20 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelRobotics
+  name: robotics duffel bag
+  description: A large and sturdy duffel bag to fit everything needed to build a cyborg.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Duffels/robotics.rsi
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackSatchelRobotics
+  name: robotics satchel
+  description: A sturdy satchel to store the various tools and duct tape.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Satchels/robotics.rsi

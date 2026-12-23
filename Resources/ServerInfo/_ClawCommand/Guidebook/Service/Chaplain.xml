@@ -63,7 +63,7 @@ Use your plain null rod on a dedicated altar to reforge it into that god's holy 
 Only bible users can pray to these weapons.
 
 ## Altars
-Build a [bold]convert altar[/bold] from 3 steel and 1 cloth (it's in the construction menu under structures), then place an offering on it to dedicate it:
+Build a [bold]convert altar[/bold] from 3 steel and 3 cloth (it's in the construction menu under structures), then place an offering on it to dedicate it:
 
 <Box>
   <GuideEntityEmbed Entity="AltarConvert"/>
@@ -93,7 +93,7 @@ Build a [bold]convert altar[/bold] from 3 steel and 1 cloth (it's in the constru
 - Space-Christian altar: 1 nun hood
 - Chaos altar: 1 plasma
 - Fanged altar: 1 raw meat
-- Druid altar: 1 wooden plank
+- Druid altar: 5 wooden planks
 - Nanotrasen altar: 1 plasteel
 - Blue altar: 1 makeshift shield
 - Maint altar: 1 pair of budget insulated gloves

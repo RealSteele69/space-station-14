@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: CentDrobeInventory
   startingInventory:
+    CardBoxNanotrasen: 2 # Claw Command - playing cards
     ClothingShoesBootsLaceup: 3
     ClothingShoesBootsJack: 3
     ClothingHandsGlovesCombat: 3

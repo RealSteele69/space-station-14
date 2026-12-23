@@ -32,16 +32,15 @@
   flavor: funny
   color: "#d6d6d6"
   recognizable: true
-  slipData:
-    requiredSlipSpeed: 1
-    superSlippery: true
+  # Slippery like water (slipData inherited from BaseDrink): running over a big enough puddle knocks you over,
+  # walking is safe, and nobody goes sliding like on space lube.
   footstepSound:
     collection: FootstepSticky
     params:
       volume: 4
   tileReactions:
   - !type:SpillTileReaction
-  friction: 0.05
+  friction: 0.4 # same as water (was 0.05, ice-like)
   evaporationSpeed: 0.01 # dries up on its own, slowly
   metabolisms:
     Digestion:
@@ -49,3 +48,21 @@
       - !type:Satiate
         satiationType: Thirst
         factor: 1 # 3x lower than regular drinks
+
+# Claw Command - quadruples how fast a character's fluids refill while it's in their system (and for a little
+# while after). Stacks multiplicatively with the Fertile / Hyper Fertile traits. Found in breedshrooms.
+- type: reagent
+  id: Fecundine
+  name: reagent-name-fecundine
+  group: Narcotics
+  desc: reagent-desc-fecundine
+  physicalDesc: reagent-physical-desc-milky
+  flavor: mushroom
+  color: "#e86fb0"
+  metabolisms:
+    Metabolites:
+      metabolismRate: 0.05
+      effects:
+      - !type:BoostLewdRegen
+        multiplier: 4
+        duration: 30

@@ -7,6 +7,7 @@
 # Security
 - type: loadoutGroup
   id: SeniorOfficerJumpsuit
+  parent: [CCExtraSeniorOfficerJumpsuit, CCPoolJumpsuits, CCPoolSecurityJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-senior-officer-jumpsuit
   loadouts:
   - SeniorOfficerJumpsuit
@@ -61,6 +62,7 @@
 # Engineering
 - type: loadoutGroup
   id: SeniorEngineerJumpsuit
+  parent: [CCExtraSeniorEngineerJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-senior-engineer-jumpsuit
   loadouts:
   - SeniorEngineerJumpsuit
@@ -114,6 +116,7 @@
 # Medical
 - type: loadoutGroup
   id: SeniorPhysicianHead
+  parent: [CCExtraSeniorPhysicianHead, CCPoolHats, CCPoolHatsCasual] # Claw Command - wardrobe port
   name: loadout-group-senior-physician-head
   minLimit: 0
   loadouts:
@@ -150,6 +153,7 @@
 
 - type: loadoutGroup
   id: SeniorPhysicianJumpsuit
+  parent: [CCExtraSeniorPhysicianJumpsuit, CCPoolJumpsuits, CCPoolMedicalJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-senior-physician-jumpsuit
   loadouts:
   - SeniorPhysicianJumpsuit
@@ -197,6 +201,7 @@
 
 - type: loadoutGroup
   id: SeniorPhysicianOuterClothing
+  parent: [CCExtraSeniorPhysicianOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-senior-physician-outerclothing
   minLimit: 0
   loadouts:
@@ -216,6 +221,7 @@
 # Science
 - type: loadoutGroup
   id: SeniorResearcherJumpsuit
+  parent: [CCExtraSeniorResearcherJumpsuit, CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-senior-researcher-jumpsuit
   loadouts:
   - SeniorResearcherJumpsuit
@@ -262,6 +268,7 @@
 
 - type: loadoutGroup
   id: SeniorResearcherOuterClothing
+  parent: [CCExtraSeniorResearcherOuterClothing, CCPoolOuterClothing] # Claw Command - wardrobe port
   name: loadout-group-senior-researcher-outerclothing
   minLimit: 0
   loadouts:

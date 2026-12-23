@@ -1,0 +1,52 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckOldMantle
+  name: old wrap
+  description: A tattered fabric wrap, faded over the years. Smells faintly of cigars.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Mantles/oldmantle.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Mantles/oldmantle.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckCloakJanitor
+  name: janitor's cloak
+  description: An exquisite cloak fitting for those who save the station from messes and slips. The unsung heroes who work thanklessly while we make a mess over the bar. Pure angels of patience and an iron will! ...It's also waterproof!
+  components:
+  - type: Sprite
+    sprite: _NF/Clothing/Neck/Cloaks/janitor.rsi
+  - type: Clothing
+    sprite: _NF/Clothing/Neck/Cloaks/janitor.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckCrucifix
+  name: crucifix
+  description: Damn, it feels good to be so pious.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _NF/Clothing/Neck/Misc/crucifix.rsi
+  - type: Clothing
+    sprite: _NF/Clothing/Neck/Misc/crucifix.rsi
+  - type: ReactionMixer # I'm assuming that this is used to make holy water
+    mixMessage: "bible-mixing-success"
+    reactionTypes:
+    - Holy
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckScarfChaplainStole
+  name: chaplain's stole
+  description: A necessary evil for ordained priests outfit. Gives at least +2 to your holiness.
+  components:
+  - type: Sprite
+    sprite: _NF/Clothing/Neck/Scarfs/chaplain_stole.rsi
+  - type: Clothing
+    sprite: _NF/Clothing/Neck/Scarfs/chaplain_stole.rsi

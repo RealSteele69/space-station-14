@@ -1,0 +1,11 @@
+# Claw Command - tags used by the undergarment slots. Uniforms tagged with these leave the matching
+# undergarment slot reachable while worn (see SlotBlocker on the undergarment bases).
+
+- type: Tag
+  id: ShirtlessClothing # Inner/outer clothing that does not cover the chest: undershirts and bras stay reachable.
+
+- type: Tag
+  id: BottomlessClothing # Clothing that does not cover the hips: underwear stays reachable.
+
+- type: Tag
+  id: BottomAccessibleClothing # Skirts and similar: underwear stays reachable.

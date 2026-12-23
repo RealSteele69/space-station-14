@@ -18,6 +18,8 @@
   description: "A belt for tactful combat!"
   suffix: "space battle, DeimonFly"
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: Clothing/Belt/assault.rsi
   - type: Clothing

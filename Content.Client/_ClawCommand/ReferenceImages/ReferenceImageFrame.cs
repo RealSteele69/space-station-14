@@ -71,6 +71,9 @@ public sealed class ReferenceImageFrame : ContainerButton
             Margin = new Thickness(4),
             // Smooth scaling: these are photos/artwork, not pixel art.
             TextureScale = Vector2.One,
+            // Never let the picture's own pixel size drive the layout: the frame decides the size and the
+            // picture letterboxes inside it. Without this a 1024px image forces the frame to 1024px wide.
+            CanShrink = true,
         };
 
         _status = new Label

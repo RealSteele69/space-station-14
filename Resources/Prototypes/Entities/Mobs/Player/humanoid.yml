@@ -105,7 +105,7 @@
       description: ghost-role-information-ert-leader-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTLeader
     - type: Loadout
       prototypes: [ ERTLeaderGear ]
@@ -175,7 +175,7 @@
       description: ghost-role-information-ert-chaplain-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTChaplain
     - type: RandomMetadata
       nameSegments:
@@ -228,7 +228,7 @@
       description: ghost-role-information-ert-janitor-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTJanitor
     - type: RandomMetadata
       nameSegments:
@@ -280,7 +280,7 @@
       description: ghost-role-information-ert-engineer-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTEngineer
     - type: RandomMetadata
       nameSegments:
@@ -352,7 +352,7 @@
       description: ghost-role-information-ert-security-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTSecurity
     - type: RandomMetadata
       nameSegments:
@@ -383,7 +383,7 @@
       description: ghost-role-information-ert-security-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTSecurity
     - type: Loadout
       prototypes: [ ERTSecurityGearEVA ]
@@ -496,7 +496,7 @@
       description: ghost-role-information-ert-medical-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
-        settings: short
+        settings: ertQuick # Claw Command - was short (15 s)
       job: ERTMedical
     - type: RandomMetadata
       nameSegments:

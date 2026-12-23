@@ -26,6 +26,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutPressed;
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutUnpressed;
     public event Action<ProtoId<LoadoutPrototype>, string?>? OnLoadoutCustomNameChanged; // Claw Command
+    public event Action<ProtoId<LoadoutPrototype>, string?, string?>? OnLoadoutCustomizationChanged; // Claw Command - description, colour
 
     public LoadoutGroupContainer(HumanoidCharacterProfile profile, RoleLoadout loadout, LoadoutGroupPrototype groupProto, ICommonSession session, IDependencyCollection collection)
     {
@@ -231,7 +232,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
         if (pressed)
         {
             var existingLoadout = selected.FirstOrDefault(e => e.Prototype == proto.ID);
-            cont.SetCustomNameVisible(true, existingLoadout?.CustomName);
+            cont.SetCustomNameVisible(true, existingLoadout);
         }
 
         cont.Select.OnPressed += args =>
@@ -249,6 +250,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
         };
 
         cont.OnCustomNameChanged += name => OnLoadoutCustomNameChanged?.Invoke(proto.ID, name); // Claw Command
+        cont.OnCustomizationChanged += (description, color) => OnLoadoutCustomizationChanged?.Invoke(proto.ID, description, color); // Claw Command
 
         return cont;
     }

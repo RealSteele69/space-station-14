@@ -23,6 +23,14 @@
   - GroupSpeciesBreathTool
   - CCServiceWeapon # Claw Command - service weapons
   - CCServiceEquipment # Claw Command - service weapons
+  # Claw Command - wardrobe port
+  - Glasses
+  - CaptainGloves
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCaptain
+  - CCUndergarmentSocksCaptain
   # Claw Command - imported wardrobe
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
@@ -52,6 +60,13 @@
   - CCPets # CC14
   #- HoPJobTrinkets
   - GroupSpeciesBreathTool
+  # Claw Command - wardrobe port
+  - HoPGloves
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCommand
+  - CCUndergarmentSocksCommand
   # Claw Command - imported wardrobe
 
 # Silicons
@@ -92,6 +107,12 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeHats
+  # Claw Command - wardrobe port
+  - AssistantHead
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottom
+  - CCUndergarmentSocks
 
 - type: roleLoadout
   id: JobBartender
@@ -119,6 +140,15 @@
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - CCBartenderGloves
+  - PassengerFace
+  - BartenderNeck
+  - BartenderGlasses
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomBartender
+  - CCUndergarmentSocksBartender
 
 - type: roleLoadout
   id: JobServiceWorker
@@ -143,6 +173,16 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - ServiceWorkerGloves
+  - ServiceWorkerHead
+  - PassengerFace
+  - ServiceWorkerNeck
+  - PassengerOuterClothing
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomService
+  - CCUndergarmentSocksService
 
 - type: roleLoadout
   id: JobChef
@@ -169,6 +209,13 @@
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - CCChefGloves
+  - CCChefShoes
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomChef
+  - CCUndergarmentSocksChef
 
 - type: roleLoadout
   id: JobLibrarian
@@ -193,6 +240,15 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - PassengerGloves
+  - AssistantHead
+  - PassengerFace
+  - PassengerOuterClothing
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomService
+  - CCUndergarmentSocksService
 
 - type: roleLoadout
   id: JobLawyer
@@ -217,6 +273,18 @@
   # Claw Command - imported wardrobe
   - CCWardrobeHats
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - JusticePaperworkBelt
+  - PassengerGloves
+  - AssistantHead
+  - PassengerFace
+  - PassengerOuterClothing
+  - PassengerShoes
+  - CCLawyerOuterClothing
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottom
+  - CCUndergarmentSocks
 
 - type: roleLoadout
   id: JobChaplain
@@ -246,6 +314,12 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - CCChaplainGloves
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomChaplain
+  - CCUndergarmentSocksChaplain
 
 - type: roleLoadout
   id: JobJanitor
@@ -272,6 +346,14 @@
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - PassengerFace
+  - JanitorNeck
+  - CCJanitorShoes
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomJanitor
+  - CCUndergarmentSocksJanitor
 
 - type: roleLoadout
   id: JobBotanist
@@ -297,6 +379,13 @@
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - CCBotanistGloves
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomBotanist
+  - CCUndergarmentSocksBotanist
 
 - type: roleLoadout
   id: JobClown
@@ -322,6 +411,14 @@
   - ClownJobTrinkets
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - ClownGloves
+  - ClownMask
+  - PassengerNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottom
+  - CCUndergarmentSocks
 
 - type: roleLoadout
   id: JobMime
@@ -348,6 +445,13 @@
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - MimeNeck
+  - MimeShoes
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottom
+  - CCUndergarmentSocks
   #- MimeJobTrinkets
 
 - type: roleLoadout
@@ -376,6 +480,15 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - CCMusicianGloves
+  - AssistantHead
+  - PassengerFace
+  - MusicianNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomMusician
+  - CCUndergarmentSocksMusician
 
 # Cargo
 - type: roleLoadout
@@ -401,6 +514,14 @@
   - CCPets # CC14
   #- QuartermasterJobTrinkets
   - GroupSpeciesBreathTool
+  # Claw Command - wardrobe port
+  - CCQuartermasterGloves
+  - PassengerFace
+  - CCQuartermasterEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomQuartermaster
+  - CCUndergarmentSocksQuartermaster
   # Claw Command - imported wardrobe
 
 - type: roleLoadout
@@ -428,6 +549,15 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - CCCargoTechnicianGloves
+  - PassengerFace
+  - CargoTechnicianNeck
+  - CCCargoEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCargo
+  - CCUndergarmentSocksCargo
 
 - type: roleLoadout
   id: JobSalvageSpecialist
@@ -453,6 +583,17 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeOutfits
+  # Claw Command - wardrobe port
+  - CCSalvageSpecialistBelts
+  - PassengerGloves
+  - AssistantHead
+  - SalvageSpecialistJumpsuit
+  - PassengerFace
+  - SalvageSpecialistNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomCargo
+  - CCUndergarmentSocksCargo
 
 # Engineering
 - type: roleLoadout
@@ -477,6 +618,14 @@
   - CCPets # CC14
   #- ChiefEngineerJobTrinkets
   - GroupSpeciesBreathTool
+  # Claw Command - wardrobe port
+  - CCEngineeringGlasses
+  - ChiefEngineerGloves
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomChiefEngineer
+  - CCUndergarmentSocksChiefEngineer
   # Claw Command - imported wardrobe
 
 - type: roleLoadout
@@ -501,6 +650,19 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - StationEngineerBelts
+  - CCEngineeringGlasses
+  - StationEngineerGloves
+  - StationEngineerHead
+  - PassengerFace
+  - StationEngineerNeck
+  - StationEngineerOuterClothing
+  - StationEngineerShoes
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomEngineering
+  - CCUndergarmentSocksEngineering
 
 - type: roleLoadout
   id: JobStationEngineer
@@ -526,6 +688,16 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - StationEngineerBelts
+  - CCEngineeringGlasses
+  - StationEngineerGloves
+  - PassengerFace
+  - StationEngineerNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomEngineering
+  - CCUndergarmentSocksEngineering
 
 - type: roleLoadout
   id: JobAtmosphericTechnician
@@ -550,6 +722,17 @@
   # Claw Command - imported wardrobe
   - CCWardrobeHats
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - StationEngineerBelts
+  - CCEngineeringGlasses
+  - StationEngineerGloves
+  - AtmosphericTechnicianHead
+  - PassengerFace
+  - AtmosphericTechnicianNeck
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomEngineering
+  - CCUndergarmentSocksEngineering
 
 # Science
 - type: roleLoadout
@@ -578,6 +761,12 @@
   - GroupSpeciesBreathTool
   # Claw Command - imported wardrobe
   - CCWardrobeHats
+  # Claw Command - wardrobe port
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomResearchDirector
+  - CCUndergarmentSocksResearchDirector
 
 - type: roleLoadout
   id: JobScientist
@@ -604,6 +793,13 @@
   - CCPets # CC14
   #- ScientistJobTrinkets
   - GroupSpeciesBreathTool
+  # Claw Command - wardrobe port
+  - PassengerFace
+  - CCScienceEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomScience
+  - CCUndergarmentSocksScience
   # Claw Command - imported wardrobe
 
 - type: roleLoadout
@@ -629,6 +825,16 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - ScientistGloves
+  - ScientistHead
+  - PassengerFace
+  - ScientistNeck
+  - ScientistOuterClothing
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomScience
+  - CCUndergarmentSocksScience
 
 # Security
 - type: roleLoadout
@@ -656,6 +862,14 @@
   - GroupSpeciesBreathToolSecurity
   - CCServiceWeapon # Claw Command - service weapons
   - CCServiceEquipment # Claw Command - service weapons
+  # Claw Command - wardrobe port
+  - SecurityEyewear
+  - PassengerFace
+  - CCSecurityMasks
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomHeadOfSecurity
+  - CCUndergarmentSocksHeadOfSecurity
   # Claw Command - imported wardrobe
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
@@ -688,6 +902,14 @@
   - CCServiceEquipment # Claw Command - service weapons
   # Claw Command - imported wardrobe
   - WardenNeck
+  # Claw Command - wardrobe port
+  - SecurityEyewear
+  - PassengerFace
+  - CCSecurityMasks
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomHeadOfSecurity
+  - CCUndergarmentSocksHeadOfSecurity
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
   # the five-cost guns (Viper, Python, Viper Wood) permanently unselectable.
@@ -720,6 +942,15 @@
   - CCServiceEquipment # Claw Command - service weapons
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - SecurityEyewear
+  - PassengerFace
+  - SecurityNeck
+  - CCSecurityMasks
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomSecurity
+  - CCUndergarmentSocksSecurity
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
   # the five-cost guns (Viper, Python, Viper Wood) permanently unselectable.
@@ -749,6 +980,15 @@
   - GroupSpeciesBreathToolSecurity
   - CCServiceWeapon # Claw Command - service weapons
   - CCServiceEquipment # Claw Command - service weapons
+  # Claw Command - wardrobe port
+  - CCDetectiveBelt
+  - SecurityEyewear
+  - PassengerFace
+  - CCSecurityMasks
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomDetective
+  - CCUndergarmentSocksDetective
   # Claw Command - imported wardrobe
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
@@ -780,6 +1020,19 @@
 # Wildcards
   - CCServiceWeapon # Claw Command - service weapons
   - CCServiceEquipment # Claw Command - service weapons
+  # Claw Command - wardrobe port
+  - SecurityEyewear
+  - CCSecurityGloves
+  - SecurityHead
+  - PassengerFace
+  - SecurityNeck
+  - CCSecurityCadetOuterClothing
+  - SecurityShoes
+  - CCSecurityMasks
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomSecurity
+  - CCUndergarmentSocksSecurity
   # Claw Command - service-weapon budget. Six rather than five because
   # PointsCostLoadoutEffect rejects on `Points <= Cost`, so a five-point budget would make
   # the five-cost guns (Viper, Python, Viper Wood) permanently unselectable.
@@ -809,6 +1062,13 @@
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - PassengerGloves
+  - PassengerFace
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottom
+  - CCUndergarmentSocks
 
 - type: roleLoadout
   id: JobPsychologist
@@ -833,6 +1093,17 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - PsychologistBelt
+  - PsychologistHead
+  - PassengerFace
+  - MedicalDoctorNeck
+  - PsychologistOuterClothing
+  - PsychologistShoes
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomMedical
+  - CCUndergarmentSocksMedical
 
 - type: roleLoadout
   id: JobTramDriver
@@ -850,6 +1121,10 @@
   - CCPets # CC14
   #- TramDriverJobTrinkets
   - GroupSpeciesBreathTool
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomService
+  - CCUndergarmentSocksService
 
 # These loadouts are used for non-crew spawns, like off-station antags and event mobs
 # They will be used without player configuration, thus they will only ever apply what is forced by MinLimit

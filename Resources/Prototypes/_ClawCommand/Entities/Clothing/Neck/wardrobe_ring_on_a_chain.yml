@@ -1,0 +1,14 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckRingOnChain
+  name: diamond ring on a string
+  description: A small band for a special bond encrusted with a well cut diamond, strung on a piece of string for safe keeping.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/ring_on_a_chain.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/ring_on_a_chain.rsi
+  - type: Engraveable

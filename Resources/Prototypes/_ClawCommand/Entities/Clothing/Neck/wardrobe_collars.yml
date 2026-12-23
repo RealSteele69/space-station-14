@@ -1,0 +1,79 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarEpi
+  name: epistemics collar
+  description: A collar showing how loyal you are to science!
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_epi.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_epi.rsi
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarEngi
+  name: engineering collar
+  description: A collar showing your deft skill utilizing your hands!
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_engi.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_engi.rsi
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarLogi
+  name: logistics collar
+  description: Who's a good courier?
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_logi.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_logi.rsi
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarMed
+  name: medical collar
+  description: Put your patients at ease by letting them know you're here to help.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_med.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_med.rsi
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarSec
+  name: security collar
+  description: Be the best guard dog on the station!
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_sec.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_sec.rsi
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarCmd
+  name: Captain's collar
+  description: The top dog (or cat) around.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_cmd.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_cmd.rsi
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCollarSyndi
+  name: Blood-Red collar
+  description: Sometimes you gotta be naughty.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Neck/collar_syndi.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Neck/collar_syndi.rsi

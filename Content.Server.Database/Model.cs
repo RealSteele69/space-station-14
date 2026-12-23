@@ -537,6 +537,16 @@ namespace Content.Server.Database
 
         // Claw Command - custom loadout item data
         public string? CustomName { get; set; }
+
+        /// <summary>
+        /// Claw Command - custom examine description of the spawned item(s).
+        /// </summary>
+        public string? CustomDescription { get; set; }
+
+        /// <summary>
+        /// Claw Command - custom colour tint of the spawned item(s), "#RRGGBB".
+        /// </summary>
+        public string? CustomColor { get; set; }
     }
 
     #endregion

@@ -57,8 +57,3 @@ emitter-electro-behavioural = [color=cyan]Electro-Behavioural[/color]: [color=gr
 # Guidebook
 guide-entry-sm = Supermatter Engine
 guide-entry-sop-supermatterdelam = SM Delamination
-
-# Objectives
-steal-target-groups-cargo-supermatter-sliver = supermatter sliver
-objective-condition-steal-smsliver-title = Cut off a sliver from the supermatter crystal.
-objective-condition-steal-smsliver-description = Use any cutting tool that comes in handy. A scalpel is more recommended. Also, don't die of radiation poisoning.

@@ -26,11 +26,18 @@
     # Underwear & clothing
     - map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ]
     - map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ]
+
+    # Claw Command - bare feet go under the clothes now, so socks and the clothing underwear slots can cover
+    # them; shoes still draw over the jumpsuit further down.
+    - map: ["enum.HumanoidVisualLayers.LFoot"]
+    - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "undergarmentSocks" ]
+    - map: [ "undergarmentBottom" ]
+    - map: [ "undergarmentTop" ]
+    # Claw Command end
     - map: ["jumpsuit"]
 
     # Extremities
-    - map: ["enum.HumanoidVisualLayers.LFoot"]
-    - map: ["enum.HumanoidVisualLayers.RFoot"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
 

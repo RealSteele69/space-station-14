@@ -33,7 +33,8 @@ public sealed class ReferenceImageSlotTile : BoxContainer
 
         _frame = new ReferenceImageFrame
         {
-            MinSize = new Vector2(200, 150),
+            MinSize = new Vector2(120, 160),
+            SetHeight = 160,
             HorizontalExpand = true,
             EmptyText = Loc.GetString("reference-image-empty"),
             ToolTip = Loc.GetString("character-details-image-tooltip"),

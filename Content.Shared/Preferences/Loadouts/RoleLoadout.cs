@@ -126,17 +126,10 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
 
             var loadouts = groupProto.MaxLimit > 0 ? groupLoadouts[..Math.Min(groupLoadouts.Count, groupProto.MaxLimit)] : groupLoadouts;
 
-            // Claw Command - validate custom names on loadout items.
+            // Claw Command - validate custom names, descriptions and colours on loadout items.
             foreach (var loadout in loadouts)
             {
-                if (loadout.CustomName != null)
-                {
-                    var trimmed = HumanoidCharacterProfile.SanitizeFreeText(loadout.CustomName, int.MaxValue);
-                    if (trimmed.Length < 3 || trimmed.Length > 15)
-                        loadout.CustomName = null;
-                    else
-                        loadout.CustomName = trimmed;
-                }
+                SanitizeCustomization(loadout);
             }
 
             // Validate first
@@ -399,5 +392,45 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
     public override int GetHashCode()
     {
         return HashCode.Combine(Role, SelectedLoadouts, Points);
+    }
+
+    /// <summary>
+    /// Claw Command - cleans up player-written loadout customisation. Anything invalid is dropped, not rejected,
+    /// so a bad value never blocks a character from loading.
+    /// </summary>
+    public static void SanitizeCustomization(Loadout loadout)
+    {
+        if (loadout.CustomName != null)
+        {
+            var name = FormattedMessage.RemoveMarkupPermissive(
+                HumanoidCharacterProfile.SanitizeFreeText(loadout.CustomName, int.MaxValue)).Trim();
+            loadout.CustomName = name.Length is >= Loadout.CustomNameMinLength and <= Loadout.CustomNameMaxLength
+                ? name
+                : null;
+        }
+
+        if (loadout.CustomDescription != null)
+        {
+            var description = FormattedMessage.RemoveMarkupPermissive(
+                HumanoidCharacterProfile.SanitizeFreeText(loadout.CustomDescription, Loadout.CustomDescriptionMaxLength)).Trim();
+            loadout.CustomDescription = description.Length > 0 ? description : null;
+        }
+
+        if (loadout.CustomColor != null)
+        {
+            // Only #RRGGBB: no transparency, so nothing can be made invisible.
+            if (loadout.CustomColor.Length == 7 && Color.TryFromHex(loadout.CustomColor, out var color))
+            {
+                var hsl = Color.ToHsl(color);
+                if (hsl.Z < Loadout.CustomColorMinBrightness)
+                    color = Color.FromHsl(hsl with { Z = Loadout.CustomColorMinBrightness });
+
+                loadout.CustomColor = color.ToHexNoAlpha();
+            }
+            else
+            {
+                loadout.CustomColor = null;
+            }
+        }
     }
 }

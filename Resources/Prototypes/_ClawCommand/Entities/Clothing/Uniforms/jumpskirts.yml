@@ -93,6 +93,12 @@
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/centcom_officer.rsi
   - type: Clothing
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/centcom_officer.rsi
+  - type: Tag # Claw Command - undergarment access (repeats the inherited tags)
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - BottomAccessibleClothing
 
 - type: entity
   parent: ClothingUniformBase
@@ -104,6 +110,12 @@
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/cj.rsi
   - type: Clothing
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/cj.rsi
+  - type: Tag # Claw Command - undergarment access (repeats the inherited tags)
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - BottomAccessibleClothing
 
 - type: entity
   parent: ClothingUniformBase
@@ -115,6 +127,12 @@
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/clerk.rsi
   - type: Clothing
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/clerk.rsi
+  - type: Tag # Claw Command - undergarment access (repeats the inherited tags)
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - BottomAccessibleClothing
 
 - type: entity
   parent: ClothingUniformBase
@@ -126,6 +144,12 @@
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/prosecutorred.rsi
   - type: Clothing
     sprite: DeltaV/Clothing/Uniforms/Jumpskirt/prosecutorred.rsi
+  - type: Tag # Claw Command - undergarment access (repeats the inherited tags)
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - BottomAccessibleClothing
 
 - type: entity
   parent: ClothingUniformBase

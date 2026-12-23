@@ -22,7 +22,8 @@ public sealed class StunBatonTests : InteractionTest
     private static readonly EntProtoId HumanProtoId = "MobHuman";
 
     // If you are rebalancing stun batons you will have to change this number.
-    private const int NumberOfHitsToStun = 5;
+    // Claw Command - 3 hits: the baton does 35 stamina (old EE fork's value) against a 100 crit threshold.
+    private const int NumberOfHitsToStun = 3;
 
     [SidedDependency(Side.Server)] private readonly SharedBatterySystem _battery = default!;
     [SidedDependency(Side.Server)] private readonly DamageableSystem _damageable = default!;

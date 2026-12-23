@@ -1,0 +1,393 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: BedsheetSomberMantis
+  equipment:
+    neck: BedsheetSomberMantis
+
+- type: loadout
+  id: CaptainBoatCloak
+  equipment:
+    neck: ClothingNeckCloakBoat
+
+- type: loadout
+  id: ChaplainStoleLustro
+  equipment:
+    neck: ClothingNeckLustroEcclesiaStole
+
+- type: loadout
+  id: ChiefEngineerLegacyCloak
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChiefEngineer
+      time: 40h
+  equipment:
+    neck: ClothingNeckCloakCeLegacy
+
+- type: loadout
+  id: ChiefMedicalOfficerOverTheShoulderCoat
+  equipment:
+    neck: ClothingNeckCMOOverShoulder
+
+- type: loadout
+  id: ChiefMedicalOfficerShawl
+  equipment:
+    neck: ClothingNeckCMOShawl
+
+- type: loadout
+  id: CloakWitchCloak
+  equipment:
+    neck: ClothingNeckCloakWitchCloak
+
+- type: loadout
+  id: ClothingNeckCWPArctic
+  equipment:
+    neck: ClothingNeckCWPArctic
+
+- type: loadout
+  id: ClothingNeckCloakMantisDark
+  equipment:
+    neck: ClothingNeckCloakMantisDark
+
+- type: loadout
+  id: ClothingNeckCloakMantisShroud
+  equipment:
+    neck: ClothingNeckCloakMantisShroud
+
+- type: loadout
+  id: ClothingNeckCollarBell
+  equipment:
+    neck: ClothingNeckBellCollar
+
+- type: loadout
+  id: ClothingNeckCollarBlack
+  equipment:
+    neck: ClothingNeckCollarBlack
+
+- type: loadout
+  id: ClothingNeckCollarBlue
+  equipment:
+    neck: ClothingNeckCollarBlue
+
+- type: loadout
+  id: ClothingNeckCollarCmd
+  equipment:
+    neck: ClothingNeckCollarCmd
+
+- type: loadout
+  id: ClothingNeckCollarEngi
+  equipment:
+    neck: ClothingNeckCollarEngi
+
+- type: loadout
+  id: ClothingNeckCollarEpi
+  equipment:
+    neck: ClothingNeckCollarEpi
+
+- type: loadout
+  id: ClothingNeckCollarLogi
+  equipment:
+    neck: ClothingNeckCollarLogi
+
+- type: loadout
+  id: ClothingNeckCollarMed
+  equipment:
+    neck: ClothingNeckCollarMed
+
+- type: loadout
+  id: ClothingNeckCollarPink
+  equipment:
+    neck: ClothingNeckCollarPink
+
+- type: loadout
+  id: ClothingNeckCollarSec
+  equipment:
+    neck: ClothingNeckCollarSec
+
+- type: loadout
+  id: ClothingNeckCollarSyndi
+  equipment:
+    neck: ClothingNeckCollarSyndi
+
+- type: loadout
+  id: ClothingNeckCowBellCollar
+  equipment:
+    neck: ClothingNeckCowBellCollar
+
+- type: loadout
+  id: ClothingNeckCrucifixColor
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckCrucifixColor
+
+- type: loadout
+  id: ClothingNeckCrucifixColorSaintPeter
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckCrucifixColorSaintPeter
+
+- type: loadout
+  id: ClothingNeckCrucifixGold
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckCrucifixGold
+
+- type: loadout
+  id: ClothingNeckCrucifixGoldSaintPeter
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckCrucifixGoldSaintPeter
+
+- type: loadout
+  id: ClothingNeckCrucifixSilver
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckCrucifixSilver
+
+- type: loadout
+  id: ClothingNeckCrucifixSilverSaintPeter
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckCrucifixSilverSaintPeter
+
+- type: loadout
+  id: ClothingNeckMantleMantisOrnate
+  equipment:
+    neck: ClothingNeckMantleMantisOrnate
+
+- type: loadout
+  id: ClothingNeckScapular
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckScapular
+
+- type: loadout
+  id: ClothingNeckScarfPilot
+  equipment:
+    neck: ClothingNeckScarfPilot
+
+- type: loadout
+  id: ClothingNeckScarfStripedBlack
+  groupBy: scarf
+  equipment:
+    neck: ClothingNeckScarfStripedBlack
+
+- type: loadout
+  id: ClothingNeckScarfStripedBlue
+  groupBy: scarf
+  equipment:
+    neck: ClothingNeckScarfStripedBlue
+
+- type: loadout
+  id: ClothingNeckScarfStripedBrown
+  groupBy: scarf
+  equipment:
+    neck: ClothingNeckScarfStripedBrown
+
+- type: loadout
+  id: ClothingNeckScarfStripedGreen
+  groupBy: scarf
+  equipment:
+    neck: ClothingNeckScarfStripedGreen
+
+- type: loadout
+  id: ClothingNeckScarfStripedRed
+  groupBy: scarf
+  equipment:
+    neck: ClothingNeckScarfStripedRed
+
+- type: loadout
+  id: ClothingNeckTallit
+  groupBy: religious
+  equipment:
+    neck: ClothingNeckTallit
+
+- type: loadout
+  id: ClothingUncategorizedHarnessBlue
+  equipment:
+    neck: ClothingUncategorizedHarnessBlue
+
+- type: loadout
+  id: ClothingUncategorizedHarnessGray
+  equipment:
+    neck: ClothingUncategorizedHarnessGray
+
+- type: loadout
+  id: ClothingUncategorizedHarnessPink
+  equipment:
+    neck: ClothingUncategorizedHarnessPink
+
+- type: loadout
+  id: HeadOfSecurityCloakBoat
+  equipment:
+    neck: ClothingNeckHeadOfSecurityCloakBoat
+
+- type: loadout
+  id: HeadOfSecurityRobe
+  equipment:
+    neck: ClothingNeckHosRobe
+
+- type: loadout
+  id: MimeCloak
+  equipment:
+    neck: ClothingNeckMimeCloak
+
+- type: loadout
+  id: MimeMantle
+  equipment:
+    neck: ClothingNeckMimeMantle
+
+- type: loadout
+  id: MimeMantleOffShoulder
+  equipment:
+    neck: ClothingNeckMimeMantleOffShoulder
+
+- type: loadout
+  id: MimeStole
+  equipment:
+    neck: ClothingNeckMimeStole
+
+- type: loadout
+  id: MothCloak
+  equipment:
+    neck: ClothingNeckCloakMoth
+
+- type: loadout
+  id: MystagogueCloak
+  equipment:
+    neck: ClothingNeckCloakMystagogue
+
+- type: loadout
+  id: NeckCloakRedHood
+  equipment:
+    neck: ClothingNeckCloakRedHood
+
+- type: loadout
+  id: NeckNeckerchief
+  equipment:
+    neck: ClothingNeckNeckerchief
+
+- type: loadout
+  id: NeckNeckerchiefCargo
+  equipment:
+    neck: ClothingNeckNeckerchiefCargo
+
+- type: loadout
+  id: NeckNeckerchiefCommand
+  equipment:
+    neck: ClothingNeckNeckerchiefCommand
+
+- type: loadout
+  id: NeckNeckerchiefEngineering
+  equipment:
+    neck: ClothingNeckNeckerchiefEngineering
+
+- type: loadout
+  id: NeckNeckerchiefMedical
+  equipment:
+    neck: ClothingNeckNeckerchiefMedical
+
+- type: loadout
+  id: NeckNeckerchiefScience
+  equipment:
+    neck: ClothingNeckNeckerchiefScience
+
+- type: loadout
+  id: NeckNeckerchiefSecurity
+  equipment:
+    neck: ClothingNeckNeckerchiefSecurity
+
+- type: loadout
+  id: NeckTieBlack
+  groupBy: tie
+  equipment:
+    neck: ClothingNeckTieBlack
+
+- type: loadout
+  id: NeckTieBlue
+  groupBy: tie
+  equipment:
+    neck: ClothingNeckTieBlue
+
+- type: loadout
+  id: NeckTieBrown
+  groupBy: tie
+  equipment:
+    neck: ClothingNeckTieBrown
+
+- type: loadout
+  id: NeckTieGreen
+  groupBy: tie
+  equipment:
+    neck: ClothingNeckTieGreen
+
+- type: loadout
+  id: NeckTieOrange
+  groupBy: tie
+  equipment:
+    neck: ClothingNeckTieChem
+
+- type: loadout
+  id: NeckTieRed
+  groupBy: tie
+  equipment:
+    neck: ClothingNeckTieRed
+
+- type: loadout
+  id: ProsecutorNeck
+  equipment:
+    neck: ClothingNeckProsecutorbadge
+
+- type: loadout
+  id: SalvageCloak
+  equipment:
+    neck: ClothingNeckSalvager
+
+- type: loadout
+  id: SalvageMantle
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSalvageSpecialist
+      time: 60h
+  equipment:
+    neck: ClothingNeckMantleSalvage
+
+- type: loadout
+  id: ScarfLightBlue
+  equipment:
+    neck: ClothingNeckScarfStripedLightBlue
+
+- type: loadout
+  id: ScarfOrange
+  equipment:
+    neck: ClothingNeckScarfStripedOrange
+
+- type: loadout
+  id: ScarfPurple
+  equipment:
+    neck: ClothingNeckScarfStripedPurple
+
+- type: loadout
+  id: ScarfZebra
+  equipment:
+    neck: ClothingNeckScarfStripedZebra
+
+- type: loadout
+  id: SecurityPoncho
+  equipment:
+    neck: ClothingNeckCWPSec
+
+- type: loadout
+  id: Stethoscope
+  equipment:
+    neck: ClothingNeckStethoscope
+
+- type: loadout
+  id: WhiteTie
+  equipment:
+    neck: ClothingNeckTieWhite

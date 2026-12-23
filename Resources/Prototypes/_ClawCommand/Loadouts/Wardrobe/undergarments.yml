@@ -1,0 +1,874 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: ClothingCowprintBikini
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUniformCowprintBikini
+
+- type: loadout
+  id: ClothingSocksAce
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideAce
+
+- type: loadout
+  id: ClothingSocksAro
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideAro
+
+- type: loadout
+  id: ClothingSocksBi
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideBi
+
+- type: loadout
+  id: ClothingSocksCoderValid
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksCoderValid
+
+- type: loadout
+  id: ClothingSocksCowprint
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUnderCowprintsocks
+
+- type: loadout
+  id: ClothingSocksGay
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideGay
+
+- type: loadout
+  id: ClothingSocksLesbian
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideLesbian
+
+- type: loadout
+  id: ClothingSocksNon
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideNon
+
+- type: loadout
+  id: ClothingSocksPan
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPridePan
+
+- type: loadout
+  id: ClothingSocksRainbow
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksStripedRainbow
+
+- type: loadout
+  id: ClothingSocksTrans
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksPrideTrans
+
+- type: loadout
+  id: ClothingThongBee
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUniformThongBee
+
+- type: loadout
+  id: ClothingThongCoder
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUniformThongCoder
+
+- type: loadout
+  id: ClothingThongCoderValid
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUniformThongCoderValid
+
+- type: loadout
+  id: ClothingThongRainbow
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUniformStripedThongRainbow
+
+- type: loadout
+  id: ClothingUnderSockPanthose
+  groupBy: leggings
+  equipment:
+    undergarmentSocks: ClothingUnderSockPanthose
+
+- type: loadout
+  id: ClothingUnderSockPanthoseLeggings
+  groupBy: leggings
+  equipment:
+    undergarmentSocks: ClothingUnderSockPanthoseLeggings
+
+- type: loadout
+  id: ClothingUnderSockPanthoseLjonb
+  groupBy: leggings
+  equipment:
+    undergarmentSocks: ClothingUnderSockPanthoseLjonb
+
+- type: loadout
+  id: ClothingUnderSockPanthoseRipped
+  groupBy: leggings
+  equipment:
+    undergarmentSocks: ClothingUnderSockPanthoseRipped
+
+- type: loadout
+  id: ClothingUnderSockPanthoseStir
+  groupBy: leggings
+  equipment:
+    undergarmentSocks: ClothingUnderSockPanthoseStir
+
+- type: loadout
+  id: ClothingUnderSocksBartender
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksBartender
+
+- type: loadout
+  id: ClothingUnderSocksChaplain
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksChaplain
+
+- type: loadout
+  id: ClothingUnderSocksChef
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksChef
+
+- type: loadout
+  id: ClothingUnderSocksChemists
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksChemists
+
+- type: loadout
+  id: ClothingUnderSocksCourier
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksCourier
+
+- type: loadout
+  id: ClothingUnderSocksDetective
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksDetective
+
+- type: loadout
+  id: ClothingUnderSocksEngi
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksEngi
+
+- type: loadout
+  id: ClothingUnderSocksEpi
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksEpi
+
+- type: loadout
+  id: ClothingUnderSocksFishnets
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUnderSocksFishnets
+
+- type: loadout
+  id: ClothingUnderSocksJanitor
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksJanitor
+
+- type: loadout
+  id: ClothingUnderSocksKneehighAce
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighAce
+
+- type: loadout
+  id: ClothingUnderSocksKneehighAssBlastUSA
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighAssBlastUSA
+
+- type: loadout
+  id: ClothingUnderSocksKneehighBee
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighBee
+
+- type: loadout
+  id: ClothingUnderSocksKneehighBlack
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighBlack
+
+- type: loadout
+  id: ClothingUnderSocksKneehighPlain
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighPlain
+
+- type: loadout
+  id: ClothingUnderSocksKneehighPlainStir
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighPlainStir
+
+- type: loadout
+  id: ClothingUnderSocksKneehighRainbow
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighRainbow
+
+- type: loadout
+  id: ClothingUnderSocksKneehighStriped
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighStriped
+
+- type: loadout
+  id: ClothingUnderSocksKneehighThin
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighThin
+
+- type: loadout
+  id: ClothingUnderSocksKneehighTrans
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighTrans
+
+- type: loadout
+  id: ClothingUnderSocksKneehighUK
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighUK
+
+- type: loadout
+  id: ClothingUnderSocksKneehighWhite
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksKneehighWhite
+
+- type: loadout
+  id: ClothingUnderSocksLogis
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksLogis
+
+- type: loadout
+  id: ClothingUnderSocksMantisEpi
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksMantisEpi
+
+- type: loadout
+  id: ClothingUnderSocksMedic
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksMedic
+
+- type: loadout
+  id: ClothingUnderSocksMusician
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksMusician
+
+- type: loadout
+  id: ClothingUnderSocksNormalBlack
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksNormalBlack
+
+- type: loadout
+  id: ClothingUnderSocksNormalPlain
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksNormalPlain
+
+- type: loadout
+  id: ClothingUnderSocksNormalPlainStir
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksNormalPlainStir
+
+- type: loadout
+  id: ClothingUnderSocksNormalWhite
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksNormalWhite
+
+- type: loadout
+  id: ClothingUnderSocksParaMedic
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksParaMedic
+
+- type: loadout
+  id: ClothingUnderSocksSecurity
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksSecurity
+
+- type: loadout
+  id: ClothingUnderSocksService
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksService
+
+- type: loadout
+  id: ClothingUnderSocksShortBlack
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksShortBlack
+
+- type: loadout
+  id: ClothingUnderSocksShortPlain
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksShortPlain
+
+- type: loadout
+  id: ClothingUnderSocksShortWhite
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksShortWhite
+
+- type: loadout
+  id: ClothingUnderSocksThighhighPlain
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksThighhighPlain
+
+- type: loadout
+  id: ClothingUnderSocksThocks
+  groupBy: socks
+  equipment:
+    undergarmentSocks: ClothingUnderSocksThocks
+
+- type: loadout
+  id: ClothingUnderStockingsBlue
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsBlue
+
+- type: loadout
+  id: ClothingUnderStockingsCyan
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsCyan
+
+- type: loadout
+  id: ClothingUnderStockingsDarkPink
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsDarkPink
+
+- type: loadout
+  id: ClothingUnderStockingsGreen
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsGreen
+
+- type: loadout
+  id: ClothingUnderStockingsLightPink
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsLightPink
+
+- type: loadout
+  id: ClothingUnderStockingsOrange
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsOrange
+
+- type: loadout
+  id: ClothingUnderStockingsPurple
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsPurple
+
+- type: loadout
+  id: ClothingUnderStockingsYellow
+  groupBy: stockings
+  equipment:
+    undergarmentSocks: ClothingUnderStockingsYellow
+
+- type: loadout
+  id: ClothingUnderThighHighsAssBlastUSA
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUnderThighHighsAssBlastUSA
+
+- type: loadout
+  id: ClothingUnderThighHighsUK
+  groupBy: thigh highs
+  equipment:
+    undergarmentSocks: ClothingUnderThighHighsUK
+
+- type: loadout
+  id: ClothingUnderTopBra
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBra
+
+- type: loadout
+  id: ClothingUnderTopBraHalterneck
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraHalterneck
+
+- type: loadout
+  id: ClothingUnderTopBraLacy
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraLacy
+
+- type: loadout
+  id: ClothingUnderTopBraLacyAlt
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraLacyAlt
+
+- type: loadout
+  id: ClothingUnderTopBraLacyAltStriped
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraLacyAltStriped
+
+- type: loadout
+  id: ClothingUnderTopBraNeko
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraNeko
+
+- type: loadout
+  id: ClothingUnderTopBraSports
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraSports
+
+- type: loadout
+  id: ClothingUnderTopBraSportsAlt
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraSportsAlt
+
+- type: loadout
+  id: ClothingUnderTopBraStriped
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopBraStriped
+
+- type: loadout
+  id: ClothingUnderTopBustyBra
+  groupBy: busty
+  equipment:
+    undergarmentTop: ClothingUnderTopBustyBra
+
+- type: loadout
+  id: ClothingUnderTopBustyHalterneck
+  groupBy: busty
+  equipment:
+    undergarmentTop: ClothingUnderTopBustyHalterneck
+
+- type: loadout
+  id: ClothingUnderTopBustyLongsleeve
+  groupBy: busty
+  equipment:
+    undergarmentTop: ClothingUnderTopBustyLongsleeve
+
+- type: loadout
+  id: ClothingUnderTopBustySleeveless
+  groupBy: busty
+  equipment:
+    undergarmentTop: ClothingUnderTopBustySleeveless
+
+- type: loadout
+  id: ClothingUnderTopBustySportsBra
+  groupBy: busty
+  equipment:
+    undergarmentTop: ClothingUnderTopBustySportsBra
+
+- type: loadout
+  id: ClothingUnderTopBustyWindowedTop
+  groupBy: busty
+  equipment:
+    undergarmentTop: ClothingUnderTopBustyWindowedTop
+
+- type: loadout
+  id: ClothingUnderTopMiscBinder
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscBinder
+
+- type: loadout
+  id: ClothingUnderTopMiscHyperBinder
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscHyperBinder
+
+- type: loadout
+  id: ClothingUnderTopMiscLeotard
+  groupBy: leotard
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscLeotard
+
+- type: loadout
+  id: ClothingUnderTopMiscLeotardSleevless
+  groupBy: leotard
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscLeotardSleevless
+
+- type: loadout
+  id: ClothingUnderTopMiscLeotardTurtleneck
+  groupBy: leotard
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscLeotardTurtleneck
+
+- type: loadout
+  id: ClothingUnderTopMiscPasties
+  groupBy: top-misc
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscPasties
+
+- type: loadout
+  id: ClothingUnderTopMiscShibari
+  groupBy: top-misc
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscShibari
+
+- type: loadout
+  id: ClothingUnderTopMiscStraplessBinder
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscStraplessBinder
+
+- type: loadout
+  id: ClothingUnderTopMiscSwimTop
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscSwimTop
+
+- type: loadout
+  id: ClothingUnderTopMiscTubeTop
+  groupBy: bras
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscTubeTop
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirt
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirt
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirtDress
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirtDress
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirtDressAlt
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirtDressAlt
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirtMidRiffShoulders
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirtMidRiffShoulders
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirtTurtleneck
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirtTurtleneck
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirtTurtleneckSleevless
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirtTurtleneckSleevless
+
+- type: loadout
+  id: ClothingUnderTopMiscUndershirtTurtleneckSmooth
+  groupBy: undershirt
+  equipment:
+    undergarmentTop: ClothingUnderTopMiscUndershirtTurtleneckSmooth
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxerBrief
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxerBrief
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxerBriefCompression
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxerBriefCompression
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxerBriefHyper
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxerBriefHyper
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxerHyper
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxerHyper
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxers
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxers
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxersBlueGreen
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxersBlueGreen
+
+- type: loadout
+  id: ClothingUnderUnderwearBoxersHeart
+  groupBy: boxers
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearBoxersHeart
+
+- type: loadout
+  id: ClothingUnderUnderwearJockstrap
+  groupBy: jockstraps
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearJockstrap
+
+- type: loadout
+  id: ClothingUnderUnderwearPanties
+  groupBy: panties
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearPanties
+
+- type: loadout
+  id: ClothingUnderUnderwearPantiesAlt
+  groupBy: panties
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearPantiesAlt
+
+- type: loadout
+  id: ClothingUnderUnderwearPantiesNeko
+  groupBy: panties
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearPantiesNeko
+
+- type: loadout
+  id: ClothingUnderUnderwearPantiesStriped
+  groupBy: panties
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearPantiesStriped
+
+- type: loadout
+  id: ClothingUnderUnderwearPantiesThin
+  groupBy: panties
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearPantiesThin
+
+- type: loadout
+  id: ClothingUnderUnderwearThongLacy
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearThongLacy
+
+- type: loadout
+  id: ClothingUnderUnderwearThongLacyAlt
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearThongLacyAlt
+
+- type: loadout
+  id: ClothingUnderUnderwearThongPlain
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUnderUnderwearThongPlain
+
+- type: loadout
+  id: ClothingUniformFishnet
+  groupBy: fishnet top
+  equipment:
+    undergarmentTop: ClothingUniformFishnet
+
+- type: loadout
+  id: ClothingUniformFishnetAlt
+  groupBy: fishnet top
+  equipment:
+    undergarmentTop: ClothingUniformFishnetAlt
+
+- type: loadout
+  id: ClothingUniformFishnetSimpleTop
+  groupBy: fishnet top
+  equipment:
+    undergarmentTop: ClothingUniformFishnetSimpleTop
+
+- type: loadout
+  id: ClothingUniformFishnetSleeves
+  groupBy: fishnet top
+  equipment:
+    undergarmentTop: ClothingUniformFishnetSleeves
+
+- type: loadout
+  id: ClothingUniformFishnetSleevesGloves
+  groupBy: fishnet top
+  equipment:
+    undergarmentTop: ClothingUniformFishnetSleevesGloves
+
+- type: loadout
+  id: ClothingUniformFishnetThong
+  groupBy: thongs
+  equipment:
+    undergarmentBottom: ClothingUniformFishnetThong
+
+- type: loadout
+  id: UnderSocksCMO
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksCMO
+
+- type: loadout
+  id: UnderSocksCaptain
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksCaptain
+
+- type: loadout
+  id: UnderSocksChiefEngi
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksChiefEngi
+
+- type: loadout
+  id: UnderSocksCommand
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksCommand
+
+- type: loadout
+  id: UnderSocksEpiHead
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksEpiHead
+
+- type: loadout
+  id: UnderSocksHeadSecurity
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksHeadSecurity
+
+- type: loadout
+  id: UnderSocksLOLogis
+  equipment:
+    undergarmentSocks: ClothingUndergarmentSocksLOLogis
+
+- type: loadout
+  id: UniformBartenderThong
+  equipment:
+    undergarmentBottom: ClothingUniformBartenderThong
+
+- type: loadout
+  id: UniformCMOThong
+  equipment:
+    undergarmentBottom: ClothingUniformCMOThong
+
+- type: loadout
+  id: UniformCaptainThong
+  equipment:
+    undergarmentBottom: ClothingUniformCaptainThong
+
+- type: loadout
+  id: UniformChaplainThong
+  equipment:
+    undergarmentBottom: ClothingUniformChaplainThong
+
+- type: loadout
+  id: UniformChefThong
+  equipment:
+    undergarmentBottom: ClothingUniformChefThong
+
+- type: loadout
+  id: UniformChemistsThong
+  equipment:
+    undergarmentBottom: ClothingUniformChemistsThong
+
+- type: loadout
+  id: UniformChiefEngiThong
+  equipment:
+    undergarmentBottom: ClothingUniformChiefEngiThong
+
+- type: loadout
+  id: UniformCommandThong
+  equipment:
+    undergarmentBottom: ClothingUniformCommandThong
+
+- type: loadout
+  id: UniformCourierThong
+  equipment:
+    undergarmentBottom: ClothingUniformCourierThong
+
+- type: loadout
+  id: UniformDetectiveThong
+  equipment:
+    undergarmentBottom: ClothingUniformDetectiveThong
+
+- type: loadout
+  id: UniformEngiThong
+  equipment:
+    undergarmentBottom: ClothingUniformEngiThong
+
+- type: loadout
+  id: UniformEpiHeadThong
+  equipment:
+    undergarmentBottom: ClothingUniformEpiHeadThong
+
+- type: loadout
+  id: UniformEpiThong
+  equipment:
+    undergarmentBottom: ClothingUniformEpiThong
+
+- type: loadout
+  id: UniformHeadSecurityThong
+  equipment:
+    undergarmentBottom: ClothingUniformHeadSecurityThong
+
+- type: loadout
+  id: UniformJanitorThong
+  equipment:
+    undergarmentBottom: ClothingUniformJanitorThong
+
+- type: loadout
+  id: UniformLOLogisThong
+  equipment:
+    undergarmentBottom: ClothingUniformLOLogisThong
+
+- type: loadout
+  id: UniformLogisThong
+  equipment:
+    undergarmentBottom: ClothingUniformLogisThong
+
+- type: loadout
+  id: UniformMantisEpiThong
+  equipment:
+    undergarmentBottom: ClothingUniformMantisEpiThong
+
+- type: loadout
+  id: UniformMedicThong
+  equipment:
+    undergarmentBottom: ClothingUniformMedicThong
+
+- type: loadout
+  id: UniformMusicianThong
+  equipment:
+    undergarmentBottom: ClothingUndergarmentMusicianThong
+
+- type: loadout
+  id: UniformParaMedicThong
+  equipment:
+    undergarmentBottom: ClothingUniformParaMedicThong
+
+- type: loadout
+  id: UniformSecurityThong
+  equipment:
+    undergarmentBottom: ClothingUniformSecurityThong
+
+- type: loadout
+  id: UniformServiceThong
+  equipment:
+    undergarmentBottom: ClothingUniformServiceThong

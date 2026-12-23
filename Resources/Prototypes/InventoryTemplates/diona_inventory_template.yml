@@ -1,6 +1,7 @@
 #human but no shoes
 - type: inventoryTemplate
   id: diona
+  parent: BaseHumanoidUndergarments # Claw Command - underwear and socks slots
   slots:
     - name: jumpsuit
       slotTexture: uniform

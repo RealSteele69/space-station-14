@@ -8,4 +8,5 @@
     gloves: ClothingHandsGlovesCombat
     shoes: ClothingShoesSlippers
     id: SyndiPDA
+    back: ClothingBackpackSyndicate # the inherited syndicate survival box needs somewhere to go
 # innerClothingSkirt: ClothingUniformJumpsuitPyjamaSyndicatePink

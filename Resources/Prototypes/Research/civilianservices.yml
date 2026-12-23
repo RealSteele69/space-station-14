@@ -44,6 +44,7 @@
   - SeedExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard
   - ReagentGrinderIndustrialMachineCircuitboard
+  - PlantBagOfHolding # Claw Command - from Panta-Rhei
 
 - type: technology
   id: CritterMechs

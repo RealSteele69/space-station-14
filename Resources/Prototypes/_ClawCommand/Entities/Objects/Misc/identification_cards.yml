@@ -5,6 +5,8 @@
   name: claw command officer ID card
   description: The C of Claw Command is engraved on the front.
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _ClawCommand/Objects/Misc/id_cards.rsi
     layers:
@@ -40,6 +42,8 @@
   name: claw command admiral ID card
   description: The C of Claw Command is engraved on the front with an admiral's insignia.
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _ClawCommand/Objects/Misc/id_cards.rsi
     layers:
@@ -74,6 +78,8 @@
   name: claw command officer ID card
   description: The C of Claw Command is engraved on the front.
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _ClawCommand/Objects/Misc/id_cards.rsi
     layers:

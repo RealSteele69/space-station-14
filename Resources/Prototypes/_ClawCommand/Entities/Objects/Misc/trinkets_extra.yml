@@ -44,6 +44,7 @@
     containers:
       pipe: !type:ContainerSlot
       lighter: !type:ContainerSlot
+      ballistic-ammo: !type:Container # created by BallisticAmmoProvider; declared so spawning doesn't change the prototype
   - type: BallisticAmmoProvider
     whitelist:
       requireAll: true

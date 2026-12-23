@@ -1,0 +1,25 @@
+# Claw Command - faster refilling of the fluid reservoir (see LewdReservoirComponent). Mutually exclusive.
+
+- type: trait
+  id: Fertile
+  name: trait-fertile-name
+  description: trait-fertile-desc
+  category: TraitCategoryKinky
+  cost: 1
+  excludes:
+  - HyperFertile
+  components:
+  - type: LewdFertility
+    regenMultiplier: 2
+
+- type: trait
+  id: HyperFertile
+  name: trait-hyper-fertile-name
+  description: trait-hyper-fertile-desc
+  category: TraitCategoryKinky
+  cost: 2 # same as Singer
+  excludes:
+  - Fertile
+  components:
+  - type: LewdFertility
+    regenMultiplier: 4

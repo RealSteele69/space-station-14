@@ -76,6 +76,7 @@ namespace Content.Server.GameTicking
                 "Overflow role does not have the correct name!");
             InitializeGameRules();
             InitializeReplays();
+            InitializeLobbyAlertLevel(); // Claw Command
             _initialized = true;
         }
 

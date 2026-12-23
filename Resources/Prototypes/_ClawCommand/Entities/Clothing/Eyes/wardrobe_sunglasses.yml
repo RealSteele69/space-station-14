@@ -1,0 +1,19 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingEyesGlassesSunglasses
+  id: ClothingEyesGlassesLOsShades
+  name: LO's solid gold shades
+  description: A pair of solid gold sunglasses. A true symbol of the Logistics Officer's wealth. Somehow still see through, despite the solid 24 karat gold lenses.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Eyes/Glasses/lo-shades.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Eyes/Glasses/lo-shades.rsi
+  - type: Tag
+    tags:
+    - Sunglasses
+    - PetWearable
+    - HamsterWearable
+    - WhitelistChameleon

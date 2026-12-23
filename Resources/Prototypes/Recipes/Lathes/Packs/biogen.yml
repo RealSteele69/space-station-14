@@ -30,6 +30,10 @@
   - BioGenMaterialCardboard1
   - BioGenPaper
   - BioGenPaperRolling1
+  # Claw Command - plastic from biomass
+  - BioGenSheetPlastic1
+  - BioGenSheetPlastic10
+  - BioGenSheetPlastic30
 
 - type: latheRecipePack
   id: BioGenEmagStatic

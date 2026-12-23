@@ -21,5 +21,9 @@ public sealed partial class GetUpComponent : Component
 /// <see cref="ForceAutoStand"/>: when an involuntary knockdown (slip, hit, stamina crit) lands on someone already
 /// lying down by choice, still stand them back up automatically once they can.
 /// </summary>
+/// <remarks>
+/// Always construct it with explicit values (<c>new GetStunDurationModifierEvent(1f, false)</c>): a parameterless
+/// <c>new</c> on a record struct ignores the defaults below and gives Modifier = 0, which zeroes every stun.
+/// </remarks>
 [ByRefEvent]
 public record struct GetStunDurationModifierEvent(float Modifier = 1f, bool ForceAutoStand = false);

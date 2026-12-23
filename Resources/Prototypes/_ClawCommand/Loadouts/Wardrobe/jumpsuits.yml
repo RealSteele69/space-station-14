@@ -1,0 +1,1512 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: AtmosphericTechnicianJumpskirtCasual
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtAtmosCasual
+
+- type: loadout
+  id: BlackElegantDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtBlackElegantDress
+
+- type: loadout
+  id: BlackJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorBlack
+
+- type: loadout
+  id: BlueElegantDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtBlueElegantDress
+
+- type: loadout
+  id: BlueJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorBlue
+
+- type: loadout
+  id: BlueJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+
+- type: loadout
+  id: BlueTurtleneckDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtBlueTurtleneckDress
+
+- type: loadout
+  id: BotanistJumpskirtOveralls
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtOveralls
+
+- type: loadout
+  id: BrownJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorBrown
+
+- type: loadout
+  id: BrownJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+
+- type: loadout
+  id: CCHeadofSecurityTurtleneck
+  groupBy: jumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoSTurtle
+
+- type: loadout
+  id: CCHeadofSecurityTurtleneckSkirt
+  groupBy: jumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtHoSTurtle
+
+- type: loadout
+  id: CCQuartermasterFormalDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtQMFormal
+
+- type: loadout
+  id: CandyClownSuit
+  equipment:
+    jumpsuit: CandyClownUniformSuit
+
+- type: loadout
+  id: CaptainJumpskirtFormal
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCaptainFormal
+
+- type: loadout
+  id: CaptainJumpsuitFormal
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCaptainFormal
+
+- type: loadout
+  id: CaptainLongJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformCaptainLongJumpskirt
+
+- type: loadout
+  id: CargoTechLongJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformCargoTechLongJumpskirt
+
+- type: loadout
+  id: CasualBlueSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCasualBlue
+
+- type: loadout
+  id: CasualBlueSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCasualBlue
+
+- type: loadout
+  id: CasualPurpleSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCasualPurple
+
+- type: loadout
+  id: CasualPurpleSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCasualPurple
+
+- type: loadout
+  id: CasualRedSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCasualRed
+
+- type: loadout
+  id: CasualRedSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCasualRed
+
+- type: loadout
+  id: ChaplainInfernusLustro
+  equipment:
+    jumpsuit: ClothingUniformLustroEcclesiaInfernus
+
+- type: loadout
+  id: ChaplainInfernusLustroAlt
+  equipment:
+    jumpsuit: ClothingUniformLustroEcclesiaInfernusAlt
+
+- type: loadout
+  id: ChaplainLustro
+  equipment:
+    jumpsuit: ClothingUniformLustroEcclesia
+
+- type: loadout
+  id: ChaplainLustroAlt
+  equipment:
+    jumpsuit: ClothingUniformLustroEcclesiaAlt
+
+- type: loadout
+  id: ChefKimono
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChefKimono
+
+- type: loadout
+  id: ChemistFormalSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtChemShirt
+
+- type: loadout
+  id: ChemistFormalSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChemShirt
+
+- type: loadout
+  id: ChiefEngineerLegacyJumpsuit
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChiefEngineer
+      time: 40h
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChiefEngineerLegacy
+
+- type: loadout
+  id: ChiefMedicalOfficerFormalJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCMOFormal
+
+- type: loadout
+  id: ChiefMedicalOfficerFormalJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformCMOFormal
+
+- type: loadout
+  id: ChiefMedicalOfficerSummerShirt
+  equipment:
+    jumpsuit: ClothingUniformCMOSummer
+
+- type: loadout
+  id: ChiefMedicalOfficerVestJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCMOVest
+
+- type: loadout
+  id: ChiefMedicalOfficerVestJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformCMOVest
+
+- type: loadout
+  id: CircusClownSuit
+  equipment:
+    jumpsuit: ClothingUniformCircusClown
+
+- type: loadout
+  id: ClerkJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtClerk
+
+- type: loadout
+  id: ClerkJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitClerk
+
+- type: loadout
+  id: ClothingCostumeBunnySuit
+  equipment:
+    jumpsuit: ClothingCostumeBunnySuit
+
+- type: loadout
+  id: ClothingCostumeMioSkirt
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingCostumeMioSkirt
+
+- type: loadout
+  id: ClothingCostumeNaota
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingCostumeNaota
+
+- type: loadout
+  id: ClothingKimonoBlue
+  groupBy: kimono
+  equipment:
+    jumpsuit: ClothingKimonoBlue
+
+- type: loadout
+  id: ClothingKimonoGreen
+  groupBy: kimono
+  equipment:
+    jumpsuit: ClothingKimonoGreen
+
+- type: loadout
+  id: ClothingKimonoPink
+  groupBy: kimono
+  equipment:
+    jumpsuit: ClothingKimonoPink
+
+- type: loadout
+  id: ClothingKimonoPurple
+  groupBy: kimono
+  equipment:
+    jumpsuit: ClothingKimonoPurple
+
+- type: loadout
+  id: ClothingKimonoSky
+  groupBy: kimono
+  equipment:
+    jumpsuit: ClothingKimonoSky
+
+- type: loadout
+  id: ClothingUniformBandedDancersGarb
+  groupBy: dresses
+  equipment:
+    jumpsuit: ClothingUniformBandedDancersGarb
+
+- type: loadout
+  id: ClothingUniformBlackPetticoatDress
+  groupBy: dresses
+  equipment:
+    jumpsuit: ClothingUniformBlackPetticoatDress
+
+- type: loadout
+  id: ClothingUniformBrosBlazer
+  equipment:
+    jumpsuit: ClothingUniformBrosBlazer
+
+- type: loadout
+  id: ClothingUniformBrosBlazerSkirt
+  equipment:
+    jumpsuit: ClothingUniformBrosBlazerSkirt
+
+- type: loadout
+  id: ClothingUniformClassicalMaidDress
+  groupBy: maid
+  equipment:
+    jumpsuit: ClothingUniformClassicalMaidDress
+
+- type: loadout
+  id: ClothingUniformCreamSuit
+  equipment:
+    jumpsuit: ClothingUniformCreamSuit
+
+- type: loadout
+  id: ClothingUniformCreamSuitSkirt
+  equipment:
+    jumpsuit: ClothingUniformCreamSuitSkirt
+
+- type: loadout
+  id: ClothingUniformDetectiveSuit
+  equipment:
+    jumpsuit: ClothingUniformDetectiveSuit
+
+- type: loadout
+  id: ClothingUniformDetectiveSuitSkirt
+  equipment:
+    jumpsuit: ClothingUniformDetectiveSuitSkirt
+
+- type: loadout
+  id: ClothingUniformFuneralSuit
+  equipment:
+    jumpsuit: ClothingUniformFuneralSuit
+
+- type: loadout
+  id: ClothingUniformFuneralSuitSkirt
+  equipment:
+    jumpsuit: ClothingUniformFuneralSuitSkirt
+
+- type: loadout
+  id: ClothingUniformJumpskirtBlazer
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtBlazer
+
+- type: loadout
+  id: ClothingUniformJumpskirtCargoTechRomper
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCargoTechRomper
+
+- type: loadout
+  id: ClothingUniformJumpskirtDressGothic
+  groupBy: dresses
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtDressGothic
+
+- type: loadout
+  id: ClothingUniformJumpskirtTacticool
+  groupBy: tacticool
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtTacticool
+
+- type: loadout
+  id: ClothingUniformJumpsuitCargoTechOveralls
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCargoTechOveralls
+
+- type: loadout
+  id: ClothingUniformJumpsuitCargoTechPants
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCargoTechPants
+
+- type: loadout
+  id: ClothingUniformJumpsuitCatsuit
+  groupBy: lewdsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCatsuit
+
+- type: loadout
+  id: ClothingUniformJumpsuitCatsuitBlank
+  groupBy: lewdsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCatsuitBlank
+
+- type: loadout
+  id: ClothingUniformJumpsuitCatsuitShiny
+  groupBy: lewdsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCatsuitShiny
+
+- type: loadout
+  id: ClothingUniformJumpsuitColorBlack
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+
+- type: loadout
+  id: ClothingUniformJumpsuitDameDane
+  groupBy: costume
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitDameDane
+
+- type: loadout
+  id: ClothingUniformJumpsuitFlannel
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitFlannel
+
+- type: loadout
+  id: ClothingUniformJumpsuitHawaiBlack
+  groupBy: hawain
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHawaiBlack
+
+- type: loadout
+  id: ClothingUniformJumpsuitHawaiBlue
+  groupBy: hawain
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHawaiBlue
+
+- type: loadout
+  id: ClothingUniformJumpsuitHawaiRed
+  groupBy: hawain
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHawaiRed
+
+- type: loadout
+  id: ClothingUniformJumpsuitHawaiYellow
+  groupBy: hawain
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHawaiYellow
+
+- type: loadout
+  id: ClothingUniformJumpsuitJeansBrown
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJeansBrown
+
+- type: loadout
+  id: ClothingUniformJumpsuitJeansRed
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJeansRed
+
+- type: loadout
+  id: ClothingUniformJumpsuitKimono
+  groupBy: kimono
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitKimono
+
+- type: loadout
+  id: ClothingUniformJumpsuitLostTourist
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLostTourist
+
+- type: loadout
+  id: ClothingUniformJumpsuitLoungewear
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLoungewear
+
+- type: loadout
+  id: ClothingUniformJumpsuitPilot
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPilot
+
+- type: loadout
+  id: ClothingUniformJumpsuitSober
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSober
+
+- type: loadout
+  id: ClothingUniformJumpsuitSuitBlack
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSuitBlack
+
+- type: loadout
+  id: ClothingUniformJumpsuitSuitBlackAlt
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSuitBlackAlt
+
+- type: loadout
+  id: ClothingUniformJumpsuitSuitBlackMob
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSuitBlackMob
+
+- type: loadout
+  id: ClothingUniformJumpsuitSuitBrownMob
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSuitBrownMob
+
+- type: loadout
+  id: ClothingUniformJumpsuitSuitWhiteAlt
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSuitWhiteAlt
+
+- type: loadout
+  id: ClothingUniformJumpsuitSuitWhiteMob
+  groupBy: suits
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSuitWhiteMob
+
+- type: loadout
+  id: ClothingUniformJumpsuitTacticool
+  groupBy: tacticool
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitTacticool
+
+- type: loadout
+  id: ClothingUniformJumpsuitTshirtJeansPeach
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitTshirtJeansPeach
+
+- type: loadout
+  id: ClothingUniformJumpsuitWorkvest
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitWorkvest
+
+- type: loadout
+  id: ClothingUniformLittleGuyOveralls
+  groupBy: costume
+  equipment:
+    jumpsuit: ClothingUniformLittleGuyOveralls
+
+- type: loadout
+  id: ClothingUniformLoinClothBlack
+  groupBy: loincloth
+  equipment:
+    jumpsuit: ClothingUniformLoinClothBlack
+
+- type: loadout
+  id: ClothingUniformLoinClothWhite
+  groupBy: loincloth
+  equipment:
+    jumpsuit: ClothingUniformLoinClothWhite
+
+- type: loadout
+  id: ClothingUniformMNKBlackOveralls
+  groupBy: mnk
+  equipment:
+    jumpsuit: ClothingUniformMNKBlackOveralls
+
+- type: loadout
+  id: ClothingUniformMNKBlackShoulder
+  groupBy: mnk
+  equipment:
+    jumpsuit: ClothingUniformMNKBlackShoulder
+
+- type: loadout
+  id: ClothingUniformMNKDressBlack
+  groupBy: mnk
+  equipment:
+    jumpsuit: ClothingUniformMNKDressBlack
+
+- type: loadout
+  id: ClothingUniformMNKGymBra
+  groupBy: mnk
+  equipment:
+    jumpsuit: ClothingUniformMNKGymBra
+
+- type: loadout
+  id: ClothingUniformMNKOfficeSkirt
+  groupBy: mnk
+  equipment:
+    jumpsuit: ClothingUniformMNKOfficeSkirt
+
+- type: loadout
+  id: ClothingUniformMNKUnderGarment
+  groupBy: mnk
+  equipment:
+    jumpsuit: ClothingUniformMNKUnderGarment
+
+- type: loadout
+  id: ClothingUniformMiamiVice
+  equipment:
+    jumpsuit: ClothingUniformMiamiVice
+
+- type: loadout
+  id: ClothingUniformMiamiViceSkirt
+  equipment:
+    jumpsuit: ClothingUniformMiamiViceSkirt
+
+- type: loadout
+  id: ClothingUniformMrSpaceWide
+  equipment:
+    jumpsuit: ClothingUniformMrSpaceWide
+
+- type: loadout
+  id: ClothingUniformMrSpaceWideSkirt
+  equipment:
+    jumpsuit: ClothingUniformMrSpaceWideSkirt
+
+- type: loadout
+  id: ClothingUniformNightclubSuit
+  equipment:
+    jumpsuit: ClothingUniformNightclubSuit
+
+- type: loadout
+  id: ClothingUniformNightclubSuitSkirt
+  equipment:
+    jumpsuit: ClothingUniformNightclubSuitSkirt
+
+- type: loadout
+  id: ClothingUniformPurpleNightclubDress
+  groupBy: dresses
+  equipment:
+    jumpsuit: ClothingUniformPurpleNightclubDress
+
+- type: loadout
+  id: ClothingUniformRedSidelessDress
+  groupBy: dresses
+  equipment:
+    jumpsuit: ClothingUniformRedSidelessDress
+
+- type: loadout
+  id: ClothingUniformSchoolGakuranBlack
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: ClothingUniformSchoolGakuranBlack
+
+- type: loadout
+  id: ClothingUniformSeniorBartender
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorBar
+  equipment:
+    jumpsuit: ClothingUniformSeniorBartender
+
+- type: loadout
+  id: ClothingUniformSeniorBartenderSkirt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorBar
+  equipment:
+    jumpsuit: ClothingUniformSeniorBartenderSkirt
+
+- type: loadout
+  id: ClothingUniformSkirtTurtle
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformSkirtTurtle
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorBlack
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorBlack
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorBlue
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorBlue
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorBrown
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorBrown
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorDarkBlue
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorDarkBlue
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorDarkGreen
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorDarkGreen
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorGreen
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorGreen
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorGrey
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorGrey
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorLightBrown
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorLightBrown
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorMaroon
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorMaroon
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorOrange
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorOrange
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorPink
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorPink
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorPurple
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorPurple
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorRed
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorRed
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorTeal
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorTeal
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorWhite
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorWhite
+
+- type: loadout
+  id: ClothingUniformTurtleneckColorYellow
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckColorYellow
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorBlack
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorBlack
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorBlue
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorBlue
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorBrown
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorBrown
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorDarkBlue
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorDarkBlue
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorDarkGreen
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorDarkGreen
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorGreen
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorGreen
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorGrey
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorGrey
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorLightBrown
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorLightBrown
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorMaroon
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorMaroon
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorOrange
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorOrange
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorPink
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorPink
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorPurple
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorPurple
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorRed
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorRed
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorTeal
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorTeal
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorWhite
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorWhite
+
+- type: loadout
+  id: ClothingUniformTurtleneckSkirtColorYellow
+  groupBy: turtleneck
+  equipment:
+    jumpsuit: ClothingUniformTurtleneckSkirtColorYellow
+
+- type: loadout
+  id: ClownClownJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtPerformerClown
+
+- type: loadout
+  id: ClownClownJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPerformerClown
+
+- type: loadout
+  id: ClownFormalJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtClownFormal
+
+- type: loadout
+  id: ClownFormalJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitClownFormal
+
+- type: loadout
+  id: ClownGeiruDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtGeiru
+
+- type: loadout
+  id: CourierJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformSkirtCourier
+
+- type: loadout
+  id: CourierJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformCourier
+
+- type: loadout
+  id: CyanStripedDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCyanStripedDress
+
+- type: loadout
+  id: DarkBlueJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorDarkBlue
+
+- type: loadout
+  id: DarkBlueJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorDarkBlue
+
+- type: loadout
+  id: DarkGreenJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorDarkGreen
+
+- type: loadout
+  id: DarkGreenJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorDarkGreen
+
+- type: loadout
+  id: ForensicSpecJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtForensicSpec
+
+- type: loadout
+  id: ForensicSpecJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitForensicSpec
+
+- type: loadout
+  id: ForensicSpecTurtleskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtDetTurtle
+
+- type: loadout
+  id: ForensicSpecTurtlesuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitDetTurtle
+
+- type: loadout
+  id: FormalScientistJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtScientistFormal
+
+- type: loadout
+  id: FormalScientistJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitScientistFormal
+
+- type: loadout
+  id: GreenElegantDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtGreenElegantDress
+
+- type: loadout
+  id: GreenJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorGreen
+
+- type: loadout
+  id: GreenJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGreen
+
+- type: loadout
+  id: GreenStripedDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtGreenStripedDress
+
+- type: loadout
+  id: GreenTurtleneckDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtGreenTurtleneckDress
+
+- type: loadout
+  id: HeadofSecurityJumpskirtGrey
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtHoSGrey
+
+- type: loadout
+  id: HeadofSecurityJumpskirtWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtHoSWhite
+
+- type: loadout
+  id: HeadofSecurityJumpsuitGrey
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoSGrey
+
+- type: loadout
+  id: HeadofSecurityJumpsuitWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoSWhite
+
+- type: loadout
+  id: HoPBoatswain
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBoatswain
+
+- type: loadout
+  id: HoPFormal
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoPFormal
+
+- type: loadout
+  id: HoPFormalDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtHoPFormal
+
+- type: loadout
+  id: HoPMessSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtHoPMess
+
+- type: loadout
+  id: HoPMessSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoPMess
+
+- type: loadout
+  id: InterfacingRoboticistAltJumpsuit
+  equipment:
+    jumpsuit: InterfacingRoboticistAltJumpsuit
+
+- type: loadout
+  id: InterfacingRoboticistJumpsuit
+  equipment:
+    jumpsuit: InterfacingRoboticistJumpsuit
+
+- type: loadout
+  id: LightBrownJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorLightBrown
+
+- type: loadout
+  id: LightBrownJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorLightBrown
+
+- type: loadout
+  id: MailCarrierJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformSkirtMailCarrier
+
+- type: loadout
+  id: MailCarrierJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformMailCarrier
+
+- type: loadout
+  id: MaroonJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorMaroon
+
+- type: loadout
+  id: MaroonJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorMaroon
+
+- type: loadout
+  id: MedicalApronJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtMedicalApron
+
+- type: loadout
+  id: MedicalApronJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformMedicalApron
+
+- type: loadout
+  id: MedicalBlackScrubs
+  groupBy: surgicalscrubs
+  equipment:
+    jumpsuit: UniformScrubsColorBlack
+
+- type: loadout
+  id: MedicalCyanScrubs
+  groupBy: surgicalscrubs
+  equipment:
+    jumpsuit: UniformScrubsColorCyan
+
+- type: loadout
+  id: MedicalLongJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformMedicalLongJumpskirt
+
+- type: loadout
+  id: MedicalOffsetJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtMedicalOffset
+
+- type: loadout
+  id: MedicalOffsetJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformMedicalOffset
+
+- type: loadout
+  id: MedicalPinkScrubs
+  groupBy: surgicalscrubs
+  equipment:
+    jumpsuit: UniformScrubsColorPink
+
+- type: loadout
+  id: MedicalRainbowScrubs
+  groupBy: surgicalscrubs
+  equipment:
+    jumpsuit: UniformScrubsColorRainbow
+
+- type: loadout
+  id: MedicalVestJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtMedicalVest
+
+- type: loadout
+  id: MedicalVestJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformMedicalVest
+
+- type: loadout
+  id: MedicalWhiteScrubs
+  groupBy: surgicalscrubs
+  equipment:
+    jumpsuit: UniformScrubsColorWhite
+
+- type: loadout
+  id: MimeCroppedSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMimeCropped
+
+- type: loadout
+  id: MimeFrillsDress
+  equipment:
+    jumpsuit: MimeFrillsUniformSuit
+
+- type: loadout
+  id: MimeNouveauSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMimeNouveau
+
+- type: loadout
+  id: MimePerformerSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtPerformerMime
+
+- type: loadout
+  id: MimePerformerSuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPerformerMime
+
+- type: loadout
+  id: MimeSuaveBlack
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMimeSuaveBlack
+
+- type: loadout
+  id: MimeSuaveWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMimeSuaveWhite
+
+- type: loadout
+  id: MimeTurtleneckPants
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMimeTurtleneckPants
+
+- type: loadout
+  id: MimeTurtleneckSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtMimeTurtleneckSkirt
+
+- type: loadout
+  id: OldYellowDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtYellowOldDress
+
+- type: loadout
+  id: OrangeJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorOrange
+
+- type: loadout
+  id: OrangeJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorOrange
+
+- type: loadout
+  id: OrangeStripedDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtOrangeStripedDress
+
+- type: loadout
+  id: ParamedicJumpSkirtJumper
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtParamedicJumper
+
+- type: loadout
+  id: ParamedicJumpSuitJumper
+  equipment:
+    jumpsuit: ClothingUniformParamedicJumper
+
+- type: loadout
+  id: PharmacistJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtPharmacist
+
+- type: loadout
+  id: PharmacistJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPharmacist
+
+- type: loadout
+  id: PharmacistJumpsuitFormal
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPharmacistShirt
+
+- type: loadout
+  id: PinkJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorPink
+
+- type: loadout
+  id: PinkJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorPink
+
+- type: loadout
+  id: PinkStripedDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtPinkStripedDress
+
+- type: loadout
+  id: ProsecutorJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtProsecutor
+
+- type: loadout
+  id: ProsecutorJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitProsecutor
+
+- type: loadout
+  id: PurpleElegantDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtPurpleElegantDress
+
+- type: loadout
+  id: PurpleJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorPurple
+
+- type: loadout
+  id: PurpleJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorPurple
+
+- type: loadout
+  id: PurpleTurtleneckDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtPurpleTurtleneckDress
+
+- type: loadout
+  id: RedElegantDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtRedElegantDress
+
+- type: loadout
+  id: RedStripedDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtRedStripedDress
+
+- type: loadout
+  id: RedTurtleneckDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtRedTurtleneckDress
+
+- type: loadout
+  id: SalvageJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtSalvageSpecialist
+
+- type: loadout
+  id: SalvageJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+
+- type: loadout
+  id: ScientistLongJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformScientistLongJumpskirt
+
+- type: loadout
+  id: SecurityCadetJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtSecCadet
+
+- type: loadout
+  id: SecurityCadetJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecCadet
+
+- type: loadout
+  id: SecurityJumpskirtWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtSecWhite
+
+- type: loadout
+  id: SecurityJumpsuitWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecWhite
+
+- type: loadout
+  id: SecurityLongJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformSecurityLongJumpskirt
+
+- type: loadout
+  id: SeniorChemistJumpskirt
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 60h
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtChemistSenior
+
+- type: loadout
+  id: SeniorChemistJumpsuit
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 60h
+  equipment:
+    jumpsuit: ClothingUniformChemistSenior
+
+- type: loadout
+  id: SeniorSecOfficerFormalSkirt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtSecFormal
+
+- type: loadout
+  id: SeniorSecOfficerFormalSuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecFormal
+
+- type: loadout
+  id: SeniorSecOfficerJumpskirt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtSecSenior
+
+- type: loadout
+  id: SeniorSecOfficerJumpsuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecSenior
+
+- type: loadout
+  id: SeniorSecOfficerTurtleskirt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtSecTurtle
+
+- type: loadout
+  id: SeniorSecOfficerTurtlesuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecTurtle
+
+- type: loadout
+  id: SodaJerkUniform
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSodaJerk
+
+- type: loadout
+  id: SpottedClownSuit
+  equipment:
+    jumpsuit: SpottedClownUniformSuit
+
+- type: loadout
+  id: StationEngineerLongJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformEngineerLongJumpskirt
+
+- type: loadout
+  id: StripedClownSuit
+  equipment:
+    jumpsuit: StripedClownUniformSuit
+
+- type: loadout
+  id: TealJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorTeal
+
+- type: loadout
+  id: TealJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorTeal
+
+- type: loadout
+  id: UniformCourierDevy
+  equipment:
+    jumpsuit: ClothingUniformCourierDevy
+
+- type: loadout
+  id: UniformEngiCatsuit
+  equipment:
+    jumpsuit: ClothingUniformEngiCatsuit
+
+- type: loadout
+  id: UniformGeisha
+  groupBy: kimono
+  equipment:
+    jumpsuit: UniformGeisha
+
+- type: loadout
+  id: UniformJumpskirtNurse
+  groupBy: casual
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtNurse
+
+- type: loadout
+  id: UniformJumpsuitSecSummer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecSummer
+
+- type: loadout
+  id: UniformMaid
+  groupBy: maid
+  equipment:
+    jumpsuit: UniformMaid
+
+- type: loadout
+  id: UniformMedCatsuit
+  equipment:
+    jumpsuit: ClothingUniformMedCatsuit
+
+- type: loadout
+  id: UniformNudityPermit
+  groupBy: nuditypermit
+  equipment:
+    jumpsuit: ClothingUniformNudityPermit
+
+- type: loadout
+  id: UniformSchoolgirlBlack
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlBlack
+
+- type: loadout
+  id: UniformSchoolgirlBlue
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlBlue
+
+- type: loadout
+  id: UniformSchoolgirlCyan
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlCyan
+
+- type: loadout
+  id: UniformSchoolgirlDusk
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlDusk
+
+- type: loadout
+  id: UniformSchoolgirlGreen
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlGreen
+
+- type: loadout
+  id: UniformSchoolgirlOrange
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlOrange
+
+- type: loadout
+  id: UniformSchoolgirlPink
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlPink
+
+- type: loadout
+  id: UniformSchoolgirlPurple
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlPurple
+
+- type: loadout
+  id: UniformSchoolgirlRed
+  groupBy: schoolgirl
+  equipment:
+    jumpsuit: UniformSchoolgirlRed
+
+- type: loadout
+  id: UniformSecCatsuit
+  equipment:
+    jumpsuit: ClothingUniformSecCatsuit
+
+- type: loadout
+  id: WardenJumpskirtGrey
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtWardenGrey
+
+- type: loadout
+  id: WardenJumpskirtWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtWardenWhite
+
+- type: loadout
+  id: WardenJumpsuitGrey
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitWardenGrey
+
+- type: loadout
+  id: WardenJumpsuitWhite
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitWardenWhite
+
+- type: loadout
+  id: WardenTurtleskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtWardenTurtle
+
+- type: loadout
+  id: WardenTurtlesuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitWardenTurtle
+
+- type: loadout
+  id: YellowTurtleneckDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtYellowTurtleneckDress

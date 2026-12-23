@@ -51,7 +51,8 @@ public sealed partial class LoadoutGroupPrototype : IPrototype, IInheritingProto
     [DataField]
     public bool Hidden;
 
+    // Claw Command - a set, so groups composed from overlapping parent pools don't list an item twice.
     [AlwaysPushInheritance]
     [DataField(required: true)]
-    public List<ProtoId<LoadoutPrototype>> Loadouts = new();
+    public HashSet<ProtoId<LoadoutPrototype>> Loadouts = new();
 }

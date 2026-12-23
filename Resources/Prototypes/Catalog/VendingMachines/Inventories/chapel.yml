@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: PietyVendInventory
   startingInventory:
+    CardBoxTarot: 2 # Claw Command - playing cards
     ClothingUniformJumpsuitChaplain: 2
     ClothingUniformJumpskirtChaplain: 2
     ClothingUniformJumpsuitMonasticRobeDark: 1

@@ -24,6 +24,14 @@
   - CCPets # CC14
 #  - ChiefMedicalOfficerJobTrinkets
   - GroupSpeciesBreathToolMedical
+  # Claw Command - wardrobe port
+  - MedicalDoctorBelts
+  - MedicalGloves
+  - MedicalEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomChiefMedicalOfficer
+  - CCUndergarmentSocksChiefMedicalOfficer
   # Claw Command - imported wardrobe
 
 - type: roleLoadout
@@ -52,6 +60,15 @@
   - GroupSpeciesBreathToolMedical
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - MedicalDoctorBelts
+  - MedicalGloves
+  - MedicalDoctorNeck
+  - MedicalEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomMedical
+  - CCUndergarmentSocksMedical
 
 - type: roleLoadout
   id: JobMedicalIntern
@@ -76,6 +93,19 @@
   - CCWardrobeHats
   - CCWardrobeNeckwear
   - CCWardrobeFootwear
+  # Claw Command - wardrobe port
+  - MedicalDoctorBelts
+  - MedicalGloves
+  - MedicalDoctorHead
+  - MedicalMask
+  - MedicalDoctorNeck
+  - MedicalDoctorOuterClothing
+  - CCMedicalInternShoes
+  - MedicalEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomMedical
+  - CCUndergarmentSocksMedical
 
 - type: roleLoadout
   id: JobChemist
@@ -102,6 +132,15 @@
   # Claw Command - imported wardrobe
   - CCWardrobeHats
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - ChemistGloves
+  - ChemistHead
+  - ChemistNeck
+  - MedicalEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomChemist
+  - CCUndergarmentSocksChemist
 
 - type: roleLoadout
   id: JobParamedic
@@ -128,3 +167,12 @@
   - GroupSpeciesBreathToolMedical
   # Claw Command - imported wardrobe
   - CCWardrobeNeckwear
+  # Claw Command - wardrobe port
+  - CCParamedicBelts
+  - CCParamedicGloves
+  - MedicalDoctorNeck
+  - MedicalEyewear
+  # Claw Command - undergarments
+  - CCUndergarmentTop
+  - CCUndergarmentBottomParamedic
+  - CCUndergarmentSocksParamedic

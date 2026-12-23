@@ -1,0 +1,36 @@
+# Claw Command - clothing underwear and socks slots, shared by the humanoid inventory templates (they list
+# this as their parent). They show in a fourth column of the inventory window and the strip menu.
+#
+# Underwear is hidden in the strip menu while a jumpsuit is worn, even when the slot is empty, so nobody can
+# tell what's (not) underneath. It can't be put on or taken off over a jumpsuit or suit either: that is done by
+# the SlotBlocker component on the underwear items themselves.
+
+- type: inventoryTemplate
+  id: BaseHumanoidUndergarments
+  abstract: true
+  slots:
+    - name: undergarmentTop
+      slotTexture: undergarmentTop
+      slotFlags: UNDERGARMENT_TOP
+      stripTime: 4
+      uiWindowPos: 3,2
+      strippingWindowPos: 3,1
+      displayName: Top Undergarment
+      hiddenBySlot: jumpsuit
+      hiddenWhenEmpty: true
+    - name: undergarmentBottom
+      slotTexture: undergarmentBottom
+      slotFlags: UNDERGARMENT_BOTTOM
+      stripTime: 4
+      uiWindowPos: 3,1
+      strippingWindowPos: 3,2
+      displayName: Bottom Undergarment
+      hiddenBySlot: jumpsuit
+      hiddenWhenEmpty: true
+    - name: undergarmentSocks
+      slotTexture: undergarmentSocks
+      slotFlags: UNDERGARMENT_SOCKS
+      stripTime: 3
+      uiWindowPos: 3,0
+      strippingWindowPos: 3,3
+      displayName: Socks

@@ -1,0 +1,62 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadLustroEcclesiaHalo
+  name: flaming halo
+  description: A boon granted from Sol'Magmus, this halo signifies class within Lustro Ecclesia.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Head/Misc/lustrohalo.rsi
+    layers:
+    - state: icon
+      shader: unshaded
+  - type: Clothing
+    slots: [head]
+    sprite: _ClawCommand/Clothing/Head/Misc/lustrohalo.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        shader: unshaded
+  - type: PointLight
+    color: '#CD8014FF'
+    radius: 2.0
+    energy: 1.0
+  - type: AmbientSound
+    range: 2
+    sound: /Audio/Ambience/Objects/fireplace.ogg
+    volume: -18
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatCatEarsCosmetic
+  name: cosmetic cat ears
+  description: All the cuteness with none of the effects!
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/catears.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/catears.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatDogEarsCosmetic
+  name: cosmetic doggy ears
+  description: All the cuteness with none of the effects!
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/dogears.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/dogears.rsi
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodMarsHoodieHood
+  categories: [ HideSpawnMenu ]
+  name: pink hoodie hood
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/Head/hoodmarshoodie.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/Head/hoodmarshoodie.rsi

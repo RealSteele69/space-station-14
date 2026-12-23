@@ -130,16 +130,7 @@
 # VendingMachineMiningDrobe is now a real vendor in Entities/Structures/Machines/vending_machines.yml.
 
 # --- Syndicate ruin items
-- type: entity
-  parent: BaseItem
-  id: CardBoxSyndicate
-  suffix: "ClawCmd stub"
-  name: syndicate card box
-  description: Stub placeholder.
-  components:
-  - type: Sprite # visual placeholder only
-    sprite: EstacaoPirata/Objects/Misc/cards.rsi
-    state: black_box
+# CardBoxSyndicate is a real deck box now (_ClawCommand/Entities/Objects/Fun/Cards/syndicate_cards.yml).
 - type: entity
   parent: BaseItem
   id: MedkitCombatBlueFilled

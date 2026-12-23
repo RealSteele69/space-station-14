@@ -1,0 +1,283 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: BlueGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorBlue
+
+- type: loadout
+  id: BrownGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorBrown
+
+- type: loadout
+  id: CaptainGloves
+  equipment:
+    gloves: ClothingHandsGlovesCaptain
+
+- type: loadout
+  id: ChemistGloves
+  equipment:
+    gloves: ClothingHandsGlovesChemist
+
+- type: loadout
+  id: ChiefEngineerInsulativeGloves
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChiefEngineer
+      time: 40h
+  equipment:
+    gloves: ClothingHandsGlovesCEInsuls
+
+- type: loadout
+  id: ClothingArmwarmersAce
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideAce
+
+- type: loadout
+  id: ClothingArmwarmersAro
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideAro
+
+- type: loadout
+  id: ClothingArmwarmersBee
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsBeeWarmers
+
+- type: loadout
+  id: ClothingArmwarmersBi
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideBi
+
+- type: loadout
+  id: ClothingArmwarmersCoder
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsCoderWarmers
+
+- type: loadout
+  id: ClothingArmwarmersGay
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideGay
+
+- type: loadout
+  id: ClothingArmwarmersLesbian
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideLesbian
+
+- type: loadout
+  id: ClothingArmwarmersNon
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideNon
+
+- type: loadout
+  id: ClothingArmwarmersPan
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPridePan
+
+- type: loadout
+  id: ClothingArmwarmersRainbow
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsStripeRainbowWarmers
+
+- type: loadout
+  id: ClothingArmwarmersTrans
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsPrideTrans
+
+- type: loadout
+  id: ClothingArmwarmersValid
+  groupBy: arm warmers
+  equipment:
+    gloves: ClothingHandsCoderValidWarmers
+
+- type: loadout
+  id: ClothingHandsBartenderWarmers
+  equipment:
+    gloves: ClothingHandsBartenderWarmers
+
+- type: loadout
+  id: ClothingHandsChaplainWarmers
+  equipment:
+    gloves: ClothingHandsChaplainWarmers
+
+- type: loadout
+  id: ClothingHandsChefWarmers
+  equipment:
+    gloves: ClothingHandsChefWarmers
+
+- type: loadout
+  id: ClothingHandsChemistsWarmers
+  equipment:
+    gloves: ClothingHandsChemistsWarmers
+
+- type: loadout
+  id: ClothingHandsCourierWarmers
+  equipment:
+    gloves: ClothingHandsCourierWarmers
+
+- type: loadout
+  id: ClothingHandsDetectiveWarmers
+  equipment:
+    gloves: ClothingHandsDetectiveWarmers
+
+- type: loadout
+  id: ClothingHandsEngiWarmers
+  equipment:
+    gloves: ClothingHandsEngiWarmers
+
+- type: loadout
+  id: ClothingHandsEpiWarmers
+  equipment:
+    gloves: ClothingHandsEpiWarmers
+
+- type: loadout
+  id: ClothingHandsGlovesLeather
+  equipment:
+    gloves: ClothingHandsGlovesLeather
+
+- type: loadout
+  id: ClothingHandsGlovesPilot
+  equipment:
+    gloves: ClothingHandsGlovesPilot
+
+- type: loadout
+  id: ClothingHandsJanitorWarmers
+  equipment:
+    gloves: ClothingHandsJanitorWarmers
+
+- type: loadout
+  id: ClothingHandsLogisWarmers
+  equipment:
+    gloves: ClothingHandsLogisWarmers
+
+- type: loadout
+  id: ClothingHandsMedicWarmers
+  equipment:
+    gloves: ClothingHandsMedicWarmers
+
+- type: loadout
+  id: ClothingHandsMittens
+  groupBy: mittens
+  equipment:
+    gloves: ClothingHandsMittens
+
+- type: loadout
+  id: ClothingHandsMittensBall
+  groupBy: mittens
+  equipment:
+    gloves: ClothingHandsMittensBall
+
+- type: loadout
+  id: ClothingHandsMittensKittenMitten
+  groupBy: mittens
+  equipment:
+    gloves: ClothingHandsMittensKittenMitten
+
+- type: loadout
+  id: ClothingHandsMusicianWarmers
+  equipment:
+    gloves: ClothingHandsMusicianWarmers
+
+- type: loadout
+  id: ClothingHandsParaMedicWarmers
+  equipment:
+    gloves: ClothingHandsParaMedicWarmers
+
+- type: loadout
+  id: ClothingHandsSecurityWarmers
+  equipment:
+    gloves: ClothingHandsSecurityWarmers
+
+- type: loadout
+  id: ClothingHandsServiceWarmers
+  equipment:
+    gloves: ClothingHandsServiceWarmers
+
+- type: loadout
+  id: ClownGeiruGloves
+  equipment:
+    gloves: ClothingHandsGeiru
+
+- type: loadout
+  id: GreenGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorGreen
+
+- type: loadout
+  id: GreyGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorGray
+
+- type: loadout
+  id: HandsCaptainWarmers
+  equipment:
+    gloves: ClothingHandsCaptainWarmers
+
+- type: loadout
+  id: HandsChiefEngiWarmers
+  equipment:
+    gloves: ClothingHandsChiefEngiWarmers
+
+- type: loadout
+  id: HandsCommandWarmers
+  equipment:
+    gloves: ClothingHandsCommandWarmers
+
+- type: loadout
+  id: HandsGlovesForensic
+  equipment:
+    gloves: ClothingHandsGlovesForensic
+
+- type: loadout
+  id: HandsLOLogisWarmers
+  equipment:
+    gloves: ClothingHandsLOLogisWarmers
+
+- type: loadout
+  id: HoPGloves
+  equipment:
+    gloves: ClothingHandsGlovesHop
+
+- type: loadout
+  id: InspectionGloves
+  equipment:
+    gloves: ClothingHandsGlovesInspection
+
+- type: loadout
+  id: InsulatedGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorYellow
+
+- type: loadout
+  id: IntRoboHands
+  equipment:
+    gloves: IntRoboHands
+
+- type: loadout
+  id: LightBrownGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorLightBrown
+
+- type: loadout
+  id: NitrileGloves
+  equipment:
+    gloves: ClothingHandsGlovesNitrile
+
+- type: loadout
+  id: TealGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorTeal

@@ -222,6 +222,7 @@
     - Instruments
     - Equipment
     - VisionGoggles # _ClawCommand: night/thermal vision goggles, gated by NightVisionTech / ThermalVisionTech
+    - PortedResearchProtolathe # _ClawCommand: hardsuits, crushers, recharging RCD/RPD (ported techs)
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityAmmo
@@ -279,6 +280,7 @@
     - CameraBoards
     - MechBoards
     - ShuttleBoards
+    - PortedResearchBoards # _ClawCommand: cloning / crew monitoring / expedition / alerts boards (ported techs)
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards
@@ -330,6 +332,7 @@
     - MechParts
     - MechEquipment
     - PowerCells
+    - PortedResearchRobotics # _ClawCommand: diagnostic HUD (ported techs)
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
@@ -421,6 +424,7 @@
     - SecurityWeapons
     - SecurityDisablers
     - DogborgModulesDynamic # _ClawCommand: research-gated security cyborg modules (combat/riot)
+    - PortedResearchSecurity # _ClawCommand: energy guns, high-capacity mags (ported techs)
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SyndicateAmmoStatic
@@ -500,6 +504,7 @@
     - MedicalLawBoardsStatic # _ClawCommand: Medical law board
     dynamicPacks:
     - Chemistry
+    - PortedResearchMedical # _ClawCommand: paramedic voidsuit, handheld crew monitor (ported techs)
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget

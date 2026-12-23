@@ -1,0 +1,186 @@
+# Claw Command - technologies ported from Panta-Rhei (most originally from DeltaV / Floofstation). These all unlock
+# items that already existed in this fork but couldn't be researched. Positions are picked to fit this fork's
+# tree; Panta-Rhei's "Biochemical" techs live in Civilian Services here (this fork has no Biochemical discipline).
+
+# --- Arsenal ---
+
+- type: technology
+  id: EnergyGuns
+  name: research-technology-energy-gun
+  icon:
+    sprite: DeltaV/Objects/Weapons/Guns/Battery/energygun.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 1
+  cost: 7500
+  position: 0,10
+  recipeUnlocks:
+  - WeaponEnergyGun
+  - WeaponEnergyGunMini
+
+- type: technology
+  id: ExtendedPistolMagazines
+  name: research-technology-extended-pistol-magazines
+  icon:
+    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_high_capacity_mag.rsi
+    state: base-icon
+  discipline: Arsenal
+  tier: 1
+  cost: 5000
+  position: 1,10
+  recipeUnlocks:
+  - MagazinePistolHighCapacity
+  - MagazinePistolHighCapacityRubber
+  - MagazinePistolHighCapacityPractice
+
+- type: technology
+  id: EnergyGunsAdvanced
+  name: research-technology-energy-gun-advance
+  icon:
+    sprite: DeltaV/Objects/Weapons/Guns/Battery/energygun_pistol.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 2
+  cost: 12500
+  position: 4,10
+  recipeUnlocks:
+  - WeaponEnergyGunPistol
+  technologyPrerequisites:
+  - EnergyGuns
+
+- type: technology
+  id: ExperimentalSalvageWeaponry
+  name: research-technology-experimental-salvage-weaponry
+  icon:
+    sprite: Objects/Weapons/Melee/crusher_glaive.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 2
+  cost: 10000
+  position: 5,8
+  recipeUnlocks:
+  - WeaponCrusher
+  - WeaponCrusherDagger
+  - WeaponCrusherGlaive
+  technologyPrerequisites:
+  - SalvageWeapons
+
+- type: technology
+  id: SalvageHardsuits
+  name: research-technology-salvage-eva
+  icon:
+    sprite: Clothing/OuterClothing/Hardsuits/spatio.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 2
+  cost: 10000
+  position: 5,9
+  recipeUnlocks:
+  - ClothingOuterHardsuitSpatio
+  - ClothingOuterHardsuitSalvage
+
+# --- Industrial ---
+
+- type: technology
+  id: EngineerHardsuit
+  name: research-technology-engineering-eva
+  icon:
+    sprite: Clothing/OuterClothing/Hardsuits/engineering.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 7500
+  position: 4,1
+  recipeUnlocks:
+  - ClothingOuterHardsuitEngineering
+
+- type: technology
+  id: AtmosHardsuit
+  name: research-technology-atmos-eva
+  icon:
+    sprite: Clothing/OuterClothing/Hardsuits/atmospherics.rsi
+    state: icon
+  discipline: Industrial
+  tier: 3
+  cost: 10000
+  position: 7,3
+  recipeUnlocks:
+  - ClothingOuterHardsuitAtmos
+  - ClothingOuterSuitAtmosFire
+  - ClothingHeadHelmetAtmosFire
+  technologyPrerequisites:
+  - AdvancedAtmospherics
+
+- type: technology
+  id: MatterEnergyConversion
+  name: research-technology-matter-energy-conversion
+  icon:
+    sprite: Objects/Tools/rcd.rsi
+    state: icon
+  discipline: Industrial
+  tier: 3
+  cost: 15000
+  position: 7,4
+  recipeUnlocks:
+  - RCDRecharging
+  - RPDRecharging
+
+- type: technology
+  id: AdvancedConstruction
+  name: research-technology-advanced-construction
+  icon:
+    sprite: _ClawCommand/Objects/Specific/Engineering/construction_bag.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 7500
+  position: 3,1
+  recipeUnlocks:
+  - ConstructionBagOfHolding
+
+# --- Civilian Services (medical) ---
+
+- type: technology
+  id: ParamedicHardsuit
+  name: research-technology-paramedic-eva
+  icon:
+    sprite: Clothing/OuterClothing/Hardsuits/paramed.rsi
+    state: icon
+  discipline: CivilianServices
+  tier: 2
+  cost: 7000
+  position: 5,15
+  recipeUnlocks:
+  - ClothingOuterHardsuitVoidParamed
+
+- type: technology
+  id: Cloning
+  name: research-technology-cloning
+  icon:
+    sprite: Structures/Machines/cloning.rsi
+    state: pod_0
+  discipline: CivilianServices
+  tier: 2
+  cost: 15000
+  position: 5,16
+  recipeUnlocks:
+  - CloningConsoleComputerCircuitboard
+  - MedicalScannerMachineCircuitboard
+  - CloningPodMachineCircuitboard
+  technologyPrerequisites:
+  - BiochemicalStasis
+
+- type: technology
+  id: MedicalTracking
+  name: research-technology-medical-tracking
+  icon:
+    sprite: Objects/Specific/Medical/handheldcrewmonitor.rsi
+    state: base
+  discipline: CivilianServices
+  tier: 3
+  cost: 15000
+  position: 7,17
+  recipeUnlocks:
+  - HandheldCrewMonitor
+  - CrewMonitoringServerMachineCircuitboard
+  - CrewMonitoringComputerCircuitboard

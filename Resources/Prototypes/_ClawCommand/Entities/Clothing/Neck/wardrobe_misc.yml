@@ -1,0 +1,77 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingNeckCollarBase
+  id: ClothingNeckCowBellCollar
+  name: cowbell collar
+  description: A way to inform others about the presence of livestock, or just to annoy everyone around you!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Misc/cowbellcollar.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Misc/cowbellcollar.rsi
+  - type: EmitsSoundOnMove
+    soundCollection:
+      collection: FootstepJester
+
+- type: entity
+  parent: [ ClothingNeckBase, BaseObviousBadge ]
+  id: ClothingNeckProsecutorbadge
+  name: prosecutor badge
+  description: A badge to show that the owner is a 'legitimate' prosecutor who passed the NT bar exam required to practice law.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/Neck/Misc/prosecutorbadge.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Neck/Misc/prosecutorbadge.rsi
+  - type: TypingIndicatorClothing
+    proto: lawyer
+  - type: WearerGetsExamineText
+    thingType: cc-obvious-type-law-prosecution
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckCWPSec
+  name: security cold weather poncho
+  description: The Cold Weather Poncho, advertised as a masterpiece of elemental protection. The truth is that it's itchy, stuffy, and a little baggy - but at least it's not cold. This one is grey with Station Security markings.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Misc/cwpsec.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Misc/cwpsec.rsi
+  - type: Item
+    size: Normal
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingNeckCWPSec
+  id: ClothingNeckCWPArctic
+  name: cold weather poncho
+  description: The Cold Weather Poncho, advertised as a masterpiece of elemental protection. The truth is that it's itchy, stuffy, and a little baggy - but at least it's not cold.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Misc/cwparctic.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Misc/cwparctic.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMimeStole
+  name: mime's stole
+  description: A striped stole for mimes aspiring to become famous.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Neck/Misc/mimestole.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Neck/Misc/mimestole.rsi
+
+- type: entity
+  id: BaseObviousBadge
+  abstract: true
+  components:
+  - type: WearerGetsExamineText
+    examineText: cc-obvious-desc-proves
+    thing: cc-obvious-thing-badge

@@ -9,6 +9,8 @@
   parent: ClothingOuterHardsuitERTLeader
   id: ClothingOuterHardsuitERTLeaderAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/ERTSuits/ertleader.rsi
   - type: Clothing
@@ -30,6 +32,8 @@
   parent: ClothingOuterHardsuitERTChaplain
   id: ClothingOuterHardsuitERTChaplainAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/ERTSuits/ertchaplain.rsi
   - type: Clothing
@@ -51,6 +55,8 @@
   parent: ClothingOuterHardsuitERTEngineer
   id: ClothingOuterHardsuitERTEngineerAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/ERTSuits/ertengineer.rsi
   - type: Clothing
@@ -72,6 +78,8 @@
   parent: ClothingOuterHardsuitERTMedical
   id: ClothingOuterHardsuitERTMedicalAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/ERTSuits/ertmedical.rsi
   - type: Clothing
@@ -93,6 +101,8 @@
   parent: ClothingOuterHardsuitERTSecurity
   id: ClothingOuterHardsuitERTSecurityAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/ERTSuits/ertsecurity.rsi
   - type: Clothing
@@ -114,6 +124,8 @@
   parent: ClothingOuterHardsuitERTJanitor
   id: ClothingOuterHardsuitERTJanitorAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/ERTSuits/ertjanitor.rsi
   - type: Clothing

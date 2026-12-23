@@ -1,0 +1,458 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: BlackWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorBlack
+
+- type: loadout
+  id: BlueWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorBlue
+
+- type: loadout
+  id: BomberSecurity
+  equipment:
+    outerClothing: ClothingOuterCoatBomberSecurity
+
+- type: loadout
+  id: BomberService
+  equipment:
+    outerClothing: ClothingOuterCoatBomberService
+
+- type: loadout
+  id: BrownWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorBrown
+
+- type: loadout
+  id: CCHoPLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatHoP
+
+- type: loadout
+  id: CaptainLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatCaptainArmored
+
+- type: loadout
+  id: CaptainTrenchCoat
+  equipment:
+    outerClothing: ClothingOuterCoatCapTrench
+
+- type: loadout
+  id: CaptainWintercoatArmored
+  equipment:
+    outerClothing: ClothingOuterWinterCapArmored
+
+- type: loadout
+  id: CardborgCostume
+  equipment:
+    outerClothing: ClothingOuterCardborg
+
+- type: loadout
+  id: ChaplainCoatLustro
+  equipment:
+    outerClothing: ClothingOuterLustroEcclesiaChaplainWinterCoat
+
+- type: loadout
+  id: ChemistLongLabCoat
+  equipment:
+    outerClothing: ClothingOuterCoatLabLongChemist
+
+- type: loadout
+  id: ChiefEngineerLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatCE
+
+- type: loadout
+  id: ChiefMedicalOfficerLongLabCoat
+  equipment:
+    outerClothing: ClothingOuterCoatLabLongCMO
+
+- type: loadout
+  id: ChiefMedicalOfficerLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatCMO
+
+- type: loadout
+  id: ClerkVest
+  equipment:
+    outerClothing: ClothingOuterClerkVest
+
+- type: loadout
+  id: ClothingOuterBcCorporateJacket
+  groupBy: CorpoCoat
+  equipment:
+    outerClothing: ClothingOuterBcCorporateJacket
+
+- type: loadout
+  id: ClothingOuterCoatAcidRaincoat
+  groupBy: rain coat
+  equipment:
+    outerClothing: ClothingOuterCoatAcidRaincoat
+
+- type: loadout
+  id: ClothingOuterCoatAcidRaincoatBlue
+  groupBy: rain coat
+  equipment:
+    outerClothing: ClothingOuterCoatAcidRaincoatBlue
+
+- type: loadout
+  id: ClothingOuterCoatAcidRaincoatGreen
+  groupBy: rain coat
+  equipment:
+    outerClothing: ClothingOuterCoatAcidRaincoatGreen
+
+- type: loadout
+  id: ClothingOuterCoatAcidRaincoatMagenta
+  groupBy: rain coat
+  equipment:
+    outerClothing: ClothingOuterCoatAcidRaincoatMagenta
+
+- type: loadout
+  id: ClothingOuterCoatAcidRaincoatYellow
+  groupBy: rain coat
+  equipment:
+    outerClothing: ClothingOuterCoatAcidRaincoatYellow
+
+- type: loadout
+  id: ClothingOuterCoatIdrisIncorporatedWindbreaker
+  groupBy: CorpoCoat
+  equipment:
+    outerClothing: ClothingOuterCoatIdrisIncorporatedWindbreaker
+
+- type: loadout
+  id: ClothingOuterDdCorporateJacket
+  groupBy: CorpoCoat
+  equipment:
+    outerClothing: ClothingOuterDdCorporateJacket
+
+- type: loadout
+  id: ClothingOuterDevy
+  equipment:
+    outerClothing: ClothingOuterDevy
+
+- type: loadout
+  id: ClothingOuterExpressBuffCourierCoat
+  equipment:
+    outerClothing: ClothingOuterExpressBuffCourierCoat
+
+- type: loadout
+  id: ClothingOuterFaCorporateJacket
+  groupBy: CorpoCoat
+  equipment:
+    outerClothing: ClothingOuterFaCorporateJacket
+
+- type: loadout
+  id: ClothingOuterGeCorporateJacket
+  groupBy: CorpoCoat
+  equipment:
+    outerClothing: ClothingOuterGeCorporateJacket
+
+- type: loadout
+  id: ClothingOuterZhCorporateJacket
+  groupBy: CorpoCoat
+  equipment:
+    outerClothing: ClothingOuterZhCorporateJacket
+
+- type: loadout
+  id: ClothingUniformOversizeSweatGoth
+  groupBy: Sweatshirt
+  equipment:
+    outerClothing: ClothingUniformOversizeSweatGoth
+
+- type: loadout
+  id: ClothingUniformOversizeSweatTacky
+  groupBy: Sweatshirt
+  equipment:
+    outerClothing: ClothingUniformOversizeSweatTacky
+
+- type: loadout
+  id: ClothingUniformOversizeSweatUni
+  groupBy: Sweatshirt
+  equipment:
+    outerClothing: ClothingUniformOversizeSweatUni
+
+- type: loadout
+  id: ClothingUniformOversizeSweatshirt
+  groupBy: Sweatshirt
+  equipment:
+    outerClothing: ClothingUniformOversizeSweatshirt
+
+- type: loadout
+  id: CoatLettermanBlue
+  equipment:
+    outerClothing: ClothingOuterCoatLettermanBlue
+
+- type: loadout
+  id: CoatLettermanRed
+  equipment:
+    outerClothing: ClothingOuterCoatLettermanRed
+
+- type: loadout
+  id: DetPlatedCoat
+  equipment:
+    outerClothing: DetPlatedCoat
+
+- type: loadout
+  id: DuraVest
+  equipment:
+    outerClothing: ClothingOuterArmorDuraVest
+
+- type: loadout
+  id: GrayWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorGray
+
+- type: loadout
+  id: GreenWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorGreen
+
+- type: loadout
+  id: HeadofSecurityLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatHoS
+
+- type: loadout
+  id: HoPArmoredCoat
+  equipment:
+    outerClothing: ClothingOuterCoatHoPArmored
+
+- type: loadout
+  id: HoPFormalCoat
+  equipment:
+    outerClothing: ClothingOuterCoatHoPFormal
+
+- type: loadout
+  id: LightBrownWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorLightBrown
+
+- type: loadout
+  id: LongLabCoat
+  equipment:
+    outerClothing: ClothingOuterCoatLabLong
+
+- type: loadout
+  id: LongcoatBlack
+  equipment:
+    outerClothing: ClothingLongcoatBlack
+
+- type: loadout
+  id: LongcoatBrown
+  equipment:
+    outerClothing: ClothingLongcoatBrown
+
+- type: loadout
+  id: LongcoatNanoTrasen
+  equipment:
+    outerClothing: ClothingLongcoatNT
+
+- type: loadout
+  id: LongcoatSecurity
+  equipment:
+    outerClothing: ClothingLongcoatSec
+
+- type: loadout
+  id: MailCarrierWintercoat
+  equipment:
+    outerClothing: ClothingOuterWinterCoatMail
+
+- type: loadout
+  id: MedicalLabCoat
+  equipment:
+    outerClothing: ClothingOuterCoatLabMedical
+
+- type: loadout
+  id: MedicalLongLabCoat
+  equipment:
+    outerClothing: ClothingOuterCoatLabLongMedical
+
+- type: loadout
+  id: MimeFurCoat
+  equipment:
+    outerClothing: ClothingOuterFurCoatMime
+
+- type: loadout
+  id: MimePufferCoat
+  equipment:
+    outerClothing: ClothingOuterCoatPufferMime
+
+- type: loadout
+  id: MimeWintercoatLong
+  equipment:
+    outerClothing: ClothingOuterWinterLongMime
+
+- type: loadout
+  id: OrangeWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorOrange
+
+- type: loadout
+  id: OuterCoatCybersunWindbreaker
+  equipment:
+    outerClothing: ClothingOuterCoatCybersunWindbreaker
+
+- type: loadout
+  id: OuterCoatDetective
+  equipment:
+    outerClothing: ClothingOuterCoatDetective
+
+- type: loadout
+  id: OuterCoatHyenhSweater
+  equipment:
+    outerClothing: ClothingOuterCoatHyenhSweater
+
+- type: loadout
+  id: OuterCoatPirate
+  equipment:
+    outerClothing: ClothingOuterCoatPirate
+
+- type: loadout
+  id: OuterCyberJacketPurple
+  groupBy: CyberJacket
+  equipment:
+    outerClothing: ClothingOuterCyberJacketPurple
+
+- type: loadout
+  id: OuterCyberJacketWhite
+  groupBy: CyberJacket
+  equipment:
+    outerClothing: ClothingOuterCyberJacketWhite
+
+- type: loadout
+  id: OuterCyberJacketYellow
+  groupBy: CyberJacket
+  equipment:
+    outerClothing: ClothingOuterCyberJacketYellow
+
+- type: loadout
+  id: OuterDenimJacket
+  equipment:
+    outerClothing: ClothingOuterDenimJacket
+
+- type: loadout
+  id: OuterFlannelBlue
+  groupBy: flannel
+  equipment:
+    outerClothing: ClothingOuterFlannelBlue
+
+- type: loadout
+  id: OuterFlannelGreen
+  groupBy: flannel
+  equipment:
+    outerClothing: ClothingOuterFlannelGreen
+
+- type: loadout
+  id: OuterFlannelRed
+  groupBy: flannel
+  equipment:
+    outerClothing: ClothingOuterFlannelRed
+
+- type: loadout
+  id: OuterHoodieGrey
+  equipment:
+    outerClothing: ClothingOuterHoodieGrey
+
+- type: loadout
+  id: OuterLustroCoat
+  equipment:
+    outerClothing: ClothingOuterLustroEcclesiaWinterCoat
+
+- type: loadout
+  id: OuterMarsHoodie
+  equipment:
+    outerClothing: ClothingOuterMarsHoodie
+
+- type: loadout
+  id: ParamedicJacket
+  equipment:
+    outerClothing: ClothingOuterCoatParamedicJacket
+
+- type: loadout
+  id: PharmacistLabCoat
+  equipment:
+    outerClothing: ClothingOuterCoatLabPharma
+
+- type: loadout
+  id: PlateCarrier
+  equipment:
+    outerClothing: ClothingOuterArmorPlateCarrier
+
+- type: loadout
+  id: ProsecutorOvercoat
+  equipment:
+    outerClothing: ClothingOuterCoatOvercoat
+
+- type: loadout
+  id: PurpleWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorPurple
+
+- type: loadout
+  id: QuartermasterLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatLO
+
+- type: loadout
+  id: RedWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorRed
+
+- type: loadout
+  id: ResearchDirectorLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatRD
+
+- type: loadout
+  id: ShrimpFishermanSuit
+  equipment:
+    outerClothing: ClothingShrimpFishermanSuit
+
+- type: loadout
+  id: StasecSweater
+  equipment:
+    outerClothing: ClothingOuterStasecSweater
+
+- type: loadout
+  id: StasecWinterCoat
+  equipment:
+    outerClothing: ClothingOuterCoatStasec
+
+- type: loadout
+  id: StasecWinterCoatDet
+  equipment:
+    outerClothing: ClothingOuterCoatStasecDet
+
+- type: loadout
+  id: StasecWinterCoatHoS
+  equipment:
+    outerClothing: ClothingOuterCoatStasecHoS
+
+- type: loadout
+  id: StasecWinterCoatWarden
+  equipment:
+    outerClothing: ClothingOuterCoatStasecWarden
+
+- type: loadout
+  id: WardenLongcoat
+  equipment:
+    outerClothing: ClothingLongcoatWarden
+
+- type: loadout
+  id: WhiteWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorWhite
+
+- type: loadout
+  id: WinterCoatPlaid
+  equipment:
+    outerClothing: ClothingOuterWinterCoatPlaid
+
+- type: loadout
+  id: YellowWinterCoat
+  equipment:
+    outerClothing: ClothingOuterWinterColorYellow

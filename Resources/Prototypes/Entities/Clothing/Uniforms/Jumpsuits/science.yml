@@ -19,7 +19,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Science/scientist.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ClothingUniformFoldableJacketBase] # Claw Command - take off jacket (folded-* states)
   id: ClothingUniformJumpsuitScientistFormal
   name: scientist's formal jumpsuit
   description: A uniform for sophisticated scientists, best worn with its matching tie.
@@ -39,7 +39,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Science/roboticist.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ClothingUniformFoldableJacketBase] # Claw Command - take off jacket (folded-* states)
   id: ClothingUniformJumpsuitSeniorResearcher
   name: senior researcher jumpsuit
   description: A sign of skill and prestige within the science department.

@@ -1,0 +1,376 @@
+# Claw Command - wardrobe pools.
+#
+# Abstract groups shared by many jobs. A job's own group (for example MedicalDoctorJumpsuit) lists one of
+# these as a parent, so the shared clothing appears inside the job's normal category instead of in a
+# parallel one. Nothing here is department- or rank-identifying; job-specific pieces live in the
+# CCExtra* groups and the job groups themselves.
+
+- type: loadoutGroup
+  id: CCPoolBackpacks
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BackpackSatchelLeather
+
+- type: loadoutGroup
+  id: CCPoolGlasses
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingEyesBlindfold
+  - ClothingEyesBlindfoldFake
+  - ClothingEyesEyepatch
+  - ClothingEyesEyepatchWhite
+  - ClothingEyesGlassesGar
+  - ClothingEyesGlassesGarGiga
+  - ClothingEyesGlassesGarOrange
+  - TajaranVeil
+  - LoadoutEyesThermalBudget
+  - LoadoutEyesMesonBudget
+  - LoadoutEyesChemicalBudget
+
+- type: loadoutGroup
+  id: CCPoolGloves
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingHandsGlovesLeather
+  - ClothingArmwarmersCoder
+  - ClothingArmwarmersBee
+  - ClothingArmwarmersRainbow
+  - ClothingArmwarmersAce
+  - ClothingArmwarmersAro
+  - ClothingArmwarmersBi
+  - ClothingArmwarmersGay
+  - ClothingArmwarmersLesbian
+  - ClothingArmwarmersNon
+  - ClothingArmwarmersPan
+  - ClothingArmwarmersTrans
+  - ClothingArmwarmersValid
+  - ClothingHandsMittens
+  - ClothingHandsMittensBall
+  - ClothingHandsMittensKittenMitten
+
+- type: loadoutGroup
+  id: CCPoolGlovesColored
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlueGloves
+  - TealGloves
+  - BrownGloves
+  - LightBrownGloves
+  - GreyGloves
+  - GreenGloves
+
+- type: loadoutGroup
+  id: CCPoolHats
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HeadHatLilly
+  - HeadHatCatEarsCosmetic
+  - HeadHatDogEarsCosmetic
+  - HeadFishCap
+  - HeadRastaHat
+  - HeadHatUshanka
+  - HeadHatPirateTricord
+  - HeadPaperSack
+  - HeadPaperSackSmile
+  - HeadHatAnimalHeadslime
+  - HeadHatBrownFlatcap
+  - HeadHatGreyFlatcap
+  - HeadHatBlacksoft
+  - HeadHatSolidHeadband
+  - ClothingHeadHatHijabColorable
+  - ClothingHeadHatTurbanColorable
+  - ClothingHeadHatKippahColorable
+  - LoadoutHeadBandWhite
+  - LoadoutHeadBeretWhite
+
+- type: loadoutGroup
+  id: CCPoolHatsCasual
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlackBandana
+  - BlueBandana
+  - GoldBandana
+  - GreenBandana
+  - GreyBandana
+  - RedBandana
+  - BrownBandana
+  - BlackFedora
+  - ChocFedora
+  - WhiteFedora
+  - BlackFlatCap
+  - BrownFlatCap
+  - BrownCowboyHat
+  - BlackCowboyHat
+  - GreyCowboyHat
+  - RedCowboyHat
+  - WhiteCowboyHat
+  - BountyHunterHat
+  - StrawHat
+  - OutlawHat
+  - PirateHat
+
+- type: loadoutGroup
+  id: CCPoolJumpsuits
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformJumpsuitTacticool
+  - ClothingUniformJumpskirtTacticool
+  - ClothingUniformJumpsuitHawaiBlack
+  - ClothingUniformJumpsuitHawaiBlue
+  - ClothingUniformJumpsuitHawaiRed
+  - ClothingUniformJumpsuitHawaiYellow
+  - ClothingUniformTurtleneckColorWhite
+  - ClothingUniformTurtleneckColorGrey
+  - ClothingUniformTurtleneckColorBlack
+  - ClothingUniformTurtleneckColorBlue
+  - ClothingUniformTurtleneckColorDarkBlue
+  - ClothingUniformTurtleneckColorTeal
+  - ClothingUniformTurtleneckColorGreen
+  - ClothingUniformTurtleneckColorDarkGreen
+  - ClothingUniformTurtleneckColorOrange
+  - ClothingUniformTurtleneckColorPink
+  - ClothingUniformTurtleneckColorRed
+  - ClothingUniformTurtleneckColorYellow
+  - ClothingUniformTurtleneckColorPurple
+  - ClothingUniformTurtleneckColorLightBrown
+  - ClothingUniformTurtleneckColorBrown
+  - ClothingUniformTurtleneckColorMaroon
+  - ClothingUniformTurtleneckSkirtColorWhite
+  - ClothingUniformTurtleneckSkirtColorGrey
+  - ClothingUniformTurtleneckSkirtColorBlack
+  - ClothingUniformTurtleneckSkirtColorBlue
+  - ClothingUniformTurtleneckSkirtColorDarkBlue
+  - ClothingUniformTurtleneckSkirtColorTeal
+  - ClothingUniformTurtleneckSkirtColorGreen
+  - ClothingUniformTurtleneckSkirtColorDarkGreen
+  - ClothingUniformTurtleneckSkirtColorOrange
+  - ClothingUniformTurtleneckSkirtColorPink
+  - ClothingUniformTurtleneckSkirtColorRed
+  - ClothingUniformTurtleneckSkirtColorYellow
+  - ClothingUniformTurtleneckSkirtColorPurple
+  - ClothingUniformTurtleneckSkirtColorLightBrown
+  - ClothingUniformTurtleneckSkirtColorBrown
+  - ClothingUniformTurtleneckSkirtColorMaroon
+  - ClothingUniformJumpsuitColorBlack
+  - ClothingUniformJumpsuitJeansBrown
+  - ClothingUniformJumpsuitSuitBlack
+  - ClothingUniformJumpsuitSuitBlackAlt
+  - ClothingUniformJumpsuitFlannel
+  - ClothingUniformJumpsuitSuitBrownMob
+  - ClothingUniformJumpsuitSuitBlackMob
+  - ClothingUniformJumpsuitKimono
+  - ClothingUniformJumpsuitLostTourist
+  - ClothingUniformJumpsuitLoungewear
+  - ClothingUniformJumpsuitSuitWhiteMob
+  - ClothingUniformJumpsuitSuitWhiteAlt
+  - ClothingUniformJumpsuitTshirtJeansPeach
+  - ClothingUniformJumpsuitJeansRed
+  - ClothingUniformJumpsuitSober
+  - ClothingUniformJumpsuitDameDane
+  - ClothingUniformLittleGuyOveralls
+  - ClothingUniformJumpsuitWorkvest
+  - ClothingUniformMNKDressBlack
+  - ClothingUniformMNKOfficeSkirt
+  - ClothingUniformMNKGymBra
+  - ClothingUniformMNKUnderGarment
+  - ClothingUniformMNKBlackOveralls
+  - ClothingUniformMNKBlackShoulder
+  - UniformJumpskirtNurse
+  - ClothingUniformSkirtTurtle
+  - ClothingUniformSchoolGakuranBlack
+  - UniformSchoolgirlBlack
+  - UniformSchoolgirlRed
+  - UniformSchoolgirlBlue
+  - UniformSchoolgirlCyan
+  - UniformSchoolgirlGreen
+  - UniformSchoolgirlOrange
+  - UniformSchoolgirlPink
+  - UniformSchoolgirlPurple
+  - UniformSchoolgirlDusk
+  - UniformGeisha
+  - ClothingKimonoBlue
+  - ClothingKimonoPurple
+  - ClothingKimonoPink
+  - ClothingKimonoSky
+  - ClothingKimonoGreen
+  - ClothingCostumeMioSkirt
+  - ClothingCostumeNaota
+  - ClothingUniformClassicalMaidDress
+  - UniformMaid
+  - ClothingUniformJumpsuitCatsuit
+  - ClothingUniformJumpsuitCatsuitShiny
+  - ClothingUniformJumpsuitCatsuitBlank
+  - ClothingUniformLoinClothWhite
+  - ClothingUniformLoinClothBlack
+  - ClothingCostumeBunnySuit
+  - UniformNudityPermit
+  - ClothingUniformBandedDancersGarb
+  - ClothingUniformRedSidelessDress
+  - ClothingUniformPurpleNightclubDress
+  - ClothingUniformBlackPetticoatDress
+  - ClothingUniformJumpskirtBlazer
+  - ClothingUniformJumpskirtDressGothic
+
+- type: loadoutGroup
+  id: CCPoolMasks
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingMaskFox
+  - ClothingMaskBear
+  - ClothingMaskJackal
+  - ClothingMaskRaven
+  - ClothingMaskRat
+  - ClothingMaskNeckGaiter
+  - ClothingMaskNeckGaiterRed
+  - ClothingMaskJoy
+  - ClothingMaskGasDrone
+  - ClothingMaskGasDroneHoodless
+  - ClothingMaskOniBlue
+  - ClothingMaskOniRed
+  - LoadoutMaskBandWhite
+
+- type: loadoutGroup
+  id: CCPoolMedicalJumpsuits
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalOffsetJumpsuit
+  - MedicalOffsetJumpskirt
+  - MedicalVestJumpsuit
+  - MedicalVestJumpskirt
+
+- type: loadoutGroup
+  id: CCPoolNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingNeckCollarBlack
+  - ClothingNeckCollarPink
+  - ClothingNeckCollarBlue
+  - ClothingNeckCollarSyndi
+  - ClothingNeckCollarBell
+  - ClothingNeckCowBellCollar
+  - ClothingUncategorizedHarnessBlue
+  - ClothingUncategorizedHarnessPink
+  - ClothingUncategorizedHarnessGray
+  - NeckNeckerchief
+  - MothCloak
+  - CloakWitchCloak
+  - NeckCloakRedHood
+  - NeckTieBlack
+  - NeckTieBlue
+  - NeckTieBrown
+  - NeckTieGreen
+  - NeckTieOrange
+  - NeckTieRed
+  - ClothingNeckScarfStripedBlack
+  - ClothingNeckScarfStripedBlue
+  - ClothingNeckScarfStripedBrown
+  - ClothingNeckScarfStripedGreen
+  - ClothingNeckScarfStripedRed
+  - ClothingNeckCWPArctic
+  - ClothingNeckCrucifixColor
+  - ClothingNeckCrucifixColorSaintPeter
+  - ClothingNeckCrucifixGold
+  - ClothingNeckCrucifixGoldSaintPeter
+  - ClothingNeckCrucifixSilver
+  - ClothingNeckCrucifixSilverSaintPeter
+  - ClothingNeckScapular
+  - ClothingNeckTallit
+  - LoadoutNeckOldMantle
+
+- type: loadoutGroup
+  id: CCPoolOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - OuterLustroCoat
+  - OuterHoodieGrey
+  - OuterMarsHoodie
+  - CoatLettermanBlue
+  - CoatLettermanRed
+  - OuterFlannelBlue
+  - OuterFlannelRed
+  - OuterFlannelGreen
+  - OuterCyberJacketWhite
+  - OuterCyberJacketPurple
+  - OuterCyberJacketYellow
+  - OuterDenimJacket
+  - OuterCoatHyenhSweater
+  - ShrimpFishermanSuit
+  - OuterCoatPirate
+  - ClothingOuterCoatAcidRaincoat
+  - ClothingOuterCoatAcidRaincoatBlue
+  - ClothingOuterCoatAcidRaincoatGreen
+  - ClothingOuterCoatAcidRaincoatMagenta
+  - ClothingOuterCoatAcidRaincoatYellow
+  - ClothingUniformOversizeSweatshirt
+  - ClothingUniformOversizeSweatGoth
+  - ClothingUniformOversizeSweatUni
+  - ClothingUniformOversizeSweatTacky
+  - ClothingOuterBcCorporateJacket
+  - ClothingOuterDdCorporateJacket
+  - ClothingOuterFaCorporateJacket
+  - ClothingOuterGeCorporateJacket
+  - ClothingOuterZhCorporateJacket
+  - ClothingOuterCoatIdrisIncorporatedWindbreaker
+  - ClothingUniformFishnet
+  - ClothingUniformFishnetAlt
+  - ClothingUniformFishnetSleeves
+  - ClothingUniformFishnetSleevesGloves
+  - ClothingUniformFishnetSimpleTop
+
+- type: loadoutGroup
+  id: CCPoolSecurityJumpsuits
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - UniformJumpsuitSecSummer
+  - SeniorSecOfficerJumpsuit
+  - SeniorSecOfficerJumpskirt
+  - SeniorSecOfficerTurtlesuit
+  - SeniorSecOfficerTurtleskirt
+
+- type: loadoutGroup
+  id: CCPoolSecurityNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SecurityPoncho
+  - ClothingNeckCollarSec
+  - NeckNeckerchiefSecurity
+
+- type: loadoutGroup
+  id: CCPoolShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  parent: [CCPoolShoesFashion]
+  loadouts:
+  - ClothingShoesBootsCowboyFancy
+  - ClothingShoesBootsCowboyBlack
+  - ClothingShoesBootsCowboyBrown
+  - ClothingShoesBootsCowboyWhite
+  - ClothingShoesHighheelBoots
+  - ShoesBootsFishing
+  - ClothingClothWrap
+  - LoadoutShoesBootsJackFake
+
+- type: loadoutGroup
+  id: CCPoolShoesFashion
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingShoesHeelsKitten
+  - ClothingShoesHeelsKittenBlack
+  - ClothingShoesHeelsKittenCrimson
+  - ClothingShoesHeelsKittenRose
+  - ClothingShoesHeelsBallet
+  - ClothingShoesHighheelShoes

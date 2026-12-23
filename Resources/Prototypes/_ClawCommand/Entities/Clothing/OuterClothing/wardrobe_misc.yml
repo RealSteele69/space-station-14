@@ -1,0 +1,60 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatLettermanBlue
+  name: blue letterman jacket
+  description: It's a blue highschool jacket with a big '14' stitched onto the back.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Misc/letterman_jacket_blue.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Misc/letterman_jacket_blue.rsi
+  - type: TemperatureProtection
+    coolingCoefficient: 0.4
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterMarsHoodie
+  name: pink hoodie
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Misc/marshoodie.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Misc/marshoodie.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodMarsHoodieHood
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterCyberJacketYellow
+  name: yellow cyberjacket
+  description: a brightly coloured jacket, with a short crop.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/cyberjacketyellow.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/cyberjacketyellow.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterCyberJacketPurple
+  name: purple cyberjacket
+  description: a brightly coloured jacket, with a short crop.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/cyberjacketpurple.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/cyberjacketpurple.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterCyberJacketWhite
+  name: cyberjacket
+  description: a mono coloured jacket, with a short crop.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/cyberjacketwhite.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/WinterCoats/cyberjacketwhite.rsi

@@ -1,0 +1,89 @@
+# Claw Command - playing cards and decks, ported from Panta-Rhei. Art/sound credits are in the RSI
+# meta.json and Audio/_ClawCommand/Effects/Cards/attributions.yml.
+
+- type: entity
+  parent: [ BoxCardboard, BaseBagOpenClose ]
+  id: CardBoxBase
+  name: deck box
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Fun/cards.rsi
+    layers:
+    - state: black_box
+    - state: black_box_open
+      map: [ "openLayer" ]
+      visible: false
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
+    whitelist:
+      components:
+      - CardDeck
+  - type: OpenTriggeredStorageFill
+    contents:
+    - id: CardDeckBase
+      amount: 1
+  - type: Appearance
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: BaseItem
+  id: CardStackBase
+  name: stack of cards
+  abstract: true
+  components:
+  - type: Item
+    size: Small
+  - type: CardStack
+  # - type: StripMenuHidden
+  - type: ContainerContainer
+    containers:
+      cardstack-container: !type:Container
+  - type: StaticPrice
+    price: 0.01
+
+- type: entity
+  parent: CardStackBase
+  id: CardHandBase
+  categories: [ HideSpawnMenu ]
+  name: hand of cards
+  components:
+  - type: CardHand
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Fun/cards.rsi
+    state: singlecard_down_black
+  - type: UserInterface
+    interfaces:
+      enum.CardUiKey.Key:
+        type: CardHandMenuBoundUserInterface
+  # - type: ActivatableUI
+  #   key: enum.CardUiKey.Key
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 20
+        restitution: 0.3
+        friction: 0.2
+
+- type: entity
+  parent: CardStackBase
+  id: CardDeckBase
+  categories: [ HideSpawnMenu ]
+  name: deck of cards
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Fun/cards.rsi
+    state: deck_black_full
+  - type: Item
+    size: Normal
+  - type: CardDeck

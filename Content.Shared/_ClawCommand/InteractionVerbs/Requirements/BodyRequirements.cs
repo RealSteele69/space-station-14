@@ -1,4 +1,4 @@
-using Content.Shared.Body;
+using Content.Shared._ClawCommand.Lewd;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Robust.Shared.Serialization;
@@ -21,22 +21,9 @@ public sealed partial class HasBodyMarkingRequirement : InvertableInteractionReq
 
     public override bool IsMet(InteractionArgs ctx, InteractionVerbPrototype proto, InteractionAction.VerbDependencies deps)
     {
-        if (!deps.EntMan.HasComponent<VisualBodyComponent>(ctx.Target))
+        // Not a humanoid body: never matches, inverted or not.
+        if (LewdAnatomy.HasMarkingOnLayer(deps.EntMan, ctx.Target, Layer) is not { } has)
             return false;
-
-        var filter = new HashSet<HumanoidVisualLayers> { Layer };
-        if (!deps.EntMan.System<SharedVisualBodySystem>().TryGatherMarkingsData(ctx.Target, filter, out _, out _, out var applied))
-            return false;
-
-        var has = false;
-        foreach (var layers in applied.Values)
-        {
-            if (layers.TryGetValue(Layer, out var markings) && markings.Count > 0)
-            {
-                has = true;
-                break;
-            }
-        }
 
         return has ^ Inverted;
     }

@@ -1,5 +1,5 @@
 # Claw Command - playable advanced xenomorphs (larva, drone, hunter, sentinel, queen).
-# Stats follow the original species datums: total_health, movement_base_speed (tiles/s, scaled to SS14's
+# Stats follow the original species datums (health buffed here: queen x4, hunter/sentinel x1.5): total_health, movement_base_speed (tiles/s, scaled to SS14's
 # 4.5 sprint for a 5-speed human), brute_mod 0.5 / burn_mod 2, claws 20 (queen 25), plasma vessels per caste.
 
 - type: entity
@@ -289,11 +289,11 @@
     weedsPlasmaRate: 5
   - type: Sprite
     sprite: _ClawCommand/Mobs/AdvancedXenos/hunter.rsi
-  - type: MobThresholds
+  - type: MobThresholds # combat caste: +50% over the datum's 150 / 250
     thresholds:
       0: Alive
-      150: Critical
-      250: Dead
+      225: Critical
+      375: Dead
   # /datum/species/xenos/hunter: movement_base_speed = 10 (human baseline is 5), scaled by the
   # same 0.9 factor as the other castes (10 * 0.9 = 9); was ported as 7.5, under hunter's true
   # relative speed advantage over sentinel/drone.
@@ -324,11 +324,11 @@
     weedsPlasmaRate: 10
   - type: Sprite
     sprite: _ClawCommand/Mobs/AdvancedXenos/sentinel.rsi
-  - type: MobThresholds
+  - type: MobThresholds # combat caste: +50% over the datum's 200 / 300
     thresholds:
       0: Alive
-      200: Critical
-      300: Dead
+      300: Critical
+      450: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 3.6
     baseSprintSpeed: 6
@@ -358,11 +358,11 @@
     weedsHealRate: 5
   - type: Sprite
     sprite: _ClawCommand/Mobs/AdvancedXenos/queen.rsi
-  - type: MobThresholds
+  - type: MobThresholds # 4x the datum's 250 / 350
     thresholds:
       0: Alive
-      250: Critical
-      350: Dead
+      1000: Critical
+      1400: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 2.7

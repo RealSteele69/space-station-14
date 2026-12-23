@@ -2,14 +2,25 @@ using System.Numerics;
 using Content.Shared.Strip;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared.Inventory;
 
 [Prototype]
-public sealed partial class InventoryTemplatePrototype : IPrototype
+public sealed partial class InventoryTemplatePrototype : IPrototype, IInheritingPrototype // Claw Command - inheriting
 {
     [IdDataField] public string ID { get; private set; } = string.Empty;
 
+    // Claw Command - templates can inherit slots (e.g. the undergarment slots shared by every humanoid template).
+    [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<InventoryTemplatePrototype>))]
+    public string[]? Parents { get; private set; }
+
+    [NeverPushInheritance]
+    [AbstractDataField]
+    public bool Abstract { get; private set; }
+    // Claw Command end
+
+    [AlwaysPushInheritance] // Claw Command - a child template adds its slots to its parents' slots
     [DataField("slots")] public SlotDefinition[] Slots { get; private set; } = Array.Empty<SlotDefinition>();
 }
 
@@ -45,6 +56,20 @@ public sealed partial class SlotDefinition
     ///     <seealso cref="SharedStrippableSystem.IsStripHidden"/>
     /// </summary>
     [DataField("stripHidden")] public bool StripHidden { get; private set; }
+
+    // Claw Command start
+    /// <summary>
+    ///     If set, this slot is hidden in the strip menu (like <see cref="StripHidden"/>) while the named slot is
+    ///     occupied, e.g. underwear while a jumpsuit is worn.
+    /// </summary>
+    [DataField] public string? HiddenBySlot { get; private set; }
+
+    /// <summary>
+    ///     With <see cref="HiddenBySlot"/>: also hide the slot while it is empty, so others can't tell whether
+    ///     anything is worn there.
+    /// </summary>
+    [DataField] public bool HiddenWhenEmpty { get; private set; }
+    // Claw Command end
 
     /// <summary>
     ///     Offset for the clothing sprites.

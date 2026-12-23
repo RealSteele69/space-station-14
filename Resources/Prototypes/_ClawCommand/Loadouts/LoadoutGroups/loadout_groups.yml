@@ -245,6 +245,10 @@
   - LoadoutRubberDuck
   - LoadoutToyMouse
   - LoadoutMagic9Ball
+  - LoadoutCardBoxNanotrasen
+  - LoadoutCardBoxSyndicate
+  - LoadoutCardBoxBlack
+  - LoadoutCardBoxTarot
   - LoadoutBeachBall
 
 - type: loadoutGroup
@@ -298,6 +302,7 @@
 # Security Gloves
 - type: loadoutGroup
   id: CCSecurityGloves
+  parent: [CCExtraCCSecurityGloves, CCPoolGloves] # Claw Command - wardrobe port
   name: cc-loadout-group-security-gloves
   minLimit: 0
   maxLimit: 1
@@ -339,6 +344,7 @@
 # Prisoner
 - type: loadoutGroup
   id: PrisonerJumpsuitGroup
+  parent: [CCPoolJumpsuits] # Claw Command - wardrobe port
   name: loadout-group-prisoner-jumpsuit
   loadouts:
   - PrisonerJumpsuit
@@ -380,6 +386,7 @@
 
 - type: loadoutGroup
   id: PrisonerShoes
+  parent: [CCPoolShoes] # Claw Command - wardrobe port
   name: loadout-group-prisoner-shoes
   minLimit: 0
   defaultSelected: 1
@@ -398,6 +405,7 @@
 # Captain
 - type: loadoutGroup
   id: LoadoutGroupCaptainShoes
+  parent: [CCExtraLoadoutGroupCaptainShoes, CCPoolShoes] # Claw Command - wardrobe port
   minLimit: 0
   defaultSelected: 1
   name: cc-loadout-group-captain-shoes
@@ -421,6 +429,7 @@
 # Head of Personnel
 - type: loadoutGroup
   id: LoadoutGroupHoPShoes
+  parent: [CCExtraLoadoutGroupHoPShoes, CCPoolShoes] # Claw Command - wardrobe port
   minLimit: 0
   defaultSelected: 1
   name: cc-loadout-group-hop-shoes

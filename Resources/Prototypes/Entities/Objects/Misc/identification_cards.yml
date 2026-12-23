@@ -1395,6 +1395,8 @@
   id: CentcomIDCardSRT
   name: SRT ID card
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     layers:
     - state: centcom
@@ -1413,6 +1415,8 @@
   id: CentcomInternIDCard
   name: CentComm intern ID card
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     layers:
     - state: centcom

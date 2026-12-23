@@ -21,3 +21,11 @@
     initialDuration: 5
     joinExtendsDurationBy: 0
     maxDuration: 5
+
+# Claw Command - ERT ghost roles: a short raffle so the team fills fast once a team is sent
+- type: ghostRoleRaffleSettings
+  id: ertQuick
+  settings:
+    initialDuration: 5
+    joinExtendsDurationBy: 0
+    maxDuration: 5

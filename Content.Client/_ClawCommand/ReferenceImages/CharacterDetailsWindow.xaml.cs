@@ -30,6 +30,14 @@ public sealed partial class CharacterDetailsWindow : FancyWindow
     private readonly List<ReferenceImageViewerWindow> _viewers = new();
     private string _characterName = string.Empty;
 
+    /// <summary>
+    /// The gallery takes this share of the window height, so the first lines of text are always in view and the
+    /// scrollbar shows there's more below. Click an image to see it full size.
+    /// </summary>
+    private const float GalleryHeightShare = 0.4f;
+    private const float GalleryMinHeight = 140f;
+    private const float GalleryMaxHeight = 320f;
+
     public CharacterDetailsWindow()
     {
         RobustXamlLoader.Load(this);
@@ -54,6 +62,20 @@ public sealed partial class CharacterDetailsWindow : FancyWindow
         // Text-only windows don't need the room the gallery takes.
         if (images.Count == 0)
             SetSize = new Vector2(560, 440);
+
+        UpdateGalleryHeight();
+        Scroll.SetScrollValue(Vector2.Zero);
+    }
+
+    protected override void Resized()
+    {
+        base.Resized();
+        UpdateGalleryHeight();
+    }
+
+    private void UpdateGalleryHeight()
+    {
+        Gallery.SetHeight = Math.Clamp(Height * GalleryHeightShare, GalleryMinHeight, GalleryMaxHeight);
     }
 
     private void PopulateGallery(IReadOnlyList<string> images)
@@ -76,7 +98,7 @@ public sealed partial class CharacterDetailsWindow : FancyWindow
             {
                 HorizontalExpand = true,
                 VerticalExpand = true,
-                MinSize = new Vector2(180, 280),
+                MinSize = new Vector2(120, 0),
                 ToolTip = Loc.GetString("character-details-image-tooltip"),
             };
             frame.SetHash(hash);

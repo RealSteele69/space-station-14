@@ -26,8 +26,11 @@ public sealed partial class CCVars
     public static readonly CVarDef<bool> GhostAllowSameCharacter =
          CVarDef.Create("ghost.allow_same_character", true, CVar.REPLICATED | CVar.SERVER);
 
+    /// <summary>
+    /// Minutes after death before a ghost can respawn (return to the lobby). Claw Command: 6 (was 15).
+    /// </summary>
     public static readonly CVarDef<double> GhostRespawnTime =
-        CVarDef.Create("ghost.respawn_time", 15d, CVar.SERVERONLY);
+        CVarDef.Create("ghost.respawn_time", 6d, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> GhostRespawnMaxPlayers =
         CVarDef.Create("ghost.respawn_max_players", 40, CVar.SERVERONLY);

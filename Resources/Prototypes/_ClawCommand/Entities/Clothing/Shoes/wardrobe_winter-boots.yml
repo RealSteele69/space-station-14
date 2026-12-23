@@ -1,0 +1,12 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesFurBootsMime
+  name: mime's furred boots
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Shoes/Boots/mimefurboots.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Shoes/Boots/mimefurboots.rsi

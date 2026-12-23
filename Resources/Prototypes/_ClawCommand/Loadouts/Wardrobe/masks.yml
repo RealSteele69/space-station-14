@@ -1,0 +1,172 @@
+# Claw Command - wardrobe loadouts. Where each one is offered is decided in
+# _ClawCommand/Loadouts/LoadoutGroups/wardrobe_*.yml.
+
+- type: loadout
+  id: BlackBandanaMask
+  equipment:
+    mask: ClothingMaskBandBlack
+
+- type: loadout
+  id: BlushingClownMask
+  equipment:
+    mask: ClothingMaskBlushingClown
+
+- type: loadout
+  id: BrownBandanaMask
+  equipment:
+    mask: ClothingMaskBandBrown
+
+- type: loadout
+  id: ClothingMaskBear
+  groupBy: animal masks
+  equipment:
+    mask: ClothingMaskBear
+
+- type: loadout
+  id: ClothingMaskFox
+  groupBy: animal masks
+  equipment:
+    mask: ClothingMaskFox
+
+- type: loadout
+  id: ClothingMaskGasDrone
+  equipment:
+    mask: ClothingMaskGasDrone
+
+- type: loadout
+  id: ClothingMaskGasDroneHoodless
+  equipment:
+    mask: ClothingMaskGasDroneHoodless
+
+- type: loadout
+  id: ClothingMaskJackal
+  groupBy: animal masks
+  equipment:
+    mask: ClothingMaskJackal
+
+- type: loadout
+  id: ClothingMaskJoy
+  equipment:
+    mask: ClothingMaskJoy
+
+- type: loadout
+  id: ClothingMaskMantisRitual
+  equipment:
+    mask: ClothingMaskMantisRitual
+
+- type: loadout
+  id: ClothingMaskMantisVeil
+  equipment:
+    mask: ClothingMaskMantisVeil
+
+- type: loadout
+  id: ClothingMaskNeckGaiter
+  groupBy: neckguitar
+  equipment:
+    mask: ClothingMaskNeckGaiter
+
+- type: loadout
+  id: ClothingMaskNeckGaiterRed
+  groupBy: neckguitar
+  equipment:
+    mask: ClothingMaskNeckGaiterRed
+
+- type: loadout
+  id: ClothingMaskOniBlue
+  groupBy: onimask
+  equipment:
+    mask: ClothingMaskOniBlue
+
+- type: loadout
+  id: ClothingMaskOniRed
+  groupBy: onimask
+  equipment:
+    mask: ClothingMaskOniRed
+
+- type: loadout
+  id: ClothingMaskRat
+  groupBy: animal masks
+  equipment:
+    mask: ClothingMaskRat
+
+- type: loadout
+  id: ClothingMaskRaven
+  groupBy: animal masks
+  equipment:
+    mask: ClothingMaskRaven
+
+- type: loadout
+  id: ClownMask
+  equipment:
+    mask: ClothingMaskClown
+
+- type: loadout
+  id: ClownNose
+  equipment:
+    mask: ClothingMaskClownNose
+
+- type: loadout
+  id: GoldBandanaMask
+  equipment:
+    mask: ClothingMaskBandGold
+
+- type: loadout
+  id: GreenBandanaMask
+  equipment:
+    mask: ClothingMaskBandGreen
+
+- type: loadout
+  id: GreyBandanaMask
+  equipment:
+    mask: ClothingMaskBandGrey
+
+- type: loadout
+  id: MaskSecDrone
+  equipment:
+    mask: ClothingMaskGasDroneSecurity
+
+- type: loadout
+  id: MaskSecDroneHoodless
+  equipment:
+    mask: ClothingMaskGasDroneSecurityHoodless
+
+- type: loadout
+  id: MaskSecGasCombat
+  equipment:
+    mask: ClothingMaskGasSecCombat
+
+- type: loadout
+  id: MaskSecGasMask
+  equipment:
+    mask: ClothingMaskGasSecurityDV
+
+- type: loadout
+  id: MaskSecSwat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    mask: ClothingMaskGasSwat
+
+- type: loadout
+  id: MaskSecSwatOpen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    mask: ClothingMaskGasSwatOpen
+
+- type: loadout
+  id: MimeMaskBlushing
+  equipment:
+    mask: ClothingMaskBlushingMime
+
+- type: loadout
+  id: RedBandanaMask
+  equipment:
+    mask: ClothingMaskBandRed
+
+- type: loadout
+  id: SkullBandanaMask
+  equipment:
+    mask: ClothingMaskBandSkull

@@ -1,0 +1,21 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingSatchelHoP
+  name: HoP's Satchel
+  description: Fashionable, with plenty of room for pens
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Satchels/hop.rsi
+    state: icon
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackSatchelPilot
+  name: pilot satchel
+  description: A satchel produced for a True Ace.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Back/Satchels/pilot.rsi

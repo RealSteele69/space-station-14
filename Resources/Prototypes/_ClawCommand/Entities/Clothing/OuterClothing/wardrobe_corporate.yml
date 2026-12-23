@@ -1,0 +1,88 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatGreatcoat
+  name: greatcoat
+  description: A drab and rugged greatcoat, padded for protection against the elements.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Clothing/OuterClothing/Coats/greatcoat.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/OuterClothing/Coats/greatcoat.rsi
+  - type: TemperatureProtection
+    coefficient: 0.1
+  - type: Armor # MAKE SURE THE STATS ALIGN WITH SEC WINTER COAT!!!
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterJacketChefNt
+  name: nanotrasen chef jacket
+  description: An apron-jacket used by a high class Nanotrasen Corporation chef.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Misc/chef_nt.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Misc/chef_nt.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterJacketChefIdris
+  name: idris chef jacket
+  description: An apron-jacket used by a high class Idris Incorporated chef.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Misc/chef_idris.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Misc/chef_idris.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterJacketChefOrion
+  name: orion chef jacket
+  description: An apron-jacket used by a high class Orion Expresschef.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Misc/chef_orion.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Misc/chef_orion.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterVestNt
+  name: nanotrasen vest
+  description: A thick vest with a rubbery, water-resistant shell coloured in blue.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Vests/vest_nt.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Vests/vest_nt.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterVestIdris
+  name: idris incorporated vest
+  description: A thick vest with a rubbery, water-resistant shell coloured in teal.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Vests/vest_idris.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Vests/vest_idris.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterVestOrion
+  name: orion express vest
+  description: A thick vest with a rubbery, water-resistant shell coloured in brown.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/OuterClothing/Vests/vest_orion.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/OuterClothing/Vests/vest_orion.rsi

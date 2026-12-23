@@ -8,6 +8,8 @@
   parent: ClothingOuterHardsuitDeathsquad
   id: ClothingOuterHardsuitDeathsquadAlt
   components:
+  - type: StealTarget # Claw Command - only upstream items are steal targets; this variant must not count
+    stealGroup: []
   - type: Sprite
     sprite: _GoobStation/Clothing/OuterClothing/Hardsuits/deathsquad.rsi
   - type: Clothing

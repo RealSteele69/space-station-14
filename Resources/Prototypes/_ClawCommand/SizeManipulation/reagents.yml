@@ -1,6 +1,6 @@
 # Claw Command - size manipulation chemicals. Purely cosmetic: they change sprite scale only
 # (see Content.Shared/_ClawCommand/SizeManipulation). Each 0.5u metabolized changes size by 2%
-# of normal, so 5u is a 20% change; the total is capped at 50% smaller or larger.
+# of normal, so 5u is a 20% change whether swallowed or injected; the total is capped at 50% smaller or larger.
 
 - type: reagent
   id: MorphogenicBase
@@ -20,6 +20,13 @@
   flavor: magical
   color: "#48dc60"
   metabolisms:
+    # Swallowed (pills): works from the stomach at full strength. Otherwise the stomach would pass only half of it
+    # on to the blood, and in steps too small to notice.
+    Digestion:
+      effects:
+      - !type:AdjustSize
+        amount: 0.02
+    # Injected
     Bloodstream:
       effects:
       - !type:AdjustSize
@@ -34,6 +41,13 @@
   flavor: magical
   color: "#ec56d6"
   metabolisms:
+    # Swallowed (pills): works from the stomach at full strength. Otherwise the stomach would pass only half of it
+    # on to the blood, and in steps too small to notice.
+    Digestion:
+      effects:
+      - !type:AdjustSize
+        amount: -0.02
+    # Injected
     Bloodstream:
       effects:
       - !type:AdjustSize

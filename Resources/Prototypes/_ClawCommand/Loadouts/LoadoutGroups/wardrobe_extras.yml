@@ -1,0 +1,1338 @@
+# Claw Command - job-specific wardrobe additions for groups that already existed.
+#
+# Each CCExtra<Group> is abstract and is listed as a parent of <Group> (marked "Claw Command" where the
+# group is defined), which keeps the existing group files to a one-line change.
+
+- type: loadoutGroup
+  id: CCExtraAtmosphericTechnicianBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraAtmosphericTechnicianJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - AtmosphericTechnicianJumpskirtCasual
+  - StationEngineerLongJumpskirt
+  - UniformEngiCatsuit
+
+- type: loadoutGroup
+  id: CCExtraAtmosphericTechnicianShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - AtmosWinterBoots
+  - BootsWorkWorn
+
+- type: loadoutGroup
+  id: CCExtraBartenderHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SodaJerkCap
+  - LoadoutServiceHeadBartenderNt
+  - LoadoutServiceHeadBartenderIdris
+  - LoadoutServiceHeadBartenderOrion
+
+- type: loadoutGroup
+  id: CCExtraBartenderJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformNightclubSuit
+  - ClothingUniformNightclubSuitSkirt
+  - ClothingUniformSeniorBartender
+  - ClothingUniformSeniorBartenderSkirt
+  - SodaJerkUniform
+  - GreenJumpsuit
+  - GreenJumpskirt
+  - DarkGreenJumpsuit
+  - DarkGreenJumpskirt
+  - LoadoutServiceJumpsuitBartenderNt
+  - LoadoutServiceJumpsuitBartenderIdris
+  - LoadoutServiceJumpsuitBartenderOrion
+
+- type: loadoutGroup
+  id: CCExtraBartenderOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutServiceOuterBartenderNt
+  - LoadoutServiceOuterBartenderIdris
+  - LoadoutServiceOuterBartenderOrion
+
+- type: loadoutGroup
+  id: CCExtraBotanistBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraBotanistJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BotanistJumpskirtOveralls
+  - LoadoutServiceJumpsuitHydroponicsNt
+  - LoadoutServiceJumpsuitHydroponicsIdris
+  - LoadoutServiceJumpsuitHydroponicsOrion
+
+- type: loadoutGroup
+  id: CCExtraBotanistOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BomberService
+
+- type: loadoutGroup
+  id: CCExtraCCSecurityGloves
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HandsGlovesForensic
+  - ClothingHandsDetectiveWarmers
+  - ClothingHandsSecurityWarmers
+
+- type: loadoutGroup
+  id: CCExtraCaptainBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraCaptainHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CaptainBeret
+  - CaptainCavalier
+
+- type: loadoutGroup
+  id: CCExtraCaptainJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CaptainJumpsuitFormal
+  - CaptainJumpskirtFormal
+  - CaptainLongJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraCaptainNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CaptainBoatCloak
+  - ClothingNeckCollarCmd
+  - NeckNeckerchiefCommand
+
+- type: loadoutGroup
+  id: CCExtraCaptainOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CaptainLongcoat
+  - CaptainWintercoatArmored
+  - CaptainTrenchCoat
+
+- type: loadoutGroup
+  id: CCExtraCargoTechnicianBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingBackpackPilot
+  - ClothingBackpackSatchelPilot
+  - ClothingBackpackDuffelPilot
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+  - ClothingBackpackClippy
+  - ClothingBackpackDuffelCourierDevy
+
+- type: loadoutGroup
+  id: CCExtraCargoTechnicianHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LogiOfficerBeret
+  - ClothingHeadHatPilot
+  - MailCarrierHead
+  - CourierHead
+
+- type: loadoutGroup
+  id: CCExtraCargoTechnicianJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformJumpsuitCargoTechPants
+  - ClothingUniformJumpsuitCargoTechOveralls
+  - ClothingUniformJumpskirtCargoTechRomper
+  - CargoTechLongJumpskirt
+  - ClothingUniformJumpsuitPilot
+  - MailCarrierJumpsuit
+  - MailCarrierJumpskirt
+  - CourierJumpsuit
+  - CourierJumpskirt
+  - UniformCourierDevy
+
+- type: loadoutGroup
+  id: CCExtraCargoTechnicianOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MailCarrierWintercoat
+  - ClothingOuterDevy
+  - ClothingOuterExpressBuffCourierCoat
+
+- type: loadoutGroup
+  id: CCExtraCargoTechnicianShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingShoesBootsPilot
+  - RollerSkates
+  - ClothingShoesCourierDevy
+
+- type: loadoutGroup
+  id: CCExtraChaplainHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChaplainHaloLustro
+
+- type: loadoutGroup
+  id: CCExtraChaplainJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformFuneralSuit
+  - ClothingUniformFuneralSuitSkirt
+  - ChaplainLustroAlt
+  - ChaplainLustro
+  - ChaplainInfernusLustro
+  - ChaplainInfernusLustroAlt
+
+- type: loadoutGroup
+  id: CCExtraChaplainNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChaplainStoleLustro
+  - ScarfPurple
+  - ClothingNeckCollarEpi
+  - NeckNeckerchiefScience
+  - LoadoutChaplainNeckScarfChaplainStole
+  - LoadoutChaplainNeckCrucifix
+
+- type: loadoutGroup
+  id: CCExtraChaplainOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChaplainCoatLustro
+
+- type: loadoutGroup
+  id: CCExtraChaplainShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChaplainLustroSandals
+
+- type: loadoutGroup
+  id: CCExtraChefHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutServiceHeadChefNt
+  - LoadoutServiceHeadChefIdris
+  - LoadoutServiceHeadChefOrion
+
+- type: loadoutGroup
+  id: CCExtraChefJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChefKimono
+  - LoadoutServiceJumpsuitChefNt
+  - LoadoutServiceJumpsuitChefIdris
+  - LoadoutServiceJumpsuitChefOrion
+
+- type: loadoutGroup
+  id: CCExtraChefMask
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlackBandanaMask
+  - GoldBandanaMask
+  - GreenBandanaMask
+  - GreyBandanaMask
+  - RedBandanaMask
+  - SkullBandanaMask
+  - BrownBandanaMask
+
+- type: loadoutGroup
+  id: CCExtraChefOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutServiceOuterChefNt
+  - LoadoutServiceOuterChefIdris
+  - LoadoutServiceOuterChefOrion
+
+- type: loadoutGroup
+  id: CCExtraChemistBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraChemistJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChemistFormalSuit
+  - ChemistFormalSkirt
+  - PharmacistJumpsuit
+  - PharmacistJumpskirt
+  - PharmacistJumpsuitFormal
+  - SeniorChemistJumpsuit
+  - SeniorChemistJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraChemistOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - PharmacistLabCoat
+  - LongLabCoat
+  - ChemistLongLabCoat
+  - OuterCoatCybersunWindbreaker
+
+- type: loadoutGroup
+  id: CCExtraChiefEngineerHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - AtmosHardHatBlue
+  - AtmosBeret
+  - ClothingHeadHatWelding
+  - ClothingHeadHatWeldingMaskPainted
+  - ClothingHeadHatWeldingMaskFlame
+  - ClothingHeadHatWeldingMaskFlameBlue
+
+- type: loadoutGroup
+  id: CCExtraChiefEngineerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChiefEngineerLegacyJumpsuit
+  - StationEngineerLongJumpskirt
+  - UniformEngiCatsuit
+
+- type: loadoutGroup
+  id: CCExtraChiefEngineerNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScarfOrange
+  - ChiefEngineerLegacyCloak
+  - ClothingNeckCollarEngi
+  - NeckNeckerchiefEngineering
+
+- type: loadoutGroup
+  id: CCExtraChiefEngineerOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChiefEngineerLongcoat
+
+- type: loadoutGroup
+  id: CCExtraChiefEngineerShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - AtmosWinterBoots
+  - ChiefEngineerWinterBoots
+  - BootsWorkWorn
+
+- type: loadoutGroup
+  id: CCExtraChiefMedicalOfficerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChiefMedicalOfficerVestJumpsuit
+  - ChiefMedicalOfficerVestJumpskirt
+  - ChiefMedicalOfficerFormalJumpsuit
+  - ChiefMedicalOfficerFormalJumpskirt
+  - ChiefMedicalOfficerSummerShirt
+  - MedicalLongJumpskirt
+  - MedicalBlackScrubs
+  - MedicalCyanScrubs
+  - MedicalPinkScrubs
+  - MedicalWhiteScrubs
+  - MedicalRainbowScrubs
+  - MedicalApronJumpsuit
+  - MedicalApronJumpskirt
+  - UniformMedCatsuit
+
+- type: loadoutGroup
+  id: CCExtraChiefMedicalOfficerNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChiefMedicalOfficerOverTheShoulderCoat
+  - ChiefMedicalOfficerShawl
+  - ScarfLightBlue
+  - Stethoscope
+  - ClothingNeckCollarMed
+  - NeckNeckerchiefMedical
+
+- type: loadoutGroup
+  id: CCExtraChiefMedicalOfficerOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ChiefMedicalOfficerLongcoat
+  - ChiefMedicalOfficerLongLabCoat
+  - OuterCoatCybersunWindbreaker
+
+- type: loadoutGroup
+  id: CCExtraChiefMedicalOfficerShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LeatherShoes
+  - ChiefMedicalOfficerWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraClownBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraClownHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CircusClownHat
+
+- type: loadoutGroup
+  id: CCExtraClownJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CircusClownSuit
+  - CandyClownSuit
+  - SpottedClownSuit
+  - StripedClownSuit
+  - ClownFormalJumpsuit
+  - ClownFormalJumpskirt
+  - ClownClownJumpsuit
+  - ClownClownJumpskirt
+  - ClownGeiruDress
+
+- type: loadoutGroup
+  id: CCExtraClownShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClownGeiruShoes
+
+- type: loadoutGroup
+  id: CCExtraCommonBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraDetectiveHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - DetBeret
+
+- type: loadoutGroup
+  id: CCExtraDetectiveJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ForensicSpecJumpsuit
+  - ForensicSpecJumpskirt
+  - ForensicSpecTurtlesuit
+  - ForensicSpecTurtleskirt
+  - ClothingUniformMiamiVice
+  - ClothingUniformMiamiViceSkirt
+  - ClothingUniformDetectiveSuit
+  - ClothingUniformDetectiveSuitSkirt
+
+- type: loadoutGroup
+  id: CCExtraDetectiveOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LongcoatSecurity
+  - StasecWinterCoatDet
+  - BomberSecurity
+  - PlateCarrier
+  - DuraVest
+  - DetPlatedCoat
+  - OuterCoatDetective
+  - LoadoutClothingOuterCoatGreatcoat
+
+- type: loadoutGroup
+  id: CCExtraGlasses
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - GlassesCheapSunglasses
+  - ClothingEyesEyepatch
+  - ClothingEyesEyepatchWhite
+
+- type: loadoutGroup
+  id: CCExtraHeadofSecurityHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HeadofSecurityCavalier
+
+- type: loadoutGroup
+  id: CCExtraHeadofSecurityJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CCHeadofSecurityTurtleneck
+  - CCHeadofSecurityTurtleneckSkirt
+  - HeadofSecurityJumpsuitGrey
+  - HeadofSecurityJumpskirtGrey
+  - HeadofSecurityJumpsuitWhite
+  - HeadofSecurityJumpskirtWhite
+  - SecurityLongJumpskirt
+  - SecurityJumpsuitWhite
+  - SecurityJumpskirtWhite
+  - SeniorSecOfficerFormalSuit
+  - SeniorSecOfficerFormalSkirt
+  - UniformSecCatsuit
+
+- type: loadoutGroup
+  id: CCExtraHeadofSecurityNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HeadOfSecurityRobe
+  - HeadOfSecurityCloakBoat
+
+- type: loadoutGroup
+  id: CCExtraHeadofSecurityOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - PlateCarrier
+  - DuraVest
+  - HeadofSecurityLongcoat
+  - StasecWinterCoatHoS
+  - BomberSecurity
+  - LoadoutClothingOuterCoatGreatcoat
+
+- type: loadoutGroup
+  id: CCExtraHeadofSecurityShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HeadOfSecurityWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraHoPBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BackpackHoP
+  - SatchelHoP
+  - HopDuffel
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraHoPHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HoPBeret
+
+- type: loadoutGroup
+  id: CCExtraHoPJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HoPFormal
+  - HoPFormalDress
+  - HoPMessSkirt
+  - HoPMessSuit
+  - HoPBoatswain
+
+- type: loadoutGroup
+  id: CCExtraHoPNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingNeckCollarCmd
+  - NeckNeckerchiefCommand
+
+- type: loadoutGroup
+  id: CCExtraHoPOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - HoPFormalCoat
+  - HoPArmoredCoat
+  - DuraVest
+  - CCHoPLongcoat
+
+- type: loadoutGroup
+  id: CCExtraJanitorGloves
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingHandsJanitorWarmers
+
+- type: loadoutGroup
+  id: CCExtraJanitorJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutServiceJumpsuitJanitorNt
+  - LoadoutServiceJumpsuitJanitorIdris
+  - LoadoutServiceJumpsuitJanitorOrion
+
+- type: loadoutGroup
+  id: CCExtraLawyerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformCreamSuit
+  - ClothingUniformCreamSuitSkirt
+  - ClerkJumpsuit
+  - ClerkJumpskirt
+  - ProsecutorJumpsuit
+  - ProsecutorJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraLawyerNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScarfPurple
+  - WhiteTie
+  - ProsecutorNeck
+
+- type: loadoutGroup
+  id: CCExtraLibrarianJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformCreamSuit
+  - ClothingUniformCreamSuitSkirt
+  - LoadoutScienceJumpsuitLibrarianNt
+  - LoadoutScienceJumpsuitLibrarianIdris
+  - LoadoutScienceJumpsuitLibrarianOrion
+  - LoadoutScienceJumpsuitLibrarianHeph
+  - LoadoutScienceJumpsuitLibrarianPMCG
+  - LoadoutScienceJumpsuitLibrarianZav
+  - LoadoutScienceJumpsuitLibrarianZeng
+
+- type: loadoutGroup
+  id: CCExtraLoadoutGroupCaptainShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LeatherShoes
+  - WhiteLeatherShoes
+  - CaptainWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraLoadoutGroupHoPShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LeatherShoes
+  - WhiteLeatherShoes
+  - HoPWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraMedicalBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BackpackParamedic
+  - BackpackDuffelParamed
+  - BackpackSatchelParamed
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraMedicalDoctorHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlueMedicalBeret
+  - BlackSurgeryCap
+  - CyanSurgeryCap
+  - PinkSurgeryCap
+  - WhiteSurgeryCap
+  - RainbowSurgeryCap
+
+- type: loadoutGroup
+  id: CCExtraMedicalDoctorJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalLongJumpskirt
+  - MedicalBlackScrubs
+  - MedicalCyanScrubs
+  - MedicalPinkScrubs
+  - MedicalWhiteScrubs
+  - MedicalRainbowScrubs
+  - MedicalApronJumpsuit
+  - MedicalApronJumpskirt
+  - UniformMedCatsuit
+
+- type: loadoutGroup
+  id: CCExtraMedicalDoctorOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalLabCoat
+  - LongLabCoat
+  - MedicalLongLabCoat
+  - OuterCoatCybersunWindbreaker
+
+- type: loadoutGroup
+  id: CCExtraMedicalInternJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalApronJumpskirt
+  - MedicalApronJumpsuit
+
+- type: loadoutGroup
+  id: CCExtraMedicalShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LeatherShoes
+  - ChemistWinterBoots
+  - ChemistShoes
+
+- type: loadoutGroup
+  id: CCExtraMimeBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraMimeHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MimeBeretTassledBlack
+  - MimeBeretTassledWhite
+  - MimeBowler
+
+- type: loadoutGroup
+  id: CCExtraMimeJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MimeTurtleneckPants
+  - MimeTurtleneckSkirt
+  - MimeCroppedSuit
+  - MimeNouveauSuit
+  - MimePerformerSuit
+  - MimePerformerSkirt
+  - MimeSuaveWhite
+  - MimeSuaveBlack
+  - MimeFrillsDress
+
+- type: loadoutGroup
+  id: CCExtraMimeMask
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MimeMaskBlushing
+
+- type: loadoutGroup
+  id: CCExtraMimeOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MimeWintercoatLong
+  - MimeFurCoat
+  - MimePufferCoat
+
+- type: loadoutGroup
+  id: CCExtraMusicianJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformMrSpaceWide
+  - ClothingUniformMrSpaceWideSkirt
+
+- type: loadoutGroup
+  id: CCExtraParamedicHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ParamedicBeret
+
+- type: loadoutGroup
+  id: CCExtraParamedicJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ParamedicJumpSuitJumper
+  - ParamedicJumpSkirtJumper
+  - MedicalApronJumpsuit
+  - MedicalApronJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraParamedicOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ParamedicJacket
+  - OuterCoatCybersunWindbreaker
+
+- type: loadoutGroup
+  id: CCExtraParamedicShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LeatherShoes
+  - ParamedicWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraPassengerFace
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlackBandanaMask
+  - GoldBandanaMask
+  - GreenBandanaMask
+  - GreyBandanaMask
+  - RedBandanaMask
+  - SkullBandanaMask
+  - BrownBandanaMask
+
+- type: loadoutGroup
+  id: CCExtraPassengerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlackJumpskirt
+  - BlueJumpsuit
+  - BlueJumpskirt
+  - DarkBlueJumpsuit
+  - DarkBlueJumpskirt
+  - TealJumpsuit
+  - TealJumpskirt
+  - GreenJumpsuit
+  - GreenJumpskirt
+  - DarkGreenJumpsuit
+  - DarkGreenJumpskirt
+  - OrangeJumpsuit
+  - OrangeJumpskirt
+  - PinkJumpsuit
+  - PinkJumpskirt
+  - PurpleJumpsuit
+  - PurpleJumpskirt
+  - LightBrownJumpsuit
+  - LightBrownJumpskirt
+  - BrownJumpsuit
+  - BrownJumpskirt
+  - MaroonJumpsuit
+  - MaroonJumpskirt
+  - CasualBlueSkirt
+  - CasualBlueSuit
+  - CasualRedSkirt
+  - CasualRedSuit
+  - CasualPurpleSkirt
+  - CasualPurpleSuit
+  - BlackElegantDress
+  - RedElegantDress
+  - GreenElegantDress
+  - BlueElegantDress
+  - PurpleElegantDress
+  - CyanStripedDress
+  - RedStripedDress
+  - GreenStripedDress
+  - PinkStripedDress
+  - OrangeStripedDress
+  - PurpleTurtleneckDress
+  - RedTurtleneckDress
+  - GreenTurtleneckDress
+  - BlueTurtleneckDress
+  - YellowTurtleneckDress
+  - OldYellowDress
+
+- type: loadoutGroup
+  id: CCExtraPassengerNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScarfLightBlue
+  - ScarfPurple
+  - ScarfOrange
+  - ScarfZebra
+
+- type: loadoutGroup
+  id: CCExtraPassengerOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LongcoatBlack
+  - LongcoatBrown
+  - LongcoatNanoTrasen
+  - BlackWinterCoat
+  - PurpleWinterCoat
+  - RedWinterCoat
+  - BlueWinterCoat
+  - BrownWinterCoat
+  - LightBrownWinterCoat
+  - GrayWinterCoat
+  - GreenWinterCoat
+  - OrangeWinterCoat
+  - WhiteWinterCoat
+  - YellowWinterCoat
+  - ProsecutorOvercoat
+
+- type: loadoutGroup
+  id: CCExtraPassengerShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LeatherShoes
+
+- type: loadoutGroup
+  id: CCExtraPsychologistJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalApronJumpsuit
+  - MedicalApronJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraQuartermasterHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LogiOfficerBeret
+
+- type: loadoutGroup
+  id: CCExtraQuartermasterJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CCQuartermasterFormalDress
+  - ClothingUniformJumpsuitCargoTechPants
+  - ClothingUniformJumpsuitCargoTechOveralls
+  - ClothingUniformJumpskirtCargoTechRomper
+  - CargoTechLongJumpskirt
+  - ClothingUniformJumpsuitPilot
+
+- type: loadoutGroup
+  id: CCExtraQuartermasterNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingNeckCollarLogi
+  - NeckNeckerchiefCargo
+
+- type: loadoutGroup
+  id: CCExtraQuartermasterOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - QuartermasterLongcoat
+
+- type: loadoutGroup
+  id: CCExtraQuartermasterShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - QuartermasterWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraReporterJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingUniformBrosBlazer
+  - ClothingUniformBrosBlazerSkirt
+
+- type: loadoutGroup
+  id: CCExtraReporterOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LongcoatBlack
+  - LongcoatBrown
+  - LongcoatNanoTrasen
+  - BlackWinterCoat
+  - PurpleWinterCoat
+  - RedWinterCoat
+  - BlueWinterCoat
+  - BrownWinterCoat
+  - LightBrownWinterCoat
+  - GrayWinterCoat
+  - GreenWinterCoat
+  - OrangeWinterCoat
+  - WhiteWinterCoat
+  - YellowWinterCoat
+
+- type: loadoutGroup
+  id: CCExtraResearchDirectorHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ResearchDirectorHood
+  - MystagogueBeret
+
+- type: loadoutGroup
+  id: CCExtraResearchDirectorJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScientistLongJumpskirt
+  - FormalScientistJumpsuit
+  - FormalScientistJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraResearchDirectorNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MystagogueCloak
+  - ScarfPurple
+  - ClothingNeckCollarEpi
+  - NeckNeckerchiefScience
+
+- type: loadoutGroup
+  id: CCExtraResearchDirectorOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ResearchDirectorLongcoat
+
+- type: loadoutGroup
+  id: CCExtraResearchDirectorShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ResearchDirectorWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraSalvageSpecialistBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraSalvageSpecialistShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SalvageWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraScientistBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+  - LoadoutBackpackSatchelRobotics
+  - LoadoutBackpackDuffelRobotics
+
+- type: loadoutGroup
+  id: CCExtraScientistGloves
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingHandsEpiWarmers
+  - IntRoboHands
+
+- type: loadoutGroup
+  id: CCExtraScientistHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CardborgHelmet
+
+- type: loadoutGroup
+  id: CCExtraScientistJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScientistLongJumpskirt
+  - FormalScientistJumpsuit
+  - FormalScientistJumpskirt
+  - InterfacingRoboticistAltJumpsuit
+  - InterfacingRoboticistJumpsuit
+
+- type: loadoutGroup
+  id: CCExtraScientistNeck
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScarfPurple
+  - ClothingNeckCollarEpi
+  - NeckNeckerchiefScience
+
+- type: loadoutGroup
+  id: CCExtraScientistOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LongLabCoat
+  - CardborgCostume
+
+- type: loadoutGroup
+  id: CCExtraScientistShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - RoboticsWinterBoots
+
+- type: loadoutGroup
+  id: CCExtraSecurityBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraSecurityBelt
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - CCSecurityBelt
+  - CCSecurityWebbing
+
+- type: loadoutGroup
+  id: CCExtraSecurityCadetJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SecurityCadetJumpsuit
+  - SecurityCadetJumpskirt
+  - UniformSecCatsuit
+
+- type: loadoutGroup
+  id: CCExtraSecurityHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SecurityCap
+  - SecurityBeretGrey
+
+- type: loadoutGroup
+  id: CCExtraSecurityJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SecurityLongJumpskirt
+  - SecurityJumpsuitWhite
+  - SecurityJumpskirtWhite
+  - SeniorSecOfficerFormalSuit
+  - SeniorSecOfficerFormalSkirt
+  - UniformSecCatsuit
+
+- type: loadoutGroup
+  id: CCExtraSecurityOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - PlateCarrier
+  - DuraVest
+  - StasecSweater
+  - LongcoatSecurity
+  - StasecWinterCoat
+  - BomberSecurity
+  - LoadoutClothingOuterCoatGreatcoat
+
+- type: loadoutGroup
+  id: CCExtraSecurityShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - JackHeels
+  - ClothingShoesBootsJack
+
+- type: loadoutGroup
+  id: CCExtraSeniorEngineerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - StationEngineerLongJumpskirt
+  - UniformEngiCatsuit
+
+- type: loadoutGroup
+  id: CCExtraSeniorOfficerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - SecurityLongJumpskirt
+  - SecurityJumpsuitWhite
+  - SecurityJumpskirtWhite
+  - SeniorSecOfficerFormalSuit
+  - SeniorSecOfficerFormalSkirt
+  - UniformSecCatsuit
+
+- type: loadoutGroup
+  id: CCExtraSeniorPhysicianHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BlueMedicalBeret
+  - BlackSurgeryCap
+  - CyanSurgeryCap
+  - PinkSurgeryCap
+  - WhiteSurgeryCap
+  - RainbowSurgeryCap
+
+- type: loadoutGroup
+  id: CCExtraSeniorPhysicianJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalLongJumpskirt
+  - MedicalBlackScrubs
+  - MedicalCyanScrubs
+  - MedicalPinkScrubs
+  - MedicalWhiteScrubs
+  - MedicalRainbowScrubs
+  - MedicalApronJumpsuit
+  - MedicalApronJumpskirt
+  - UniformMedCatsuit
+
+- type: loadoutGroup
+  id: CCExtraSeniorPhysicianOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - MedicalLabCoat
+  - LongLabCoat
+  - MedicalLongLabCoat
+  - OuterCoatCybersunWindbreaker
+
+- type: loadoutGroup
+  id: CCExtraSeniorResearcherJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ScientistLongJumpskirt
+  - FormalScientistJumpsuit
+  - FormalScientistJumpskirt
+
+- type: loadoutGroup
+  id: CCExtraSeniorResearcherOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LongLabCoat
+
+- type: loadoutGroup
+  id: CCExtraStationEngineerBackpack
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - LoadoutNapsack
+  - LoadoutNapsackDuffel
+
+- type: loadoutGroup
+  id: CCExtraStationEngineerHead
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingHeadHatWelding
+  - ClothingHeadHatWeldingMaskPainted
+  - ClothingHeadHatWeldingMaskFlame
+  - ClothingHeadHatWeldingMaskFlameBlue
+
+- type: loadoutGroup
+  id: CCExtraStationEngineerJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - StationEngineerLongJumpskirt
+  - UniformEngiCatsuit
+
+- type: loadoutGroup
+  id: CCExtraStationEngineerShoes
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - BootsWorkWorn
+
+- type: loadoutGroup
+  id: CCExtraTechnicalAssistantJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - UniformEngiCatsuit
+
+- type: loadoutGroup
+  id: CCExtraTrinkets
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - ClothingNeckLanyard
+  - ClothingHeadHatUshanka
+  - NoviceMark
+  - ClothingMaskMuzzle
+  - ClothingMaskMuzzleBasket
+  - ClothingNeckRingOnChain
+  - ClothingShoesSkates
+  - ClothingMaskBubblePipe
+
+- type: loadoutGroup
+  id: CCExtraWardenJumpsuit
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - WardenJumpsuitGrey
+  - WardenJumpskirtGrey
+  - WardenJumpsuitWhite
+  - WardenJumpskirtWhite
+  - WardenTurtlesuit
+  - WardenTurtleskirt
+  - UniformSecCatsuit
+
+- type: loadoutGroup
+  id: CCExtraWardenOuterClothing
+  abstract: true
+  name: cc-loadout-group-wardrobe-pool
+  loadouts:
+  - PlateCarrier
+  - DuraVest
+  - WardenLongcoat
+  - StasecWinterCoatWarden
+  - BomberSecurity
+  - LoadoutClothingOuterCoatGreatcoat

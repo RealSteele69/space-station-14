@@ -1,0 +1,47 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskBubblePipe
+  name: bubble pipe
+  description: A silly little pipe for those who don't smoke. Try to avoid breathing the bubbles in.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Mask/bubble_pipe.rsi
+    layers:
+    - state: icon
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Clothing
+    equippedPrefix: off
+    sprite: _ClawCommand/Clothing/Mask/bubble_pipe.rsi
+  - type: ToggleableVisuals
+    spriteLayer: enum.ToggleableVisuals.Layer
+    clothingVisuals:
+      mask:
+      - state: on-equipped-MASK
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: {state: icon-on}
+          False: {state: icon}
+  - type: ItemToggle
+    predictable: true
+    soundActivate:
+      path: /Audio/Items/flashlight_on.ogg
+    soundDeactivate:
+      path: /Audio/Items/flashlight_off.ogg
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+  - type: Item
+    sprite: _ClawCommand/Clothing/Mask/bubble_pipe.rsi
+    size: Small
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right

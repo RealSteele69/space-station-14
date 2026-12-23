@@ -1,0 +1,13 @@
+# Claw Command - wardrobe clothing offered through character loadouts.
+# Sprite credits live in each RSI meta.json.
+
+- type: entity
+  parent: ClothingEyesBase
+  id: TajaranVeilBase
+  name: tajaran veil
+  description: A sleek, high-tech Tajaran veil, adapted from ancient designs and important to their culture and spirituality.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Clothing/Eyes/tajaran_veils.rsi
+  - type: Clothing
+    sprite: _ClawCommand/Clothing/Eyes/tajaran_veils.rsi

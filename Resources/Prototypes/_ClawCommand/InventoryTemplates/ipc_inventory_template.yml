@@ -2,6 +2,7 @@
 
 - type: inventoryTemplate
   id: ipc
+  parent: BaseHumanoidUndergarments # underwear and socks slots, like every other humanoid template
   slots:
     - name: shoes
       slotTexture: shoes

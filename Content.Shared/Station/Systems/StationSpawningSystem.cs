@@ -58,6 +58,12 @@ public sealed partial class StationSpawningSystem : EntitySystem
     /// </summary>
     private bool _equippingPlayer;
 
+    /// <summary>
+    /// Claw Command - where stray gear can go after the backpack (see <see cref="StowGear"/>).
+    /// </summary>
+    private static readonly string[] PocketSlots = { "pocket1", "pocket2" };
+
+
     [Dependency] private EntityQuery<HandsComponent> _handsQuery;
     [Dependency] private EntityQuery<InventoryComponent> _inventoryQuery;
     [Dependency] private EntityQuery<StorageComponent> _storageQuery;
@@ -180,7 +186,25 @@ public sealed partial class StationSpawningSystem : EntitySystem
 
                     ApplyCustomization(equipmentEntity, customization); // Claw Command
 
-                    _inventory.TryEquip(entity, equipmentEntity, slot.Name, silent: true, force: true);
+                    // Claw Command - a player whose slot is already taken (two picks for the same slot) still gets
+                    // the item, in their bags, instead of finding it on the floor.
+                    if (!_inventory.TryEquip(entity, equipmentEntity, slot.Name, silent: true, force: true) && _equippingPlayer)
+                        StowGear(entity, equipmentEntity);
+                }
+            }
+
+            // Claw Command - gear for a slot this species doesn't have (shoes on a diona): players get it in their
+            // bags rather than not at all.
+            if (_equippingPlayer)
+            {
+                foreach (var (slotName, equipmentStr) in startingGear.Equipment)
+                {
+                    if (string.IsNullOrEmpty(equipmentStr.Id) || slotDefinitions.Any(d => d.Name == slotName))
+                        continue;
+
+                    var equipmentEntity = Spawn(equipmentStr, xform.Coordinates);
+                    ApplyCustomization(equipmentEntity, customization);
+                    StowGear(entity, equipmentEntity);
                 }
             }
         }
@@ -201,7 +225,11 @@ public sealed partial class StationSpawningSystem : EntitySystem
                     continue;
                 }
 
-                DropOverflowGear(entity, inhandEntity); // Claw Command - no free hand: drop it at our feet
+                // Claw Command - no free hand: players get it in their bags, anything else drops it at its feet.
+                if (_equippingPlayer)
+                    StowGear(entity, inhandEntity);
+                else
+                    DropOverflowGear(entity, inhandEntity);
             }
         }
 
@@ -243,8 +271,8 @@ public sealed partial class StationSpawningSystem : EntitySystem
                         continue;
                     }
 
-                    // Claw Command - the intended slot (e.g. a full backpack) had no room left: drop it at our feet.
-                    DropOverflowGear(entity, spawnedEntity);
+                    // Claw Command - the intended slot (e.g. a full backpack) had no room left: find it another place.
+                    StowGear(entity, spawnedEntity);
                 }
             }
         }
@@ -254,6 +282,48 @@ public sealed partial class StationSpawningSystem : EntitySystem
             var ev = new StartingGearEquippedEvent(entity);
             RaiseLocalEvent(entity, ref ev);
         }
+    }
+
+    /// <summary>
+    /// Claw Command - a player's selected gear whose intended place doesn't work (the slot is taken by another pick,
+    /// the species has no such slot, the backpack is full or the item too big for it) goes into their backpack, else
+    /// a free pocket it fits, else a free hand, and whatever is left lands at their feet on the spawn point.
+    /// </summary>
+    private void StowGear(EntityUid entity, EntityUid item)
+    {
+        if (TerminatingOrDeleted(item))
+            return;
+
+        if (!_equippingPlayer)
+        {
+            DropOverflowGear(entity, item);
+            return;
+        }
+
+        if (_inventory.TryGetSlotEntity(entity, "back", out var backpack)
+            && _storageQuery.TryComp(backpack, out var storage)
+            && _storage.Insert(backpack.Value, item, out _, storageComp: storage, playSound: false))
+        {
+            return;
+        }
+
+        foreach (var pocket in PocketSlots)
+        {
+            if (!_inventory.TryGetSlotEntity(entity, pocket, out _)
+                && _inventory.TryEquip(entity, item, pocket, silent: true, force: false))
+            {
+                return;
+            }
+        }
+
+        if (_handsQuery.TryComp(entity, out var hands)
+            && _handsSystem.TryGetEmptyHand((entity, hands), out var emptyHand)
+            && _handsSystem.TryPickup(entity, item, emptyHand, checkActionBlocker: false, handsComp: hands))
+        {
+            return;
+        }
+
+        DropOverflowGear(entity, item);
     }
 
     /// <summary>

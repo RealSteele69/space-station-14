@@ -33,9 +33,12 @@
     - type: Injurable
       damageContainer: Silicon
     - type: InteractionOutline
+    # Claw Command - same speed as every other humanoid species (it was walk 4 / sprint 3: walking outran running).
     - type: MovementSpeedModifier
-      baseWalkSpeed: 4
-      baseSprintSpeed: 3
+      baseWalkSpeed: 2.5
+      baseSprintSpeed: 4.5
+    # Claw Command - lying down (R), like the species base gives everyone else. No sprint dive for silicons.
+    - type: Crawler
     - type: ZombieImmune
     - type: DoAfter
     - type: RotationVisuals

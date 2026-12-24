@@ -22,6 +22,12 @@ public sealed partial class IntimacySystem
 {
     private const int MaxVariants = 24;
 
+    /// <summary>
+    ///     How often an action goes for a line written for the position it happens in
+    ///     ("intimacy-act-[action]-[zone]-in-[position]-N"), when there is one.
+    /// </summary>
+    private const float PositionActionLineChance = 0.6f;
+
     private readonly Dictionary<string, int> _variantCounts = new();
 
     private int VariantCount(string baseKey)
@@ -200,6 +206,12 @@ public sealed partial class IntimacySystem
         // Whole lines written for these two bodies come first, when they fit: the partner's species (bare skin
         // only, a paw pad doesn't show through a boot), then the size difference.
         var special = new List<string>(16);
+
+        // Lines written for this touch in this very position: holding an ankle while they sit on your shoulders
+        // is support, not just a touch.
+        if (_random.Prob(PositionActionLineChance))
+            special.Add($"intimacy-act-{a}-{z}-in-{Key(session.Position.Id)}");
+
         if (covered == null && _random.Prob(SpeciesActionLineChance))
             special.AddRange(TagKeys($"intimacy-act-{a}-{z}", AnatomyTags(target)));
 

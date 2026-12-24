@@ -151,3 +151,73 @@ intimacy-activity-footplay-sub-1 = {CAPITALIZE(THE($user))} works {THE($target)}
 intimacy-activity-footplay-partner-1 = {CAPITALIZE(THE($user))} grips {THE($target)}'s ankles, breath coming quick.
 intimacy-activity-footplay-partner-2 = {CAPITALIZE(THE($user))} squirms under {THE($target)}'s {$tfeet}, helpless and loving it.
 intimacy-activity-footplay-partner-3 = {CAPITALIZE(THE($user))} kisses the nearest of {THE($target)}'s {$tfeet}, gasping.
+
+## Holding, grabbing and tugging feet: for comfort (gentle), support (firm) or plain want (rough)
+
+intimacy-act-hold-feet-gentle-1 = {CAPITALIZE(THE($user))} cradles one of {THE($target)}'s {$part}{$through} in a warm hand, just holding it{$flourish}.
+intimacy-act-hold-feet-gentle-2 = {CAPITALIZE(THE($user))} rests a comforting hand around {THE($target)}'s ankle{$through}, thumb stroking slowly{$flourish}.
+intimacy-act-hold-feet-gentle-3 = {CAPITALIZE(THE($user))} keeps {THE($target)}'s {$part}{$through} tucked in {POSS-ADJ($user)} hands, warm and safe{$flourish}.
+intimacy-act-hold-feet-firm-1 = {CAPITALIZE(THE($user))} wraps a steady hand around {THE($target)}'s ankle{$through} and keeps it there{$flourish}.
+intimacy-act-hold-feet-firm-2 = {CAPITALIZE(THE($user))} holds {THE($target)}'s {$part}{$through} firmly, a solid, reassuring grip{$flourish}.
+intimacy-act-hold-feet-rough-1 = {CAPITALIZE(THE($user))} catches {THE($target)}'s ankle{$through} and holds on, in no mood to let go{$flourish}.
+intimacy-act-hold-feet-rough-2 = {CAPITALIZE(THE($user))} grips {THE($target)}'s ankle{$through} possessively, keeping {OBJECT($target)} exactly in place{$flourish}.
+
+intimacy-act-squeeze-feet-gentle-1 = {CAPITALIZE(THE($user))} gives {THE($target)}'s {$part}{$through} a soft, fond squeeze{$flourish}.
+intimacy-act-squeeze-feet-firm-1 = {CAPITALIZE(THE($user))} takes a firm hold of {THE($target)}'s ankle{$through} and squeezes{$flourish}.
+intimacy-act-squeeze-feet-rough-1 = {CAPITALIZE(THE($user))} grabs {THE($target)} by the ankle{$through}, a greedy, claiming grip{$flourish}.
+
+intimacy-act-tug-feet-gentle-1 = {CAPITALIZE(THE($user))} gives {THE($target)}'s ankle a playful little tug{$through}{$flourish}.
+intimacy-act-tug-feet-firm-1 = {CAPITALIZE(THE($user))} tugs {THE($target)} a little closer by the ankle{$through}{$flourish}.
+intimacy-act-tug-feet-rough-1 = {CAPITALIZE(THE($user))} hauls {THE($target)} closer by the ankle{$through}, grinning{$flourish}.
+
+## The same, when sizes differ a lot
+
+intimacy-act-hold-feet-much-bigger-1 = {CAPITALIZE(THE($user))} folds one of {THE($target)}'s small {$part}{$through} entirely into {POSS-ADJ($user)} hand{$flourish}.
+intimacy-act-hold-feet-much-smaller-1 = {CAPITALIZE(THE($user))} hugs one of {THE($target)}'s big {$part}{$through} with both arms{$flourish}.
+intimacy-act-squeeze-feet-much-bigger-1 = {CAPITALIZE(THE($user))} closes one big hand around both of {THE($target)}'s ankles at once{$through}{$flourish}.
+
+## In particular positions ("-in-<position>", any firmness)
+
+intimacy-act-hold-feet-in-carried-1 = {CAPITALIZE(THE($user))} reaches back to find {THE($target)}'s ankles crossed behind {POSS-ADJ($user)} back{$through} and holds them there, keeping {OBJECT($target)} secure{$flourish}.
+intimacy-act-hold-feet-in-carried-2 = {CAPITALIZE(THE($user))} hooks a hand under {THE($target)}'s ankle{$through}, keeping {POSS-ADJ($target)} legs locked snugly around {OBJECT($user)}{$flourish}.
+intimacy-act-hold-feet-in-liftedagainstwall-1 = {CAPITALIZE(THE($user))} hitches {THE($target)} higher against the wall by one ankle{$through}, holding {OBJECT($target)} there{$flourish}.
+intimacy-act-hold-feet-in-cradled-1 = {CAPITALIZE(THE($user))} curls {POSS-ADJ($user)} fingers around {THE($target)}'s ankle{$through} where {POSS-ADJ($target)} legs drape over {POSS-ADJ($user)} arm{$flourish}.
+intimacy-act-caress-feet-in-cradled-1 = {CAPITALIZE(THE($user))} brushes a thumb over the top of {THE($target)}'s dangling {$part}{$through} as {SUBJECT($user)} {CONJUGATE-BASIC($user, "carry", "carries")} {OBJECT($target)}{$flourish}.
+intimacy-act-hold-feet-in-ontheshoulders-1 = {CAPITALIZE(THE($user))} keeps a steadying hand around each of {THE($target)}'s ankles{$through}, holding {OBJECT($target)} safe up there{$flourish}.
+intimacy-act-hold-feet-in-ontheshoulders-2 = {CAPITALIZE(THE($user))} holds {THE($target)}'s {$part}{$through} firmly against {POSS-ADJ($user)} chest, so {SUBJECT($target)} can't slip{$flourish}.
+intimacy-act-caress-feet-in-ontheshoulders-1 = {CAPITALIZE(THE($user))} strokes the tops of {THE($target)}'s {$part}{$through} where they dangle against {POSS-ADJ($user)} chest{$flourish}.
+intimacy-act-hold-feet-in-upsidedownlift-1 = {CAPITALIZE(THE($user))} holds {THE($target)}'s ankles{$through} tight against {POSS-ADJ($user)} shoulders, steady as anything{$flourish}.
+intimacy-act-hold-feet-in-overtheshoulder-1 = {CAPITALIZE(THE($user))} pins {THE($target)}'s kicking {$part}{$through} against {POSS-ADJ($user)} chest with one arm{$flourish}.
+intimacy-act-tickle-feet-in-overtheshoulder-1 = {CAPITALIZE(THE($user))} tickles {THE($target)}'s dangling {$part}{$through}, and there's nowhere at all to escape to{$flourish}.
+intimacy-act-hold-feet-in-allfours-1 = {CAPITALIZE(THE($user))} wraps a hand around one of {THE($target)}'s ankles{$through}, keeping {OBJECT($target)} right where {SUBJECT($target)} {CONJUGATE-BE($target)}{$flourish}.
+intimacy-act-squeeze-feet-in-allfours-1 = {CAPITALIZE(THE($user))} grabs {THE($target)}'s ankle{$through} and draws {OBJECT($target)} back a little{$flourish}.
+intimacy-act-caress-feet-in-allfours-1 = {CAPITALIZE(THE($user))} trails a hand down the back of {THE($target)}'s leg, all the way to {POSS-ADJ($target)} {$part}{$through}{$flourish}.
+intimacy-act-hold-feet-in-astride-1 = {CAPITALIZE(THE($user))} wraps {POSS-ADJ($user)} hands around {THE($target)}'s ankles{$through} where {POSS-ADJ($target)} legs fold beside {OBJECT($user)}{$flourish}.
+intimacy-act-caress-feet-in-astride-1 = {CAPITALIZE(THE($user))} strokes {THE($target)}'s calves down to {POSS-ADJ($target)} ankles{$through}, slow and appreciative{$flourish}.
+intimacy-act-hold-feet-in-betweenthighs-1 = {CAPITALIZE(THE($user))} catches one of {THE($target)}'s ankles{$through} and drapes {POSS-ADJ($target)} leg over {POSS-ADJ($user)} shoulder{$flourish}.
+intimacy-act-hold-feet-in-lapfacing-1 = {CAPITALIZE(THE($user))} reaches down to hold {THE($target)}'s ankle{$through} where {POSS-ADJ($target)} leg wraps around {OBJECT($user)}{$flourish}.
+intimacy-act-hold-feet-in-lapfacingaway-1 = {CAPITALIZE(THE($user))} runs a hand down {THE($target)}'s leg and holds {POSS-ADJ($target)} ankle{$through}, chin on {POSS-ADJ($target)} shoulder{$flourish}.
+intimacy-act-hold-feet-in-toptotail-1 = {CAPITALIZE(THE($user))} holds {THE($target)}'s {$part}{$through} close against {POSS-ADJ($user)} chest{$flourish}.
+intimacy-act-kiss-feet-in-toptotail-1 = {CAPITALIZE(THE($user))} turns {POSS-ADJ($user)} head and kisses {THE($target)}'s {$part}{$through}, so conveniently close{$flourish}.
+intimacy-act-kiss-feet-in-kneelingbefore-1 = {CAPITALIZE(THE($user))} bows all the way down and kisses {THE($target)}'s {$part}{$through}, utterly devoted{$flourish}.
+intimacy-act-hold-feet-in-kneelingbefore-1 = {CAPITALIZE(THE($user))} rests a hand over {THE($target)}'s {$part}{$through}, gazing up{$flourish}.
+intimacy-act-hold-feet-in-kneelingeyetoeye-1 = {CAPITALIZE(THE($user))} reaches down to rest a hand over {THE($target)}'s {$part}{$through}, small beside {POSS-ADJ($user)} knee{$flourish}.
+intimacy-act-hold-feet-in-thighride-1 = {CAPITALIZE(THE($user))} holds {THE($target)}'s ankle{$through}, steadying {OBJECT($target)} on {POSS-ADJ($user)} thigh{$flourish}.
+intimacy-act-hold-feet-in-ontheirchest-1 = {CAPITALIZE(THE($user))} reaches down and cups {THE($target)}'s small {$part}{$through} against {POSS-ADJ($user)} belly{$flourish}.
+intimacy-act-hold-feet-in-perchedonknee-1 = {CAPITALIZE(THE($user))} cups {THE($target)}'s dangling {$part}{$through} in one big hand, keeping {OBJECT($target)} balanced{$flourish}.
+intimacy-act-hold-feet-in-feetinlap-1 = {CAPITALIZE(THE($user))} gathers {THE($target)}'s {$part}{$through} into {POSS-ADJ($user)} lap and simply holds them, warm and safe{$flourish}.
+intimacy-act-hold-feet-in-attheirfeet-1 = {CAPITALIZE(THE($user))} cradles {THE($target)}'s {$part}{$through} in both hands like something precious{$flourish}.
+
+intimacy-act-footsie-feet-in-close-1 = {CAPITALIZE(THE($user))} nudges {THE($target)}'s {$part}{$through} with the toe of one of {POSS-ADJ($user)} {$ufeet}, playful{$flourish}.
+intimacy-act-footsie-feet-in-embrace-1 = {CAPITALIZE(THE($user))} rises onto {POSS-ADJ($user)} toes, {POSS-ADJ($user)} {$ufeet} pressed close against {THE($target)}'s{$through}{$flourish}.
+intimacy-act-footsie-feet-in-slowdance-1 = {CAPITALIZE(THE($user))} treads on {THE($target)}'s {$part}{$through} mid-step and apologises with a kiss{$flourish}.
+intimacy-act-footsie-feet-in-slowdance-2 = {CAPITALIZE(THE($user))} steps lightly around {THE($target)}'s {$part}{$through}, never once treading on them{$flourish}.
+intimacy-act-footsie-feet-in-holdfrombehind-1 = {CAPITALIZE(THE($user))} hooks a foot around {THE($target)}'s ankle{$through} from behind, playful{$flourish}.
+intimacy-act-footsie-feet-in-againstwall-1 = {CAPITALIZE(THE($user))} plants {POSS-ADJ($user)} {$ufeet} between {THE($target)}'s{$through}, leaving no room at all{$flourish}.
+intimacy-act-footsie-feet-in-cuddle-1 = {CAPITALIZE(THE($user))} slips {POSS-ADJ($user)} cold {$ufeet} against {THE($target)}'s {$part}{$through}, utterly shameless{$flourish}.
+intimacy-act-footsie-feet-in-spooning-1 = {CAPITALIZE(THE($user))} hooks {POSS-ADJ($user)} {$ufeet} around {THE($target)}'s{$through}, keeping them warm{$flourish}.
+intimacy-act-footsie-feet-in-ontop-1 = {CAPITALIZE(THE($user))} tangles {POSS-ADJ($user)} {$ufeet} with {THE($target)}'s{$through}, legs entwined{$flourish}.
+intimacy-act-footsie-feet-in-caged-1 = {CAPITALIZE(THE($user))} tucks {POSS-ADJ($user)} {$ufeet} up against {THE($target)}'s{$through}, wrapped up snug underneath{$flourish}.
+intimacy-act-footsie-feet-in-dancingonfeet-1 = {CAPITALIZE(THE($user))} wiggles {POSS-ADJ($user)} toes on top of {THE($target)}'s {$part}{$through}, riding along as they dance{$flourish}.
+intimacy-act-footsie-feet-in-lapfacingaway-1 = {CAPITALIZE(THE($user))} rests {POSS-ADJ($user)} {$ufeet} on top of {THE($target)}'s{$through}, swinging them idly{$flourish}.
+intimacy-act-footsie-chest-in-ontheshoulders-1 = {CAPITALIZE(THE($user))} drums {POSS-ADJ($user)} heels lightly against {THE($target)}'s {$part}{$through}, perched up high{$flourish}.

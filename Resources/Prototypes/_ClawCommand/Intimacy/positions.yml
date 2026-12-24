@@ -28,6 +28,7 @@
         mouth: [ Lips, Face, Ears, Neck ]
         body: [ Chest, Belly, Hips ]
         tail: [ Arms, Hands, Waist ]
+        feet: [ Feet ]
       Back:
         hands: [ Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Thighs, Tail ]
         mouth: [ Hair, Ears, Neck, Nape, Shoulders ]
@@ -38,6 +39,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders ]
         body: [ Hips ]
         tail: [ Arms, Waist ]
+        feet: [ Feet ]
   activities:
   - activity: MakeOut
     requiresAngle: Front
@@ -58,6 +60,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders ]
         body: [ Chest, Belly, Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet ]
   activities:
   - activity: MakeOut
   - activity: Grind
@@ -79,6 +82,7 @@
         mouth: [ Lips, Face, Ears, Neck ]
         body: [ Chest, Hips ]
         tail: [ Waist ]
+        feet: [ Feet ]
   activities:
   - activity: Sway
   - activity: MakeOut
@@ -99,6 +103,7 @@
         mouth: [ Hair, Ears, Neck, Nape, Shoulders ]
         body: [ Back, Hips, Rear ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet ]
   b:
     name: intimacy-role-held
     view: Front
@@ -129,6 +134,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Chest, Belly, Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet, Thighs ]
   b:
     name: intimacy-role-pinned
     view: Front
@@ -139,6 +145,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders ]
         body: [ Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet ]
   activities:
   - activity: MakeOut
   - activity: Grind
@@ -161,7 +168,7 @@
     reach:
       Front:
         hands: [ Hands, Belly, Waist, Hips, Rear, Thighs, Feet ]
-        mouth: [ Hands, Belly, Hips, Groin, Thighs ]
+        mouth: [ Hands, Belly, Hips, Groin, Thighs, Feet ]
         tail: [ Thighs ]
   b:
     name: intimacy-role-standingover
@@ -193,10 +200,11 @@
       partnerReason: intimacy-size-allfours-partner
     reach:
       Back:
-        hands: [ Hair, Shoulders, Back, LowerBack, Waist, Hips, Rear, Thighs, Tail ]
+        hands: [ Hair, Shoulders, Back, LowerBack, Waist, Hips, Rear, Thighs, Tail, Feet ]
         mouth: [ Back, LowerBack, Rear, Thighs ]
         body: [ Hips, Rear ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet ]
   b:
     name: intimacy-role-allfours
     posture: Lying
@@ -231,7 +239,7 @@
       partnerReason: intimacy-size-lap-partner
     reach:
       Front:
-        hands: [ Hair, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Waist, Hips, Rear, Thighs ]
+        hands: [ Hair, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Waist, Hips, Rear, Thighs, Feet ]
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
@@ -270,7 +278,7 @@
       partnerReason: intimacy-size-lap-partner
     reach:
       Back:
-        hands: [ Hair, Arms, Chest, Belly, Waist, Hips, Groin, Thighs ]
+        hands: [ Hair, Arms, Chest, Belly, Waist, Hips, Groin, Thighs, Feet ]
         mouth: [ Ears, Neck, Nape, Shoulders ]
         body: [ Back, Hips, Rear ]
         tail: [ Waist, Thighs ]
@@ -284,6 +292,7 @@
         mouth: [ Lips ]
         body: [ Hips, Groin, Thighs ]
         tail: [ Thighs ]
+        feet: [ Feet ]
   activities:
   - activity: Grind
   - activity: Ride
@@ -402,6 +411,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Chest, Belly, Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet, Thighs ]
   b:
     name: intimacy-role-beneath
     posture: Lying
@@ -412,6 +422,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet, Thighs ]
   activities:
   - activity: MakeOut
   - activity: Grind
@@ -447,7 +458,7 @@
     view: Front
     reach:
       Front:
-        hands: [ Arms, Hands, Chest, Belly, Waist, Hips, Rear, Thighs ]
+        hands: [ Arms, Hands, Chest, Belly, Waist, Hips, Rear, Thighs, Feet ]
         mouth: [ Hands ]
         body: [ Hips, Groin ]
         tail: [ Waist, Thighs ]
@@ -468,7 +479,7 @@
     view: Front
     reach:
       Front:
-        hands: [ Hands, Belly, Waist, Hips, Rear, Thighs ]
+        hands: [ Hands, Belly, Waist, Hips, Rear, Thighs, Feet ]
         mouth: [ Belly, Hips, Groin, Thighs ]
         tail: [ Hands ]
   b:
@@ -502,8 +513,9 @@
     reach:
       Front:
         hands: [ Belly, Hips, Rear, Thighs, Feet ]
-        mouth: [ Belly, Hips, Groin, Thighs ]
+        mouth: [ Belly, Hips, Groin, Thighs, Feet ]
         tail: [ Thighs ]
+        feet: [ Hands, Chest ]
   activities:
   - activity: Worship
 
@@ -529,7 +541,7 @@
       partnerReason: intimacy-size-lift-partner
     reach:
       Front:
-        hands: [ Back, LowerBack, Waist, Hips, Rear, Thighs, Tail ]
+        hands: [ Back, LowerBack, Waist, Hips, Rear, Thighs, Tail, Feet ]
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Chest, Belly, Hips, Groin ]
         tail: [ Thighs ]
@@ -569,7 +581,7 @@
       partnerReason: intimacy-size-lift-partner
     reach:
       Front:
-        hands: [ Hair, Face, Neck, Arms, Hands, Waist, Hips, Rear, Thighs ]
+        hands: [ Hair, Face, Neck, Arms, Hands, Waist, Hips, Rear, Thighs, Feet ]
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Chest, Belly, Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
@@ -607,7 +619,7 @@
       partnerReason: intimacy-size-lift-partner
     reach:
       Front:
-        hands: [ Shoulders, Back, Waist, Hips, Thighs ]
+        hands: [ Shoulders, Back, Waist, Hips, Thighs, Feet ]
         mouth: [ Lips, Face, Hair, Ears, Neck ]
         body: [ Chest ]
         tail: [ Thighs, Waist ]
@@ -675,7 +687,7 @@
       partnerReason: intimacy-size-ontheshoulders-partner
     reach:
       Front:
-        hands: [ Waist, Hips, Rear, Thighs, Back, LowerBack ]
+        hands: [ Waist, Hips, Rear, Thighs, Back, LowerBack, Feet ]
         mouth: [ Groin, Thighs, Belly, Hips ]
         tail: [ Thighs ]
   b:
@@ -687,6 +699,7 @@
         hands: [ Hair, Ears, Face, Neck, Nape, Shoulders ]
         mouth: [ Hair ]
         tail: [ Face, Neck ]
+        feet: [ Chest, Belly ]
   activities:
   - activity: Worship
     leads: [ A ]
@@ -713,7 +726,7 @@
       partnerReason: intimacy-size-upsidedown-height-partner
     reach:
       Front:
-        hands: [ Thighs, Rear, Hips, Waist, Back, Belly ]
+        hands: [ Thighs, Rear, Hips, Waist, Back, Belly, Feet ]
         mouth: [ Groin, Thighs, Belly, Hips ]
         body: [ Chest, Belly ]
         tail: [ Thighs ]
@@ -750,7 +763,7 @@
       partnerReason: intimacy-size-eyetoeye-partner
     reach:
       Front:
-        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Thighs ]
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Thighs, Feet ]
         mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
         body: [ Chest, Belly ]
         tail: [ Waist, Thighs ]
@@ -840,6 +853,7 @@
         mouth: [ Lips, Face, Ears, Neck, Chest, Shoulders ]
         body: [ Chest, Thighs ]
         tail: [ Arms, Waist ]
+        feet: [ Thighs ]
   activities:
   - activity: MakeOut
   - activity: Grind
@@ -866,7 +880,7 @@
       partnerReason: intimacy-size-thigh-partner
     reach:
       Front:
-        hands: [ Hands, Chest, Belly, Waist, Hips, Rear, Thighs ]
+        hands: [ Hands, Chest, Belly, Waist, Hips, Rear, Thighs, Feet ]
         body: [ Groin, Thighs ]
         tail: [ Thighs, Waist ]
   b:
@@ -878,6 +892,7 @@
         hands: [ Hands, Chest, Belly, Hips, Thighs ]
         body: [ Thighs, Hips ]
         tail: [ Thighs ]
+        feet: [ Thighs, Feet ]
   activities:
   - activity: Ride
     leads: [ B ]
@@ -901,7 +916,7 @@
       partnerReason: intimacy-size-chest-partner
     reach:
       Front:
-        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Back, LowerBack, Rear, Thighs, Tail ]
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Back, LowerBack, Rear, Thighs, Tail, Feet ]
         mouth: [ Hair, Ears, Face, Lips, Neck ]
         body: [ Chest, Belly, Groin, Thighs ]
         tail: [ Thighs, Waist ]
@@ -915,7 +930,7 @@
         mouth: [ Lips, Face, Neck, Chest ]
         body: [ Chest, Belly ]
         tail: [ Arms, Waist ]
-        feet: [ Thighs ]
+        feet: [ Thighs, Belly ]
   activities:
   - activity: Snuggle
   - activity: MakeOut
@@ -953,7 +968,7 @@
         mouth: [ Neck, Chest, Shoulders ]
         body: [ Chest, Belly, Hips, Groin ]
         tail: [ Waist, Thighs ]
-        feet: [ Thighs ]
+        feet: [ Thighs, Feet ]
   activities:
   - activity: MakeOut
   - activity: Grind

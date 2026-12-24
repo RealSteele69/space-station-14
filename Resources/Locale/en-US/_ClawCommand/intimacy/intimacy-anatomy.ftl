@@ -200,3 +200,11 @@ intimacy-activity-footplay-claws-1 = {CAPITALIZE(THE($user))} keeps {POSS-ADJ($u
 intimacy-activity-footplay-talons-1 = {CAPITALIZE(THE($user))} curls {POSS-ADJ($user)} talons carefully back and strokes {THE($target)} with the smooth undersides of {POSS-ADJ($user)} {$ufeet}.
 intimacy-activity-footplay-scales-1 = {CAPITALIZE(THE($user))} slides {POSS-ADJ($user)} smooth, scaled {$ufeet} against {THE($target)}, slow and deliberate.
 intimacy-activity-footplay-fur-1 = {CAPITALIZE(THE($user))} teases {THE($target)} with {POSS-ADJ($user)} furry {$ufeet}, soft and warm.
+
+## Holding feet
+
+intimacy-act-hold-feet-pads-1 = {CAPITALIZE(THE($user))} holds one of {THE($target)}'s {$part}, thumb pressed lightly into the soft middle pad{$flourish}.
+intimacy-act-hold-feet-claws-1 = {CAPITALIZE(THE($user))} cradles one of {THE($target)}'s {$part}, careful of the little claws{$flourish}.
+intimacy-act-hold-feet-talons-1 = {CAPITALIZE(THE($user))} holds {THE($target)}'s {$part}, fingers curled carefully around the talons{$flourish}.
+intimacy-act-hold-feet-scales-1 = {CAPITALIZE(THE($user))} holds {THE($target)}'s {$part}, cool smooth scales under {POSS-ADJ($user)} palm{$flourish}.
+intimacy-act-hold-feet-fur-1 = {CAPITALIZE(THE($user))} cups {THE($target)}'s {$part}, fingers sinking into the soft fur{$flourish}.

@@ -31,7 +31,8 @@ Every line is a locale string with numbered variants (`...-1`, `...-2`, ...); on
 variants just by adding more numbers. Lookups go from most to least specific and use the first key that has any:
 
 - Actions: `intimacy-act-<action>-<zone>-<firmness>-N`, then `-<action>-<zone>-N`, `-<action>-<firmness>-N`,
-  `-<action>-N`. Firmness is `gentle`, `firm` or `rough`. Arguments: `$user`, `$target`, `$part` (zone name),
+  `-<action>-N`. Lines for one position come first when they exist: `intimacy-act-<action>-<zone>-in-<position>-N`
+  (holding an ankle while they sit on your shoulders). Firmness is `gentle`, `firm` or `rough`. Arguments: `$user`, `$target`, `$part` (zone name),
   `$through` (" through her jumpsuit" or empty), `$flourish` (", grinning the whole time" or empty).
 - Positions: `intimacy-pos-<position>-N`, arguments `$a`, `$b` (the two sides).
 - Activities: `intimacy-activity-<id>-start-N`, `-stop-N`, `-<pace>-N` (slow/steady/fast/frantic),

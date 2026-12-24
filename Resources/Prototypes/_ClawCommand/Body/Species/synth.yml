@@ -159,6 +159,7 @@
   - type: Puller
     needsHands: false
   - type: AdvXenoHostImmune # synthetic body, nothing for a facehugger to implant into
+  - type: NoDiveLeap # synthetics don't sprint-dive; lying down with the same key still works
   - type: Butcherable
     spawned:
     - id: OrganSynthAppendix

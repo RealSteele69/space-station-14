@@ -1,0 +1,111 @@
+# Claw Command - how each species' body reads in the intimacy panel.
+# names: what a zone is called on this species (footpaws instead of feet). These win over marking-based names.
+# tags: features narration can pick lines for; surface: the tags that describe their skin (fur, scales...).
+# Text: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-anatomy.ftl. A species without an entry here simply
+# uses the plain names. Keys a tag can show up in:
+#   intimacy-act-<action>-<zone>-<tag>-N      a whole line when the partner's body has it ("massage-feet-pads")
+#   intimacy-anatomy-<means>-<tag>-N          a closing clause about what the actor touches with ("hands-claws")
+#   intimacy-anatomy-on-<tag>-N               a closing clause about the partner's bare skin ("on-fur")
+#   intimacy-activity-<activity>-<tag>-N      a line during an activity ("footrub-pads")
+
+- type: intimacyAnatomy
+  id: Vulpkanin
+  species: [ Vulpkanin ]
+  names:
+    Feet: intimacy-zone-footpaws
+    Hands: intimacy-zone-paws
+    Lips: intimacy-zone-muzzle
+  tags: [ fur, pads, claws, muzzle ]
+  surface: [ fur ]
+
+- type: intimacyAnatomy
+  id: Tajaran
+  species: [ SpeciesTajaran ]
+  names:
+    Feet: intimacy-zone-footpaws
+    Hands: intimacy-zone-paws
+    Lips: intimacy-zone-muzzle
+  tags: [ fur, pads, claws, muzzle, whiskers ]
+  surface: [ fur ]
+
+- type: intimacyAnatomy
+  id: Rodentia
+  species: [ SpeciesRodentia ]
+  names:
+    Feet: intimacy-zone-footpaws
+    Hands: intimacy-zone-paws
+    Lips: intimacy-zone-snout
+  tags: [ fur, pads, claws, muzzle, whiskers ]
+  surface: [ fur ]
+
+- type: intimacyAnatomy
+  id: Shadowkin
+  species: [ SpeciesShadowkin ]
+  tags: [ fur ]
+  surface: [ fur ]
+
+- type: intimacyAnatomy
+  id: Avian
+  species: [ SpeciesAvali, SpeciesResomi ]
+  names:
+    Feet: intimacy-zone-talonedfeet
+  tags: [ feathers, talons ]
+  surface: [ feathers ]
+
+- type: intimacyAnatomy
+  id: Vox
+  species: [ Vox ]
+  names:
+    Feet: intimacy-zone-talonedfeet
+    Lips: intimacy-zone-beak
+  tags: [ quills, talons, beak ]
+  surface: [ quills ]
+
+- type: intimacyAnatomy
+  id: Reptilian
+  species: [ Reptilian ]
+  names:
+    Feet: intimacy-zone-clawedfeet
+  tags: [ scales, claws ]
+  surface: [ scales ]
+
+- type: intimacyAnatomy
+  id: Feroxi
+  species: [ SpeciesFeroxi ]
+  tags: [ sharkskin, fangs ]
+  surface: [ sharkskin ]
+
+- type: intimacyAnatomy
+  id: Moth
+  species: [ Moth ]
+  names:
+    Hair: intimacy-zone-fluff
+  tags: [ fluff, antennae ]
+  surface: [ fluff ]
+
+- type: intimacyAnatomy
+  id: Arachnid
+  species: [ Arachnid ]
+  tags: [ chitin ]
+  surface: [ chitin ]
+
+- type: intimacyAnatomy
+  id: Diona
+  species: [ Diona ]
+  names:
+    Hair: intimacy-zone-leaves
+    Feet: intimacy-zone-roots
+  tags: [ bark, leaves ]
+  surface: [ bark ]
+
+- type: intimacyAnatomy
+  id: Slime
+  species: [ SlimePerson ]
+  tags: [ slime ]
+  surface: [ slime ]
+
+- type: intimacyAnatomy
+  id: Synthetic
+  species: [ SpeciesIPC ]
+  tags: [ plating ]
+  surface: [ plating ]

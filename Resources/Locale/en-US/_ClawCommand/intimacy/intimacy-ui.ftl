@@ -30,10 +30,12 @@ intimacy-blocked-hands-bound = Your hands aren't free.
 intimacy-blocked-hands-full = Your hands are full.
 intimacy-blocked-own-mouth = Your mouth is covered.
 intimacy-blocked-no-tail = You don't have a tail.
+intimacy-blocked-own-shoes = Your {$shoes} have to come off first (socks are fine).
 intimacy-blocked-reach-hands = You can't reach that with your hands from here.
 intimacy-blocked-reach-mouth = You can't reach that with your mouth from here.
 intimacy-blocked-reach-body = You can't press against that from here.
 intimacy-blocked-reach-tail = Your tail can't reach that from here.
+intimacy-blocked-reach-feet = Your feet can't reach that from here.
 intimacy-blocked-partner-mouth = {CAPITALIZE(POSS-ADJ($target))} {$clothing} is in the way.
 intimacy-blocked-covered = The {$clothing} is in the way.
 intimacy-blocked-seat-self = You need to be sitting first: buckle into a chair, bench or bed.
@@ -103,10 +105,39 @@ intimacy-ui-running-you = {$activity}: you lead
 intimacy-ui-running-partner = {$activity}: {$partner} leads
 intimacy-ui-no-activities = Nothing to do together fits this position. Try another one under Positions.
 
+## How the partner measures up (shown under their name)
+
+intimacy-ui-size = {$height} cm, {$weight} kg · {$compare}
+intimacy-ui-size-same = about your size
+intimacy-ui-size-one = {$a} than you
+intimacy-ui-size-and = {$a} and {$b} than you
+intimacy-ui-size-but = {$a} but {$b} than you
+intimacy-ui-size-height = { $word ->
+    [towering] far taller
+    [much-taller] much taller
+    [taller] taller
+    [shorter] shorter
+    [much-shorter] much shorter
+   *[dwarfed] far shorter
+}
+intimacy-ui-size-weight = { $word ->
+    [massive] far heavier
+    [much-heavier] much heavier
+    [heavier] heavier
+    [lighter] lighter
+    [much-lighter] much lighter
+   *[featherweight] far lighter
+}
+intimacy-ui-size-play-open = · size play
+intimacy-ui-size-play-locked = · size play (locked)
+intimacy-ui-size-play-open-tooltip = Open to you two because of how you compare in height and weight.
+intimacy-ui-size-play-locked-tooltip = Depends on how you two compare in height and weight. Hover over its buttons to see what it needs.
+
 intimacy-means-hands = With your hands
 intimacy-means-mouth = With your mouth
 intimacy-means-body = With your body
 intimacy-means-tail = With your tail
+intimacy-means-feet = With your feet (they need to be bare)
 
 intimacy-firmness-name-gentle = Gentle
 intimacy-firmness-desc-gentle = Feather-light, careful, tender.
@@ -161,6 +192,9 @@ intimacy-category-standing = Standing
 intimacy-category-kneeling = Kneeling
 intimacy-category-sitting = Sitting
 intimacy-category-lying = Lying down
+intimacy-category-lifted = Lifted and carried
+intimacy-category-size = Size play
+intimacy-category-feet = Feet and paws
 
 ## Body zones (as they appear in "Alex's ...")
 
@@ -212,6 +246,11 @@ intimacy-action-pressclose = Press against
 intimacy-action-grindagainst = Grind against
 intimacy-action-tailwrap = Tail wrap
 intimacy-action-tailtease = Tail tease
+intimacy-action-tend = Tend
+intimacy-action-knead = Knead
+intimacy-action-footsie = Footsie
+intimacy-action-footpress = Press a foot
+intimacy-action-foottease = Tease with feet
 
 ## Positions
 
@@ -285,6 +324,77 @@ intimacy-pos-name-toptotail = Top to tail
 intimacy-pos-desc-toptotail = Lying head to toe, each with the other's hips close.
 intimacy-role-toptotail = partner
 
+intimacy-pos-name-carried = Carried
+intimacy-pos-desc-carried = One lifts the other up, legs wrapped around their waist. Whoever lifts can't be much lighter than whoever is lifted.
+intimacy-role-lifting = one lifting
+intimacy-role-carried = one carried
+
+intimacy-pos-name-liftedagainstwall = Lifted against the wall
+intimacy-pos-desc-liftedagainstwall = Held up against a wall, legs wrapped around them; the wall takes some of the weight. Needs a wall behind the one lifted.
+intimacy-role-holdingup = one holding them up
+intimacy-role-pinnedup = one pinned up
+
+intimacy-pos-name-cradled = Swept off their feet
+intimacy-pos-desc-cradled = Carried in their arms, one arm under the back and one under the knees.
+intimacy-role-carrying = one carrying
+intimacy-role-cradled = one carried
+
+intimacy-pos-name-overtheshoulder = Over the shoulder
+intimacy-pos-desc-overtheshoulder = Slung over a shoulder and carried off, rear in the air. Whoever carries can't be much lighter than whoever is carried.
+intimacy-role-shouldering = one carrying them
+intimacy-role-slungover = one slung over
+
+intimacy-pos-name-ontheshoulders = Up on their shoulders
+intimacy-pos-desc-ontheshoulders = Lifted onto their shoulders, thighs around their head, for some very devoted attention. Takes someone much heavier underneath.
+intimacy-role-ontheirshoulders = one on their shoulders
+
+intimacy-pos-name-upsidedownlift = Upside down
+intimacy-pos-desc-upsidedownlift = Held upside down against them, each with the other's hips close: a real feat of strength. Takes someone much heavier, and taller, to hold.
+intimacy-role-holdingupsidedown = one holding
+intimacy-role-upsidedown = one upside down
+
+intimacy-pos-name-kneelingeyetoeye = Kneeling to their level
+intimacy-pos-desc-kneelingeyetoeye = Someone far taller kneels down, and at last you're eye to eye.
+intimacy-role-kneelingtall = one kneeling
+intimacy-role-standingclose = one standing
+
+intimacy-pos-name-dancingonfeet = Dancing on their feet
+intimacy-pos-desc-dancingonfeet = Standing on their feet while they dance you around. Needs a taller, heavier dancer.
+intimacy-role-ontheirfeet = one on their feet
+
+intimacy-pos-name-perchedonknee = Perched on their knee
+intimacy-pos-desc-perchedonknee = Small enough to sit on just one knee of someone much bigger. The one sitting needs a seat.
+intimacy-role-perched = one perched
+
+intimacy-pos-name-thighride = Riding their thigh
+intimacy-pos-desc-thighride = Someone big lies back; someone smaller straddles one thigh and rides it.
+intimacy-role-ridingthigh = one riding
+
+intimacy-pos-name-ontheirchest = On their chest
+intimacy-pos-desc-ontheirchest = Someone much bigger lies back, and someone much smaller stretches out on top of their chest.
+intimacy-role-pillow = one underneath
+intimacy-role-onchest = one on their chest
+
+intimacy-pos-name-caged = Caged beneath them
+intimacy-pos-desc-caged = Someone much bigger braces over someone much smaller, covering them completely.
+intimacy-role-caging = one above
+intimacy-role-cagedbeneath = one beneath
+
+intimacy-pos-name-cuppedinhands = Held in their hands
+intimacy-pos-desc-cuppedinhands = So small next to them that they can lift you up in their cupped hands. Takes a truly huge size difference.
+intimacy-role-holdinghands = one holding
+intimacy-role-cupped = one held
+
+intimacy-pos-name-feetinlap = Feet in their lap
+intimacy-pos-desc-feetinlap = One sits, the other lies back with their feet up in their lap, ready to be spoiled.
+intimacy-role-holdingfeet = one holding their feet
+intimacy-role-feetup = one with their feet up
+
+intimacy-pos-name-attheirfeet = At their feet
+intimacy-pos-desc-attheirfeet = One sits enthroned, the other kneels at their feet. The one sitting needs a seat.
+intimacy-role-attheirfeet = one at their feet
+intimacy-role-enthroned = one enthroned
+
 ## Activities
 
 intimacy-activity-name-makeout = Make out
@@ -303,6 +413,12 @@ intimacy-activity-name-ride = Ride
 intimacy-activity-desc-ride = Set the rhythm from on top.
 intimacy-activity-name-worship = Worship
 intimacy-activity-desc-worship = Lavish slow, devoted attention on them with your mouth.
+intimacy-activity-name-footrub = Foot rub
+intimacy-activity-desc-footrub = Rub their feet, or footpaws, until they melt.
+intimacy-activity-name-adorefeet = Adore their feet
+intimacy-activity-desc-adorefeet = Kisses and devotion for their feet, toes and pads.
+intimacy-activity-name-footplay = Footplay
+intimacy-activity-desc-footplay = Use your own feet on them, slow and teasing.
 
 ## Voices
 

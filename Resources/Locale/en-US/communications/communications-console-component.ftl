@@ -24,7 +24,7 @@ comms-console-char-limit = {$count}/{$max}
 # Emergency tab (Claw Command)
 comms-console-emergency-tab-title = Emergency
 comms-console-station-emergency-header = Emergency Response Team
-comms-console-menu-request-ert = Request ERT
+comms-console-menu-request-ert = Request ERT (abuse = ban)
 comms-console-menu-request-ert-tooltip = Request an Emergency Response Team from Central Command. Everyone gets 30 seconds to vote; if yes wins, a team is sent.
 comms-console-ert-request-cooldown = ERT request is on cooldown. Wait {$minutes} more {$minutes ->
     [one] minute

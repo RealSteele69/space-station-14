@@ -1,0 +1,102 @@
+using System.Collections.Generic;
+using System.Linq;
+using Content.Shared._ClawCommand.Intimacy;
+using Robust.Shared.Localization;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.Tests._ClawCommand;
+
+/// <summary>
+///     Claw Command - every intimacy prototype has the text the panel shows for it, and the framework's
+///     one-of-a-kind flags (default position, default mood) are set exactly once. Cheap, so extending the
+///     intimacy panel with new data can't quietly ship blank buttons.
+/// </summary>
+[TestFixture]
+public sealed class IntimacyTextTest
+{
+    [Test]
+    public async Task EveryIntimacyPrototypeHasText()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var proto = server.ResolveDependency<IPrototypeManager>();
+        var loc = server.ResolveDependency<ILocalizationManager>();
+
+        await server.WaitAssertion(() =>
+        {
+            var missing = new List<string>();
+
+            void Check(string owner, string key)
+            {
+                if (!loc.HasString(key))
+                    missing.Add($"{owner}: {key}");
+            }
+
+            foreach (var zone in proto.EnumeratePrototypes<IntimacyZonePrototype>())
+            {
+                Check(zone.ID, zone.Name);
+                foreach (var variant in zone.NameVariants)
+                    Check(zone.ID, variant.Name);
+            }
+
+            foreach (var action in proto.EnumeratePrototypes<IntimacyActionPrototype>())
+                Check(action.ID, action.Name);
+
+            foreach (var position in proto.EnumeratePrototypes<IntimacyPositionPrototype>())
+            {
+                Check(position.ID, position.Name);
+                Check(position.ID, position.Description);
+                Check(position.ID, position.Category);
+                foreach (var role in new[] { position.A, position.B })
+                {
+                    if (role == null)
+                        continue;
+
+                    Check(position.ID, role.Name);
+
+                    // The reasons a size-locked side shows on hover.
+                    foreach (var requirement in role.Size)
+                    {
+                        if (requirement.Reason is { } reason)
+                            Check(position.ID, reason);
+
+                        if (requirement.PartnerReason is { } partnerReason)
+                            Check(position.ID, partnerReason);
+                    }
+                }
+            }
+
+            foreach (var anatomy in proto.EnumeratePrototypes<IntimacyAnatomyPrototype>())
+            {
+                foreach (var name in anatomy.Names.Values)
+                    Check(anatomy.ID, name);
+            }
+
+            foreach (var activity in proto.EnumeratePrototypes<IntimacyActivityPrototype>())
+            {
+                Check(activity.ID, activity.Name);
+                Check(activity.ID, activity.Description);
+            }
+
+            foreach (var mood in proto.EnumeratePrototypes<IntimacyMoodPrototype>())
+            {
+                Check(mood.ID, mood.Name);
+                Check(mood.ID, mood.Description);
+            }
+
+            foreach (var voice in proto.EnumeratePrototypes<IntimacyVoicePrototype>())
+                Check(voice.ID, voice.Name);
+
+            Assert.That(missing, Is.Empty, "Intimacy prototypes with missing locale strings:\n" + string.Join("\n", missing));
+
+            Assert.That(proto.EnumeratePrototypes<IntimacyPositionPrototype>().Count(p => p.Default), Is.EqualTo(1),
+                "exactly one intimacyPosition needs default: true");
+            Assert.That(proto.EnumeratePrototypes<IntimacyMoodPrototype>().Count(m => m.Default), Is.EqualTo(1),
+                "exactly one intimacyMood needs default: true");
+            Assert.That(proto.EnumeratePrototypes<IntimacyMoodPrototype>().Count(m => m.AfterClimax), Is.LessThanOrEqualTo(1),
+                "at most one intimacyMood can have afterClimax: true");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+}

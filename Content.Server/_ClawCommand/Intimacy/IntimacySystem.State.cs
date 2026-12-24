@@ -43,6 +43,8 @@ public sealed partial class IntimacySystem
         _positions = null;
         _voices = null;
         _layersOfInterest = null;
+        _moods = null;
+        _anatomies = null;
         _layerCache.Clear();
         _variantCounts.Clear();
     }
@@ -138,21 +140,6 @@ public sealed partial class IntimacySystem
         return zone.RequiresAnyLayer.Any(layers.Contains);
     }
 
-    private string ZoneName(IntimacyZonePrototype zone, EntityUid uid)
-    {
-        if (zone.NameVariants.Count > 0)
-        {
-            var layers = MarkedLayers(uid);
-            foreach (var variant in zone.NameVariants)
-            {
-                if (layers.Contains(variant.Layer))
-                    return Loc.GetString(variant.Name);
-            }
-        }
-
-        return Loc.GetString(zone.Name);
-    }
-
     /// <summary>
     ///     The clothing covering a zone on <paramref name="uid"/>, if any.
     /// </summary>
@@ -179,10 +166,10 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
-    ///     What stops <paramref name="actor"/> from using their hands, mouth or tail at all, worked out once per
-    ///     state.
+    ///     What stops <paramref name="actor"/> from using their hands, mouth, tail or feet at all, worked out once
+    ///     per state.
     /// </summary>
-    private readonly record struct Abilities(string? Hands, string? Mouth, string? Tail);
+    private readonly record struct Abilities(string? Hands, string? Mouth, string? Tail, string? Feet);
 
     private Abilities GetAbilities(EntityUid actor)
     {
@@ -194,7 +181,13 @@ public sealed partial class IntimacySystem
 
         var mouth = _ingestion.HasMouthAvailable(actor) ? null : Loc.GetString("intimacy-blocked-own-mouth");
         var tail = HasTail(actor) ? null : Loc.GetString("intimacy-blocked-no-tail");
-        return new Abilities(hands, mouth, tail);
+
+        // Feet need to be bare for footplay; socks and stockings are part of the fun.
+        var feet = _inventory.TryGetSlotEntity(actor, "shoes", out var shoes)
+            ? Loc.GetString("intimacy-blocked-own-shoes", ("shoes", Name(shoes.Value)))
+            : null;
+
+        return new Abilities(hands, mouth, tail, feet);
     }
 
     private IntimacyRole GetRole(Session session, EntityUid uid)
@@ -228,14 +221,16 @@ public sealed partial class IntimacySystem
     ///     null if they can.
     /// </summary>
     private string? ActionBlocked(
+        EntityUid actor,
         IntimacyActionPrototype action,
         IntimacyZonePrototype zone,
         IntimacyReach? reach,
         string? covered,
         Abilities abilities,
-        EntityUid partner)
+        EntityUid partner,
+        int standingHeightTier)
     {
-        if (reach == null || !reach.Get(action.Means).Contains(zone.ID))
+        if (reach == null || !Reaches(reach, action.Means, zone, standingHeightTier))
             return Loc.GetString($"intimacy-blocked-reach-{action.Means.ToString().ToLowerInvariant()}");
 
         switch (action.Means)
@@ -246,6 +241,8 @@ public sealed partial class IntimacySystem
                 return abilities.Mouth;
             case IntimacyMeans.Tail when abilities.Tail != null:
                 return abilities.Tail;
+            case IntimacyMeans.Feet when abilities.Feet != null:
+                return abilities.Feet;
         }
 
         if (covered == null)
@@ -257,7 +254,48 @@ public sealed partial class IntimacySystem
                 ("target", Identity.Entity(partner, EntityManager)), ("clothing", covered));
         }
 
-        return action.RequiresBare ? Loc.GetString("intimacy-blocked-covered", ("clothing", covered)) : null;
+        if (action.RequiresBare)
+            return Loc.GetString("intimacy-blocked-covered", ("clothing", covered));
+
+        return null;
+    }
+
+    /// <summary>
+    ///     Whether <paramref name="means"/> reaches <paramref name="zone"/> in a position. Standing face to face,
+    ///     height changes what a mouth gets to: someone much shorter is right at the partner's chest and shoulders,
+    ///     someone much taller can kiss the top of their head. Only zones their hands already reach.
+    /// </summary>
+    private static bool Reaches(IntimacyReach reach, IntimacyMeans means, IntimacyZonePrototype zone, int standingHeightTier)
+    {
+        if (reach.Get(means).Contains(zone.ID))
+            return true;
+
+        if (means != IntimacyMeans.Mouth || !reach.Hands.Contains(zone.ID))
+            return false;
+
+        return standingHeightTier <= -2 && zone.Level == IntimacyZoneLevel.Upper
+               || standingHeightTier >= 2 && zone.Level == IntimacyZoneLevel.High;
+    }
+
+    /// <summary>
+    ///     The actor's height tier against the partner while both stand (see <see cref="Reaches"/>), else 0.
+    /// </summary>
+    private int StandingHeightTier(Session session, EntityUid actor, EntityUid partner)
+    {
+        return BothStanding(session) ? IntimacySize.Tier(CompareSize(actor, partner), IntimacySizeAxis.Height) : 0;
+    }
+
+    /// <summary>
+    ///     Lets other systems block an action (<see cref="IntimacyActionAttemptEvent"/>), after the built-in checks.
+    /// </summary>
+    private string? ActionDenied(EntityUid actor, EntityUid partner, IntimacyActionPrototype action, IntimacyZonePrototype zone)
+    {
+        var attempt = new IntimacyActionAttemptEvent(actor, partner, action.ID, zone.ID);
+        RaiseLocalEvent(actor, ref attempt);
+        if (attempt.DenyReason == null)
+            RaiseLocalEvent(partner, ref attempt);
+
+        return attempt.DenyReason;
     }
 
     private IntimacyUiState BuildState(EntityUid actor, EntityUid partner)
@@ -265,18 +303,19 @@ public sealed partial class IntimacySystem
         var state = new IntimacyUiState
         {
             PartnerName = Identity.Name(partner, EntityManager, actor),
+            PartnerSize = DescribeSize(actor, partner),
         };
 
         if (TryComp<IntimacyParticipantComponent>(actor, out var mine))
         {
             state.MyStance = mine.Stance;
-            state.MyMood = mine.Mood;
+            state.MyMood = MoodOf(actor).ID;
         }
 
         if (TryComp<IntimacyParticipantComponent>(partner, out var theirs))
         {
             state.PartnerStance = theirs.Stance;
-            state.PartnerMood = theirs.Mood;
+            state.PartnerMood = MoodOf(partner).ID;
         }
 
         TryGetSession(actor, partner, out var session);
@@ -313,6 +352,7 @@ public sealed partial class IntimacySystem
 
         var reach = GetReach(role, state.View);
         var abilities = GetAbilities(actor);
+        var heightTier = StandingHeightTier(session, actor, partner);
 
         foreach (var zone in Zones)
         {
@@ -333,7 +373,8 @@ public sealed partial class IntimacySystem
                 if (!action.Zones.Contains(zone.ID))
                     continue;
 
-                var blocked = ActionBlocked(action, zone, reach, covered, abilities, partner);
+                var blocked = ActionBlocked(actor, action, zone, reach, covered, abilities, partner, heightTier)
+                              ?? ActionDenied(actor, partner, action, zone);
                 entry.Actions.Add(new IntimacyActionOption { Action = action.ID, Blocked = blocked });
                 entry.Reachable |= blocked == null;
             }
@@ -351,6 +392,7 @@ public sealed partial class IntimacySystem
                 Position = option.ID,
                 BlockedA = PositionBlocked(option, IntimacyRoleSlot.A, actor, partner),
                 BlockedB = option.Symmetric ? null : PositionBlocked(option, IntimacyRoleSlot.B, actor, partner),
+                SizePlay = option.DependsOnSize,
             });
         }
 
@@ -406,6 +448,14 @@ public sealed partial class IntimacySystem
         var mine = position.GetRole(slot);
         var theirs = position.GetRole(slot == IntimacyRoleSlot.A ? IntimacyRoleSlot.B : IntimacyRoleSlot.A);
         var who = Identity.Entity(partner, EntityManager);
+
+        // Size first: no chair or wall fixes that. Whether the viewer's side suits them next to the partner, and the
+        // partner's side suits the partner.
+        if ((SizeBlocked(mine, viewer, partner, viewerHolds: true, viewerPartner: partner)
+             ?? SizeBlocked(theirs, partner, viewer, viewerHolds: false, viewerPartner: partner)) is { } size)
+        {
+            return size;
+        }
 
         if (mine.RequiresSeat && !IsSeated(viewer))
             return Loc.GetString("intimacy-blocked-seat-self");

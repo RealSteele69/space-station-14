@@ -140,7 +140,7 @@ public sealed partial class SizeRaySystem : EntitySystem
                 _size.TryAdjustSize(target, -GetStrength(ent));
                 break;
             case SizeRayMode.Restore:
-                _size.ResetSize(target);
+                _size.RestoreSize(target);
                 break;
         }
 
@@ -189,7 +189,7 @@ public sealed partial class SizeRaySystem : EntitySystem
             {
                 SizeRayMode.Grow when !_size.CanAdjust(target, GetStrength(ent)) => "size-ray-fail-max",
                 SizeRayMode.Shrink when !_size.CanAdjust(target, -GetStrength(ent)) => "size-ray-fail-min",
-                SizeRayMode.Restore when !HasComp<SizeManipulatedComponent>(target) => "size-ray-fail-normal",
+                SizeRayMode.Restore when !_size.NeedsRestore(target) => "size-ray-fail-normal",
                 _ => null,
             };
         }

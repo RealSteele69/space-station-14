@@ -176,6 +176,7 @@ public abstract partial class SharedInteractionVerbsSystem : EntitySystem
             BreakOnHandChange = proto.RequiresHands,
             NeedHand = proto.RequiresHands,
             RequireCanInteract = proto.RequiresCanInteract,
+            Hidden = proto.DoAfter.Hidden || proto.PrivateDoAfter, // Claw Command
             Delay = wait,
             Event = new InteractionVerbDoAfterEvent(proto.ID, ctx),
         };

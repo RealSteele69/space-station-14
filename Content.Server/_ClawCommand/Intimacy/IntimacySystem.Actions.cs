@@ -52,7 +52,8 @@ public sealed partial class IntimacySystem
         var view = GetView(actor, target, session);
         var reach = GetReach(GetRole(session, actor), view);
         var covered = CoveredBy(zone, target);
-        if (ActionBlocked(action, zone, reach, covered, GetAbilities(actor), target) is { } blocked)
+        if ((ActionBlocked(actor, action, zone, reach, covered, GetAbilities(actor), target, StandingHeightTier(session, actor, target))
+             ?? ActionDenied(actor, target, action, zone)) is { } blocked)
         {
             _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
             return;
@@ -60,7 +61,7 @@ public sealed partial class IntimacySystem
 
         me.NextAction = now + ActionCooldown;
 
-        Narrate(session, actor, ComposeActionLine(actor, target, action, zone, msg.Firmness, msg.Intent, covered));
+        Narrate(session, actor, ComposeActionLine(session, actor, target, action, zone, msg.Firmness, msg.Intent, covered));
 
         if (action.Sound != null)
             _audio.PlayPvs(action.Sound, target, ActionSoundParams);
@@ -71,20 +72,17 @@ public sealed partial class IntimacySystem
             var heat = 0.25f + 0.2f * (int) msg.Firmness + zone.Sensitivity * 0.3f;
             React(session, target, actor, feeling, heat, ZoneName(zone, target), _random.Prob(0.6f));
         }
+
+        ApplyEffects(action.Effects, actor, target);
+        var performed = new IntimacyActionPerformedEvent(actor, target, action.ID, zone.ID, msg.Firmness, msg.Intent);
+        RaiseLocalEvent(actor, ref performed);
+        RaiseLocalEvent(target, ref performed);
     }
 
     private float ReactionChance(EntityUid reactor, IntimacyZonePrototype zone, IntimacyActionPrototype action, IntimacyFirmness firmness)
     {
         var chance = 0.2f + zone.Sensitivity * 0.3f + action.Intensity * 0.2f + 0.08f * (int) firmness;
-        chance *= MoodOf(reactor) switch
-        {
-            IntimacyMood.Aloof => 0.45f,
-            IntimacyMood.Afterglow => 0.7f,
-            IntimacyMood.Shy => 1.1f,
-            IntimacyMood.InHeat => 1.35f,
-            IntimacyMood.AtPeak => 1.5f,
-            _ => 1f,
-        };
+        chance *= MoodOf(reactor).ReactionChance;
 
         return Math.Clamp(chance, 0.05f, 0.9f);
     }
@@ -98,24 +96,9 @@ public sealed partial class IntimacySystem
         if (actionFeeling is { } forced && _random.Prob(0.75f))
             return forced;
 
-        switch (MoodOf(reactor))
-        {
-            case IntimacyMood.Aloof:
-                return IntimacyFeeling.Restrained;
-            case IntimacyMood.Playful:
-                return _random.Prob(0.7f) ? IntimacyFeeling.Playful : IntimacyFeeling.Pleasure;
-            case IntimacyMood.Shy:
-                return _random.Prob(0.7f) ? IntimacyFeeling.Shy : IntimacyFeeling.Surprised;
-            case IntimacyMood.InHeat:
-                return _random.Prob(0.65f) ? IntimacyFeeling.Needy : IntimacyFeeling.Pleasure;
-            case IntimacyMood.AtPeak:
-                return IntimacyFeeling.Peak;
-            case IntimacyMood.Yielding:
-                return IntimacyFeeling.Pleasure;
-            case IntimacyMood.Devoted:
-            case IntimacyMood.Afterglow:
-                return IntimacyFeeling.Content;
-        }
+        // The mood decides, if it leans towards any feelings.
+        if (PickWeighted(MoodOf(reactor).Feelings) is { } moodFeeling)
+            return moodFeeling;
 
         if (TryComp<IntimacyParticipantComponent>(reactor, out var participant)
             && participant.Stance == IntimacyStance.Dominant
@@ -141,9 +124,8 @@ public sealed partial class IntimacySystem
 
         var me = EnsureComp<IntimacyParticipantComponent>(reactor);
         var now = _timing.CurTime;
-        var mood = me.Mood;
-        if (mood is IntimacyMood.InHeat or IntimacyMood.AtPeak)
-            heat += 0.3f;
+        var mood = MoodOf(reactor);
+        heat += mood.Heat;
 
         IntimacyVoicePrototype? voice = null;
         if (now >= me.NextReactionVoice)
@@ -173,9 +155,14 @@ public sealed partial class IntimacySystem
         if (StanceKey(toward) is { } theirStance && StanceKey(reactor) is { } myStance && _random.Prob(0.4f))
             keys.Add($"intimacy-react-{theirStance}-{myStance}");
 
+        // Feeling small and treasured in someone's arms, or big and careful with them.
+        var sizeWords = SizeWords(reactor, toward, IntimacySizeAxis.Overall, standing: false);
+        if (RollSize(sizeWords, SizeReactionChance, cap: 0.6f))
+            keys.AddRange(SizeKeys("intimacy-react-size", sizeWords));
+
         // A set mood colours every reaction; without one, the feeling of the touch does (giggles for tickles).
-        if (mood != IntimacyMood.Neutral)
-            keys.Add($"intimacy-react-{Key(mood)}");
+        if (!mood.Default)
+            keys.Add($"intimacy-react-{mood.Key}");
 
         keys.Add($"intimacy-react-{Key(feeling)}");
         keys.Add("intimacy-react-neutral");
@@ -264,7 +251,7 @@ public sealed partial class IntimacySystem
         me.NextVoice = now + VoiceCooldown;
         me.NextReactionVoice = now + ReactionVoiceCooldown;
 
-        var heated = me.Mood is IntimacyMood.InHeat or IntimacyMood.AtPeak
+        var heated = MoodOf(actor).Heated
                      || session.Activity is { Pace: >= IntimacyPace.Fast };
 
         PlayVoice(actor, voice, heated);
@@ -276,7 +263,7 @@ public sealed partial class IntimacySystem
     {
         var actor = msg.Actor;
         if (!_openOn.TryGetValue(actor, out var on) || on != target
-            || !Enum.IsDefined(msg.Stance) || !Enum.IsDefined(msg.Mood))
+            || !Enum.IsDefined(msg.Stance) || !_proto.TryIndex(msg.Mood, out var newMood))
         {
             return;
         }
@@ -289,9 +276,9 @@ public sealed partial class IntimacySystem
         me.NextStatus = now + StatusCooldown;
 
         var stanceChanged = me.Stance != msg.Stance;
-        var moodChanged = me.Mood != msg.Mood;
+        var moodChanged = MoodOf(actor).ID != newMood.ID;
         me.Stance = msg.Stance;
-        me.Mood = msg.Mood;
+        me.Mood = newMood.ID;
 
         if (!TryGetSession(actor, target, out var session))
         {
@@ -303,8 +290,8 @@ public sealed partial class IntimacySystem
         if (stanceChanged && msg.Stance != IntimacyStance.None)
             Narrate(session, actor, PickLine(new[] { $"intimacy-stance-{Key(msg.Stance)}" }, args));
 
-        if (moodChanged && msg.Mood != IntimacyMood.Neutral)
-            Narrate(session, actor, PickLine(new[] { $"intimacy-mood-{Key(msg.Mood)}" }, args));
+        if (moodChanged && !newMood.Default)
+            Narrate(session, actor, PickLine(new[] { $"intimacy-mood-{newMood.Key}" }, args));
 
         RefreshBoth(session);
     }
@@ -338,8 +325,15 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        Narrate(session, actor, PickLine(new[] { facing ? "intimacy-turn-face" : "intimacy-turn-away" },
-            ("user", Ident(actor)), ("target", Ident(target))));
+        // Turning someone much lighter around takes nothing at all; someone much heavier has to let themselves be turned.
+        var turnKey = facing ? "intimacy-turn-face" : "intimacy-turn-away";
+        var keys = new List<string>(8);
+        var sizeWords = SizeWords(actor, target, IntimacySizeAxis.Weight, standing: false);
+        if (RollSize(sizeWords, SizeTurnChance))
+            keys.AddRange(SizeKeys(turnKey, sizeWords));
+
+        keys.Add(turnKey);
+        Narrate(session, actor, PickLine(keys, ("user", Ident(actor)), ("target", Ident(target))));
 
         RefreshBoth(session);
     }
@@ -360,12 +354,17 @@ public sealed partial class IntimacySystem
         var cooldown = Math.Max(10f, Cfg.GetCVar(ClawCCVars.IntimacyClimaxCooldown));
         me.NextClimax = _timing.CurTime + TimeSpan.FromSeconds(cooldown);
         var stance = StanceKey(actor);
-        me.Mood = IntimacyMood.Afterglow;
+        if (AfterClimaxMood() is { } afterglow)
+            me.Mood = afterglow.ID;
 
         if (_proto.TryIndex(MoanVoice, out var moan))
             PlayVoice(actor, moan, heated: true);
 
-        var keys = new List<string>(2);
+        var keys = new List<string>(8);
+        var sizeWords = SizeWords(actor, target, IntimacySizeAxis.Overall, standing: false);
+        if (RollSize(sizeWords, SizeClimaxChance))
+            keys.AddRange(SizeKeys("intimacy-climax", sizeWords));
+
         if (stance != null)
             keys.Add($"intimacy-climax-{stance}");
 
@@ -377,6 +376,13 @@ public sealed partial class IntimacySystem
             _reservoir.Release(actor);
 
         React(session, target, actor, IntimacyFeeling.Pleasure, 0.8f, null, _random.Prob(0.5f));
+
+        ProtoId<IntimacyActivityPrototype>? activityId = session.Activity?.Id;
+        if (activityId is { } runningId && _proto.TryIndex(runningId, out var runningActivity))
+            ApplyEffects(runningActivity.ClimaxEffects, actor, target);
+
+        var climax = new IntimacyClimaxEvent(target, activityId);
+        RaiseLocalEvent(actor, ref climax);
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"{ToPrettyString(actor):player} climaxed with {ToPrettyString(target):player}");

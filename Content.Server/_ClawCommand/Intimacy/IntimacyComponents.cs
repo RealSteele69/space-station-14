@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._ClawCommand.Intimacy;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._ClawCommand.Intimacy;
 
@@ -21,8 +22,11 @@ public sealed partial class IntimacyParticipantComponent : Component
     [DataField]
     public IntimacyStance Stance;
 
+    /// <summary>
+    ///     Their mood; null is the default mood.
+    /// </summary>
     [DataField]
-    public IntimacyMood Mood;
+    public ProtoId<IntimacyMoodPrototype>? Mood;
 
     public TimeSpan NextAction;
     public TimeSpan NextVoice;

@@ -2,7 +2,11 @@
 # accepts or declines. Each side reaches zones of the partner with hands / mouth / body / tail.
 # view: how that side sees the partner (Front / Back / Left / Right); without it, it follows where they actually face.
 # reach is keyed by the angle the partner is seen from (Front / Back / Side); fixed views only need their own.
-# posture Lying lays that partner down in the game (and stands them back up afterwards).
+# posture Lying lays that partner down in the game (and stands them back up afterwards); Held is carried or lifted
+# by the partner (they stay standing in the game).
+# size: how whoever takes that side has to compare to the partner (axis Overall / Height / Weight, atLeast / atMost as
+# a ratio of theirs to the partner's). Unmet, the side stays locked in the panel with the reason on hover.
+# sizeBy: which size difference the narration looks at first (Height while standing, Weight for lifting).
 # Narration: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-positions.ftl ("intimacy-pos-<id>-...").
 
 # --- Standing ---
@@ -15,6 +19,7 @@
   default: true
   canTurnPartner: true
   order: 1
+  sizeBy: Height
   a:
     name: intimacy-role-close
     reach:
@@ -64,6 +69,7 @@
   category: intimacy-category-standing
   facing: FaceEachOther
   order: 3
+  sizeBy: Height
   a:
     name: intimacy-role-dancer
     view: Front
@@ -164,6 +170,7 @@
       Front:
         hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Hands ]
         tail: [ Arms ]
+        feet: [ Thighs, Chest, Hands ]
   activities:
   - activity: Worship
     leads: [ A ]
@@ -179,6 +186,11 @@
     name: intimacy-role-behind
     posture: Kneeling
     view: Back
+    size:
+    - axis: Height
+      atLeast: 0.6
+      reason: intimacy-size-allfours-self
+      partnerReason: intimacy-size-allfours-partner
     reach:
       Back:
         hands: [ Hair, Shoulders, Back, LowerBack, Waist, Hips, Rear, Thighs, Tail ]
@@ -212,6 +224,11 @@
     posture: Sitting
     view: Front
     requiresSeat: true
+    size:
+    - axis: Weight
+      atLeast: 0.45
+      reason: intimacy-size-lap-self
+      partnerReason: intimacy-size-lap-partner
     reach:
       Front:
         hands: [ Hair, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Waist, Hips, Rear, Thighs ]
@@ -246,6 +263,11 @@
     posture: Sitting
     view: Back
     requiresSeat: true
+    size:
+    - axis: Weight
+      atLeast: 0.45
+      reason: intimacy-size-lap-self
+      partnerReason: intimacy-size-lap-partner
     reach:
       Back:
         hands: [ Hair, Arms, Chest, Belly, Waist, Hips, Groin, Thighs ]
@@ -316,6 +338,7 @@
         mouth: [ Lips, Face, Ears, Neck, Shoulders ]
         body: [ Chest, Belly, Hips, Groin, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet, Thighs ]
   activities:
   - activity: Snuggle
   - activity: MakeOut
@@ -338,6 +361,7 @@
         mouth: [ Hair, Ears, Neck, Nape, Shoulders ]
         body: [ Back, Hips, Rear, Thighs ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet ]
   b:
     name: intimacy-role-littlespoon
     posture: Lying
@@ -348,6 +372,7 @@
         mouth: [ Arms, Hands ]
         body: [ Hips, Groin ]
         tail: [ Waist, Thighs ]
+        feet: [ Feet ]
   activities:
   - activity: Snuggle
   - activity: Grind
@@ -361,10 +386,16 @@
   category: intimacy-category-lying
   facing: FaceEachOther
   order: 32
+  sizeBy: Weight
   a:
     name: intimacy-role-ontop
     posture: Lying
     view: Front
+    size:
+    - axis: Weight
+      atMost: 2.5
+      reason: intimacy-size-ontop-self
+      partnerReason: intimacy-size-ontop-partner
     reach:
       Front:
         hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist, Hips, Thighs ]
@@ -394,10 +425,16 @@
   category: intimacy-category-lying
   facing: FaceEachOther
   order: 33
+  sizeBy: Weight
   a:
     name: intimacy-role-astride
     posture: Sitting
     view: Front
+    size:
+    - axis: Weight
+      atMost: 2.2
+      reason: intimacy-size-astride-self
+      partnerReason: intimacy-size-astride-partner
     reach:
       Front:
         hands: [ Hair, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist ]
@@ -456,6 +493,12 @@
     name: intimacy-role-toptotail
     posture: Lying
     view: Front
+    size:
+    - axis: Height
+      atLeast: 0.6
+      atMost: 1.67
+      reason: intimacy-size-toptotail-self
+      partnerReason: intimacy-size-toptotail-partner
     reach:
       Front:
         hands: [ Belly, Hips, Rear, Thighs, Feet ]
@@ -463,3 +506,562 @@
         tail: [ Thighs ]
   activities:
   - activity: Worship
+
+# --- Lifted and carried ---
+# The one lifting needs enough weight behind them: lifting someone heavier than themselves is out, and the lighter
+# the one lifted, the more effortless the narration makes it.
+
+- type: intimacyPosition
+  id: Carried
+  name: intimacy-pos-name-carried
+  description: intimacy-pos-desc-carried
+  category: intimacy-category-lifted
+  facing: FaceEachOther
+  order: 40
+  sizeBy: Weight
+  a:
+    name: intimacy-role-lifting
+    view: Front
+    size:
+    - axis: Weight
+      atLeast: 0.9
+      reason: intimacy-size-lift-self
+      partnerReason: intimacy-size-lift-partner
+    reach:
+      Front:
+        hands: [ Back, LowerBack, Waist, Hips, Rear, Thighs, Tail ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
+        body: [ Chest, Belly, Hips, Groin ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-carried
+    posture: Held
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Chest, Back ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        body: [ Chest, Belly, Hips, Groin ]
+        tail: [ Arms, Waist ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+  - activity: MakeLove
+    leads: [ A ]
+  - activity: Ride
+    leads: [ B ]
+
+- type: intimacyPosition
+  id: LiftedAgainstWall
+  name: intimacy-pos-name-liftedagainstwall
+  description: intimacy-pos-desc-liftedagainstwall
+  category: intimacy-category-lifted
+  facing: FaceEachOther
+  order: 41
+  sizeBy: Weight
+  a:
+    name: intimacy-role-holdingup
+    view: Front
+    size:
+    - axis: Weight
+      atLeast: 0.8 # the wall takes some of the weight
+      reason: intimacy-size-lift-self
+      partnerReason: intimacy-size-lift-partner
+    reach:
+      Front:
+        hands: [ Hair, Face, Neck, Arms, Hands, Waist, Hips, Rear, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
+        body: [ Chest, Belly, Hips, Groin, Thighs ]
+        tail: [ Waist, Thighs ]
+  b:
+    name: intimacy-role-pinnedup
+    posture: Held
+    view: Front
+    requiresWall: true
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Back ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        body: [ Chest, Belly, Hips, Groin ]
+        tail: [ Waist, Thighs ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+  - activity: MakeLove
+    leads: [ A ]
+
+- type: intimacyPosition
+  id: Cradled
+  name: intimacy-pos-name-cradled
+  description: intimacy-pos-desc-cradled
+  category: intimacy-category-lifted
+  order: 42
+  sizeBy: Weight
+  a:
+    name: intimacy-role-carrying
+    view: Front
+    size:
+    - axis: Weight
+      atLeast: 0.9
+      reason: intimacy-size-lift-self
+      partnerReason: intimacy-size-lift-partner
+    reach:
+      Front:
+        hands: [ Shoulders, Back, Waist, Hips, Thighs ]
+        mouth: [ Lips, Face, Hair, Ears, Neck ]
+        body: [ Chest ]
+        tail: [ Thighs, Waist ]
+  b:
+    name: intimacy-role-cradled
+    posture: Held
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Chest ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        body: [ Chest ]
+        tail: [ Arms, Waist ]
+  activities:
+  - activity: MakeOut
+  - activity: Snuggle
+
+- type: intimacyPosition
+  id: OverTheShoulder
+  name: intimacy-pos-name-overtheshoulder
+  description: intimacy-pos-desc-overtheshoulder
+  category: intimacy-category-lifted
+  order: 43
+  sizeBy: Weight
+  a:
+    name: intimacy-role-shouldering
+    view: Back
+    size:
+    - axis: Weight
+      atLeast: 0.9 # a fireman's carry works on someone about your own weight
+      reason: intimacy-size-lift-self
+      partnerReason: intimacy-size-lift-partner
+    reach:
+      Back:
+        hands: [ Back, LowerBack, Rear, Thighs, Feet, Tail ]
+        mouth: [ Hips, Rear, Thighs ]
+        body: [ Belly ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-slungover
+    posture: Held
+    view: Back
+    reach:
+      Back:
+        hands: [ Back, LowerBack, Rear, Tail ]
+        mouth: [ Back, LowerBack ]
+        tail: [ Thighs ]
+        feet: [ Belly, Chest ]
+
+- type: intimacyPosition
+  id: OnTheShoulders
+  name: intimacy-pos-name-ontheshoulders
+  description: intimacy-pos-desc-ontheshoulders
+  category: intimacy-category-lifted
+  facing: FaceEachOther
+  order: 44
+  sizeBy: Weight
+  a:
+    name: intimacy-role-shouldering
+    view: Front
+    size:
+    - axis: Weight
+      atLeast: 1.4
+      reason: intimacy-size-ontheshoulders-self
+      partnerReason: intimacy-size-ontheshoulders-partner
+    reach:
+      Front:
+        hands: [ Waist, Hips, Rear, Thighs, Back, LowerBack ]
+        mouth: [ Groin, Thighs, Belly, Hips ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-ontheirshoulders
+    posture: Held
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders ]
+        mouth: [ Hair ]
+        tail: [ Face, Neck ]
+  activities:
+  - activity: Worship
+    leads: [ A ]
+
+- type: intimacyPosition
+  id: UpsideDownLift
+  name: intimacy-pos-name-upsidedownlift
+  description: intimacy-pos-desc-upsidedownlift
+  category: intimacy-category-lifted
+  facing: FaceEachOther
+  order: 45
+  sizeBy: Weight
+  a:
+    name: intimacy-role-holdingupsidedown
+    view: Front
+    size:
+    - axis: Weight
+      atLeast: 1.6
+      reason: intimacy-size-upsidedown-self
+      partnerReason: intimacy-size-upsidedown-partner
+    - axis: Height
+      atLeast: 1.08
+      reason: intimacy-size-upsidedown-height-self
+      partnerReason: intimacy-size-upsidedown-height-partner
+    reach:
+      Front:
+        hands: [ Thighs, Rear, Hips, Waist, Back, Belly ]
+        mouth: [ Groin, Thighs, Belly, Hips ]
+        body: [ Chest, Belly ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-upsidedown
+    posture: Held
+    view: Front
+    reach:
+      Front:
+        hands: [ Thighs, Rear, Hips, Waist ]
+        mouth: [ Groin, Thighs, Belly, Hips ]
+        tail: [ Thighs ]
+  activities:
+  - activity: Worship
+
+# --- Size play ---
+# Only open to partners of very different sizes, in the right roles.
+
+- type: intimacyPosition
+  id: KneelingEyeToEye
+  name: intimacy-pos-name-kneelingeyetoeye
+  description: intimacy-pos-desc-kneelingeyetoeye
+  category: intimacy-category-size
+  facing: FaceEachOther
+  order: 50
+  a:
+    name: intimacy-role-kneelingtall
+    posture: Kneeling
+    view: Front
+    size:
+    - axis: Height
+      atLeast: 1.35
+      reason: intimacy-size-eyetoeye-self
+      partnerReason: intimacy-size-eyetoeye-partner
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
+        body: [ Chest, Belly ]
+        tail: [ Waist, Thighs ]
+  b:
+    name: intimacy-role-standingclose
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Hands, Chest, Back ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        body: [ Chest, Belly ]
+        tail: [ Arms, Waist ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+
+- type: intimacyPosition
+  id: DancingOnFeet
+  name: intimacy-pos-name-dancingonfeet
+  description: intimacy-pos-desc-dancingonfeet
+  category: intimacy-category-size
+  facing: FaceEachOther
+  order: 51
+  sizeBy: Height
+  a:
+    name: intimacy-role-dancer
+    view: Front
+    size:
+    - axis: Height
+      atLeast: 1.1
+      reason: intimacy-size-onfeet-self
+      partnerReason: intimacy-size-onfeet-partner
+    - axis: Weight
+      atLeast: 1.25
+      reason: intimacy-size-onfeet-self
+      partnerReason: intimacy-size-onfeet-partner
+    reach:
+      Front:
+        hands: [ Hair, Neck, Shoulders, Back, LowerBack, Waist, Hips, Hands ]
+        mouth: [ Hair, Ears, Face, Lips, Neck ]
+        body: [ Chest, Belly ]
+        tail: [ Waist ]
+  b:
+    name: intimacy-role-ontheirfeet
+    posture: Held
+    view: Front
+    reach:
+      Front:
+        hands: [ Neck, Shoulders, Back, Chest, Waist, Hands ]
+        mouth: [ Lips, Neck, Chest ]
+        body: [ Chest, Belly ]
+        tail: [ Waist ]
+        feet: [ Feet ]
+  activities:
+  - activity: Sway
+  - activity: MakeOut
+
+- type: intimacyPosition
+  id: PerchedOnKnee
+  name: intimacy-pos-name-perchedonknee
+  description: intimacy-pos-desc-perchedonknee
+  category: intimacy-category-size
+  order: 52
+  a:
+    name: intimacy-role-seated
+    posture: Sitting
+    view: Front
+    requiresSeat: true
+    size:
+    - axis: Overall
+      atLeast: 1.25
+      reason: intimacy-size-knee-self
+      partnerReason: intimacy-size-knee-partner
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Shoulders, Arms, Hands, Chest, Belly, Back, LowerBack, Waist, Hips, Thighs, Feet ]
+        mouth: [ Hair, Ears, Face, Lips, Neck, Shoulders ]
+        body: [ Chest ]
+        tail: [ Waist, Thighs ]
+  b:
+    name: intimacy-role-perched
+    posture: Sitting
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Chest, Arms, Hands ]
+        mouth: [ Lips, Face, Ears, Neck, Chest, Shoulders ]
+        body: [ Chest, Thighs ]
+        tail: [ Arms, Waist ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+    leads: [ B ]
+  - activity: Pamper
+    leads: [ A ]
+
+- type: intimacyPosition
+  id: ThighRide
+  name: intimacy-pos-name-thighride
+  description: intimacy-pos-desc-thighride
+  category: intimacy-category-size
+  facing: FaceEachOther
+  order: 53
+  sizeBy: Weight
+  a:
+    name: intimacy-role-lyingback
+    posture: Lying
+    view: Front
+    size:
+    - axis: Overall
+      atLeast: 1.2
+      reason: intimacy-size-thigh-self
+      partnerReason: intimacy-size-thigh-partner
+    reach:
+      Front:
+        hands: [ Hands, Chest, Belly, Waist, Hips, Rear, Thighs ]
+        body: [ Groin, Thighs ]
+        tail: [ Thighs, Waist ]
+  b:
+    name: intimacy-role-ridingthigh
+    posture: Sitting
+    view: Front
+    reach:
+      Front:
+        hands: [ Hands, Chest, Belly, Hips, Thighs ]
+        body: [ Thighs, Hips ]
+        tail: [ Thighs ]
+  activities:
+  - activity: Ride
+    leads: [ B ]
+  - activity: Grind
+    leads: [ B ]
+
+- type: intimacyPosition
+  id: OnTheirChest
+  name: intimacy-pos-name-ontheirchest
+  description: intimacy-pos-desc-ontheirchest
+  category: intimacy-category-size
+  order: 54
+  a:
+    name: intimacy-role-pillow
+    posture: Lying
+    view: Front
+    size:
+    - axis: Overall
+      atLeast: 1.3
+      reason: intimacy-size-chest-self
+      partnerReason: intimacy-size-chest-partner
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Back, LowerBack, Rear, Thighs, Tail ]
+        mouth: [ Hair, Ears, Face, Lips, Neck ]
+        body: [ Chest, Belly, Groin, Thighs ]
+        tail: [ Thighs, Waist ]
+  b:
+    name: intimacy-role-onchest
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Face, Neck, Shoulders, Arms, Chest, Belly ]
+        mouth: [ Lips, Face, Neck, Chest ]
+        body: [ Chest, Belly ]
+        tail: [ Arms, Waist ]
+        feet: [ Thighs ]
+  activities:
+  - activity: Snuggle
+  - activity: MakeOut
+  - activity: Grind
+
+- type: intimacyPosition
+  id: Caged
+  name: intimacy-pos-name-caged
+  description: intimacy-pos-desc-caged
+  category: intimacy-category-size
+  facing: FaceEachOther
+  order: 55
+  a:
+    name: intimacy-role-caging
+    posture: Lying
+    view: Front
+    size:
+    - axis: Overall
+      atLeast: 1.3
+      reason: intimacy-size-caged-self
+      partnerReason: intimacy-size-caged-partner
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist, Hips, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest, Belly ]
+        body: [ Chest, Belly, Hips, Groin, Thighs ]
+        tail: [ Thighs, Waist ]
+  b:
+    name: intimacy-role-cagedbeneath
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Face, Neck, Shoulders, Arms, Chest, Belly, Waist, Back, Hips ]
+        mouth: [ Neck, Chest, Shoulders ]
+        body: [ Chest, Belly, Hips, Groin ]
+        tail: [ Waist, Thighs ]
+        feet: [ Thighs ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+  - activity: MakeLove
+    leads: [ A ]
+
+- type: intimacyPosition
+  id: CuppedInHands
+  name: intimacy-pos-name-cuppedinhands
+  description: intimacy-pos-desc-cuppedinhands
+  category: intimacy-category-size
+  order: 56
+  a:
+    name: intimacy-role-holdinghands
+    view: Front
+    size:
+    - axis: Overall
+      atLeast: 1.9
+      reason: intimacy-size-cupped-self
+      partnerReason: intimacy-size-cupped-partner
+    - axis: Weight
+      atLeast: 5
+      reason: intimacy-size-cupped-self
+      partnerReason: intimacy-size-cupped-partner
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck, Shoulders, Arms, Hands, Chest, Belly, Back, Waist, Hips, Rear, Thighs, Feet, Tail ]
+        mouth: [ Hair, Ears, Face, Lips, Neck, Chest, Belly, Hands, Feet ]
+  b:
+    name: intimacy-role-cupped
+    posture: Held
+    view: Front
+    reach:
+      Front:
+        hands: [ Lips, Face, Hands ]
+        mouth: [ Lips, Face, Hands ]
+        body: [ Hands ]
+        tail: [ Hands ]
+        feet: [ Hands ]
+  activities:
+  - activity: Snuggle
+  - activity: Pamper
+    leads: [ A ]
+  - activity: MakeOut
+
+# --- Feet and paws ---
+
+- type: intimacyPosition
+  id: FeetInLap
+  name: intimacy-pos-name-feetinlap
+  description: intimacy-pos-desc-feetinlap
+  category: intimacy-category-feet
+  order: 60
+  a:
+    name: intimacy-role-holdingfeet
+    posture: Sitting
+    view: Front
+    reach:
+      Front:
+        hands: [ Feet, Thighs ]
+        mouth: [ Feet ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-feetup
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        tail: [ Thighs ]
+        feet: [ Hands, Chest, Belly, Thighs, Groin ]
+  activities:
+  - activity: FootRub
+    leads: [ A ]
+  - activity: AdoreFeet
+    leads: [ A ]
+  - activity: FootPlay
+    leads: [ B ]
+
+- type: intimacyPosition
+  id: AtTheirFeet
+  name: intimacy-pos-name-attheirfeet
+  description: intimacy-pos-desc-attheirfeet
+  category: intimacy-category-feet
+  facing: FaceEachOther
+  order: 61
+  a:
+    name: intimacy-role-attheirfeet
+    posture: Kneeling
+    view: Front
+    reach:
+      Front:
+        hands: [ Feet, Thighs, Hands ]
+        mouth: [ Feet, Thighs, Hands ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-enthroned
+    posture: Sitting
+    view: Front
+    requiresSeat: true
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Neck ]
+        tail: [ Face, Neck ]
+        feet: [ Face, Lips, Chest, Belly, Hands, Thighs, Groin ]
+  activities:
+  - activity: AdoreFeet
+    leads: [ A ]
+  - activity: FootRub
+    leads: [ A ]
+  - activity: FootPlay
+    leads: [ B ]

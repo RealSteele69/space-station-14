@@ -24,13 +24,13 @@
   components:
   - type: SubGamemodes
     rules:
-    - prob: 0.78 # nothing
+    - prob: 0.84 # nothing
       orGroup: major
     - id: SubNukeops
-      prob: 0.12
+      prob: 0.08 # Claw Command - was 0.12
       orGroup: major
     - id: SubRevolutionary
-      prob: 0.10
+      prob: 0.08 # Claw Command - was 0.10
       orGroup: major
 
 - type: entity
@@ -41,7 +41,7 @@
   - type: SubGamemodes
     rules:
     - id: CCIrregularSubTraitor
-      prob: 0.2
+      prob: 0.15 # Claw Command - was 0.2
     - id: Thief
       prob: 0.50
 
@@ -52,13 +52,13 @@
   components:
   - type: SubGamemodes
     rules:
-    - prob: 0.62 # nothing
+    - prob: 0.74 # nothing
       orGroup: major
     - id: SubNukeops
-      prob: 0.20
+      prob: 0.13 # Claw Command - was 0.20; below Secret Medium's 0.20
       orGroup: major
     - id: SubRevolutionary
-      prob: 0.18
+      prob: 0.13 # Claw Command - was 0.18
       orGroup: major
 
 - type: entity
@@ -69,7 +69,7 @@
   - type: SubGamemodes
     rules:
     - id: CCIrregularSubTraitor
-      prob: 0.4
+      prob: 0.3 # Claw Command - was 0.4
     - id: Thief
       prob: 0.50
 
@@ -80,13 +80,13 @@
   components:
   - type: SubGamemodes
     rules:
-    - prob: 0.48 # nothing
+    - prob: 0.62 # nothing
       orGroup: major
     - id: SubNukeops
-      prob: 0.26
+      prob: 0.19 # Claw Command - was 0.26; below Secret Hard's 0.28
       orGroup: major
     - id: SubRevolutionary
-      prob: 0.26
+      prob: 0.19 # Claw Command - was 0.26
       orGroup: major
 
 - type: entity
@@ -97,7 +97,7 @@
   - type: SubGamemodes
     rules:
     - id: CCIrregularSubTraitor
-      prob: 0.6
+      prob: 0.45 # Claw Command - was 0.6
     - id: Thief
       prob: 0.40
 

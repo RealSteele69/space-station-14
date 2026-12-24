@@ -1,6 +1,7 @@
 # Claw Command - what one partner can do to the other in the intimacy panel.
 # Narration: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-actions.ftl ("intimacy-act-<id>-...").
 # intensity (0..1): how much it tends to get a reaction. feeling: what that reaction expresses, if not the mood's.
+# means Feet: done with the actor's own feet or footpaws, which have to be bare (socks are fine).
 
 - type: intimacyAction
   id: Caress
@@ -16,7 +17,7 @@
   means: Hands
   order: 2
   intensity: 0.4
-  zones: [ Hair, Ears, Face, Arms, Back, Thighs, Tail ]
+  zones: [ Hair, Ears, Face, Arms, Back, Thighs, Feet, Tail ]
 
 - type: intimacyAction
   id: Trace
@@ -24,7 +25,7 @@
   means: Hands
   order: 3
   intensity: 0.5
-  zones: [ Lips, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Hips, Thighs ]
+  zones: [ Lips, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Hips, Thighs, Feet ]
 
 - type: intimacyAction
   id: Squeeze
@@ -49,7 +50,7 @@
   means: Hands
   order: 6
   intensity: 0.7
-  zones: [ Ears, Neck, Chest, Belly, Hips, Rear, Groin, Thighs ]
+  zones: [ Ears, Neck, Chest, Belly, Hips, Rear, Groin, Thighs, Feet ]
 
 - type: intimacyAction
   id: Cup
@@ -57,7 +58,7 @@
   means: Hands
   order: 7
   intensity: 0.6
-  zones: [ Face, Chest, Rear, Groin ]
+  zones: [ Face, Chest, Rear, Groin, Feet ]
 
 - type: intimacyAction
   id: PullClose
@@ -113,6 +114,28 @@
   feeling: Content
   zones: [ Hands ]
 
+# Grooming and looking after them: lotion for feet, combing fur, filing claws, oiling scales. Bare only.
+- type: intimacyAction
+  id: Tend
+  name: intimacy-action-tend
+  means: Hands
+  order: 14
+  intensity: 0.3
+  feeling: Content
+  usesFirmness: false
+  requiresBare: true
+  zones: [ Hair, Ears, Hands, Feet, Tail ]
+
+# Kneading like a contented cat ("making biscuits").
+- type: intimacyAction
+  id: Knead
+  name: intimacy-action-knead
+  means: Hands
+  order: 15
+  intensity: 0.35
+  feeling: Content
+  zones: [ Chest, Belly, Thighs, Back ]
+
 - type: intimacyAction
   id: Kiss
   name: intimacy-action-kiss
@@ -132,7 +155,7 @@
   requiresBare: true
   sound:
     collection: IntimacyLick
-  zones: [ Lips, Face, Ears, Neck, Hands, Chest, Belly, Groin, Thighs ]
+  zones: [ Lips, Face, Ears, Neck, Hands, Chest, Belly, Groin, Thighs, Feet ]
 
 - type: intimacyAction
   id: Nibble
@@ -140,7 +163,7 @@
   means: Mouth
   order: 22
   intensity: 0.65
-  zones: [ Lips, Ears, Neck, Nape, Shoulders, Hands, Hips, Thighs ]
+  zones: [ Lips, Ears, Neck, Nape, Shoulders, Hands, Hips, Thighs, Feet ]
 
 - type: intimacyAction
   id: Nuzzle
@@ -149,7 +172,7 @@
   order: 23
   intensity: 0.4
   feeling: Content
-  zones: [ Hair, Ears, Face, Neck, Nape, Hands, Chest, Belly, Tail ]
+  zones: [ Hair, Ears, Face, Neck, Nape, Hands, Chest, Belly, Feet, Tail ]
 
 - type: intimacyAction
   id: Whisper
@@ -203,3 +226,30 @@
   intensity: 0.45
   feeling: Playful
   zones: [ Face, Neck, Chest, Belly, Thighs ]
+
+# --- With their feet ---
+
+- type: intimacyAction
+  id: Footsie
+  name: intimacy-action-footsie
+  means: Feet
+  order: 50
+  intensity: 0.4
+  feeling: Playful
+  zones: [ Feet, Thighs, Belly, Chest ]
+
+- type: intimacyAction
+  id: FootPress
+  name: intimacy-action-footpress
+  means: Feet
+  order: 51
+  intensity: 0.45
+  zones: [ Face, Lips, Chest, Belly, Hands ]
+
+- type: intimacyAction
+  id: FootTease
+  name: intimacy-action-foottease
+  means: Feet
+  order: 52
+  intensity: 0.8
+  zones: [ Groin, Thighs ]

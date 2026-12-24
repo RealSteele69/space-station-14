@@ -17,6 +17,7 @@
   delay: 4 # twice as fast as Panta-Rhei's 8
   cooldown: 1 # the reservoir is the real limit
   cooldownOnSuccess: true
+  privateDoAfter: true # only the user sees the progress bar
   requiresHands: false
   requiresCanInteract: false # (= reach/access check) works while cuffed
   checkInteractionBlocker: false

@@ -28,10 +28,15 @@ public sealed class IntimacyUiState
 
     public string PartnerName = string.Empty;
 
+    /// <summary>
+    ///     The partner's height and weight and how they compare ("188 cm, 92 kg: taller and heavier than you").
+    /// </summary>
+    public string? PartnerSize;
+
     public IntimacyStance MyStance;
-    public IntimacyMood MyMood;
+    public ProtoId<IntimacyMoodPrototype>? MyMood;
     public IntimacyStance PartnerStance;
-    public IntimacyMood PartnerMood;
+    public ProtoId<IntimacyMoodPrototype>? PartnerMood;
 
     public ProtoId<IntimacyPositionPrototype>? Position;
     public IntimacyRoleSlot MyRole;
@@ -60,8 +65,8 @@ public sealed class IntimacyUiState
     public string Signature()
     {
         var sb = new StringBuilder(512);
-        sb.Append(Connected).Append('|').Append(Waiting).Append('|').Append(PartnerName).Append('|')
-            .Append(MyStance).Append(MyMood).Append(PartnerStance).Append(PartnerMood).Append('|')
+        sb.Append(Connected).Append('|').Append(Waiting).Append('|').Append(PartnerName).Append('|').Append(PartnerSize).Append('|')
+            .Append(MyStance).Append(MyMood?.Id).Append(PartnerStance).Append(PartnerMood?.Id).Append('|')
             .Append(Position?.Id).Append(MyRole).Append(View).Append(CanTurnPartner).Append('|')
             .Append(CanClimax).Append(ClimaxBlocked).Append('|');
 
@@ -76,7 +81,7 @@ public sealed class IntimacyUiState
 
         sb.Append('|');
         foreach (var pos in Positions)
-            sb.Append(pos.Position.Id).Append(pos.BlockedA).Append('/').Append(pos.BlockedB).Append(';');
+            sb.Append(pos.Position.Id).Append(pos.BlockedA).Append('/').Append(pos.BlockedB).Append(pos.SizePlay).Append(';');
 
         sb.Append('|');
         foreach (var act in Activities)
@@ -151,6 +156,11 @@ public sealed class IntimacyPositionOption
     ///     Why the viewer can't take side B. Ignored for symmetric positions.
     /// </summary>
     public string? BlockedB;
+
+    /// <summary>
+    ///     It depends on how the two partners compare in size, so the panel marks it.
+    /// </summary>
+    public bool SizePlay;
 }
 
 [Serializable, NetSerializable]
@@ -280,10 +290,10 @@ public sealed class IntimacyLeavePositionMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
-public sealed class IntimacySetStatusMessage(IntimacyStance stance, IntimacyMood mood) : BoundUserInterfaceMessage
+public sealed class IntimacySetStatusMessage(IntimacyStance stance, ProtoId<IntimacyMoodPrototype> mood) : BoundUserInterfaceMessage
 {
     public readonly IntimacyStance Stance = stance;
-    public readonly IntimacyMood Mood = mood;
+    public readonly ProtoId<IntimacyMoodPrototype> Mood = mood;
 }
 
 [Serializable, NetSerializable]

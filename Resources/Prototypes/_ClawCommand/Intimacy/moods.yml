@@ -1,0 +1,91 @@
+# Claw Command - moods of the intimacy panel. Players pick one; it changes how they react to being touched.
+# reactionChance: multiplies the chance to react at all. heat: added to how heated reactions are (heated moans
+# above 0.7). heated: sounds made from the panel by hand use their heated versions.
+# feelings: what reactions express in this mood, weighted (Content, Pleasure, Needy, Peak, Playful, Shy, Surprised,
+# Assertive, Restrained); empty lets the touch decide.
+# Text: intimacy-react-<id lower case>-N (reactions) and intimacy-mood-<id lower case>-N (switching to it), see
+# Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-reactions.ftl. Set textKey to use other keys.
+
+- type: intimacyMood
+  id: Neutral
+  name: intimacy-mood-name-neutral
+  description: intimacy-mood-desc-neutral
+  order: 1
+  default: true
+
+- type: intimacyMood
+  id: Playful
+  name: intimacy-mood-name-playful
+  description: intimacy-mood-desc-playful
+  order: 2
+  feelings:
+    Playful: 0.7
+    Pleasure: 0.3
+
+- type: intimacyMood
+  id: Shy
+  name: intimacy-mood-name-shy
+  description: intimacy-mood-desc-shy
+  order: 3
+  reactionChance: 1.1
+  feelings:
+    Shy: 0.7
+    Surprised: 0.3
+
+- type: intimacyMood
+  id: Aloof
+  name: intimacy-mood-name-aloof
+  description: intimacy-mood-desc-aloof
+  order: 4
+  reactionChance: 0.45
+  feelings:
+    Restrained: 1
+
+- type: intimacyMood
+  id: InHeat
+  name: intimacy-mood-name-inheat
+  description: intimacy-mood-desc-inheat
+  order: 5
+  reactionChance: 1.35
+  heat: 0.3
+  heated: true
+  feelings:
+    Needy: 0.65
+    Pleasure: 0.35
+
+- type: intimacyMood
+  id: AtPeak
+  name: intimacy-mood-name-atpeak
+  description: intimacy-mood-desc-atpeak
+  order: 6
+  reactionChance: 1.5
+  heat: 0.3
+  heated: true
+  feelings:
+    Peak: 1
+
+- type: intimacyMood
+  id: Yielding
+  name: intimacy-mood-name-yielding
+  description: intimacy-mood-desc-yielding
+  order: 7
+  feelings:
+    Pleasure: 1
+
+- type: intimacyMood
+  id: Devoted
+  name: intimacy-mood-name-devoted
+  description: intimacy-mood-desc-devoted
+  order: 8
+  feelings:
+    Content: 1
+
+- type: intimacyMood
+  id: Afterglow
+  name: intimacy-mood-name-afterglow
+  description: intimacy-mood-desc-afterglow
+  order: 9
+  reactionChance: 0.7
+  afterClimax: true
+  feelings:
+    Content: 1

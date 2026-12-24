@@ -1,0 +1,131 @@
+# Intimacy panel: how it fits together
+
+Claw Command's intimacy panel (the heart button when examining someone). Two players open it on each other, within
+one tile; nothing happens before that, and closing it on either side or stepping apart ends it. Positions and
+activities need the partner's yes.
+
+Almost everything is data. New content needs YAML and locale text; C# is only needed for new *kinds* of behaviour,
+and even then usually just a handler for one of the events below.
+
+## Where things live
+
+| What | Prototype (`Resources/Prototypes/_ClawCommand/Intimacy/`) | Text (`Resources/Locale/en-US/_ClawCommand/intimacy/`) |
+|---|---|---|
+| Body zones (clickable areas) | `zones.yml` (`intimacyZone`) | names in `intimacy-ui.ftl` |
+| Actions (caress, kiss...) | `actions.yml` (`intimacyAction`) | `intimacy-actions.ftl` |
+| Positions | `positions.yml` (`intimacyPosition`) | names in `intimacy-ui.ftl`, lines in `intimacy-positions.ftl` |
+| Activities | `activities.yml` (`intimacyActivity`) | names in `intimacy-ui.ftl`, lines in `intimacy-positions.ftl` |
+| Moods | `moods.yml` (`intimacyMood`) | names in `intimacy-ui.ftl`, lines in `intimacy-reactions.ftl` |
+| Voices (moan, purr...) | `voices.yml` (`intimacyVoice`) | names in `intimacy-ui.ftl`, lines in `intimacy-reactions.ftl` |
+| Sound sets | `sounds.yml` | files in `Resources/Audio/_ClawCommand/Intimacy/` |
+| Species anatomy (footpaws, pads, scales...) | `anatomy.yml` (`intimacyAnatomy`) | `intimacy-anatomy.ftl` |
+| Size lines and size reasons | `size:` / `sizeBy:` on positions and activities | `intimacy-size.ftl` |
+| Feet and paws | Feet means, foot positions and activities | `intimacy-feet.ftl` |
+
+Code: `Content.Shared/_ClawCommand/Intimacy/` (prototypes, messages, events, the heart button),
+`Content.Server/_ClawCommand/Intimacy/` (everything that happens), `Content.Client/_ClawCommand/Intimacy/` (the window).
+
+## Narration text
+
+Every line is a locale string with numbered variants (`...-1`, `...-2`, ...); one is picked at random. Add more
+variants just by adding more numbers. Lookups go from most to least specific and use the first key that has any:
+
+- Actions: `intimacy-act-<action>-<zone>-<firmness>-N`, then `-<action>-<zone>-N`, `-<action>-<firmness>-N`,
+  `-<action>-N`. Firmness is `gentle`, `firm` or `rough`. Arguments: `$user`, `$target`, `$part` (zone name),
+  `$through` (" through her jumpsuit" or empty), `$flourish` (", grinning the whole time" or empty).
+- Positions: `intimacy-pos-<position>-N`, arguments `$a`, `$b` (the two sides).
+- Activities: `intimacy-activity-<id>-start-N`, `-stop-N`, `-<pace>-N` (slow/steady/fast/frantic),
+  `-dom-N` / `-sub-N` (leader's stance), `-partner-N` (the other side's response). `$user` leads, `$target` is
+  the partner (swapped for `-partner-` lines).
+- Moods: `intimacy-react-<mood>-N` (reactions in that mood), `intimacy-mood-<mood>-N` (switching to it).
+- Voices: `intimacy-voice-<voice>-N`.
+
+IDs are lower-cased in keys (`LowerBack` becomes `lowerback`). The server logs a warning at startup for an action,
+position or activity without any text, and `IntimacyTextTest` fails on missing names.
+
+## Size: height and weight
+
+The two partners' current height and weight (`BodyWeightComponent`, so the character's sliders plus any growth or
+shrinking) are compared in `IntimacySize` on three axes, each in tiers from -3 to 3:
+
+- Overall: `bigger` / `much-bigger` / `huge`, `smaller` / `much-smaller` / `tiny`.
+- Height, only while both stand: `taller` / `much-taller` / `towering`, `shorter` / `much-shorter` / `dwarfed`.
+- Weight: `heavier` / `much-heavier` / `massive`, `lighter` / `much-lighter` / `featherweight`.
+
+Size changes three things:
+
+- **Text.** Any key above can get a size word appended, from the point of view of whoever the line is about:
+  `intimacy-pos-embrace-much-bigger-N` (side A much bigger than B), `intimacy-act-kiss-lips-shorter-N`,
+  `intimacy-activity-ride-partner-heavier-N`, `intimacy-react-size-smaller-N`, `intimacy-climax-bigger-N`,
+  `intimacy-turn-away-much-lighter-N`, `intimacy-meet-taller-N` (as the moment starts). Closing clauses:
+  `intimacy-size-<means>-<zone>-<word>`, `-<means>-<level>-<word>` (zone `level`: High / Upper / Middle / Low),
+  `-<means>-<word>`. Lookups fall back from the strongest word to the mildest, so a `-bigger` line also covers
+  anyone much bigger. `sizeBy:` on a position or activity picks the axis looked at first (overall is the fallback).
+  The bigger the difference, the more often a size line is picked.
+- **Positions.** `size:` on a side lists how whoever takes it must compare to the partner, as a ratio of theirs to
+  the partner's: `axis`, `atLeast`, `atMost`, and the `reason` / `partnerReason` shown on the locked button.
+  Lifting needs weight behind it; laps, riding and lying on top have limits; size-play positions need big gaps.
+  The panel tags such positions "size play" and shows the partner's height and weight under their name.
+- **Reach.** Standing, a much shorter partner's mouth reaches the other's chest and shoulders, a much taller one's
+  the top of their head (only where their hands already reach).
+
+## Species anatomy
+
+`intimacyAnatomy` maps species to part names (`names:`, winning over marking-based names) and feature `tags`
+(`pads`, `claws`, `fur`, `scales`...; `surface` marks the ones that are skin). Tags pick lines where text exists:
+`intimacy-act-<action>-<zone>-<tag>-N` (the partner's bare body), `intimacy-anatomy-<means>-<tag>-N` (what the actor
+touches with), `intimacy-anatomy-on-<tag>-N` (skin under their hands) and `intimacy-activity-<id>-<tag>-N`
+(`anatomyOf:` on the activity says whose body). Action lines also get `$ufeet` / `$uhands`, position lines
+`$afeet` / `$bfeet` / `$ahands` / `$bhands`, activity lines `$ufeet` / `$tfeet` / `$uhands` / `$thands`.
+
+Feet: the `Feet` means acts with one's own feet, which must be bare (socks are fine); positions list `feet:` reach.
+
+## Adding things
+
+- **A zone:** add an `intimacyZone` with shapes per angle (`Front`, `Back`, `Side`; rectangles on the 32x32 body
+  sprite, `x0,y0,x1,y1`, y downwards), the slots that cover it and optionally `requiresAnyLayer` for zones only some
+  bodies have (tails). Then list it in the actions that can target it and in positions' `reach`.
+- **An action:** add an `intimacyAction` with its means (`Hands`, `Mouth`, `Body`, `Tail`), zones, sound, and text.
+  Use `effects:` for anything mechanical (see below).
+- **A position:** add an `intimacyPosition` with its two sides (`a`, `b`; leave `b` out for symmetric ones), each
+  with a posture (`Lying` lays them down in game), an optional fixed `view` of the partner, and `reach` (which zones
+  each means reaches). `facing` turns them on entry; `requiresSeat` / `requiresWall` gate it; `activities` lists
+  what can be done in it and who may lead.
+- **An activity:** add an `intimacyActivity` (paces, line intervals, rhythm `beatSound`, `climax: true` to allow
+  climaxing) and link it from positions.
+- **A mood:** add an `intimacyMood` (reaction chance, heat, the feelings reactions lean towards). It shows up in
+  the panel by itself.
+- **A voice:** add an `intimacyVoice`, either with `emote:` (uses the character's own emote sound, only offered if
+  their voice set has it) or with its own sound sets.
+
+## Effects without code
+
+Actions (`effects`), positions (`effects`), activities (`tickEffects`, `climaxEffects`) take entity effects, the
+same ones reagents use (mood, status effects, adding chemicals, healing...):
+
+```yaml
+  effects:
+    user:            # whoever does it / side A / the leader / the one climaxing
+    - !type:SomeEntityEffect
+      ...
+    target:          # their partner
+    - !type:SomeEntityEffect
+      ...
+```
+
+## Hooks for code (`IntimacyEvents.cs`, server only, raised on the characters)
+
+- `IntimacyEligibilityEvent`: set `DenyReason` to keep someone out (checked on open and every few ticks).
+- `IntimacyActionAttemptEvent`: set `DenyReason` to block an action; the reason shows on the greyed button.
+  Raised while building the panel too, so keep it cheap.
+- `IntimacyActionPerformedEvent`, `IntimacySessionStartedEvent`, `IntimacySessionEndedEvent`,
+  `IntimacyPositionChangedEvent`, `IntimacyActivityStartedEvent`, `IntimacyActivityTickEvent`,
+  `IntimacyActivityStoppedEvent`, `IntimacyClimaxEvent`: react to what happened.
+
+And the other way round, `IntimacySystem` offers `TryGetPartner`, `TryGetPosition`, `TryGetActivity`, `GetStance`,
+`GetMood`, `SetMood`, `StopIntimacy` and `TryNarrate`.
+
+## Rules that stay in code on purpose
+
+Consent (both panels open), the age limit (18, `ic.intimacy_minimum_age` can only raise it), range, and that only
+awake, present player characters take part. Everything a client sends is checked again on the server.

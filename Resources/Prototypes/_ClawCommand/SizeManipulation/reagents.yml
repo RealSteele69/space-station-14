@@ -1,6 +1,7 @@
 # Claw Command - size manipulation chemicals. Purely cosmetic: they change sprite scale only
 # (see Content.Shared/_ClawCommand/SizeManipulation). Each 0.5u metabolized changes size by 2%
-# of normal, so 5u is a 20% change whether swallowed or injected; the total is capped at 50% smaller or larger.
+# of normal, so 5u is a 20% change whether swallowed or injected; nobody ends up smaller than 0.5 or bigger than
+# 1.5 of normal size, whatever their character's own height.
 
 - type: reagent
   id: MorphogenicBase

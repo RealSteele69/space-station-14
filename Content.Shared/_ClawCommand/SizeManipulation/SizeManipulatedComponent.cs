@@ -7,8 +7,8 @@ namespace Content.Shared._ClawCommand.SizeManipulation;
 
 /// <summary>
 ///     Present while an entity has been grown or shrunk by growth/shrinking serum or a size ray.
-///     Purely cosmetic: only the sprite scale changes, collision and stats stay as they were,
-///     the same way the <c>setscale</c> admin command works.
+///     A real size change: characters count as that much taller and wider (weight, mass and hitbox follow, see
+///     BodyWeightSystem), and other mobs get their collision circle and mass scaled the same way.
 ///     The multiplier stacks on top of the entity's own scale (a character's chosen height and
 ///     width), and is removed again once it returns to normal size.
 /// </summary>
@@ -23,15 +23,15 @@ public sealed partial class SizeManipulatedComponent : Component
     public float Multiplier = 1f;
 
     /// <summary>
-    ///     Smallest allowed <see cref="Multiplier"/>. Can only narrow the hard limit
-    ///     (<see cref="SizeManipulationSystem.AbsoluteMinMultiplier"/>, 50% of normal), never widen it.
+    ///     Smallest size it may be resized to, as a scale of normal size (not of its own build). Can only narrow the hard limit
+    ///     (<see cref="SizeManipulationSystem.AbsoluteMinMultiplier"/>, 0.5 of normal size), never widen it.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float MinMultiplier = SizeManipulationSystem.DefaultMinMultiplier;
 
     /// <summary>
-    ///     Largest allowed <see cref="Multiplier"/>. Can only narrow the hard limit
-    ///     (<see cref="SizeManipulationSystem.AbsoluteMaxMultiplier"/>, 150% of normal), never widen it.
+    ///     Largest size it may be resized to, as a scale of normal size (not of its own build). Can only narrow the hard limit
+    ///     (<see cref="SizeManipulationSystem.AbsoluteMaxMultiplier"/>, 1.5 of normal size), never widen it.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float MaxMultiplier = SizeManipulationSystem.DefaultMaxMultiplier;
@@ -43,4 +43,16 @@ public sealed partial class SizeManipulatedComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public Vector2 BaseScale = Vector2.One;
+
+    /// <summary>
+    ///     Collision radius and density before resizing (mobs without a humanoid profile only), restored on reset.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float BaseRadius;
+
+    [DataField, AutoNetworkedField]
+    public float BaseDensity;
+
+    [DataField, AutoNetworkedField]
+    public bool PhysicsCaptured;
 }

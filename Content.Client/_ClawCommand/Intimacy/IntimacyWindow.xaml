@@ -7,6 +7,7 @@
         <BoxContainer Orientation="Vertical" MinWidth="330" SetWidth="340" SeparationOverride="4">
             <Label Name="PartnerLabel" StyleClasses="LabelHeading" ClipText="True" />
             <Label Name="PartnerStatusLabel" FontColorOverride="#FFB3D1" ClipText="True" />
+            <Label Name="PartnerSizeLabel" StyleClasses="LabelSubText" ClipText="True" MouseFilter="Stop" />
             <PanelContainer StyleClasses="BackgroundDark" VerticalExpand="True">
                 <BoxContainer Name="BodyHolder" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" />
             </PanelContainer>

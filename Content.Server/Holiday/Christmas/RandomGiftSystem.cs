@@ -1,5 +1,6 @@
 using Content.Server.Administration.Logs;
 using Content.Shared.Body;
+using Content.Shared.Dataset;
 using Content.Server.Hands.Systems;
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -28,6 +29,16 @@ public sealed partial class RandomGiftSystem : EntitySystem
 
     private readonly List<string> _possibleGiftsSafe = new();
     private readonly List<string> _possibleGiftsUnsafe = new();
+
+    // ClawCommand - food, drinks and clothes outnumber everything else several times over, so the special ones (hard
+    // to make, rare, or not on the loadout menu) get their own pools and a fixed share of the gifts; the ordinary ones
+    // and plain filler (single cards, dice, seeds, tiles...) are left out. Both lists are written by
+    // Tools/generate_present_tables.py into Resources/Prototypes/_ClawCommand/Seasonal/present_gift_tables.yml.
+    private static readonly ProtoId<DatasetPrototype> SpecialGoodsDataset = "PresentGiftSpecialGoods";
+    private static readonly ProtoId<DatasetPrototype> LeftOutDataset = "PresentGiftLeftOut";
+    private const float SpecialGoodsChance = 0.3f;
+    private readonly List<string> _goodsSafe = new();
+    private readonly List<string> _goodsUnsafe = new();
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -75,15 +86,24 @@ public sealed partial class RandomGiftSystem : EntitySystem
 
     private void OnGiftMapInit(EntityUid uid, RandomGiftComponent component, MapInitEvent args)
     {
-        if (component.InsaneMode)
-            component.SelectedEntity = _random.Pick(_possibleGiftsUnsafe);
-        else
-            component.SelectedEntity = _random.Pick(_possibleGiftsSafe);
+        // ClawCommand - special food, drinks and clothes some of the time, anything else the rest.
+        component.SelectedEntity = component.InsaneMode
+            ? PickGift(_goodsUnsafe, _possibleGiftsUnsafe)
+            : PickGift(_goodsSafe, _possibleGiftsSafe);
+    }
+
+    // ClawCommand
+    private string? PickGift(List<string> goods, List<string> other)
+    {
+        if (goods.Count > 0 && (other.Count == 0 || _random.Prob(SpecialGoodsChance)))
+            return _random.Pick(goods);
+
+        return other.Count > 0 ? _random.Pick(other) : null;
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs obj)
     {
-        if (obj.WasModified<EntityPrototype>())
+        if (obj.WasModified<EntityPrototype>() || obj.WasModified<DatasetPrototype>()) // ClawCommand - datasets too
             BuildIndex();
     }
 
@@ -91,10 +111,20 @@ public sealed partial class RandomGiftSystem : EntitySystem
     {
         _possibleGiftsSafe.Clear();
         _possibleGiftsUnsafe.Clear();
+        _goodsSafe.Clear(); // ClawCommand
+        _goodsUnsafe.Clear(); // ClawCommand
         var itemCompName = Factory.GetComponentName<ItemComponent>();
         var mapGridCompName = Factory.GetComponentName<MapGridComponent>();
         var physicsCompName = Factory.GetComponentName<PhysicsComponent>();
         var organCompName = Factory.GetComponentName<OrganComponent>(); // ClawCommand - no organs in presents
+
+        // ClawCommand - see SpecialGoodsDataset.
+        var specialGoods = ProtoMan.TryIndex(SpecialGoodsDataset, out var goodsSet)
+            ? new HashSet<string>(goodsSet.Values)
+            : new HashSet<string>();
+        var leftOut = ProtoMan.TryIndex(LeftOutDataset, out var leftOutSet)
+            ? new HashSet<string>(leftOutSet.Values)
+            : new HashSet<string>();
 
         foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
@@ -105,12 +135,17 @@ public sealed partial class RandomGiftSystem : EntitySystem
             if (proto.Components.ContainsKey(organCompName))
                 continue;
 
-            _possibleGiftsUnsafe.Add(proto.ID);
+            // ClawCommand - ordinary food, drinks and clothes, and filler, are left out; special goods get their own pool.
+            if (leftOut.Contains(proto.ID))
+                continue;
+
+            var goods = specialGoods.Contains(proto.ID);
+            (goods ? _goodsUnsafe : _possibleGiftsUnsafe).Add(proto.ID);
 
             if (!proto.Components.ContainsKey(itemCompName))
                 continue;
 
-            _possibleGiftsSafe.Add(proto.ID);
+            (goods ? _goodsSafe : _possibleGiftsSafe).Add(proto.ID);
         }
     }
 }

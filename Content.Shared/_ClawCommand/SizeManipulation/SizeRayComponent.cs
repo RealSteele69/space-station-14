@@ -49,7 +49,7 @@ public sealed partial class SizeRayComponent : Component
     ///     How long the target has to hold still.
     /// </summary>
     [DataField]
-    public TimeSpan ChargeTime = TimeSpan.FromSeconds(3);
+    public TimeSpan ChargeTime = TimeSpan.FromSeconds(6); // doubled from 3 s at the server owner's request
 
     /// <summary>
     ///     Can the user zap themselves?

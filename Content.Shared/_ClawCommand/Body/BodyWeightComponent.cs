@@ -31,6 +31,14 @@ public sealed partial class BodyWeightComponent : Component
     [ViewVariables, AutoNetworkedField]
     public float Scale = 1f;
 
+    /// <summary>
+    ///     Like <see cref="Scale"/>, but including a temporary size change (growth/shrinking serum, size ray).
+    ///     Physical mass and the hitbox key off this; health, metabolism, stomach size and alcohol tolerance keep
+    ///     using <see cref="Scale"/>, so being resized doesn't hand out (or take away) a tougher body.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public float PhysicsScale = 1f;
+
     #region Prototype baselines
 
     // Everything below is captured the first time weight is applied, before anything is overwritten.

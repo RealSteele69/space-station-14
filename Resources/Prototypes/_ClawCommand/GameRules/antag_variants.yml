@@ -70,9 +70,8 @@
 # CentComm. Secret keeps the round-removal versions, which is why these have to be separate
 # prototypes rather than an edit to the rules above - both modes share those.
 #
-# The wave tuning below is duplicated from SleeperAgentsSecondWave on purpose: an entity can only
-# inherit one of "is the second wave" and "uses Irregular objectives" cleanly.
-# If you retune the waves above, retune them here too.
+# Extended Irregular gets a single wave, from an hour in and one agent strong (see
+# CCIrregularSleeperAgentsRepeatTable in event_pools.yml).
 # ---------------------------------------------------------------------------
 
 - type: entity
@@ -81,22 +80,21 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: StationEvent
+    earliestStart: 60 # Claw Command - Irregular never rolls sleeper agents before the shift is an hour old
     weight: 4000
     minimumPlayers: 7
+  # One agent per wave on Irregular, at any population (Secret: two from 20 players).
+  - type: AntagSelection
+    antags:
+    - !type:LinearAntagCount
+      proto: TraitorSleeper
+      range:
+        min: 1
+        max: 1
   - type: AntagRandomObjectives
     sets:
     - groups: CCTraitorObjectiveGroupsIrregular
     maxDifficulty: 5
-
-- type: entity
-  parent: CCIrregularSleeperAgents
-  id: CCIrregularSleeperAgentsSecondWave
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: StationEvent
-    earliestStart: 30
-    weight: 4000
-    minimumPlayers: 15
 
 # ---------------------------------------------------------------------------
 # Roundstart antags, sub-rollable
@@ -120,6 +118,16 @@
   id: CCIrregularSubTraitor
   categories: [ HideSpawnMenu ]
   components:
+  # Fewer per head than Secret's 1 per 10 players (up to 8): 1 per 15, at most 4.
+  - type: AntagSelection
+    lateJoinAdditional: true
+    antags:
+    - !type:LinearAntagCount
+      proto: Traitor
+      playerRatio: 15
+      range:
+        min: 1
+        max: 4
   - type: AntagRandomObjectives
     sets:
     - groups: CCTraitorObjectiveGroupsIrregular

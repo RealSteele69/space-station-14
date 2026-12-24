@@ -110,6 +110,7 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         SubscribeLocalEvent<IntimacyParticipantComponent, EntityTerminatingEvent>(OnParticipantTerminating);
 
         _proto.PrototypesReloaded += OnPrototypesReloaded;
+        ValidatePrototypes();
     }
 
     public override void Shutdown()
@@ -122,9 +123,11 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     {
         if (args.WasModified<IntimacyPositionPrototype>() || args.WasModified<IntimacyActionPrototype>()
             || args.WasModified<IntimacyZonePrototype>() || args.WasModified<IntimacyActivityPrototype>()
-            || args.WasModified<IntimacyVoicePrototype>())
+            || args.WasModified<IntimacyVoicePrototype>() || args.WasModified<IntimacyMoodPrototype>()
+            || args.WasModified<IntimacyAnatomyPrototype>())
         {
             ClearCaches();
+            ValidatePrototypes();
         }
     }
 
@@ -279,10 +282,14 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         foreach (var uid in new[] { first, second })
         {
             var partner = session.Other(uid);
+            var started = new IntimacySessionStartedEvent(partner);
+            RaiseLocalEvent(uid, ref started);
             _popup.PopupEntity(Loc.GetString("intimacy-connected", ("partner", Identity.Entity(partner, EntityManager))),
                 uid, uid, PopupType.Medium);
             RefreshPanel(uid, force: true);
         }
+
+        NarrateMeeting(session);
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"{ToPrettyString(first):player} and {ToPrettyString(second):player} opened the intimacy panel on each other");
@@ -297,6 +304,9 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             return;
 
         session.Ended = true;
+        if (session.Activity != null)
+            StopActivity(session, null, silent: true);
+
         _sessions.Remove(session.First);
         _sessions.Remove(session.Second);
         _sessionList.Remove(session);
@@ -311,6 +321,9 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         {
             if (TerminatingOrDeleted(uid))
                 continue;
+
+            var ended = new IntimacySessionEndedEvent(session.Other(uid));
+            RaiseLocalEvent(uid, ref ended);
 
             if (closedBy != null && uid != closedBy)
             {
@@ -399,6 +412,14 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         if (_container.IsEntityInContainer(uid))
         {
             reason = Loc.GetString("intimacy-inside-something", ("target", who));
+            return false;
+        }
+
+        var eligibility = new IntimacyEligibilityEvent();
+        RaiseLocalEvent(uid, ref eligibility);
+        if (eligibility.DenyReason is { } denied)
+        {
+            reason = denied;
             return false;
         }
 

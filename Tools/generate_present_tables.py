@@ -6,6 +6,16 @@ Walks every entity prototype under Resources/Prototypes (resolving parents), kee
 (no weapons, antag/admin gear, ID/access, armour, impersonation uniforms, harmful reagents, mobs, organs, ...) and
 sorts them into themed entity tables that PresentRandom draws from.
 
+Food, drinks and clothes only count when they are special: food that takes real work (many ingredients or several
+cooking steps, never slices or vending-machine snacks), drinks that are rare bottles or complicated cocktails, and
+clothes nobody can just pick from the loadout menu. Dull bulk (single playing cards, dice, plain bedsheets, manuals,
+flipped-cap variants, department socks...) is left out too.
+
+The same rules also feed the unsafe "any item" presents (PresentRandomUnsafe / Insane, RandomGiftSystem): this
+script writes the PresentGiftSpecialGoods dataset (every special food, drink and clothing item, safe or not) and the
+PresentGiftBloat dataset (everything else that is just filler), and RandomGiftSystem leaves out any food, drink or
+clothing not on the first list and anything on the second.
+
 Usage (from the repo root, needs PyYAML):
     python Tools/generate_present_tables.py
 
@@ -46,8 +56,12 @@ def _tagged(loader, suffix, node):
 _Loader.add_multi_constructor('!', _tagged)
 
 
+OTHER_TYPES = ('loadout', 'startingGear', 'vendingMachineInventory', 'microwaveMealRecipe', 'reaction')
+
+
 def load_prototypes():
     raw, reagents, categories = {}, {}, {}
+    other = {t: {} for t in OTHER_TYPES}
     for dp, _, fs in os.walk(PROTOS):
         for f in fs:
             if not f.endswith('.yml'):
@@ -73,7 +87,9 @@ def load_prototypes():
                     reagents[d['id']] = d
                 elif t == 'entityCategory':
                     categories[d['id']] = d
-    return raw, reagents, categories
+                elif t in other:
+                    other[t][d['id']] = d
+    return raw, reagents, categories, other
 
 
 def _parents(d):
@@ -130,6 +146,168 @@ def resolve_reagent_groups(reagents):
         return None
 
     return {i: group(i) for i in reagents}
+
+
+# ---------------------------------------------------------------------------------------------- special and bloat
+# Food without a cooking recipe that is still a treat worth gifting (luxury, seasonal, hand-made confections).
+SPECIAL_FOOD = {
+    'FoodBlackCaviar', 'FoodRedCaviar', 'FoodChocolateBunny', 'FoodChocolateOrange', 'FoodChocolateCoin',
+    'FoodFudgeDice', 'FoodChocolateDippedStrawberry', 'FoodChocolateDippedBanana', 'FoodFrozenBananaSplit',
+    'FoodFrozenHonkdae', 'FoodFrozenSundae', 'FoodFrozenCherryShake', 'FoodFrozenBlueCherryShake', 'FoodMealMemoryleek',
+    'FoodJellyDuff', 'FoodBreadVolcanic', 'FoodTobiko', 'FoodFunaHosomaki', 'FoodFunaNigiri', 'FoodPSBBarWonka',
+}
+# Sealed drinks that come in kitchen-ingredient packaging (jugs, cartons, juiceboxes): only these few are special.
+SPECIAL_BASIC_DRINKS = {'DrinkMeadJug', 'DrinkEggnogBottleFull'}
+# Drinks always worth gifting, whatever their recipe: the house specials.
+SPECIAL_DRINKS = {'DrinkClawtailGlass', 'DrinkKiraSpecial'}
+BASIC_DRINK = re.compile(r'Jug$|Carton|Juicebox|^Oil|Water|Milk|Bottle(Random)?$')
+NOT_FOOD = re.compile(r'Slice|Trash|Moldy|Burnt|Raw|Open$|Batch$|Dough|Batter|Bun(Top|Bottom)?$|Base$')
+
+# Clothing variants and job gear that are just bulk, even when no loadout offers them.
+CLOTHING_BLOAT = re.compile(
+    r'Flipped$|Opened$|Toggled$|Unzipped$|Rolled(Up|Down)?$|Down$|Up$|Hood(Bio|Chaplain)|^BoxFolder|'
+    r'^ClothingUnderSocks(Bartender|Chaplain|Chef|Chemists|Courier|Engi|Epi|Logis|Medic|Musician|ParaMedic|Plain|'
+    r'Service|Normal|Short)|^ClothingBelt(Chef|Janitor|Janimaid|Medical|Plant|Utility)|^ClothingShoesBootsWinter'
+    r'(Genetics|Hydro|Jani|Viro|Web)|^ClothingOuterWinter(Gen|Viro|Web)|^ClothingUniformRandom|GasMuffled|'
+    r'HospitalGown|^ClothingOuterApron$|HarnessSafety|^ClothingUniformJump(suit|skirt)(Genetics|Virology)$')
+
+# Everything else that is filler (plus admin/debug tools), in any present.
+BLOAT_ID = re.compile(
+    r'^CardSc|^Card(Base|HandBase|DeckBase|BoxBase)\w*$|^d\d+Dice|PercentileDie|Battlemap$|^PlushieLizardJob|'
+    r'^(Double)?Bedsheet(Black|Blue|Brown|Green|Grey|Orange|Purple|Red|White|Yellow|Pink|Medical|Med|CE|CMO|Cap|HOP|'
+    r'HOS|RD|Chaplain)$|^Book(Atmos|Engineers|Chemical|Medical|Scientists|Bartenders|HowToCook|HowToKeep|HowToSurvive|'
+    r'AILaw|Map|Names|Morgue|Cafe)|^Candle\w*Small$|^PaperStickyNote|^BoxFolder|^Scrap[A-Z]|Empty$|^Crayon(?!Box)[A-Z]|Trash|'
+    r'^(Black|White)(Bishop|Knight|Pawn|Queen|Rook|King)$|TabletopPiece$|^Checker(Piece|Crown)|StationBeacon|'
+    r'^PottedPlant\d+$|Spent$|^Cigarette|'
+    # Not filler but never a present: admin and debug tools.
+    r'Debug|Admin|Admeme')
+# Machine parts and other bulk the unsafe presents would otherwise be full of.
+BLOAT_COMPONENTS = {'Seed', 'FloorTile', 'Paper', 'Produce', 'Crayon', 'Circuitboard', 'MachineBoard', 'ComputerBoard',
+                    'NavMapBeacon', 'BorgModule', 'LightBulb'}
+
+
+class Specials:
+    """Decides which food, drinks and clothes are special enough to gift, and what is plain filler."""
+
+    def __init__(self, entities, other):
+        self.E = entities
+        self.loadout = self._loadout_items(other)
+        self.vendor = self._vendor_items(other)
+        self.recipe = {}
+        for d in other['microwaveMealRecipe'].values():
+            if isinstance(d.get('result'), str):
+                self.recipe.setdefault(d['result'], d)
+        self.reactions = collections.defaultdict(list)
+        for d in other['reaction'].values():
+            for product in d.get('products') or {}:
+                self.reactions[product].append(d)
+
+    @staticmethod
+    def _loadout_items(other):
+        gear = other['startingGear']
+
+        def from_gear(gid, seen=()):
+            d = gear.get(gid) or {}
+            out = set(v for v in (d.get('equipment') or {}).values() if isinstance(v, str))
+            for v in (d.get('storage') or {}).values():
+                out |= {x for x in (v or []) if isinstance(x, str)}
+            out |= {x for x in (d.get('inhand') or []) if isinstance(x, str)}
+            for par in _parents(d):
+                if par not in seen:
+                    out |= from_gear(par, seen + (gid,))
+            return out
+
+        items = set()
+        for d in other['loadout'].values():
+            items |= {v for v in (d.get('equipment') or {}).values() if isinstance(v, str)}
+            for v in (d.get('storage') or {}).values():
+                items |= {x for x in (v or []) if isinstance(x, str)}
+            if isinstance(d.get('startingGear'), str):
+                items |= from_gear(d['startingGear'])
+        return items
+
+    @staticmethod
+    def _vendor_items(other):
+        items = set()
+        for d in other['vendingMachineInventory'].values():
+            for key in ('startingInventory', 'emaggedInventory', 'contrabandInventory'):
+                inv = d.get(key)
+                if isinstance(inv, dict):
+                    items |= set(inv)
+        return items
+
+    def _cook_depth(self, i, seen=()):
+        d = self.recipe.get(i)
+        if not d or i in seen:
+            return 0
+        sub = [self._cook_depth(x, seen + (i,)) for x in (d.get('solids') or {})]
+        return 1 + max(sub, default=0)
+
+    def hard_to_cook(self, i):
+        """Many ingredients, or several cooking steps (a cake built on a cake built on batter)."""
+        d = self.recipe.get(i)
+        if not d:
+            return False
+        n = len(d.get('solids') or {}) + len(d.get('reagents') or {})
+        depth = self._cook_depth(i)
+        return n >= 4 or depth >= 3 or (depth >= 2 and n >= 2)
+
+    def _reactants(self, d):
+        return [r for r, v in (d.get('reactants') or {}).items() if not (isinstance(v, dict) and v.get('catalyst'))]
+
+    def hard_to_mix(self, reagent):
+        """Even its easiest recipe takes three or more ingredients."""
+        recipes = self.reactions.get(reagent)
+        return bool(recipes) and min(len(self._reactants(d)) for d in recipes) >= 3
+
+    @staticmethod
+    def kind(e):
+        """'food', 'drink' or 'clothing' for the goods these rules are about, else None. Plenty of other things can be
+        worn (plushies on the head, guns on a belt, lollipops as a mask): clothing means the clothing folders."""
+        comps, f = e['components'], e['file']
+        # Cloth is edible too (moths eat it), so food and drink go by the consumables folders, not by Edible alone.
+        if 'Edible' in comps and ('/Consumable/' in f or f.startswith('_ClawCommand/Seasonal/') and 'Clothing' not in comps):
+            return 'drink' if '/Drinks/' in f or e['id'].startswith('Drink') else 'food'
+        if 'Clothing' in comps and '/Clothing/' in f and 'lushie' not in f and '/Fun/' not in f:
+            return 'clothing'
+        return None
+
+    def special(self, e, reagents):
+        """Whether a food, drink or clothing item is worth gifting. Other items are always 'special'."""
+        i, kind = e['id'], self.kind(e)
+        if kind is None:
+            return True
+        if kind == 'clothing':
+            return i not in self.loadout and not CLOTHING_BLOAT.search(i)
+        if i in self.vendor:
+            return False
+        if kind == 'food':
+            return i in SPECIAL_FOOD or (not NOT_FOOD.search(i) and self.hard_to_cook(i))
+        # drinks: never kitchen packaging (jugs, cartons, juiceboxes); otherwise a complicated cocktail in any
+        # container, or a sealed bottle or can no vending machine sells
+        if i in SPECIAL_DRINKS:
+            return True
+        if BASIC_DRINK.search(i) and i not in SPECIAL_BASIC_DRINKS:
+            return False
+        if reagents and self.hard_to_mix(reagents[0]):
+            return True
+        # Not a complicated mix: only a sealed bottle or can (one that opens) counts, never a poured glass of juice.
+        return bool(reagents) and 'Openable' in e['components']
+
+    @staticmethod
+    def bloat(e):
+        """Filler nobody is excited to unwrap: single cards, dice, plain bedsheets, manuals, seeds, tiles..."""
+        comps, i = e['components'], e['id']
+        if BLOAT_ID.search(i):
+            return True
+        # Loose papers, seeds, tiles, raw crops; books are paper too, but they're keepers.
+        if set(comps) & BLOAT_COMPONENTS and not i.startswith('Book'):
+            return True
+        # Loose ammo without a gun to fire it.
+        if ('BallisticAmmoProvider' in comps or 'CartridgeAmmo' in comps) and 'Gun' not in comps:
+            return True
+        # Not by the Trash tag: full bottles inherit it from the bottle they become once empty.
+        return 'Stack' in comps and bool(re.search(r'\d$|Lingering|Single', i))
 
 
 # ----------------------------------------------------------------------------------------------------------- filters
@@ -254,10 +432,19 @@ ID_SKIP = {
 
 
 class Classifier:
-    def __init__(self, entities, reagent_groups, categories):
+    def __init__(self, entities, reagent_groups, categories, specials):
         self.E = entities
         self.RG = reagent_groups
+        self.S = specials
         self.hidden = {c for c, d in categories.items() if d.get('hideSpawnMenu')}
+
+    def pickable(self, e):
+        """Could RandomGiftSystem ever pick it (not abstract, not hidden from the spawn menu)?"""
+        return not e['abstract'] and not (e['categories'] & self.hidden)
+
+    def dull(self, e):
+        """Filler, or a food, drink or clothing item that isn't special."""
+        return self.S.bloat(e) or not self.S.special(e, self.reagents(e))
 
     def reject(self, e):
         if e['abstract']:
@@ -364,7 +551,7 @@ class Classifier:
 
     def category(self, e):
         i = e['id']
-        if i in ID_SKIP or self.reject(e):
+        if i in ID_SKIP or self.reject(e) or self.dull(e):
             return None
         c = self._category(e)
         if c in ('hats', 'uniforms', 'outerwear', 'accessories'):
@@ -415,30 +602,28 @@ GlowstickBlue GlowstickPurple GlowstickRed GlowstickYellow ToyRubberDuck Balloon
 
 # (table suffix, weight, comment). Weights are relative; the classic and toy buckets also pull in existing tables.
 TABLE_LAYOUT = [
-    ('Classic', 12, 'the original hand-picked present list'),
-    ('Toys', 18, 'plushies, figurines, games and toys (plus the station-wide AllToysTable)'),
-    ('Sweets', 12, 'cakes, pies, donuts, candy, snacks and frozen treats'),
-    ('Food', 8, 'proper meals: pizza, burgers, bread, soups, salads, sushi'),
-    ('Drinks', 7, 'sealed cans, bottles, cartons and jugs'),
-    ('Cocktails', 3, 'ready-poured glasses of every harmless drink'),
-    ('Hats', 9, 'hats, caps, hoods and wigs'),
-    ('Outerwear', 7, 'coats, jackets, winter coats and costume suits'),
-    ('Uniforms', 7, 'jumpsuits, dresses, kimonos and casual wear'),
-    ('Accessories', 7, 'scarves, cloaks, gloves, shoes, socks, masks, glasses and belts'),
-    ('Instruments', 5, 'handheld instruments'),
-    ('Keepsakes', 5, 'bedsheets, books, candles, glowsticks, rings, coins and festive knick-knacks'),
+    ('Classic', 14, 'the original hand-picked present list (minus its ordinary food and clothes)'),
+    ('Toys', 20, 'plushies, figurines, games and toys (plus the station-wide AllToysTable)'),
+    ('Sweets', 6, 'cakes, pies and desserts that take real work, and a few luxury confections'),
+    ('Food', 4, 'elaborate meals: many ingredients or several cooking steps'),
+    ('Drinks', 2, 'rare and premium bottles no vending machine sells'),
+    ('Cocktails', 3, 'mixed drinks with complicated recipes'),
+    ('Hats', 5, 'hats, hoods and wigs no loadout offers'),
+    ('Outerwear', 4, 'coats and costume suits no loadout offers'),
+    ('Uniforms', 3, 'outfits and dresses no loadout offers'),
+    ('Accessories', 4, 'cloaks, mantles, gloves, shoes and masks no loadout offers'),
+    ('Instruments', 8, 'handheld instruments'),
+    ('Keepsakes', 10, 'nice bedsheets, story books, candles, glowsticks, rings, coins and festive knick-knacks'),
 ]
 
 
-def write_yaml(pools, known_ids):
-    missing = [i for i in TABLE_CLASSIC if i not in known_ids]
-    if missing:
-        sys.exit('classic table references unknown prototypes: ' + ', '.join(missing))
+def write_yaml(pools, classic, special_goods, bloat):
     lines = [
         '# Claw Command - safe present gift pools, drawn from by PresentRandom (Christmas trees, Santa, festive spawns).',
         '# GENERATED by Tools/generate_present_tables.py - rerun it after adding new items instead of editing by hand.',
         '# Every entry is filtered to be harmless fun: no weapons, antag/admin gear, access, armour, impersonation',
-        '# uniforms, harmful reagents, mobs or organs.',
+        '# uniforms, harmful reagents, mobs or organs. Food, drinks and clothes only when special (hard to make, rare,',
+        '# or not on the loadout menu); filler like single cards, dice and plain bedsheets is left out.',
         '',
         '- type: entityTable',
         '  id: PresentGiftSafeTable',
@@ -450,12 +635,22 @@ def write_yaml(pools, known_ids):
                   '      tableId: PresentGift%sTable' % name,
                   '      weight: %d' % weight]
     for name, _, comment in TABLE_LAYOUT:
-        ids = TABLE_CLASSIC if name == 'Classic' else pools[name.lower()]
+        ids = classic if name == 'Classic' else pools[name.lower()]
         lines += ['', '# %s (%d entries)' % (comment, len(ids)), '- type: entityTable',
                   '  id: PresentGift%sTable' % name, '  table: !type:GroupSelector', '    children:']
         if name == 'Toys':
             lines += ['    - !type:NestedSelector', '      tableId: AllToysTable', '      weight: %d' % max(1, len(ids) // 2)]
         lines += ['    - id: ' + i for i in ids]
+
+    # For the unsafe "any item" / "any entity" presents (RandomGiftSystem).
+    lines += ['', '# Unsafe presents (RandomGiftSystem): the special food, drinks and clothes, unsafe ones included (armour,',
+              '# antag gear, strong drinks). They get a fixed share of those presents however many there are.',
+              '- type: dataset', '  id: PresentGiftSpecialGoods', '  values:']
+    lines += ['  - ' + i for i in special_goods]
+    lines += ['', '# Unsafe presents (RandomGiftSystem) never contain these: ordinary food, drinks and clothes (easy to make,',
+              '# sold in vending machines, on the loadout menu) and filler (single cards, dice, seeds, floor tiles, papers...).',
+              '- type: dataset', '  id: PresentGiftLeftOut', '  values:']
+    lines += ['  - ' + i for i in bloat]
     with open(OUT, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('\n'.join(lines) + '\n')
 
@@ -465,9 +660,10 @@ def main():
     ap.add_argument('--report', action='store_true', help='print every category for review')
     args = ap.parse_args()
 
-    raw, reagents, categories = load_prototypes()
+    raw, reagents, categories, other = load_prototypes()
     entities = resolve_entities(raw)
-    cls = Classifier(entities, resolve_reagent_groups(reagents), categories)
+    specials = Specials(entities, other)
+    cls = Classifier(entities, resolve_reagent_groups(reagents), categories, specials)
 
     pools = collections.defaultdict(list)
     for e in entities.values():
@@ -477,15 +673,31 @@ def main():
     for v in pools.values():
         v.sort()
 
-    write_yaml(pools, entities)
+    missing = [i for i in TABLE_CLASSIC if i not in entities]
+    if missing:
+        sys.exit('classic table references unknown prototypes: ' + ', '.join(missing))
+    classic = [i for i in TABLE_CLASSIC if not cls.dull(entities[i])]
+
+    special_goods, left_out = [], []
+    for e in sorted(entities.values(), key=lambda x: x['id']):
+        if not cls.pickable(e):
+            continue
+        if specials.bloat(e) or not specials.special(e, cls.reagents(e)):
+            left_out.append(e['id'])
+        elif specials.kind(e):
+            special_goods.append(e['id'])
+
+    write_yaml(pools, classic, special_goods, left_out)
     total = 0
     for name, weight, _ in TABLE_LAYOUT:
-        n = len(TABLE_CLASSIC) if name == 'Classic' else len(pools[name.lower()])
+        n = len(classic) if name == 'Classic' else len(pools[name.lower()])
         total += n
         print('%-12s weight %2d  %4d items' % (name, weight, n))
         if args.report and name != 'Classic':
             print('   ' + ' '.join(pools[name.lower()]))
     print('total %d entries -> %s' % (total, os.path.relpath(OUT, ROOT)))
+    print('classic kept %d of %d; unsafe presents: %d special goods, %d ordinary goods and filler left out'
+          % (len(classic), len(TABLE_CLASSIC), len(special_goods), len(left_out)))
 
 
 if __name__ == '__main__':

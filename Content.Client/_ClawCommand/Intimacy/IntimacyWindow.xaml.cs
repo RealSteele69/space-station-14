@@ -29,19 +29,6 @@ public sealed partial class IntimacyWindow : FancyWindow
     private static readonly Color LogColor = Color.FromHex("#FFC2DD");
     private static readonly Color DimmedZone = Color.FromHex("#9A9AA8");
 
-    private static readonly IntimacyMood[] MoodOrder =
-    {
-        IntimacyMood.Neutral,
-        IntimacyMood.Playful,
-        IntimacyMood.Shy,
-        IntimacyMood.Aloof,
-        IntimacyMood.InHeat,
-        IntimacyMood.AtPeak,
-        IntimacyMood.Yielding,
-        IntimacyMood.Devoted,
-        IntimacyMood.Afterglow,
-    };
-
     public event Action<ProtoId<IntimacyZonePrototype>, ProtoId<IntimacyActionPrototype>, IntimacyFirmness, IntimacyIntent>? OnAct;
     public event Action<ProtoId<IntimacyPositionPrototype>, IntimacyRoleSlot>? OnProposePosition;
     public event Action<ProtoId<IntimacyActivityPrototype>>? OnProposeActivity;
@@ -51,12 +38,13 @@ public sealed partial class IntimacyWindow : FancyWindow
     public event Action? OnLeavePosition;
     public event Action? OnTurnPartner;
     public event Action? OnClimax;
-    public event Action<IntimacyStance, IntimacyMood>? OnSetStatus;
+    public event Action<IntimacyStance, ProtoId<IntimacyMoodPrototype>>? OnSetStatus;
     public event Action<ProtoId<IntimacyVoicePrototype>>? OnVoice;
 
     private readonly IntimacyBodyView _body;
     private readonly Dictionary<IntimacyStance, Button> _stanceButtons = new();
-    private readonly Dictionary<IntimacyMood, Button> _moodButtons = new();
+    private readonly Dictionary<string, Button> _moodButtons = new();
+    private ProtoId<IntimacyMoodPrototype> _defaultMood;
 
     private IntimacyUiState? _state;
     private ProtoId<IntimacyZonePrototype>? _selectedZone;
@@ -124,30 +112,34 @@ public sealed partial class IntimacyWindow : FancyWindow
                 HorizontalExpand = true,
             };
             var chosen = stance;
-            button.OnPressed += _ => OnSetStatus?.Invoke(chosen, _state?.MyMood ?? IntimacyMood.Neutral);
+            button.OnPressed += _ => OnSetStatus?.Invoke(chosen, _state?.MyMood ?? _defaultMood);
             _stanceButtons[stance] = button;
             StanceGrid.AddChild(button);
         }
 
+        // Moods are prototypes (Resources/Prototypes/_ClawCommand/Intimacy/moods.yml): new ones show up here by themselves.
         var moodGroup = new ButtonGroup(isNoneSetAllowed: false);
-        foreach (var mood in MoodOrder)
+        foreach (var mood in _proto.EnumeratePrototypes<IntimacyMoodPrototype>().OrderBy(m => m.Order).ThenBy(m => m.ID))
         {
             var button = new Button
             {
-                Text = Loc.GetString($"intimacy-mood-name-{mood.ToString().ToLowerInvariant()}"),
-                ToolTip = Loc.GetString($"intimacy-mood-desc-{mood.ToString().ToLowerInvariant()}"),
+                Text = Loc.GetString(mood.Name),
+                ToolTip = Loc.GetString(mood.Description),
                 ToggleMode = true,
                 Group = moodGroup,
                 HorizontalExpand = true,
+                Pressed = mood.Default,
             };
-            var chosen = mood;
+            ProtoId<IntimacyMoodPrototype> chosen = mood.ID;
+            if (mood.Default)
+                _defaultMood = chosen;
+
             button.OnPressed += _ => OnSetStatus?.Invoke(_state?.MyStance ?? IntimacyStance.None, chosen);
-            _moodButtons[mood] = button;
+            _moodButtons[mood.ID] = button;
             MoodGrid.AddChild(button);
         }
 
         _stanceButtons[IntimacyStance.None].Pressed = true;
-        _moodButtons[IntimacyMood.Neutral].Pressed = true;
 
         AutoReactBox.Text = Loc.GetString("intimacy-ui-auto-react");
         AutoReactBox.Pressed = _cfg.GetCVar(ClawCCVars.IntimacyAutoReact);
@@ -215,6 +207,9 @@ public sealed partial class IntimacyWindow : FancyWindow
         Title = Loc.GetString("intimacy-ui-title", ("name", state.PartnerName));
         PartnerLabel.Text = state.PartnerName;
         PartnerStatusLabel.Text = StatusText(state.PartnerStance, state.PartnerMood);
+        PartnerSizeLabel.Visible = state.PartnerSize != null;
+        PartnerSizeLabel.Text = state.PartnerSize ?? string.Empty;
+        PartnerSizeLabel.ToolTip = state.PartnerSize;
 
         WaitingPanel.Visible = !state.Connected;
         WaitingLabel.Text = state.Waiting ?? string.Empty;
@@ -236,7 +231,8 @@ public sealed partial class IntimacyWindow : FancyWindow
         TurnButton.Visible = state.Connected && state.CanTurnPartner;
 
         _stanceButtons[state.MyStance].Pressed = true;
-        _moodButtons[state.MyMood].Pressed = true;
+        if (state.MyMood is { } myMood && _moodButtons.TryGetValue(myMood.Id, out var moodButton))
+            moodButton.Pressed = true;
 
         RebuildZoneSection();
         RebuildPositions();
@@ -245,14 +241,14 @@ public sealed partial class IntimacyWindow : FancyWindow
         UpdateHoverLabel();
     }
 
-    private string StatusText(IntimacyStance stance, IntimacyMood mood)
+    private string StatusText(IntimacyStance stance, ProtoId<IntimacyMoodPrototype>? mood)
     {
         var parts = new List<string>(2);
         if (stance != IntimacyStance.None)
             parts.Add(Loc.GetString($"intimacy-stance-name-{stance.ToString().ToLowerInvariant()}"));
 
-        if (mood != IntimacyMood.Neutral)
-            parts.Add(Loc.GetString($"intimacy-mood-name-{mood.ToString().ToLowerInvariant()}"));
+        if (mood is { } moodId && _proto.TryIndex(moodId, out var moodProto) && !moodProto.Default)
+            parts.Add(Loc.GetString(moodProto.Name));
 
         return parts.Count == 0 ? Loc.GetString("intimacy-ui-status-none") : string.Join(" · ", parts);
     }
@@ -397,7 +393,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         var sb = new StringBuilder();
         sb.Append(state.Connected).Append(state.Position?.Id).Append(state.MyRole).Append('|');
         foreach (var option in state.Positions)
-            sb.Append(option.Position.Id).Append(option.BlockedA).Append('/').Append(option.BlockedB).Append(';');
+            sb.Append(option.Position.Id).Append(option.BlockedA).Append('/').Append(option.BlockedB).Append(option.SizePlay).Append(';');
 
         var signature = sb.ToString();
         if (signature == _positionSignature)
@@ -429,7 +425,24 @@ public sealed partial class IntimacyWindow : FancyWindow
             }
 
             var entry = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, Margin = new Thickness(8, 0, 0, 0) };
-            entry.AddChild(new Label { Text = Loc.GetString(position.Name), FontColorOverride = Color.FromHex("#FFD1E3") });
+            var header = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+            header.AddChild(new Label { Text = Loc.GetString(position.Name), FontColorOverride = Color.FromHex("#FFD1E3") });
+
+            // Positions that depend on how the two compare in size: open to some pairs, locked for others.
+            if (option.SizePlay)
+            {
+                var open = option.BlockedA == null || !position.Symmetric && option.BlockedB == null;
+                header.AddChild(new Label
+                {
+                    Text = Loc.GetString(open ? "intimacy-ui-size-play-open" : "intimacy-ui-size-play-locked"),
+                    ToolTip = Loc.GetString(open ? "intimacy-ui-size-play-open-tooltip" : "intimacy-ui-size-play-locked-tooltip"),
+                    FontColorOverride = Color.FromHex(open ? "#FFB86B" : "#9A9AA8"),
+                    StyleClasses = { "LabelSubText" },
+                    MouseFilter = MouseFilterMode.Stop,
+                });
+            }
+
+            entry.AddChild(header);
 
             var description = new RichTextLabel { HorizontalExpand = true };
             description.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString(position.Description)));

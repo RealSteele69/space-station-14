@@ -461,6 +461,14 @@
     sprite: Clothing/Head/Hats/hoshat.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/hoshat.rsi
+  # Claw Command - official security headwear protects like the security helmet (ClothingHeadHelmetArmoredBase).
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
   - type: Tag
     tags:
     - PetWearable
@@ -743,7 +751,7 @@
         color: "#a60b0b"
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ ClothingHeadBase, BaseSecurityContraband ] # Claw Command - armored like the helmet, so contraband like it
   id: ClothingHeadHatWarden
   name: warden's cap
   description: This hat emphasizes that you are THE LAW.
@@ -752,6 +760,14 @@
     sprite: Clothing/Head/Hats/warden.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/warden.rsi
+  # Claw Command - official security headwear protects like the security helmet (ClothingHeadHelmetArmoredBase).
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
   - type: StealTarget
     stealGroup:
     - ClothingHeadHatWarden

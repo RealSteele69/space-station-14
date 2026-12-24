@@ -47,6 +47,11 @@ public enum IntimacyMeans : byte
     Mouth,
     Body,
     Tail,
+
+    /// <summary>
+    ///     Their own feet or footpaws. Needs bare feet (socks are fine).
+    /// </summary>
+    Feet,
 }
 
 [Serializable, NetSerializable]
@@ -81,24 +86,6 @@ public enum IntimacyStance : byte
     Switch,
 }
 
-/// <summary>
-///     How a participant feels right now. Set by the player (climaxing sets <see cref="Afterglow"/>).
-///     Changes how they react to being touched and which sounds they make.
-/// </summary>
-[Serializable, NetSerializable]
-public enum IntimacyMood : byte
-{
-    Neutral,
-    Aloof,
-    Playful,
-    Shy,
-    InHeat,
-    AtPeak,
-    Yielding,
-    Devoted,
-    Afterglow,
-}
-
 [Serializable, NetSerializable]
 public enum IntimacyPace : byte
 {
@@ -115,6 +102,11 @@ public enum IntimacyPosture : byte
     Kneeling,
     Sitting,
     Lying,
+
+    /// <summary>
+    ///     Held up off the floor by the partner: carried, lifted, sat on their shoulders. Stays standing in the game.
+    /// </summary>
+    Held,
 }
 
 /// <summary>
@@ -154,7 +146,7 @@ public enum IntimacyProposalKind : byte
 }
 
 /// <summary>
-///     The feeling behind a reaction. Voices list which feelings they can express.
+///     The feeling behind a reaction. Voices list which feelings they can express, moods which they lean towards.
 /// </summary>
 public enum IntimacyFeeling : byte
 {
@@ -167,4 +159,55 @@ public enum IntimacyFeeling : byte
     Surprised,
     Assertive,
     Restrained,
+}
+
+/// <summary>
+///     What a size comparison or a size requirement goes by. See <see cref="IntimacySize"/>.
+/// </summary>
+public enum IntimacySizeAxis : byte
+{
+    /// <summary>
+    ///     Height and build together: how big someone is next to the other, all told.
+    /// </summary>
+    Overall,
+
+    /// <summary>
+    ///     Standing height. Narration only uses it while both partners stand.
+    /// </summary>
+    Height,
+
+    /// <summary>
+    ///     Body weight: lifting, carrying, sitting on someone.
+    /// </summary>
+    Weight,
+}
+
+/// <summary>
+///     Roughly how high up the body a zone sits, for reaching up or bending down to it while both stand.
+/// </summary>
+public enum IntimacyZoneLevel : byte
+{
+    /// <summary>Head and neck.</summary>
+    High,
+
+    /// <summary>Shoulders, chest, arms, upper back.</summary>
+    Upper,
+
+    /// <summary>Belly, waist, hips, hands.</summary>
+    Middle,
+
+    /// <summary>Rear, groin, legs, feet, tail.</summary>
+    Low,
+}
+
+/// <summary>
+///     Whose body an activity's species lines ("-pads", "-scales"...) describe.
+/// </summary>
+public enum IntimacyActivitySide : byte
+{
+    /// <summary>The partner the lead is doing it to (a foot rub: the partner's feet).</summary>
+    Partner,
+
+    /// <summary>The lead (playing with their own feet: the lead's feet).</summary>
+    Lead,
 }

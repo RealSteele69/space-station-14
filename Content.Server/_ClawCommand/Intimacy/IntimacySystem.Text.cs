@@ -13,7 +13,10 @@ namespace Content.Server._ClawCommand.Intimacy;
 /// </summary>
 /// <remarks>
 ///     Arguments: user (who does it), target (to whom), part (the zone's name on the target), through (", through
-///     her jumpsuit" or empty), flourish (an intent/stance clause or empty).
+///     her jumpsuit" or empty), flourish (an intent/stance clause, a size or species clause, or empty), ufeet and
+///     uhands (what the actor's own feet and hands are called: "footpaws", "paws").
+///     Lines about the two bodies come first when they fit: the partner's species ("-pads", "-scales") and how the
+///     two compare in size ("-taller", "-much-smaller"); see IntimacySystem.Size and IntimacySystem.Anatomy.
 /// </remarks>
 public sealed partial class IntimacySystem
 {
@@ -42,20 +45,26 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
-    ///     A random variant of the first key in <paramref name="baseKeys"/> that has any, or null.
+    ///     A random variant ("...-3") of the first key in <paramref name="baseKeys"/> that has any, or null.
     /// </summary>
-    private string? PickLine(IReadOnlyList<string> baseKeys, params (string, object)[] args)
+    private string? PickKey(IEnumerable<string> baseKeys)
     {
         foreach (var baseKey in baseKeys)
         {
             var count = VariantCount(baseKey);
-            if (count == 0)
-                continue;
-
-            return Loc.GetString($"{baseKey}-{_random.Next(1, count + 1)}", args);
+            if (count > 0)
+                return $"{baseKey}-{_random.Next(1, count + 1)}";
         }
 
         return null;
+    }
+
+    /// <summary>
+    ///     A random variant of the first key in <paramref name="baseKeys"/> that has any, formatted, or null.
+    /// </summary>
+    private string? PickLine(IEnumerable<string> baseKeys, params (string, object)[] args)
+    {
+        return PickKey(baseKeys) is { } key ? Loc.GetString(key, args) : null;
     }
 
     private static string Key<T>(T value) where T : struct, Enum
@@ -85,9 +94,16 @@ public sealed partial class IntimacySystem
         };
     }
 
-    private IntimacyMood MoodOf(EntityUid uid)
+    private IntimacyMoodPrototype MoodOf(EntityUid uid)
     {
-        return TryComp<IntimacyParticipantComponent>(uid, out var participant) ? participant.Mood : IntimacyMood.Neutral;
+        if (TryComp<IntimacyParticipantComponent>(uid, out var participant)
+            && participant.Mood is { } mood
+            && _proto.TryIndex(mood, out var proto))
+        {
+            return proto;
+        }
+
+        return DefaultMood();
     }
 
     private EntityUid Ident(EntityUid uid)
@@ -112,7 +128,54 @@ public sealed partial class IntimacySystem
         return PickLine(keys, ("user", Ident(actor)), ("target", Ident(target))) ?? string.Empty;
     }
 
+    /// <summary>
+    ///     A closing clause about the two bodies, or null: how their sizes compare (reaching up, bending down, big
+    ///     hands), what the actor touches with (claws held back, a cold nose, soft pads) or what's under their hands
+    ///     (fur, scales, feathers).
+    /// </summary>
+    private string? PickBodyFlourish(
+        EntityUid actor,
+        EntityUid target,
+        IntimacyActionPrototype action,
+        IntimacyZonePrototype zone,
+        string? covered,
+        List<SizeWord> sizeWords,
+        (string, object)[] args)
+    {
+        var means = Key(action.Means);
+
+        if (RollSize(sizeWords, SizeFlourishChance, cap: 0.6f))
+        {
+            var zoneKey = Key(zone.ID);
+            var level = Key(zone.Level);
+            var keys = new List<string>(sizeWords.Count * 3);
+            keys.AddRange(SizeKeys($"intimacy-size-{means}-{zoneKey}", sizeWords));
+            keys.AddRange(SizeKeys($"intimacy-size-{means}-{level}", sizeWords));
+            keys.AddRange(SizeKeys($"intimacy-size-{means}", sizeWords));
+            if (PickLine(keys, args) is { } sized)
+                return sized;
+        }
+
+        if (_random.Prob(SpeciesFlourishChance)
+            && PickLine(TagKeys($"intimacy-anatomy-{means}", AnatomyTags(actor)), args) is { } own)
+        {
+            return own;
+        }
+
+        if (covered == null
+            && action.Means is IntimacyMeans.Hands or IntimacyMeans.Feet
+            && !zone.Mouth
+            && _random.Prob(SpeciesSurfaceChance)
+            && PickLine(TagKeys("intimacy-anatomy-on", SurfaceTags(target)), args) is { } surface)
+        {
+            return surface;
+        }
+
+        return null;
+    }
+
     private string ComposeActionLine(
+        Session session,
         EntityUid actor,
         EntityUid target,
         IntimacyActionPrototype action,
@@ -131,23 +194,48 @@ public sealed partial class IntimacySystem
             ? string.Empty
             : Loc.GetString("intimacy-through", ("target", who), ("clothing", covered));
 
+        var standing = BothStanding(session);
+        var sizeWords = SizeWords(actor, target, standing ? IntimacySizeAxis.Height : IntimacySizeAxis.Overall, standing);
+
+        // Whole lines written for these two bodies come first, when they fit: the partner's species (bare skin
+        // only, a paw pad doesn't show through a boot), then the size difference.
+        var special = new List<string>(16);
+        if (covered == null && _random.Prob(SpeciesActionLineChance))
+            special.AddRange(TagKeys($"intimacy-act-{a}-{z}", AnatomyTags(target)));
+
+        if (RollSize(sizeWords, SizeActionLineChance))
+        {
+            special.AddRange(SizeKeys($"intimacy-act-{a}-{z}", sizeWords));
+            special.AddRange(SizeKeys($"intimacy-act-{a}", sizeWords));
+        }
+
         var args = new (string, object)[]
         {
             ("user", user),
             ("target", who),
             ("part", ZoneName(zone, target)),
             ("through", through),
-            ("flourish", PickFlourish(actor, target, intent)),
+            ("flourish", string.Empty),
+            ("ufeet", PartName(actor, FeetZone)),
+            ("uhands", PartName(actor, HandsZone)),
         };
 
-        return PickLine(new[]
-               {
-                   $"intimacy-act-{a}-{z}-{f}",
-                   $"intimacy-act-{a}-{z}",
-                   $"intimacy-act-{a}-{f}",
-                   $"intimacy-act-{a}",
-               }, args)
-               ?? Loc.GetString("intimacy-act-fallback", args);
+        var key = PickKey(special);
+
+        // A body line already says something about the bodies; otherwise the closing clause might.
+        args[4] = ("flourish", key == null
+            ? PickBodyFlourish(actor, target, action, zone, covered, sizeWords, args) ?? PickFlourish(actor, target, intent)
+            : PickFlourish(actor, target, intent));
+
+        key ??= PickKey(new[]
+        {
+            $"intimacy-act-{a}-{z}-{f}",
+            $"intimacy-act-{a}-{z}",
+            $"intimacy-act-{a}-{f}",
+            $"intimacy-act-{a}",
+        });
+
+        return Loc.GetString(key ?? "intimacy-act-fallback", args);
     }
 
     /// <summary>

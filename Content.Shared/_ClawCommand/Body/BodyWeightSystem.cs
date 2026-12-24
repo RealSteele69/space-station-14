@@ -46,12 +46,18 @@ public sealed partial class BodyWeightSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SatiationSystem _satiation = default!;
+    [Dependency] private SizeManipulation.SizeManipulationSystem _size = default!; // Claw Command - resizing changes build
 
     /// <summary>
     ///     A mob fixture much past half a tile starts snagging on doorframes and corners, which is a
     ///     far worse experience than a broad character not quite feeling broad enough.
     /// </summary>
     private const float MaxCollisionRadius = 0.45f;
+
+    /// <summary>
+    ///     Even a shrunk character keeps a hitbox big enough to click and to bump into things.
+    /// </summary>
+    private const float MinCollisionRadius = 0.15f;
 
     public override void Initialize()
     {
@@ -79,15 +85,23 @@ public sealed partial class BodyWeightSystem : EntitySystem
 
         var weight = EnsureComp<BodyWeightComponent>(ent);
 
+        // A size change (serum, size ray) makes the character really that much taller and wider: their weight,
+        // mass and hitbox follow it, exactly as if the sliders had been moved that far. Only the build-based
+        // bonuses (health, metabolism...) stay on the chosen build, see BodyWeightComponent.PhysicsScale.
+        var size = _size.GetMultiplier(ent.Owner);
+        var height = ent.Comp.Height * size;
+        var width = ent.Comp.Width * size;
+
         weight.Scale = BodyWeight.GetScale(ent.Comp.Height, ent.Comp.Width);
-        weight.Weight = BodyWeight.GetWeight(species.BaseWeight, ent.Comp.Height, ent.Comp.Width);
-        weight.HeightCm = BodyWeight.GetHeightCm(species.BaseHeightCm, ent.Comp.Height);
+        weight.PhysicsScale = BodyWeight.GetScale(height, width);
+        weight.Weight = BodyWeight.GetWeight(species.BaseWeight, height, width);
+        weight.HeightCm = BodyWeight.GetHeightCm(species.BaseHeightCm, height);
         Dirty(ent.Owner, weight);
 
         CaptureBaselines(ent.Owner, weight);
 
         // Predicted, because mass feeds movement and pressure throws.
-        ApplyPhysics(ent.Owner, weight, ent.Comp.Width);
+        ApplyPhysics(ent.Owner, weight, width);
 
         // The rest is bookkeeping the client has no reason to simulate, and the organ lookups below
         // only resolve properly on the server anyway.
@@ -122,12 +136,12 @@ public sealed partial class BodyWeightSystem : EntitySystem
     /// </summary>
     public float GetWindResistMass(EntityUid uid, float actualMass)
     {
-        if (!TryComp<BodyWeightComponent>(uid, out var weight) || weight.Scale <= 0f)
+        if (!TryComp<BodyWeightComponent>(uid, out var weight) || weight.PhysicsScale <= 0f)
             return actualMass;
 
         // Undo the weight scaling baked into the physics mass, then re-apply a damped, floored one.
-        var baseMass = actualMass / weight.Scale;
-        var factor = MathF.Max(1f, Influence(weight.Scale, weight.SpacewindInfluence));
+        var baseMass = actualMass / weight.PhysicsScale;
+        var factor = MathF.Max(1f, Influence(weight.PhysicsScale, weight.SpacewindInfluence));
 
         return baseMass * factor;
     }
@@ -172,13 +186,13 @@ public sealed partial class BodyWeightSystem : EntitySystem
             return;
         }
 
-        var radius = Math.Min(weight.BaseRadius * Influence(width, weight.CollisionInfluence), MaxCollisionRadius);
+        var radius = Math.Clamp(weight.BaseRadius * Influence(width, weight.CollisionInfluence), MinCollisionRadius, MaxCollisionRadius);
 
         // Mass is density times area, so widening the circle would inflate the mass on its own.
         // Divide that back out so the final mass is exactly BaseWeight * Scale regardless of what
         // the collision radius ended up being.
         var areaRatio = weight.BaseRadius / radius;
-        var density = weight.BaseDensity * weight.Scale * areaRatio * areaRatio;
+        var density = weight.BaseDensity * weight.PhysicsScale * areaRatio * areaRatio;
 
         _physics.SetRadius(uid, "fix1", fixture, fixture.Shape, radius, fixtures);
         _physics.SetDensity(uid, "fix1", fixture, density, manager: fixtures);

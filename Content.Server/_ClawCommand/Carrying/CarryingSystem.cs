@@ -49,6 +49,7 @@ namespace Content.Server._ClawCommand.Carrying
         [Dependency] private StandingStateSystem _standingState = default!;
         [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
         [Dependency] private PullingSystem _pullingSystem = default!;
+        [Dependency] private Content.Shared.Sprite.SharedScaleVisualsSystem _scaleVisuals = default!; // Claw Command
         [Dependency] private MobStateSystem _mobStateSystem = default!;
         [Dependency] private EscapeInventorySystem _escapeInventorySystem = default!;
         [Dependency] private PopupSystem _popupSystem = default!;
@@ -387,9 +388,27 @@ namespace Content.Server._ClawCommand.Carrying
                 }
 
                 // Keep the carried entity centred on the carrier; gravity pulls can otherwise offset it.
-                if (!xform.LocalPosition.Equals(Vector2.Zero))
-                    _transform.SetLocalPosition(carried, Vector2.Zero, xform);
+                // Claw Command - someone shrunk is held up against the carrier instead of hanging at their feet
+                // (a small sprite is drawn from its own feet up, see ScaleVisuals' pinBottom).
+                var wanted = CarriedOffset(carried, carrier);
+                if (!xform.LocalPosition.EqualsApprox(wanted, 0.01))
+                    _transform.SetLocalPosition(carried, wanted, xform);
             }
+        }
+
+        /// <summary>
+        ///     Claw Command - where a carried entity sits, relative to its carrier. Normal-sized and bigger ones stay
+        ///     centred; smaller ones are lifted by the amount their sprite sinks towards their feet, so they end up held
+        ///     against the carrier's middle. The offset points up on the grid, whichever way the carrier faces.
+        /// </summary>
+        private Vector2 CarriedOffset(EntityUid carried, EntityUid carrier)
+        {
+            var scaleY = _scaleVisuals.GetSpriteScale(carried).Y;
+            if (!float.IsFinite(scaleY) || scaleY >= 0.95f)
+                return Vector2.Zero;
+
+            var lift = Math.Clamp((1f - scaleY) * 0.5f, 0f, 0.35f);
+            return (-Transform(carrier).LocalRotation).RotateVec(new Vector2(0f, lift));
         }
 
         #region Contests

@@ -215,8 +215,21 @@ public sealed partial class IntimacySystem
         SetPosture(session, roleA, position.GetRole(IntimacyRoleSlot.A).Posture);
         SetPosture(session, roleB, position.GetRole(IntimacyRoleSlot.B).Posture);
 
-        Narrate(session, roleA, PickLine(new[] { $"intimacy-pos-{Key(position.ID)}" },
-            ("a", Ident(roleA)), ("b", Ident(roleB))));
+        // How side A compares to side B decides how it plays out: scooped up or climbed into, pinned or perched.
+        var posKey = $"intimacy-pos-{Key(position.ID)}";
+        var keys = new List<string>(8);
+        var sizeWords = SizeWords(roleA, roleB, position.SizeBy, BothStanding(session));
+        if (RollSize(sizeWords, SizePositionChance))
+            keys.AddRange(SizeKeys(posKey, sizeWords));
+
+        keys.Add(posKey);
+        Narrate(session, roleA, PickLine(keys, PositionArgs(roleA, roleB)));
+
+        ApplyEffects(position.Effects, roleA, roleB);
+        var changedA = new IntimacyPositionChangedEvent(roleB, position.ID, IntimacyRoleSlot.A);
+        RaiseLocalEvent(roleA, ref changedA);
+        var changedB = new IntimacyPositionChangedEvent(roleA, position.ID, IntimacyRoleSlot.B);
+        RaiseLocalEvent(roleB, ref changedB);
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"{ToPrettyString(roleA):player} and {ToPrettyString(roleB):player} moved into {position.ID}");
@@ -256,8 +269,19 @@ public sealed partial class IntimacySystem
         };
 
         var partner = session.Other(lead);
-        Narrate(session, lead, PickLine(new[] { $"intimacy-activity-{Key(activity.ID)}-start" },
-            ("user", Ident(lead)), ("target", Ident(partner))));
+        var startKey = $"intimacy-activity-{Key(activity.ID)}-start";
+        var keys = new List<string>(8);
+        var sizeWords = SizeWords(lead, partner, activity.SizeBy, BothStanding(session));
+        if (RollSize(sizeWords, SizeActivityStartChance))
+            keys.AddRange(SizeKeys(startKey, sizeWords));
+
+        keys.Add(startKey);
+        Narrate(session, lead, PickLine(keys, ActivityArgs(lead, partner)));
+
+        var startedLead = new IntimacyActivityStartedEvent(partner, activity.ID, true);
+        RaiseLocalEvent(lead, ref startedLead);
+        var startedPartner = new IntimacyActivityStartedEvent(lead, activity.ID, false);
+        RaiseLocalEvent(partner, ref startedPartner);
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"{ToPrettyString(lead):player} started {activity.ID} with {ToPrettyString(partner):player}");
@@ -269,12 +293,21 @@ public sealed partial class IntimacySystem
             return;
 
         session.Activity = null;
+        foreach (var uid in new[] { session.First, session.Second })
+        {
+            if (TerminatingOrDeleted(uid))
+                continue;
+
+            var stopped = new IntimacyActivityStoppedEvent(session.Other(uid), running.Id);
+            RaiseLocalEvent(uid, ref stopped);
+        }
+
         if (silent)
             return;
 
         var user = by ?? running.Lead;
         Narrate(session, user, PickLine(new[] { $"intimacy-activity-{Key(running.Id.Id)}-stop", "intimacy-activity-stop" },
-            ("user", Ident(user)), ("target", Ident(session.Other(user)))));
+            ActivityArgs(user, session.Other(user))));
     }
 
     private void OnStopActivity(EntityUid target, IntimacyPanelComponent comp, IntimacyStopActivityMessage msg)
@@ -344,29 +377,65 @@ public sealed partial class IntimacySystem
         running.NextLine = now + TimeSpan.FromSeconds(lineInterval * _random.NextFloat(0.85f, 1.2f));
 
         var id = Key(activity.ID);
-        var keys = new List<string>(4);
+        var keys = new List<string>(12);
         var speaker = lead;
         var other = partner;
+        var partnerLine = false;
 
         var roll = _random.NextFloat();
-        if (roll < 0.25f && StanceKey(lead) is { } stance && HasLines($"intimacy-activity-{id}-{stance}"))
+        if (roll < 0.22f && StanceKey(lead) is { } stance && HasLines($"intimacy-activity-{id}-{stance}"))
         {
             keys.Add($"intimacy-activity-{id}-{stance}");
         }
-        else if (roll < 0.5f && HasLines($"intimacy-activity-{id}-partner"))
+        else if (roll < 0.47f && HasLines($"intimacy-activity-{id}-partner"))
         {
-            keys.Add($"intimacy-activity-{id}-partner");
+            partnerLine = true;
             speaker = partner;
             other = lead;
         }
+        else if (_random.Prob(SpeciesActivityChance))
+        {
+            // The body it's all about: the partner's footpaws for a foot rub, the lead's own for footplay.
+            var body = activity.AnatomyOf == IntimacyActivitySide.Lead ? lead : partner;
+            foreach (var tagKey in TagKeys($"intimacy-activity-{id}", AnatomyTags(body)))
+            {
+                if (HasLines(tagKey))
+                    keys.Add(tagKey);
+            }
+        }
 
-        keys.Add($"intimacy-activity-{id}-{Key(running.Pace)}");
-        keys.Add($"intimacy-activity-{id}");
+        // How the one the line is about compares to the other.
+        if (keys.Count == 0)
+        {
+            var sizeWords = SizeWords(speaker, other, activity.SizeBy, BothStanding(session));
+            if (RollSize(sizeWords, SizeActivityChance, cap: 0.85f))
+                keys.AddRange(SizeKeys(partnerLine ? $"intimacy-activity-{id}-partner" : $"intimacy-activity-{id}", sizeWords));
+        }
 
-        Narrate(session, speaker, PickLine(keys, ("user", Ident(speaker)), ("target", Ident(other))));
+        if (partnerLine)
+        {
+            keys.Add($"intimacy-activity-{id}-partner");
+        }
+        else
+        {
+            keys.Add($"intimacy-activity-{id}-{Key(running.Pace)}");
+            keys.Add($"intimacy-activity-{id}");
+        }
+
+        Narrate(session, speaker, PickLine(keys, ActivityArgs(speaker, other)));
 
         if (activity.LineSound != null && _random.Prob(activity.LineSoundChance))
             _audio.PlayPvs(activity.LineSound, partner, ActionSoundParams);
+
+        ApplyEffects(activity.TickEffects, lead, partner);
+        var tickLead = new IntimacyActivityTickEvent(partner, activity.ID, running.Pace, true);
+        RaiseLocalEvent(lead, ref tickLead);
+        var tickPartner = new IntimacyActivityTickEvent(lead, activity.ID, running.Pace, false);
+        RaiseLocalEvent(partner, ref tickPartner);
+
+        // A hook may have ended the session or stopped the activity.
+        if (session.Ended || session.Activity != running)
+            return;
 
         var chance = activity.Pick(activity.ReactionChances, running.Pace, 0.4f);
         var heat = 0.3f + 0.15f * (int) running.Pace;

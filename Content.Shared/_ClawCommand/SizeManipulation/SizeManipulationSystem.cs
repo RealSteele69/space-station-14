@@ -5,23 +5,43 @@ using Content.Shared.Examine;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Sprite;
+using Content.Shared._ClawCommand.Body;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Collision.Shapes;
+using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared._ClawCommand.SizeManipulation;
 
 /// <summary>
-///     Grows and shrinks entities cosmetically, by scaling their sprite (like <c>setscale</c>) without
-///     touching collision. Used by growth/shrinking serum and the size ray.
+///     Grows and shrinks entities: growth/shrinking serum and the size ray.
 /// </summary>
+/// <remarks>
+///     For characters this works like moving the height and width sliders: the sprite scales from the feet up and
+///     <see cref="BodyWeightSystem"/> recomputes their weight, mass and hitbox from the resized build (so carrying,
+///     grabs, shoving and pressure throws all feel it). Other mobs get their main collision circle and mass scaled
+///     the same way. Health and metabolism stay on the character's own build.
+/// </remarks>
 public sealed partial class SizeManipulationSystem : EntitySystem
 {
     [Dependency] private SharedScaleVisualsSystem _scaleVisuals = default!;
+    [Dependency] private BodyWeightSystem _bodyWeight = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+
+    /// <summary>
+    ///     How much of a size change goes into the collision radius (the rest would snag big mobs on doorframes).
+    /// </summary>
+    private const float CollisionInfluence = 0.5f;
+
+    private const float MinCollisionRadius = 0.1f;
+    private const float MaxCollisionRadius = 0.45f;
 
     public const float DefaultMinMultiplier = 0.5f;
     public const float DefaultMaxMultiplier = 1.5f;
 
     /// <summary>
-    ///     Hard limits, relative to the entity's own (base) scale: at most 50% smaller or 50% bigger. Nothing can
-    ///     widen these; a component's own limits can only narrow them.
+    ///     Hard limits on the size an entity can be resized to, as a scale of normal size (1): never smaller than
+    ///     0.5 or bigger than 1.5, whatever its own build. A character with a tall profile therefore has less room to
+    ///     grow and more to shrink. Nothing can widen these; a component's own limits can only narrow them.
     /// </summary>
     public const float AbsoluteMinMultiplier = 0.5f;
     public const float AbsoluteMaxMultiplier = 1.5f;
@@ -54,7 +74,8 @@ public sealed partial class SizeManipulationSystem : EntitySystem
             return 1f;
 
         // Clamped on read as well, so a value edited in by hand can't escape the limits either.
-        return Math.Clamp(comp.Multiplier, AbsoluteMinMultiplier, AbsoluteMaxMultiplier);
+        GetLimits(uid, out var min, out var max);
+        return Math.Clamp(comp.Multiplier, min, max);
     }
 
     /// <summary>
@@ -113,6 +134,7 @@ public sealed partial class SizeManipulationSystem : EntitySystem
         Dirty(uid, comp);
 
         _scaleVisuals.SetSpriteScale(uid, GetBaseScale(uid, comp) * multiplier, pinBottom: true);
+        ApplyPhysicalSize(uid, comp, multiplier);
         return true;
     }
 
@@ -126,10 +148,100 @@ public sealed partial class SizeManipulationSystem : EntitySystem
             return false;
 
         var baseScale = GetBaseScale(uid, comp);
+        var terminating = TerminatingOrDeleted(uid);
+        if (!terminating)
+            ApplyPhysicalSize(uid, comp, 1f);
+
         RemComp(uid, comp);
 
-        if (!TerminatingOrDeleted(uid))
+        if (!terminating)
+        {
             _scaleVisuals.SetSpriteScale(uid, baseScale, pinBottom: true);
+
+            // Characters recompute from their (now normal) build once the component is gone.
+            if (TryComp<HumanoidProfileComponent>(uid, out var profile))
+                _bodyWeight.RefreshWeight((uid, profile));
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Makes the size change physical. Characters go through their body weight (mass, hitbox); other mobs get
+    ///     their main collision circle and mass scaled here, from the values they had before being resized.
+    /// </summary>
+    private void ApplyPhysicalSize(EntityUid uid, SizeManipulatedComponent comp, float multiplier)
+    {
+        if (TryComp<HumanoidProfileComponent>(uid, out var profile))
+        {
+            _bodyWeight.RefreshWeight((uid, profile));
+            return;
+        }
+
+        if (!TryComp<FixturesComponent>(uid, out var fixtures)
+            || !fixtures.Fixtures.TryGetValue("fix1", out var fixture)
+            || fixture.Shape is not PhysShapeCircle)
+        {
+            return;
+        }
+
+        if (!comp.PhysicsCaptured)
+        {
+            comp.BaseRadius = fixture.Shape.Radius;
+            comp.BaseDensity = fixture.Density;
+            comp.PhysicsCaptured = true;
+            Dirty(uid, comp);
+        }
+
+        if (comp.BaseRadius <= 0f)
+            return;
+
+        // Never shrink an already-big mob below its own size or grow anything past what fits through a door.
+        var minRadius = MathF.Min(MinCollisionRadius, comp.BaseRadius);
+        var maxRadius = MathF.Max(MaxCollisionRadius, comp.BaseRadius);
+        var radius = Math.Clamp(comp.BaseRadius * (1f + (multiplier - 1f) * CollisionInfluence), minRadius, maxRadius);
+
+        // Mass goes with volume (size cubed); divide out the area change of the circle so that holds exactly.
+        var areaRatio = comp.BaseRadius / radius;
+        var density = comp.BaseDensity * multiplier * multiplier * multiplier * areaRatio * areaRatio;
+
+        _physics.SetRadius(uid, "fix1", fixture, fixture.Shape, radius, fixtures);
+        _physics.SetDensity(uid, "fix1", fixture, density, manager: fixtures);
+    }
+
+    /// <summary>
+    ///     Whether <see cref="RestoreSize"/> would change anything: resized by serum or ray, or a character whose
+    ///     sprite doesn't match their own height and width for any other reason.
+    /// </summary>
+    public bool NeedsRestore(EntityUid uid)
+    {
+        if (HasComp<SizeManipulatedComponent>(uid))
+            return true;
+
+        if (!TryComp<HumanoidProfileComponent>(uid, out var profile))
+            return false;
+
+        var wanted = new Vector2(profile.Width, profile.Height);
+        return Vector2.Distance(_scaleVisuals.GetSpriteScale(uid), wanted) > Epsilon;
+    }
+
+    /// <summary>
+    ///     Puts an entity back to its own size. Characters always end up exactly at the height and width of their
+    ///     profile (and the weight that goes with it), whatever changed their size, not only serums and the size ray.
+    /// </summary>
+    /// <returns>False if there was nothing to restore.</returns>
+    public bool RestoreSize(EntityUid uid)
+    {
+        if (!NeedsRestore(uid))
+            return false;
+
+        ResetSize(uid);
+
+        if (!TerminatingOrDeleted(uid) && TryComp<HumanoidProfileComponent>(uid, out var profile))
+        {
+            _scaleVisuals.SetSpriteScale(uid, new Vector2(profile.Width, profile.Height), pinBottom: true);
+            _bodyWeight.RefreshWeight((uid, profile));
+        }
 
         return true;
     }
@@ -144,20 +256,48 @@ public sealed partial class SizeManipulationSystem : EntitySystem
         return profileScale * GetMultiplier(uid);
     }
 
+    /// <summary>
+    ///     The multiplier range that keeps the entity between the absolute sizes (0.5 to 1.5 of normal), given its
+    ///     own build: a character 1.2 tall may only grow by x1.25 (to 1.5) but shrink by x0.42 (to 0.5).
+    /// </summary>
     private void GetLimits(EntityUid uid, out float min, out float max)
     {
-        min = DefaultMinMultiplier;
-        max = DefaultMaxMultiplier;
+        var lowest = DefaultMinMultiplier;
+        var highest = DefaultMaxMultiplier;
 
-        if (TryComp<SizeManipulatedComponent>(uid, out var comp))
+        TryComp<SizeManipulatedComponent>(uid, out var comp);
+        if (comp != null)
         {
-            min = comp.MinMultiplier;
-            max = comp.MaxMultiplier;
+            lowest = comp.MinMultiplier;
+            highest = comp.MaxMultiplier;
         }
 
-        // Component limits can narrow the range but never widen it past +-50%.
-        min = float.IsFinite(min) ? Math.Clamp(min, AbsoluteMinMultiplier, 1f) : AbsoluteMinMultiplier;
-        max = float.IsFinite(max) ? Math.Clamp(max, 1f, AbsoluteMaxMultiplier) : AbsoluteMaxMultiplier;
+        // Component limits can narrow the range but never widen it past the absolute sizes.
+        lowest = float.IsFinite(lowest) ? Math.Clamp(lowest, AbsoluteMinMultiplier, 1f) : AbsoluteMinMultiplier;
+        highest = float.IsFinite(highest) ? Math.Clamp(highest, 1f, AbsoluteMaxMultiplier) : AbsoluteMaxMultiplier;
+
+        // Turn those absolute sizes into multipliers on this entity's own scale, so no dimension leaves the range.
+        var own = OwnScale(uid, comp);
+        var small = MathF.Min(MathF.Abs(own.X), MathF.Abs(own.Y));
+        var big = MathF.Max(MathF.Abs(own.X), MathF.Abs(own.Y));
+        min = small > 0.001f ? lowest / small : lowest;
+        max = big > 0.001f ? highest / big : highest;
+
+        // Something already beyond a limit can still be brought back towards normal, never pushed further.
+        min = MathF.Min(min, 1f);
+        max = MathF.Max(max, 1f);
+    }
+
+    /// <summary>
+    ///     The entity's own scale before any resizing: a character's profile build, else what it was before the
+    ///     first resize, else its current sprite scale.
+    /// </summary>
+    private Vector2 OwnScale(EntityUid uid, SizeManipulatedComponent? comp)
+    {
+        if (TryComp<HumanoidProfileComponent>(uid, out var profile))
+            return new Vector2(profile.Width, profile.Height);
+
+        return comp?.BaseScale ?? _scaleVisuals.GetSpriteScale(uid);
     }
 
     private Vector2 GetBaseScale(EntityUid uid, SizeManipulatedComponent comp)

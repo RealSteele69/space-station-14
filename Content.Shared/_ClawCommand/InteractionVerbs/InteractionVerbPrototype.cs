@@ -145,6 +145,13 @@ public sealed partial class InteractionVerbPrototype : IPrototype, IInheritingPr
     public bool CooldownOnSuccess = false;
 
     /// <summary>
+    ///     Claw Command - if true, the do-after progress bar is only drawn for the user; nobody else sees a bar above
+    ///     them. Popups configured in <see cref="EffectDelayed"/> etc. are unaffected.
+    /// </summary>
+    [DataField]
+    public bool PrivateDoAfter = false;
+
+    /// <summary>
     ///     Arguments of the do-after shown if <see cref="Delay"/> is greater than zero.
     ///     The user, target, needHand, event, and other required parameters are set up automatically when the do-after is created.
     /// </summary>

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.EntityEffects;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -67,6 +69,12 @@ public sealed partial class IntimacyZonePrototype : IPrototype
     /// </summary>
     [DataField]
     public int Priority;
+
+    /// <summary>
+    ///     Roughly how high up the body it is. Size lines use it for reaching up or bending down while standing.
+    /// </summary>
+    [DataField]
+    public IntimacyZoneLevel Level = IntimacyZoneLevel.Middle;
 
     [DataField]
     public int Order;
@@ -134,6 +142,12 @@ public sealed partial class IntimacyActionPrototype : IPrototype
     [DataField]
     public IntimacyFeeling? Feeling;
 
+    /// <summary>
+    ///     Entity effects applied each time it's done: <c>user</c> to whoever does it, <c>target</c> to the partner.
+    /// </summary>
+    [DataField]
+    public IntimacyEffects? Effects;
+
     [DataField]
     public int Order;
 }
@@ -184,10 +198,28 @@ public sealed partial class IntimacyPositionPrototype : IPrototype
     [DataField]
     public bool CanTurnPartner;
 
+    /// <summary>
+    ///     Entity effects applied when the partners move into it: <c>user</c> to side A, <c>target</c> to side B.
+    /// </summary>
+    [DataField]
+    public IntimacyEffects? Effects;
+
+    /// <summary>
+    ///     Which size difference its narration looks at first: <c>Height</c> for standing face to face, <c>Weight</c>
+    ///     for lifting and sitting on someone. Overall size is always the fallback.
+    /// </summary>
+    [DataField]
+    public IntimacySizeAxis SizeBy = IntimacySizeAxis.Overall;
+
     [DataField]
     public int Order;
 
     public bool Symmetric => B == null;
+
+    /// <summary>
+    ///     Whether either side has a size requirement, i.e. whether it depends on how the two compare.
+    /// </summary>
+    public bool DependsOnSize => A.Size.Count > 0 || B is { Size.Count: > 0 };
 
     public IntimacyRole GetRole(IntimacyRoleSlot slot)
     {
@@ -228,6 +260,58 @@ public sealed partial class IntimacyRole
     /// </summary>
     [DataField]
     public bool RequiresWall;
+
+    /// <summary>
+    ///     How whoever takes this side has to compare to the partner in size; all of them must hold. Lifting someone
+    ///     needs enough weight behind it, a lap has to be big enough to sit in... Positions that need a big size
+    ///     difference stay locked, with the reason shown, until the right two partners try them.
+    /// </summary>
+    [DataField]
+    public List<IntimacySizeRequirement> Size = new();
+}
+
+/// <summary>
+///     Claw Command - a size condition on one side of a position. Ratios are this side's measure divided by the
+///     partner's: <c>atLeast: 1.5</c> on <c>Weight</c> means at least half again as heavy as the partner.
+/// </summary>
+[DataDefinition]
+public sealed partial class IntimacySizeRequirement
+{
+    [DataField]
+    public IntimacySizeAxis Axis = IntimacySizeAxis.Overall;
+
+    /// <summary>
+    ///     This side has to be at least this many times the partner's measure.
+    /// </summary>
+    [DataField]
+    public float? AtLeast;
+
+    /// <summary>
+    ///     This side can be at most this many times the partner's measure.
+    /// </summary>
+    [DataField]
+    public float? AtMost;
+
+    /// <summary>
+    ///     Shown when the one who would take this side doesn't meet it, e.g. "{target} is too heavy for you to hold
+    ///     up." Without it, a plain line by axis is used. Argument: <c>target</c>, the partner.
+    /// </summary>
+    [DataField]
+    public LocId? Reason;
+
+    /// <summary>
+    ///     The same, shown when it's the partner who would take this side and doesn't meet it.
+    /// </summary>
+    [DataField]
+    public LocId? PartnerReason;
+
+    /// <summary>
+    ///     Whether a ratio (this side's measure over the partner's) passes.
+    /// </summary>
+    public bool Passes(float ratio)
+    {
+        return (AtLeast is not { } least || ratio >= least) && (AtMost is not { } most || ratio <= most);
+    }
 }
 
 [DataDefinition]
@@ -245,6 +329,9 @@ public sealed partial class IntimacyReach
     [DataField]
     public List<ProtoId<IntimacyZonePrototype>> Tail = new();
 
+    [DataField]
+    public List<ProtoId<IntimacyZonePrototype>> Feet = new();
+
     public List<ProtoId<IntimacyZonePrototype>> Get(IntimacyMeans means)
     {
         return means switch
@@ -252,6 +339,7 @@ public sealed partial class IntimacyReach
             IntimacyMeans.Hands => Hands,
             IntimacyMeans.Mouth => Mouth,
             IntimacyMeans.Body => Body,
+            IntimacyMeans.Feet => Feet,
             _ => Tail,
         };
     }
@@ -358,6 +446,31 @@ public sealed partial class IntimacyActivityPrototype : IPrototype
     [DataField]
     public bool Mutual;
 
+    /// <summary>
+    ///     Entity effects applied on every narrated beat: <c>user</c> to the leader, <c>target</c> to the partner.
+    /// </summary>
+    [DataField]
+    public IntimacyEffects? TickEffects;
+
+    /// <summary>
+    ///     Entity effects applied when someone climaxes during it: <c>user</c> to them, <c>target</c> to the partner.
+    /// </summary>
+    [DataField]
+    public IntimacyEffects? ClimaxEffects;
+
+    /// <summary>
+    ///     Which size difference its narration looks at first, like <see cref="IntimacyPositionPrototype.SizeBy"/>.
+    /// </summary>
+    [DataField]
+    public IntimacySizeAxis SizeBy = IntimacySizeAxis.Overall;
+
+    /// <summary>
+    ///     Whose body its species lines ("intimacy-activity-[id]-pads-N") describe: the partner's (a foot rub) or the
+    ///     lead's own (playing with their own feet).
+    /// </summary>
+    [DataField]
+    public IntimacyActivitySide AnatomyOf = IntimacyActivitySide.Partner;
+
     [DataField]
     public int Order;
 
@@ -404,4 +517,129 @@ public sealed partial class IntimacyVoicePrototype : IPrototype
 
     [DataField]
     public int Order;
+}
+
+/// <summary>
+///     Claw Command - how a participant feels. Players pick one in the panel; it changes how they react to being
+///     touched (how often, how loudly, which feeling the reaction expresses) and colours their reaction lines
+///     ("intimacy-react-[key]-N") and the line said when they switch to it ("intimacy-mood-[key]-N").
+/// </summary>
+[Prototype]
+public sealed partial class IntimacyMoodPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public LocId Name;
+
+    [DataField(required: true)]
+    public LocId Description;
+
+    [DataField]
+    public int Order;
+
+    /// <summary>
+    ///     The mood everyone starts in. No reaction lines of its own: the touch decides how a reaction feels.
+    ///     Exactly one mood should have this.
+    /// </summary>
+    [DataField]
+    public bool Default;
+
+    /// <summary>
+    ///     Switched to automatically after climaxing. At most one mood should have this.
+    /// </summary>
+    [DataField]
+    public bool AfterClimax;
+
+    /// <summary>
+    ///     Multiplies the chance to react at all.
+    /// </summary>
+    [DataField]
+    public float ReactionChance = 1f;
+
+    /// <summary>
+    ///     Added to how heated reactions are (above 0.7, moans use their heated sounds).
+    /// </summary>
+    [DataField]
+    public float Heat;
+
+    /// <summary>
+    ///     Sounds made by hand from the panel use their heated versions.
+    /// </summary>
+    [DataField]
+    public bool Heated;
+
+    /// <summary>
+    ///     The feelings reactions express in this mood, weighted. Empty: the touch decides.
+    /// </summary>
+    [DataField]
+    public Dictionary<IntimacyFeeling, float> Feelings = new();
+
+    /// <summary>
+    ///     Key used in locale strings. Defaults to the ID in lower case.
+    /// </summary>
+    [DataField]
+    public string? TextKey;
+
+    public string Key => TextKey ?? ID.ToLowerInvariant();
+}
+
+/// <summary>
+///     Claw Command - entity effects (the same ones reagents use: mood, status effects, chemicals, healing...)
+///     applied by intimacy actions, positions and activities.
+/// </summary>
+[DataDefinition]
+public sealed partial class IntimacyEffects
+{
+    /// <summary>
+    ///     Applied to whoever does it (the actor, side A of a position, the leader, the one climaxing).
+    /// </summary>
+    [DataField]
+    public EntityEffect[] User = [];
+
+    /// <summary>
+    ///     Applied to their partner.
+    /// </summary>
+    [DataField]
+    public EntityEffect[] Target = [];
+}
+
+/// <summary>
+///     Claw Command - how a species' body reads in the intimacy panel: what its parts are called (footpaws, talons,
+///     a beak) and which features narration can dwell on (pads, claws, fur, scales, feathers...).
+/// </summary>
+/// <remarks>
+///     Tags pick extra lines wherever text for them exists: <c>intimacy-act-[action]-[zone]-[tag]-N</c> when the
+///     partner's body has it, <c>intimacy-anatomy-[means]-[tag]-N</c> for what the actor touches with,
+///     <c>intimacy-anatomy-on-[tag]-N</c> for bare skin (fur, scales...) under the actor's hands, and
+///     <c>intimacy-activity-[id]-[tag]-N</c>. A species without an anatomy just uses the plain names.
+/// </remarks>
+[Prototype]
+public sealed partial class IntimacyAnatomyPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public List<ProtoId<SpeciesPrototype>> Species = new();
+
+    /// <summary>
+    ///     What zones are called on this species ("footpaws" instead of "feet"). Wins over marking-based names.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<IntimacyZonePrototype>, LocId> Names = new();
+
+    /// <summary>
+    ///     Body features narration can pick lines for, lower case: <c>pads</c>, <c>claws</c>, <c>fur</c>...
+    /// </summary>
+    [DataField]
+    public List<string> Tags = new();
+
+    /// <summary>
+    ///     Of <see cref="Tags"/>, the ones that describe the body's surface (fur, scales, feathers): used for touches
+    ///     on bare skin anywhere, not just a particular zone.
+    /// </summary>
+    [DataField]
+    public List<string> Surface = new();
 }

@@ -1,5 +1,7 @@
 # Claw Command - things two partners do together for a while in the intimacy panel. One suggests it, the other
 # accepts; either can change the pace or stop. Per-pace lists are slow, steady, fast, frantic.
+# sizeBy: which size difference narration looks at first; anatomyOf: whose species lines ("-pads", "-claws") it uses,
+# the partner's (default) or the lead's own.
 # Narration: Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-activities.ftl ("intimacy-activity-<id>-...").
 
 - type: intimacyActivity
@@ -7,6 +9,7 @@
   name: intimacy-activity-name-makeout
   description: intimacy-activity-desc-makeout
   order: 1
+  sizeBy: Height
   mutual: true
   lineSound:
     collection: IntimacyKiss
@@ -18,6 +21,7 @@
   name: intimacy-activity-name-sway
   description: intimacy-activity-desc-sway
   order: 2
+  sizeBy: Height
   mutual: true
   feeling: Content
   paces: [ Slow, Steady ]
@@ -67,6 +71,7 @@
   name: intimacy-activity-name-ride
   description: intimacy-activity-desc-ride
   order: 12
+  sizeBy: Weight
   climax: true
   beatSound:
     collection: IntimacyPlap
@@ -83,3 +88,37 @@
   lineSound:
     collection: IntimacyLick
   lineSoundChance: 0.45
+
+# --- Feet and paws ---
+
+- type: intimacyActivity
+  id: FootRub
+  name: intimacy-activity-name-footrub
+  description: intimacy-activity-desc-footrub
+  order: 20
+  feeling: Content
+  paces: [ Slow, Steady ]
+  lineIntervals: [ 12, 10 ]
+  reactionChances: [ 0.45, 0.5 ]
+
+- type: intimacyActivity
+  id: AdoreFeet
+  name: intimacy-activity-name-adorefeet
+  description: intimacy-activity-desc-adorefeet
+  order: 21
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 11, 9, 7.5 ]
+  reactionChances: [ 0.4, 0.5, 0.6 ]
+  lineSound:
+    collection: IntimacyKiss
+  lineSoundChance: 0.5
+
+- type: intimacyActivity
+  id: FootPlay
+  name: intimacy-activity-name-footplay
+  description: intimacy-activity-desc-footplay
+  order: 22
+  climax: true
+  anatomyOf: Lead
+  paces: [ Slow, Steady, Fast, Frantic ]
+  lineIntervals: [ 10, 8.5, 7, 6 ]

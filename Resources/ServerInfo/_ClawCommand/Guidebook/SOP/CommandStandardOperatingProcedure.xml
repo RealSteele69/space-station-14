@@ -52,7 +52,7 @@ Escalation policy differs by shift type.
 - A crew member murdered and the killer still loose
 - An abduction or kidnapping in progress
 - Mass acts of violence
-- Large-scale rioting
+- Large-scale rioting or civil unrest, with crimes being committed across the station
 - Major sabotage with the perpetrator still unidentified
 - A prisoner escaped from custody or permanent confinement and still on the loose
 - High-value items missing from the Captain's, Head of Security's, or Warden's locker
@@ -66,6 +66,7 @@ Intercepted hostile communications alone do not justify it unless they are speci
 - A heavily armed or extremely dangerous hostile force aboard
 - A recent forced breach of the station hull by hostile combatants
 - An active mass-casualty event in progress
+- A riot or mob trying to force its way into secured areas, such as security, command, the vault or the armoury, and resisting arrest
 - Station-wide destruction underway, or the nuclear authentication disk compromised
 - A threat that has already defeated a Blue-level response
 - Multiple simultaneous major emergencies

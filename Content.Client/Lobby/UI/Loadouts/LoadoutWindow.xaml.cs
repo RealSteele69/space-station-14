@@ -49,7 +49,7 @@ public sealed partial class LoadoutWindow : FancyWindow
         {
             var name = loadout.EntityName;
 
-            LoadoutNameLabel.Text = proto.NameDataset == null ?
+            LoadoutNameLabel.Text = proto.NameDataset == null || proto.UseCharacterName ? // Claw Command - UseCharacterName
                 Loc.GetString("loadout-name-edit-label") :
                 Loc.GetString("loadout-name-edit-label-dataset");
 

@@ -97,7 +97,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
     /// Applies the role's name as applicable to the entity.
     /// </summary>
     [PublicAPI]
-    public void EquipRoleName(EntityUid entity, RoleLoadout loadout, RoleLoadoutPrototype roleProto)
+    public void EquipRoleName(EntityUid entity, RoleLoadout loadout, RoleLoadoutPrototype roleProto, string? characterName = null) // Claw Command - characterName
     {
         string? name = null;
 
@@ -105,6 +105,10 @@ public sealed partial class StationSpawningSystem : EntitySystem
         {
             name = loadout.EntityName;
         }
+
+        // Claw Command - roles that opt in take the selected character's name before a random one.
+        if (string.IsNullOrEmpty(name) && roleProto.UseCharacterName)
+            name = characterName;
 
         if (string.IsNullOrEmpty(name) && ProtoMan.Resolve(roleProto.NameDataset, out var nameData))
         {
@@ -493,7 +497,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             // Make sure custom names get handled, what is gameticker control flow whoopy.
             if (loadout != null)
             {
-                EquipRoleName(jobEntity, loadout, roleProto!);
+                EquipRoleName(jobEntity, loadout, roleProto!, profile?.Name); // Claw Command - character name
             }
 
             DoJobSpecials(job, jobEntity);

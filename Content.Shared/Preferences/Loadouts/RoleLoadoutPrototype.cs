@@ -28,6 +28,13 @@ public sealed partial class RoleLoadoutPrototype : IPrototype
     [DataField]
     public ProtoId<LocalizedDatasetPrototype>? NameDataset;
 
+    /// <summary>
+    /// Claw Command - with no custom name set, use the selected character's name before falling back to
+    /// <see cref="NameDataset"/>. For roles that spawn as their own entity instead of the character (the station AI).
+    /// </summary>
+    [DataField]
+    public bool UseCharacterName;
+
     // Not required so people can set their names.
     /// <summary>
     /// Groups that comprise this role loadout.

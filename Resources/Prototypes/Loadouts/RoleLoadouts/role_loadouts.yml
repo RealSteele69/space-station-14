@@ -79,6 +79,7 @@
   id: JobStationAi
   nameDataset: NamesAI
   canCustomizeName: true
+  useCharacterName: true # _ClawCommand: the AI is named after the selected character unless a custom AI name is set
 
 # Civilian
 - type: roleLoadout

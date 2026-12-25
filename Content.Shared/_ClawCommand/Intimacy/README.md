@@ -81,6 +81,34 @@ touches with), `intimacy-anatomy-on-<tag>-N` (skin under their hands) and `intim
 
 Feet: the `Feet` means acts with one's own feet, which must be bare (socks are fine); positions list `feet:` reach.
 
+## Genitals (`genitals.yml`, generated)
+
+Breasts, cock, balls and pussy are zones (`requiresGenital`) that exist only when the character's markings give them
+one. `intimacyGenital` maps every genital marking to a part, a size and features; it is generated from the marking
+prototypes by measuring the sprites (penis length 3/4/6/7/8 px, breast cup A-F, balls by tier), so regenerate it when
+markings are added (`python Tools/generate_intimacy_genitals.py .`). Features: penis `small`/`big`/`huge`/`knot`/`barbs`/`hard`/`soft`/`sheathed`, breasts
+`petite`/`full`/`heavy`, balls `small`/`big`/`sheath`, pussy `tight`/`hairy`/`furred`/`spade`.
+
+- Names: `intimacy-part-<part>-N`, or `-<feature>-N` now and then ("knotted cock", "heavy breasts").
+- Touch lines: `intimacy-act-<action>-<zone>-<feature>-N` come first on bare skin.
+- Genital zones are reached wherever their `reachAs` zone is (chest, groin), so positions don't list them.
+- Activities: `leadParts`/`partnerParts` (genitals needed), `leadBare`/`partnerBare` (zones that must be bare or
+  reachable under/past the clothes, checked again while it runs), `anyPosition` (offered wherever the lead reaches
+  that zone with that means: oral, by hand) and `anatomyLines` (first match picks
+  `intimacy-activity-<id>-<key>-...` lines, then `-<key>-<feature>-N`; climax `intimacy-climax-<id>-<key>-<lead|partner>-N`,
+  then `intimacy-climax-penis|vagina-N`).
+
+## Clothing (`garments.yml`, `clothing_words.yml`)
+
+Every worn slot counts (head, eyes, ears, mask, neck, outerwear, uniform, gloves, belt, back, shoes, socks and both
+underwear slots), plus underwear worn as a marking (`coveredByMarkings`). Items are grouped into `intimacyGarment`
+kinds by their tags and the words of their prototype ID and name (highest priority wins; `regions` lets one outfit be
+a "shirt" above and "jeans" below), with a colour (paint colour or a colour word) and material in front: "black leather
+boots". A kind's `access` decides how a touch that needs bare skin gets past it: `Under` (skirts, dresses, hats, opened
+jackets), `Aside` (underwear, glasses, headsets) or not at all until it comes off; `sealed` (hardsuits, armour, gas
+masks) blocks every touch but pressing close. The wardrobe tags `ShirtlessClothing`, `BottomlessClothing` and
+`BottomAccessibleClothing` are honoured on top.
+
 ## Adding things
 
 - **A zone:** add an `intimacyZone` with shapes per angle (`Front`, `Back`, `Side`; rectangles on the 32x32 body
@@ -130,3 +158,7 @@ And the other way round, `IntimacySystem` offers `TryGetPartner`, `TryGetPositio
 
 Consent (both panels open), the age limit (18, `ic.intimacy_minimum_age` can only raise it), range, and that only
 awake, present player characters take part. Everything a client sends is checked again on the server.
+
+Narration (`ChatSystem.SendIntimacyNarration`) reaches only players right beside the source with line of sight.
+Ghosts never see it (observers, admin ghosts, ghost-hearing mobs, ghosts with hearing toggled off) and it isn't
+recorded for replays; the admin log (`LogType.Intimacy`) keeps every line.

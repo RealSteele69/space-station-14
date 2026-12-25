@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Shared.Examine;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Sprite;
 using Content.Shared._ClawCommand.Body;
 using Robust.Shared.Physics;
@@ -19,13 +20,15 @@ namespace Content.Shared._ClawCommand.SizeManipulation;
 ///     For characters this works like moving the height and width sliders: the sprite scales from the feet up and
 ///     <see cref="BodyWeightSystem"/> recomputes their weight, mass and hitbox from the resized build (so carrying,
 ///     grabs, shoving and pressure throws all feel it). Other mobs get their main collision circle and mass scaled
-///     the same way. Health and metabolism stay on the character's own build.
+///     the same way. Health and metabolism stay on the character's own build. Growing slows movement (speed falls
+///     as 1 / size, two thirds at the largest size); shrinking doesn't speed anyone up.
 /// </remarks>
 public sealed partial class SizeManipulationSystem : EntitySystem
 {
     [Dependency] private SharedScaleVisualsSystem _scaleVisuals = default!;
     [Dependency] private BodyWeightSystem _bodyWeight = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
 
     /// <summary>
     ///     How much of a size change goes into the collision radius (the rest would snag big mobs on doorframes).
@@ -63,6 +66,18 @@ public sealed partial class SizeManipulationSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SizeManipulatedComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<SizeManipulatedComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
+    }
+
+    /// <summary>
+    ///     Growing makes a body heavier to haul around: speed falls as 1 / size, so the largest size (1.5) moves at two
+    ///     thirds of normal speed. Shrinking never makes anyone faster.
+    /// </summary>
+    private void OnRefreshMovementSpeed(Entity<SizeManipulatedComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
+    {
+        var size = GetMultiplier(ent.Owner);
+        if (size > 1f)
+            args.ModifySpeed(1f / size);
     }
 
     /// <summary>
@@ -135,6 +150,7 @@ public sealed partial class SizeManipulationSystem : EntitySystem
 
         _scaleVisuals.SetSpriteScale(uid, GetBaseScale(uid, comp) * multiplier, pinBottom: true);
         ApplyPhysicalSize(uid, comp, multiplier);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid);
         return true;
     }
 
@@ -157,6 +173,7 @@ public sealed partial class SizeManipulationSystem : EntitySystem
         if (!terminating)
         {
             _scaleVisuals.SetSpriteScale(uid, baseScale, pinBottom: true);
+            _movementSpeed.RefreshMovementSpeedModifiers(uid);
 
             // Characters recompute from their (now normal) build once the component is gone.
             if (TryComp<HumanoidProfileComponent>(uid, out var profile))

@@ -65,7 +65,7 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        var link = _proto.Index(session.Position).Activities.FirstOrDefault(l => l.Activity == activity.ID);
+        var link = ActivityLink(session, activity);
         if (link == null)
             return;
 
@@ -153,10 +153,14 @@ public sealed partial class IntimacySystem
                 break;
 
             case IntimacyProposalKind.Activity when _proto.TryIndex<IntimacyActivityPrototype>(pending.Id, out var activity):
-                var link = _proto.Index(session.Position).Activities.FirstOrDefault(l => l.Activity == activity.ID);
-                if (link == null
-                    || ActivityBlocked(session, link, pending.From, GetView(pending.From, actor, session)) is not null)
+                var link = ActivityLink(session, activity);
+                if (link == null)
+                    break;
+
+                // Things may have changed while the proposal waited (clothes went back on).
+                if (ActivityBlocked(session, link, pending.From, GetView(pending.From, actor, session)) is { } activityBlocked)
                 {
+                    _popup.PopupEntity(activityBlocked, pending.From, pending.From, PopupType.SmallCaution);
                     break;
                 }
 
@@ -271,6 +275,11 @@ public sealed partial class IntimacySystem
         var partner = session.Other(lead);
         var startKey = $"intimacy-activity-{Key(activity.ID)}-start";
         var keys = new List<string>(8);
+
+        // Lines for these two bodies first ("intimacy-activity-oral-penis-start").
+        if (AnatomyLinesFor(activity, lead, partner) is { } anatomy)
+            keys.Add($"intimacy-activity-{Key(activity.ID)}-{anatomy.Key}-start");
+
         var sizeWords = SizeWords(lead, partner, activity.SizeBy, BothStanding(session));
         if (RollSize(sizeWords, SizeActivityStartChance))
             keys.AddRange(SizeKeys(startKey, sizeWords));
@@ -306,8 +315,16 @@ public sealed partial class IntimacySystem
             return;
 
         var user = by ?? running.Lead;
-        Narrate(session, user, PickLine(new[] { $"intimacy-activity-{Key(running.Id.Id)}-stop", "intimacy-activity-stop" },
-            ActivityArgs(user, session.Other(user))));
+        var stopKeys = new List<string>(3);
+        if (_proto.TryIndex(running.Id, out var stoppedActivity)
+            && AnatomyLinesFor(stoppedActivity, running.Lead, session.Other(running.Lead)) is { } anatomy)
+        {
+            stopKeys.Add($"intimacy-activity-{Key(running.Id.Id)}-{anatomy.Key}-stop");
+        }
+
+        stopKeys.Add($"intimacy-activity-{Key(running.Id.Id)}-stop");
+        stopKeys.Add("intimacy-activity-stop");
+        Narrate(session, user, PickLine(stopKeys, ActivityArgs(user, session.Other(user))));
     }
 
     private void OnStopActivity(EntityUid target, IntimacyPanelComponent comp, IntimacyStopActivityMessage msg)
@@ -376,22 +393,48 @@ public sealed partial class IntimacySystem
         var lineInterval = activity.Pick(activity.LineIntervals, running.Pace, 8f);
         running.NextLine = now + TimeSpan.FromSeconds(lineInterval * _random.NextFloat(0.85f, 1.2f));
 
+        // Clothes went back on, or a body changed: it can't go on like this.
+        if (ActivityRequirementsBlocked(activity, lead, partner, lead) is { } gone)
+        {
+            _popup.PopupEntity(gone, lead, lead, PopupType.SmallCaution);
+            _popup.PopupEntity(ActivityRequirementsBlocked(activity, lead, partner, partner) ?? gone, partner, partner, PopupType.SmallCaution);
+            StopActivity(session, null);
+            RefreshBoth(session);
+            return;
+        }
+
         var id = Key(activity.ID);
+        var anatomy = AnatomyLinesFor(activity, lead, partner);
+        var anatomyId = anatomy != null ? $"{id}-{anatomy.Key}" : null;
         var keys = new List<string>(12);
         var speaker = lead;
         var other = partner;
         var partnerLine = false;
 
         var roll = _random.NextFloat();
-        if (roll < 0.22f && StanceKey(lead) is { } stance && HasLines($"intimacy-activity-{id}-{stance}"))
+        if (roll < 0.22f && StanceKey(lead) is { } stance
+            && (anatomyId != null && HasLines($"intimacy-activity-{anatomyId}-{stance}") || HasLines($"intimacy-activity-{id}-{stance}")))
         {
+            if (anatomyId != null)
+                keys.Add($"intimacy-activity-{anatomyId}-{stance}");
+
             keys.Add($"intimacy-activity-{id}-{stance}");
         }
-        else if (roll < 0.47f && HasLines($"intimacy-activity-{id}-partner"))
+        else if (roll < 0.47f
+                 && (anatomyId != null && HasLines($"intimacy-activity-{anatomyId}-partner") || HasLines($"intimacy-activity-{id}-partner")))
         {
             partnerLine = true;
             speaker = partner;
             other = lead;
+        }
+        else if (anatomy != null && _random.Prob(GenitalActivityLineChance))
+        {
+            // The genitals it's all about: a knot, a sheath, how big.
+            foreach (var featureKey in AnatomyFeatureKeys($"intimacy-activity-{anatomyId}", anatomy, lead, partner))
+            {
+                if (HasLines(featureKey))
+                    keys.Add(featureKey);
+            }
         }
         else if (_random.Prob(SpeciesActivityChance))
         {
@@ -414,10 +457,19 @@ public sealed partial class IntimacySystem
 
         if (partnerLine)
         {
+            if (anatomyId != null)
+                keys.Add($"intimacy-activity-{anatomyId}-partner");
+
             keys.Add($"intimacy-activity-{id}-partner");
         }
         else
         {
+            if (anatomyId != null)
+            {
+                keys.Add($"intimacy-activity-{anatomyId}-{Key(running.Pace)}");
+                keys.Add($"intimacy-activity-{anatomyId}");
+            }
+
             keys.Add($"intimacy-activity-{id}-{Key(running.Pace)}");
             keys.Add($"intimacy-activity-{id}");
         }

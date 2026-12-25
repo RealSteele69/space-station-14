@@ -51,8 +51,8 @@ public sealed partial class IntimacySystem
 
         var view = GetView(actor, target, session);
         var reach = GetReach(GetRole(session, actor), view);
-        var covered = CoveredBy(zone, target);
-        if ((ActionBlocked(actor, action, zone, reach, covered, GetAbilities(actor), target, StandingHeightTier(session, actor, target))
+        var cover = CoverLayers(zone, target);
+        if ((ActionBlocked(actor, action, zone, reach, cover, GetAbilities(actor), target, StandingHeightTier(session, actor, target))
              ?? ActionDenied(actor, target, action, zone)) is { } blocked)
         {
             _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
@@ -61,7 +61,7 @@ public sealed partial class IntimacySystem
 
         me.NextAction = now + ActionCooldown;
 
-        Narrate(session, actor, ComposeActionLine(session, actor, target, action, zone, msg.Firmness, msg.Intent, covered));
+        Narrate(session, actor, ComposeActionLine(session, actor, target, action, zone, msg.Firmness, msg.Intent, cover));
 
         if (action.Sound != null)
             _audio.PlayPvs(action.Sound, target, ActionSoundParams);
@@ -70,7 +70,7 @@ public sealed partial class IntimacySystem
         if (_random.Prob(ReactionChance(target, zone, action, msg.Firmness)))
         {
             var heat = 0.25f + 0.2f * (int) msg.Firmness + zone.Sensitivity * 0.3f;
-            React(session, target, actor, feeling, heat, ZoneName(zone, target), _random.Prob(0.6f));
+            React(session, target, actor, feeling, heat, NarrationName(zone, target), _random.Prob(0.6f));
         }
 
         ApplyEffects(action.Effects, actor, target);
@@ -360,10 +360,38 @@ public sealed partial class IntimacySystem
         if (_proto.TryIndex(MoanVoice, out var moan))
             PlayVoice(actor, moan, heated: true);
 
-        var keys = new List<string>(8);
+        var keys = new List<string>(12);
+
+        // Lines for what they're doing and the bodies doing it: the one being taken by mouth spilling over a
+        // tongue, the one riding clenching down ("intimacy-climax-oral-penis-partner").
+        if (session.Activity is { } climaxActivity
+            && _proto.TryIndex(climaxActivity.Id, out var climaxProto)
+            && _random.Prob(0.85f))
+        {
+            var activityKey = Key(climaxProto.ID);
+            var role = actor == climaxActivity.Lead ? "lead" : "partner";
+            if (AnatomyLinesFor(climaxProto, climaxActivity.Lead, session.Other(climaxActivity.Lead)) is { } anatomy)
+                keys.Add($"intimacy-climax-{activityKey}-{anatomy.Key}-{role}");
+
+            keys.Add($"intimacy-climax-{activityKey}-{role}");
+        }
+
         var sizeWords = SizeWords(actor, target, IntimacySizeAxis.Overall, standing: false);
         if (RollSize(sizeWords, SizeClimaxChance))
             keys.AddRange(SizeKeys("intimacy-climax", sizeWords));
+
+        // Their own body: how a penis or a pussy finishes.
+        var ownParts = new List<string>(2);
+        var genitals = GenitalsOf(actor);
+        if (genitals.ContainsKey(IntimacyGenitalPart.Penis))
+            ownParts.Add("intimacy-climax-penis");
+
+        if (genitals.ContainsKey(IntimacyGenitalPart.Vagina))
+            ownParts.Add("intimacy-climax-vagina");
+
+        _random.Shuffle(ownParts);
+        if (_random.Prob(0.7f))
+            keys.AddRange(ownParts);
 
         if (stance != null)
             keys.Add($"intimacy-climax-{stance}");

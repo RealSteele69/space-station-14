@@ -87,6 +87,22 @@ public sealed class IntimacyTextTest
             foreach (var voice in proto.EnumeratePrototypes<IntimacyVoicePrototype>())
                 Check(voice.ID, voice.Name);
 
+            // Clothing kinds and the colours and materials in front of them.
+            foreach (var garment in proto.EnumeratePrototypes<IntimacyGarmentPrototype>())
+                Check(garment.ID, garment.Name);
+
+            foreach (var word in proto.EnumeratePrototypes<IntimacyClothingWordPrototype>())
+                Check(word.ID, word.Name);
+
+            // Every genital needs a plain name in narration, and one per feature it has.
+            foreach (var genital in proto.EnumeratePrototypes<IntimacyGenitalPrototype>())
+            {
+                var part = genital.Part.ToString().ToLowerInvariant();
+                Check(genital.ID, $"intimacy-part-{part}-1");
+                foreach (var tag in genital.Tags)
+                    Check(genital.ID, $"intimacy-part-{part}-{tag}-1");
+            }
+
             Assert.That(missing, Is.Empty, "Intimacy prototypes with missing locale strings:\n" + string.Join("\n", missing));
 
             Assert.That(proto.EnumeratePrototypes<IntimacyPositionPrototype>().Count(p => p.Default), Is.EqualTo(1),

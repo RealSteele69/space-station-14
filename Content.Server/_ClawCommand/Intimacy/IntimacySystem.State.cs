@@ -27,6 +27,7 @@ public sealed partial class IntimacySystem
     private List<IntimacyZonePrototype>? _zones;
     private List<IntimacyActionPrototype>? _actions;
     private List<IntimacyPositionPrototype>? _positions;
+    private List<IntimacyActivityPrototype>? _activities;
     private List<IntimacyVoicePrototype>? _voices;
     private HashSet<HumanoidVisualLayers>? _layersOfInterest;
 
@@ -41,12 +42,16 @@ public sealed partial class IntimacySystem
         _zones = null;
         _actions = null;
         _positions = null;
+        _activities = null;
         _voices = null;
         _layersOfInterest = null;
         _moods = null;
         _anatomies = null;
+        _genitalsByMarking = null;
         _layerCache.Clear();
+        _genitalCache.Clear();
         _variantCounts.Clear();
+        ClearClothingCaches();
     }
 
     private List<IntimacyZonePrototype> Zones =>
@@ -57,6 +62,9 @@ public sealed partial class IntimacySystem
 
     private List<IntimacyPositionPrototype> Positions =>
         _positions ??= _proto.EnumeratePrototypes<IntimacyPositionPrototype>().OrderBy(p => p.Order).ThenBy(p => p.ID).ToList();
+
+    private List<IntimacyActivityPrototype> Activities =>
+        _activities ??= _proto.EnumeratePrototypes<IntimacyActivityPrototype>().OrderBy(a => a.Order).ThenBy(a => a.ID).ToList();
 
     private List<IntimacyVoicePrototype> Voices =>
         _voices ??= _proto.EnumeratePrototypes<IntimacyVoicePrototype>().OrderBy(v => v.Order).ThenBy(v => v.ID).ToList();
@@ -133,36 +141,18 @@ public sealed partial class IntimacySystem
 
     private bool ZonePresent(IntimacyZonePrototype zone, EntityUid uid)
     {
+        if (zone.RequiresGenital.Count > 0)
+        {
+            var genitals = GenitalsOf(uid);
+            if (!zone.RequiresGenital.Any(genitals.ContainsKey))
+                return false;
+        }
+
         if (zone.RequiresAnyLayer.Count == 0)
             return true;
 
         var layers = MarkedLayers(uid);
         return zone.RequiresAnyLayer.Any(layers.Contains);
-    }
-
-    /// <summary>
-    ///     The clothing covering a zone on <paramref name="uid"/>, if any.
-    /// </summary>
-    private string? CoveredBy(IntimacyZonePrototype zone, EntityUid uid)
-    {
-        if (zone.Mouth && !_ingestion.HasMouthAvailable(uid))
-        {
-            foreach (var slot in new[] { "mask", "head" })
-            {
-                if (_inventory.TryGetSlotEntity(uid, slot, out var item))
-                    return Name(item.Value);
-            }
-
-            return Loc.GetString("intimacy-covering-generic");
-        }
-
-        foreach (var slot in zone.CoveredBy)
-        {
-            if (_inventory.TryGetSlotEntity(uid, slot, out var item))
-                return Name(item.Value);
-        }
-
-        return null;
     }
 
     /// <summary>
@@ -225,7 +215,7 @@ public sealed partial class IntimacySystem
         IntimacyActionPrototype action,
         IntimacyZonePrototype zone,
         IntimacyReach? reach,
-        string? covered,
+        List<CoverLayer> cover,
         Abilities abilities,
         EntityUid partner,
         int standingHeightTier)
@@ -233,48 +223,68 @@ public sealed partial class IntimacySystem
         if (reach == null || !Reaches(reach, action.Means, zone, standingHeightTier))
             return Loc.GetString($"intimacy-blocked-reach-{action.Means.ToString().ToLowerInvariant()}");
 
-        switch (action.Means)
-        {
-            case IntimacyMeans.Hands when abilities.Hands != null:
-                return abilities.Hands;
-            case IntimacyMeans.Mouth when abilities.Mouth != null && !action.IgnoresMouthCover:
-                return abilities.Mouth;
-            case IntimacyMeans.Tail when abilities.Tail != null:
-                return abilities.Tail;
-            case IntimacyMeans.Feet when abilities.Feet != null:
-                return abilities.Feet;
-        }
+        if (MeansBlocked(action.Means, abilities, action.IgnoresMouthCover) is { } own)
+            return own;
 
-        if (covered == null)
+        if (cover.Count == 0)
             return null;
 
         if (zone.Mouth && action.Means == IntimacyMeans.Mouth && !action.IgnoresMouthCover)
         {
             return Loc.GetString("intimacy-blocked-partner-mouth",
-                ("target", Identity.Entity(partner, EntityManager)), ("clothing", covered));
+                ("target", Identity.Entity(partner, EntityManager)), ("clothing", cover[0].Phrase));
         }
 
-        if (action.RequiresBare)
-            return Loc.GetString("intimacy-blocked-covered", ("clothing", covered));
+        // Hardsuits, armour, sealed helmets: nothing gets through but pressing up against them.
+        if (action.Means != IntimacyMeans.Body && SealedLayer(cover) is { } sealedLayer)
+        {
+            return Loc.GetString("intimacy-blocked-sealed",
+                ("target", Identity.Entity(partner, EntityManager)), ("clothing", sealedLayer.Phrase));
+        }
+
+        if (action.RequiresBare && BlockingLayer(cover) is { } blocking)
+            return Loc.GetString("intimacy-blocked-covered", ("clothing", blocking.Phrase));
 
         return null;
     }
 
     /// <summary>
-    ///     Whether <paramref name="means"/> reaches <paramref name="zone"/> in a position. Standing face to face,
-    ///     height changes what a mouth gets to: someone much shorter is right at the partner's chest and shoulders,
-    ///     someone much taller can kiss the top of their head. Only zones their hands already reach.
+    ///     Why the actor can't use <paramref name="means"/> at all right now, or null.
+    /// </summary>
+    private static string? MeansBlocked(IntimacyMeans means, Abilities abilities, bool ignoresMouthCover = false)
+    {
+        return means switch
+        {
+            IntimacyMeans.Hands => abilities.Hands,
+            IntimacyMeans.Mouth when !ignoresMouthCover => abilities.Mouth,
+            IntimacyMeans.Tail => abilities.Tail,
+            IntimacyMeans.Feet => abilities.Feet,
+            _ => null,
+        };
+    }
+
+    /// <summary>
+    ///     Whether <paramref name="means"/> reaches <paramref name="zone"/> in a position. Zones with
+    ///     <see cref="IntimacyZonePrototype.ReachAs"/> are reached wherever that zone is (genitals wherever the groin
+    ///     is). Standing face to face, height changes what a mouth gets to: someone much shorter is right at the
+    ///     partner's chest and shoulders, someone much taller can kiss the top of their head. Only zones their hands
+    ///     already reach.
     /// </summary>
     private static bool Reaches(IntimacyReach reach, IntimacyMeans means, IntimacyZonePrototype zone, int standingHeightTier)
     {
-        if (reach.Get(means).Contains(zone.ID))
+        if (Listed(reach.Get(means), zone))
             return true;
 
-        if (means != IntimacyMeans.Mouth || !reach.Hands.Contains(zone.ID))
+        if (means != IntimacyMeans.Mouth || !Listed(reach.Hands, zone))
             return false;
 
         return standingHeightTier <= -2 && zone.Level == IntimacyZoneLevel.Upper
                || standingHeightTier >= 2 && zone.Level == IntimacyZoneLevel.High;
+    }
+
+    private static bool Listed(List<ProtoId<IntimacyZonePrototype>> zones, IntimacyZonePrototype zone)
+    {
+        return zones.Contains(zone.ID) || zone.ReachAs is { } parent && zones.Contains(parent);
     }
 
     /// <summary>
@@ -359,13 +369,13 @@ public sealed partial class IntimacySystem
             if (!ZonePresent(zone, partner))
                 continue;
 
-            var covered = CoveredBy(zone, partner);
+            var cover = CoverLayers(zone, partner);
             var entry = new IntimacyZoneState
             {
                 Zone = zone.ID,
                 Name = ZoneName(zone, partner),
                 Visible = zone.Shapes.ContainsKey(GetAngle(state.View)),
-                Covered = covered,
+                Covered = Outermost(cover),
             };
 
             foreach (var action in Actions)
@@ -373,7 +383,7 @@ public sealed partial class IntimacySystem
                 if (!action.Zones.Contains(zone.ID))
                     continue;
 
-                var blocked = ActionBlocked(actor, action, zone, reach, covered, abilities, partner, heightTier)
+                var blocked = ActionBlocked(actor, action, zone, reach, cover, abilities, partner, heightTier)
                               ?? ActionDenied(actor, partner, action, zone);
                 entry.Actions.Add(new IntimacyActionOption { Action = action.ID, Blocked = blocked });
                 entry.Reachable |= blocked == null;
@@ -402,6 +412,22 @@ public sealed partial class IntimacySystem
             {
                 Activity = link.Activity,
                 Blocked = ActivityBlocked(session, link, actor, state.View),
+            });
+        }
+
+        // Activities that go wherever the reach is right (oral, by hand), when either side has it here.
+        foreach (var activity in Activities)
+        {
+            if (activity.AnyPosition is not { } need || position.Activities.Any(l => l.Activity == activity.ID))
+                continue;
+
+            if (!ReachesForActivity(session, actor, partner, need) && !ReachesForActivity(session, partner, actor, need))
+                continue;
+
+            state.Activities.Add(new IntimacyActivityOption
+            {
+                Activity = activity.ID,
+                Blocked = ActivityBlocked(session, AnyPositionLink(activity), actor, state.View),
             });
         }
 
@@ -469,6 +495,22 @@ public sealed partial class IntimacySystem
         if (theirs.RequiresWall && !NextToWall(partner))
             return Loc.GetString("intimacy-blocked-wall-partner", ("target", who));
 
+        // Some positions only make sense with clothes out of the way.
+        return BareBlocked(mine.RequiresBare, viewer, viewer) ?? BareBlocked(theirs.RequiresBare, partner, viewer);
+    }
+
+    /// <summary>
+    ///     Why one of <paramref name="zones"/> on <paramref name="uid"/> isn't bare enough, as
+    ///     <paramref name="viewer"/> reads it, or null.
+    /// </summary>
+    private string? BareBlocked(List<ProtoId<IntimacyZonePrototype>> zones, EntityUid uid, EntityUid viewer)
+    {
+        foreach (var zoneId in zones)
+        {
+            if (_proto.TryIndex(zoneId, out var zone) && NotBare(zone, uid, viewer) is { } reason)
+                return reason;
+        }
+
         return null;
     }
 
@@ -494,9 +536,9 @@ public sealed partial class IntimacySystem
 
     private string? ActivityBlocked(Session session, IntimacyPositionActivity link, EntityUid viewer, IntimacyView view)
     {
+        var position = _proto.Index(session.Position);
         if (!link.Leads.Contains(session.RoleOf(viewer)))
         {
-            var position = _proto.Index(session.Position);
             var leader = position.GetRole(link.Leads.FirstOrDefault());
             return Loc.GetString("intimacy-blocked-activity-lead", ("role", Loc.GetString(leader.Name)));
         }
@@ -507,7 +549,93 @@ public sealed partial class IntimacySystem
         if (session.Activity?.Id == link.Activity)
             return Loc.GetString("intimacy-blocked-activity-running");
 
-        return null;
+        if (!_proto.TryIndex(link.Activity, out var activity))
+            return null;
+
+        var partner = session.Other(viewer);
+
+        // Offered by reach rather than by the position: the one leading needs that reach.
+        if (activity.AnyPosition is { } need
+            && position.Activities.All(l => l.Activity != activity.ID)
+            && !ReachesForActivity(session, viewer, partner, need))
+        {
+            return Loc.GetString($"intimacy-blocked-activity-reach-{Key(need.Means)}");
+        }
+
+        return ActivityRequirementsBlocked(activity, viewer, partner, viewer);
+    }
+
+    /// <summary>
+    ///     Why <paramref name="lead"/> and <paramref name="partner"/> can't do <paramref name="activity"/> with their
+    ///     bodies and clothes as they are (as <paramref name="viewer"/> reads it), or null. Checked again while it
+    ///     runs: putting clothes back on ends it.
+    /// </summary>
+    private string? ActivityRequirementsBlocked(IntimacyActivityPrototype activity, EntityUid lead, EntityUid partner, EntityUid viewer)
+    {
+        foreach (var part in activity.LeadParts)
+        {
+            if (!HasGenital(lead, part))
+                return NeedsPart(part, lead, viewer);
+        }
+
+        foreach (var part in activity.PartnerParts)
+        {
+            if (!HasGenital(partner, part))
+                return NeedsPart(part, partner, viewer);
+        }
+
+        return BareBlocked(activity.LeadBare, lead, viewer) ?? BareBlocked(activity.PartnerBare, partner, viewer);
+    }
+
+    private string NeedsPart(IntimacyGenitalPart part, EntityUid who, EntityUid viewer)
+    {
+        var partName = Loc.GetString($"intimacy-needs-part-{Key(part)}");
+        return who == viewer
+            ? Loc.GetString("intimacy-blocked-needs-self", ("part", partName))
+            : Loc.GetString("intimacy-blocked-needs-partner", ("target", Ident(who)), ("part", partName));
+    }
+
+    /// <summary>
+    ///     Whether <paramref name="lead"/> reaches <paramref name="partner"/> the way an any-position activity needs,
+    ///     with that means free to use.
+    /// </summary>
+    private bool ReachesForActivity(Session session, EntityUid lead, EntityUid partner, IntimacyActivityReach need)
+    {
+        if (MeansBlocked(need.Means, GetAbilities(lead)) != null)
+            return false;
+
+        if (GetReach(GetRole(session, lead), GetView(lead, partner, session)) is not { } reach)
+            return false;
+
+        var tier = StandingHeightTier(session, lead, partner);
+        foreach (var zoneId in need.Zones)
+        {
+            if (_proto.TryIndex(zoneId, out var zone) && ZonePresent(zone, partner) && Reaches(reach, need.Means, zone, tier))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     How an any-position activity is led: by whichever side has the reach.
+    /// </summary>
+    private static IntimacyPositionActivity AnyPositionLink(IntimacyActivityPrototype activity)
+    {
+        return new IntimacyPositionActivity { Activity = activity.ID };
+    }
+
+    /// <summary>
+    ///     The way <paramref name="activity"/> is offered in the session's position: its own entry, or the
+    ///     any-position one. Null if it isn't offered there at all.
+    /// </summary>
+    private IntimacyPositionActivity? ActivityLink(Session session, IntimacyActivityPrototype activity)
+    {
+        var link = _proto.Index(session.Position).Activities.FirstOrDefault(l => l.Activity == activity.ID);
+        if (link != null)
+            return link;
+
+        return activity.AnyPosition != null ? AnyPositionLink(activity) : null;
     }
 
     private IntimacyProposalState DescribeProposal(Session session, Proposal pending, EntityUid viewer)

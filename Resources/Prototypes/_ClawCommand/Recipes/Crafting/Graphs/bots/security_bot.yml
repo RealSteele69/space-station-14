@@ -6,6 +6,13 @@
     edges:
     - to: bot
       steps:
+      # Research-gated: printed at the exosuit fabricator after Advanced Riot Control.
+      - tag: SecurityBotModule
+        icon:
+          sprite: Objects/Misc/module.rsi
+          state: boris
+        name: construction-graph-tag-security-bot-module
+        doAfter: 2
       - tag: WeaponDisabler
         icon:
           sprite: Objects/Weapons/Guns/Battery/disabler.rsi

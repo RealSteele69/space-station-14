@@ -1,0 +1,5 @@
+# Exosuit fabricator - unlocked by Advanced Riot Control.
+- type: latheRecipePack
+  id: SecurityBotParts
+  recipes:
+  - SecurityBotModule

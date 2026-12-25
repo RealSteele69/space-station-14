@@ -35,6 +35,8 @@
     - id: RandomSentience
     - id: SlimesSpawn # Claw Command
     - id: SlimesSpawnHorde
+    - id: ReagentSlimeVentsEasy # Claw Command
+    - id: ReagentSlimeVents # Claw Command
     - id: SolarFlare
     - id: SnakeSpawnHorde
     - id: SpiderClownSpawn # Claw Command

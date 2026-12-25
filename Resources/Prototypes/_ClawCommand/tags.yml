@@ -80,6 +80,10 @@
 - type: Tag
   id: SilverSword
 
+# Used as a crafting step by the security bot (Officer Beepsky) graph; on the research-gated control module.
+- type: Tag
+  id: SecurityBotModule
+
 # Storage whitelist / stack grouping for the chaplain's holy & soul healing item.
 - type: Tag
   id: PurifyingSalts

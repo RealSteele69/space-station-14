@@ -1,0 +1,416 @@
+# Claw Command - what each genital marking is, for the intimacy panel (IntimacyGenitalPrototype).
+# GENERATED from the marking prototypes in _ClawCommand/Entities/Mobs/Customization/Markings/genitals.yml;
+# sizes were measured on the marking sprites (the opaque pixels of the south frame): penis length 3/4/6/7/8 px,
+# breasts by cup letter A-F (20 to 54 px), balls by tier. Size words: small, big, huge (breasts: petite, full,
+# heavy). Features: knot, barbs,
+# sheath, sheathed, hard/soft (the -1/-0 markings stand up or hang down), tight, hairy, furred, spade.
+
+- type: intimacyGenital
+  id: BreastsA
+  part: Breasts
+  size: 1 # cup A
+  tags: [ petite ]
+  markings:
+  - GenitalBreastsRoundA
+  - GenitalBreastsPairA
+
+- type: intimacyGenital
+  id: BreastsB
+  part: Breasts
+  size: 2 # cup B
+  markings:
+  - GenitalBreastsRoundB
+  - GenitalBreastsPairB
+
+- type: intimacyGenital
+  id: BreastsC
+  part: Breasts
+  size: 3 # cup C
+  markings:
+  - GenitalBreastsRoundC
+  - GenitalBreastsPairC
+
+- type: intimacyGenital
+  id: BreastsD
+  part: Breasts
+  size: 4 # cup D
+  tags: [ full ]
+  markings:
+  - GenitalBreastsRoundD
+  - GenitalBreastsPairD
+
+- type: intimacyGenital
+  id: BreastsE
+  part: Breasts
+  size: 5 # cup E
+  tags: [ full ]
+  markings:
+  - GenitalBreastsRoundE
+
+- type: intimacyGenital
+  id: BreastsF
+  part: Breasts
+  size: 6 # cup F
+  tags: [ heavy ]
+  markings:
+  - GenitalBreastsRoundF
+
+- type: intimacyGenital
+  id: PenisHuman1Hard
+  part: Penis
+  size: 1 # 3 px long
+  tags: [ small, hard ]
+  markings:
+  - Genital-Penis-Human-1-1
+  - Genital-Penis-Human-1-S-1
+
+- type: intimacyGenital
+  id: PenisHuman1Soft
+  part: Penis
+  size: 1 # 3 px long
+  tags: [ small, soft ]
+  markings:
+  - Genital-Penis-Human-1-0
+  - Genital-Penis-Human-1-S-0
+
+- type: intimacyGenital
+  id: PenisHuman2Hard
+  part: Penis
+  size: 2 # 4 px long
+  tags: [ hard ]
+  markings:
+  - Genital-Penis-Human-2-1
+  - Genital-Penis-Human-2-S-1
+
+- type: intimacyGenital
+  id: PenisHuman2Soft
+  part: Penis
+  size: 2 # 4 px long
+  tags: [ soft ]
+  markings:
+  - Genital-Penis-Human-2-0
+  - Genital-Penis-Human-2-S-0
+
+- type: intimacyGenital
+  id: PenisBarbknot1Hard
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ knot, barbs, big, hard ]
+  markings:
+  - Genital-Penis-Barbknot-1-1
+  - Genital-Penis-Barbknot-1-S-1
+
+- type: intimacyGenital
+  id: PenisBarbknot1Soft
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ knot, barbs, big, soft ]
+  markings:
+  - Genital-Penis-Barbknot-1-0
+  - Genital-Penis-Barbknot-1-S-0
+
+- type: intimacyGenital
+  id: PenisHuman3Hard
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ big, hard ]
+  markings:
+  - Genital-Penis-Human-3-1
+  - Genital-Penis-Human-3-S-1
+
+- type: intimacyGenital
+  id: PenisHuman3Soft
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ big, soft ]
+  markings:
+  - Genital-Penis-Human-3-0
+  - Genital-Penis-Human-3-S-0
+
+- type: intimacyGenital
+  id: PenisKnotted1Hard
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ knot, big, hard ]
+  markings:
+  - Genital-Penis-Knotted-1-1
+  - Genital-Penis-Knotted-1-S-1
+
+- type: intimacyGenital
+  id: PenisKnotted1Soft
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ knot, big, soft ]
+  markings:
+  - Genital-Penis-Knotted-1-0
+  - Genital-Penis-Knotted-1-S-0
+
+- type: intimacyGenital
+  id: PenisNondescript1Hard
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ big, hard ]
+  markings:
+  - Genital-Penis-Nondescript-1-1
+
+- type: intimacyGenital
+  id: PenisNondescript1Soft
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ big, soft ]
+  markings:
+  - Genital-Penis-Nondescript-1-0
+
+- type: intimacyGenital
+  id: PenisTipknotted1Hard
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ knot, big, hard ]
+  markings:
+  - Genital-Penis-Tipknotted-1-1
+
+- type: intimacyGenital
+  id: PenisTipknotted1Soft
+  part: Penis
+  size: 3 # 6 px long
+  tags: [ knot, big, sheathed ]
+  markings:
+  - Genital-Penis-Tipknotted-1-0
+
+- type: intimacyGenital
+  id: PenisBarbknot2Hard
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ knot, barbs, big, hard ]
+  markings:
+  - Genital-Penis-Barbknot-2-1
+  - Genital-Penis-Barbknot-2-S-1
+
+- type: intimacyGenital
+  id: PenisBarbknot2Soft
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ knot, barbs, big, soft ]
+  markings:
+  - Genital-Penis-Barbknot-2-0
+  - Genital-Penis-Barbknot-2-S-0
+
+- type: intimacyGenital
+  id: PenisKnotted2Hard
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ knot, big, hard ]
+  markings:
+  - Genital-Penis-Knotted-2-1
+  - Genital-Penis-Knotted-2-S-1
+
+- type: intimacyGenital
+  id: PenisKnotted2Soft
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ knot, big, soft ]
+  markings:
+  - Genital-Penis-Knotted-2-0
+  - Genital-Penis-Knotted-2-S-0
+
+- type: intimacyGenital
+  id: PenisNondescript2Hard
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ big, hard ]
+  markings:
+  - Genital-Penis-Nondescript-2-1
+
+- type: intimacyGenital
+  id: PenisNondescript2Soft
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ big, soft ]
+  markings:
+  - Genital-Penis-Nondescript-2-0
+
+- type: intimacyGenital
+  id: PenisTipknotted2Hard
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ knot, big, hard ]
+  markings:
+  - Genital-Penis-Tipknotted-2-1
+
+- type: intimacyGenital
+  id: PenisTipknotted2Soft
+  part: Penis
+  size: 4 # 7 px long
+  tags: [ knot, big, soft ]
+  markings:
+  - Genital-Penis-Tipknotted-2-0
+
+- type: intimacyGenital
+  id: PenisBarbknot3Hard
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ knot, barbs, huge, hard ]
+  markings:
+  - Genital-Penis-Barbknot-3-1
+  - Genital-Penis-Barbknot-3-S-1
+
+- type: intimacyGenital
+  id: PenisBarbknot3Soft
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ knot, barbs, huge, soft ]
+  markings:
+  - Genital-Penis-Barbknot-3-0
+  - Genital-Penis-Barbknot-3-S-0
+
+- type: intimacyGenital
+  id: PenisKnotted3Hard
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ knot, huge, hard ]
+  markings:
+  - Genital-Penis-Knotted-3-1
+  - Genital-Penis-Knotted-3-S-1
+
+- type: intimacyGenital
+  id: PenisKnotted3Soft
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ knot, huge, soft ]
+  markings:
+  - Genital-Penis-Knotted-3-0
+  - Genital-Penis-Knotted-3-S-0
+
+- type: intimacyGenital
+  id: PenisNondescript3Hard
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ huge, hard ]
+  markings:
+  - Genital-Penis-Nondescript-3-1
+
+- type: intimacyGenital
+  id: PenisNondescript3Soft
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ huge, soft ]
+  markings:
+  - Genital-Penis-Nondescript-3-0
+
+- type: intimacyGenital
+  id: PenisTipknotted3Hard
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ knot, huge, hard ]
+  markings:
+  - Genital-Penis-Tipknotted-3-1
+
+- type: intimacyGenital
+  id: PenisTipknotted3Soft
+  part: Penis
+  size: 5 # 8 px long
+  tags: [ knot, huge, soft ]
+  markings:
+  - Genital-Penis-Tipknotted-3-0
+
+- type: intimacyGenital
+  id: Balls1
+  part: Balls
+  size: 1 # size 1
+  tags: [ small ]
+  markings:
+  - Genital-Balls-Single1
+  - Genital-Balls-Small1
+
+- type: intimacyGenital
+  id: BallsSheath1
+  part: Balls
+  size: 1 # size 1
+  tags: [ sheath, small ]
+  markings:
+  - Genital-Balls-Sheath1
+  - Genital-Balls-Sheath1Alt
+
+- type: intimacyGenital
+  id: Balls2
+  part: Balls
+  size: 2 # size 2
+  markings:
+  - Genital-Balls-Single2
+  - Genital-Balls-Single2Alt
+  - Genital-Balls-Small2
+  - Genital-Balls-Small3
+
+- type: intimacyGenital
+  id: BallsSheath2
+  part: Balls
+  size: 2 # size 2
+  tags: [ sheath ]
+  markings:
+  - Genital-Balls-Sheath2
+  - Genital-Balls-Sheath2Alt
+
+- type: intimacyGenital
+  id: Balls3
+  part: Balls
+  size: 3 # size 3
+  tags: [ big ]
+  markings:
+  - Genital-Balls-Single3
+
+- type: intimacyGenital
+  id: BallsSheath3
+  part: Balls
+  size: 3 # size 3
+  tags: [ sheath, big ]
+  markings:
+  - Genital-Balls-Sheath3
+  - Genital-Balls-Sheath3Alt
+
+- type: intimacyGenital
+  id: VaginaHumanSmall
+  part: Vagina
+  size: 1 # humansmall
+  tags: [ tight ]
+  markings:
+  - GenitalVaginaHumanSmall
+  - GenitalVaginaHumanSmallAlt
+
+- type: intimacyGenital
+  id: VaginaDentata
+  part: Vagina
+  size: 2 # dentata
+  markings:
+  - GenitalVaginaDentata
+
+- type: intimacyGenital
+  id: VaginaFurred
+  part: Vagina
+  size: 2 # furred
+  tags: [ furred ]
+  markings:
+  - GenitalVaginaFurred
+
+- type: intimacyGenital
+  id: VaginaHairy
+  part: Vagina
+  size: 2 # hairy
+  tags: [ hairy ]
+  markings:
+  - GenitalVaginaHairy
+
+- type: intimacyGenital
+  id: VaginaHuman
+  part: Vagina
+  size: 2 # human
+  markings:
+  - GenitalVaginaHuman
+  - GenitalVaginaHumanAlt
+
+- type: intimacyGenital
+  id: VaginaSpade
+  part: Vagina
+  size: 2 # spade
+  tags: [ spade ]
+  markings:
+  - GenitalVaginaSpade

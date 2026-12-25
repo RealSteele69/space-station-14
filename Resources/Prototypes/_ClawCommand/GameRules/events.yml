@@ -22,6 +22,76 @@
     - id: MobAdultSlimesYellowAngry
       prob: 0.02
 
+# Reagent slimes out of the vents, in two tiers. The easy one sits in the light hostile-mob
+# pools beside SlimesSpawn at the same weight; its slimes only inject harmless or helpful
+# reagents. The harder one sits in the heavy pool beside SlimesSpawnHorde at a lower weight,
+# and mixes in the nasty ones (toxin, napalm, nocturine, pax, mute toxin, norepinephric acid).
+- type: entity
+  id: ReagentSlimeVentsEasy
+  parent: BaseStationEventShortDelay
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-slimes-spawn-announcement
+    earliestStart: 20
+    minimumPlayers: 10
+    weight: 5
+    duration: 60
+  - type: VentCrittersRule
+    entries:
+    - id: ReagentSlime
+      prob: 0.01
+    - id: ReagentSlimeBeer
+      prob: 0.01
+    - id: ReagentSlimeBicaridine
+      prob: 0.01
+    - id: ReagentSlimeOmnizine
+      prob: 0.005
+    - id: ReagentSlimeRobustHarvest
+      prob: 0.01
+    - id: ReagentSlimeTHC
+      prob: 0.01
+    - id: ReagentSlimeEphedrine
+      prob: 0.005
+
+- type: entity
+  id: ReagentSlimeVents
+  parent: BaseStationEventShortDelay
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-slimes-spawn-announcement
+    earliestStart: 30
+    minimumPlayers: 15
+    weight: 3
+    duration: 60
+  - type: VentCrittersRule
+    entries:
+    - id: ReagentSlimeToxin
+      prob: 0.01
+    - id: ReagentSlimeNapalm
+      prob: 0.008
+    - id: ReagentSlimeNocturine
+      prob: 0.008
+    - id: ReagentSlimePax
+      prob: 0.008
+    - id: ReagentSlimeMuteToxin
+      prob: 0.008
+    - id: ReagentSlimeNorepinephricAcid
+      prob: 0.008
+    - id: ReagentSlimeBeer
+      prob: 0.004
+    - id: ReagentSlimeBicaridine
+      prob: 0.004
+    - id: ReagentSlimeOmnizine
+      prob: 0.004
+    - id: ReagentSlimeRobustHarvest
+      prob: 0.004
+    - id: ReagentSlimeTHC
+      prob: 0.004
+    - id: ReagentSlimeEphedrine
+      prob: 0.004
+
 - type: entity
   id: SpiderSpawn
   parent: BaseStationEventShortDelay

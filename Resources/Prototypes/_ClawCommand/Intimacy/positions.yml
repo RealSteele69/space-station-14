@@ -117,7 +117,8 @@
   - activity: Grind
   - activity: MakeLove
     leads: [ A ]
-
+  - activity: Anal
+    leads: [ A ]
 - type: intimacyPosition
   id: AgainstWall
   name: intimacy-pos-name-againstwall
@@ -151,9 +152,10 @@
   - activity: Grind
   - activity: MakeLove
     leads: [ A ]
+  - activity: Anal
+    leads: [ A ]
 
 # --- Kneeling ---
-
 - type: intimacyPosition
   id: KneelingBefore
   name: intimacy-pos-name-kneelingbefore
@@ -181,7 +183,8 @@
   activities:
   - activity: Worship
     leads: [ A ]
-
+  - activity: Titfuck
+    leads: [ A ]
 - type: intimacyPosition
   id: AllFours
   name: intimacy-pos-name-allfours
@@ -217,9 +220,10 @@
   - activity: MakeLove
     leads: [ A ]
   - activity: Grind
+  - activity: Anal
+    leads: [ A ]
 
 # --- Sitting ---
-
 - type: intimacyPosition
   id: LapFacing
   name: intimacy-pos-name-lapfacing
@@ -387,7 +391,8 @@
   - activity: Grind
   - activity: MakeLove
     leads: [ A ]
-
+  - activity: Anal
+    leads: [ A ]
 - type: intimacyPosition
   id: OnTop
   name: intimacy-pos-name-ontop
@@ -428,7 +433,8 @@
   - activity: Grind
   - activity: MakeLove
     leads: [ A ]
-
+  - activity: Anal
+    leads: [ A ]
 - type: intimacyPosition
   id: Astride
   name: intimacy-pos-name-astride
@@ -493,7 +499,8 @@
   activities:
   - activity: Worship
     leads: [ A ]
-
+  - activity: Titfuck
+    leads: [ A ]
 - type: intimacyPosition
   id: TopToTail
   name: intimacy-pos-name-toptotail
@@ -518,11 +525,11 @@
         feet: [ Hands, Chest ]
   activities:
   - activity: Worship
+  - activity: SixtyNine
 
 # --- Lifted and carried ---
 # The one lifting needs enough weight behind them: lifting someone heavier than themselves is out, and the lighter
 # the one lifted, the more effortless the narration makes it.
-
 - type: intimacyPosition
   id: Carried
   name: intimacy-pos-name-carried
@@ -1079,4 +1086,77 @@
   - activity: FootRub
     leads: [ A ]
   - activity: FootPlay
+    leads: [ B ]
+
+# --- More riding and face-sitting ---
+
+- type: intimacyPosition
+  id: ReverseAstride
+  name: intimacy-pos-name-reverseastride
+  description: intimacy-pos-desc-reverseastride
+  category: intimacy-category-lying
+  order: 33
+  sizeBy: Weight
+  a:
+    name: intimacy-role-astride-reverse
+    posture: Sitting
+    view: Front
+    size:
+    - axis: Weight
+      atMost: 2.2
+      reason: intimacy-size-astride-self
+      partnerReason: intimacy-size-astride-partner
+    reach:
+      Front:
+        hands: [ Belly, Hips, Thighs, Feet ]
+        body: [ Hips, Groin ]
+        tail: [ Thighs ]
+        feet: [ Hands ]
+  b:
+    name: intimacy-role-beneath
+    posture: Lying
+    view: Back
+    reach:
+      Back:
+        hands: [ Back, LowerBack, Waist, Hips, Rear, Thighs, Tail ]
+        body: [ Hips, Rear ]
+        tail: [ Waist, Thighs ]
+  activities:
+  - activity: Ride
+    leads: [ A ]
+  - activity: Grind
+
+- type: intimacyPosition
+  id: FaceSitting
+  name: intimacy-pos-name-facesitting
+  description: intimacy-pos-desc-facesitting
+  category: intimacy-category-lying
+  facing: FaceEachOther
+  order: 36
+  sizeBy: Weight
+  a:
+    name: intimacy-role-facesitter
+    posture: Sitting
+    view: Front
+    requiresBare: [ Groin ]
+    size:
+    - axis: Weight
+      atMost: 2.2
+      reason: intimacy-size-astride-self
+      partnerReason: intimacy-size-astride-partner
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Chest, Belly, Waist ]
+        tail: [ Chest, Belly ]
+  b:
+    name: intimacy-role-beneath
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Waist, Hips, Rear, Thighs ]
+        mouth: [ Groin, Thighs ]
+        tail: [ Waist ]
+  activities:
+  - activity: Worship
     leads: [ B ]

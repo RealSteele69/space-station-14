@@ -114,6 +114,7 @@
     children:
     - id: ClosetSkeleton
     - id: SlimesSpawn
+    - id: ReagentSlimeVentsEasy
     - id: SpiderSpawn
     - id: SpiderClownSpawn
     - id: XenoVentsWeak
@@ -135,6 +136,7 @@
     children:
     - id: ClosetSkeleton
     - id: SlimesSpawn
+    - id: ReagentSlimeVentsEasy
     - id: SpiderSpawn
     - id: XenoVentsWeak
     - !type:NestedSelector
@@ -154,6 +156,7 @@
     - id: BingleSpawn
     - id: RevenantSpawn
     - id: SlimesSpawnHorde
+    - id: ReagentSlimeVents
     - id: SnailMigration
     - id: SnakeSpawnHorde
     - id: SpiderSpawnHorde

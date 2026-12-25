@@ -124,7 +124,8 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         if (args.WasModified<IntimacyPositionPrototype>() || args.WasModified<IntimacyActionPrototype>()
             || args.WasModified<IntimacyZonePrototype>() || args.WasModified<IntimacyActivityPrototype>()
             || args.WasModified<IntimacyVoicePrototype>() || args.WasModified<IntimacyMoodPrototype>()
-            || args.WasModified<IntimacyAnatomyPrototype>())
+            || args.WasModified<IntimacyAnatomyPrototype>() || args.WasModified<IntimacyGenitalPrototype>()
+            || args.WasModified<IntimacyGarmentPrototype>() || args.WasModified<IntimacyClothingWordPrototype>())
         {
             ClearCaches();
             ValidatePrototypes();

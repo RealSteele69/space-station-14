@@ -29,6 +29,13 @@ public sealed partial class MovedByPressureComponent : Component
     public int LastHighPressureMovementAirCycle { get; set; } = 0;
 
     /// <summary>
+    /// Claw Command - the grid whose air cycle <see cref="LastHighPressureMovementAirCycle"/> counts. Cycle counters
+    /// are per grid, so a count from another grid says nothing about this one.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? LastHighPressureMovementGrid;
+
+    /// <summary>
     /// Used to remember which fixtures we have to remove the table mask from and give it back accordingly
     /// </summary>
     [DataField]
@@ -36,18 +43,25 @@ public sealed partial class MovedByPressureComponent : Component
 
     /// <summary>
     /// Whether this entity is currently being actively moved around by pressure deltas.
-    /// While true, the entity is held in the active-pressure tracking set so its physics
-    /// state can be reset once it stops being hit by wind.
+    /// While true, the entity is held in the active-pressure tracking set so its throw
+    /// can be ended once it stops being hit by wind.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public bool Throwing;
 
     /// <summary>
     /// Time at which the entity should "fall to the ground" again if not hit by another
     /// pressure delta in the meantime.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public TimeSpan ThrowingCutoffTarget;
+
+    /// <summary>
+    /// Claw Command - when space wind last threw this entity (the throw's start time). The cutoff only ends a throw
+    /// that started then, never one that replaced it (someone throwing the item, a pounce).
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan? WindThrownTime;
 
     /// <summary>
     /// How long (in seconds) this object can go between being hit by space wind before

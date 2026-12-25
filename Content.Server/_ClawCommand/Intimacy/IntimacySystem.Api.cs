@@ -235,6 +235,20 @@ public sealed partial class IntimacySystem
             var id = Key(activity.ID);
             if (!HasLines($"intimacy-activity-{id}") && !activity.Paces.Any(p => HasLines($"intimacy-activity-{id}-{Key(p)}")))
                 Log.Warning($"intimacyActivity {activity.ID} has no narration (intimacy-activity-{id}-slow-1 or intimacy-activity-{id}-1).");
+
+            foreach (var lines in activity.AnatomyLines)
+            {
+                var anatomyId = $"{id}-{lines.Key}";
+                if (!HasLines($"intimacy-activity-{anatomyId}") && !activity.Paces.Any(p => HasLines($"intimacy-activity-{anatomyId}-{Key(p)}")))
+                    Log.Warning($"intimacyActivity {activity.ID} anatomy lines '{lines.Key}' have no narration (intimacy-activity-{anatomyId}-slow-1).");
+            }
+        }
+
+        // Every genital a zone stands for needs a plain name in narration.
+        foreach (var zone in Zones)
+        {
+            if (zone.Genital is { } part && !HasLines($"intimacy-part-{Key(part)}"))
+                Log.Warning($"intimacyZone {zone.ID} is a {part}, but there is no intimacy-part-{Key(part)}-1.");
         }
     }
 }

@@ -161,8 +161,8 @@ public sealed partial class GridAtmosphereComponent : Component
     public bool SpaceWindSimulation = true;
 
     /// <summary>
-    /// Used to calculate the exits for Space Wind. If pressure is below this number, or is within +- this value
-    /// above its default starting pressure, then no calculation for space wind is performed.
+    /// Space wind (kPa) threshold: a tile below this pressure, or whose pressure is within this much of every
+    /// neighbour air can reach (space counting as zero), gets no wind.
     /// </summary>
     [DataField]
     public float PressureCutoff = 5f;
@@ -170,7 +170,10 @@ public sealed partial class GridAtmosphereComponent : Component
     [DataField]
     public string SpaceWindSound = "/Audio/Effects/space_wind.ogg";
 
-    [DataField]
+    /// <summary>
+    /// Runtime counter spacing out the space wind sound and visuals.
+    /// </summary>
+    [ViewVariables]
     public int SpaceWindSoundCooldown;
 
     [DataField]

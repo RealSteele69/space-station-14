@@ -1,0 +1,171 @@
+# Claw Command - colours and materials intimacy narration puts in front of a garment's name ("black leather boots").
+# words: what they're called in item prototype IDs and names. shade: what painted clothing is matched against
+# (nearest wins; plain white paint is the unpainted default and says nothing).
+
+- type: intimacyClothingWord
+  id: Black
+  name: intimacy-clothing-black
+  words: [ black, onyx, jet, ebony ]
+  shade: "#1A1A1A"
+
+- type: intimacyClothingWord
+  id: White
+  name: intimacy-clothing-white
+  words: [ white, ivory, snow ]
+  shade: "#EFEFEF"
+
+- type: intimacyClothingWord
+  id: Grey
+  name: intimacy-clothing-grey
+  words: [ grey, gray, charcoal, ash ]
+  shade: "#7F7F7F"
+
+- type: intimacyClothingWord
+  id: Silver
+  name: intimacy-clothing-silver
+  words: [ silver, chrome, steel ]
+  shade: "#C0C4CC"
+
+- type: intimacyClothingWord
+  id: Red
+  name: intimacy-clothing-red
+  words: [ red, scarlet, crimson, ruby ]
+  shade: "#C8102E"
+
+- type: intimacyClothingWord
+  id: Maroon
+  name: intimacy-clothing-maroon
+  words: [ maroon, burgundy, wine, oxblood ]
+  shade: "#6B1A2A"
+
+- type: intimacyClothingWord
+  id: Pink
+  name: intimacy-clothing-pink
+  words: [ pink, rose, blush, magenta, fuchsia ]
+  shade: "#F08CB4"
+
+- type: intimacyClothingWord
+  id: Orange
+  name: intimacy-clothing-orange
+  words: [ orange, tangerine, amber ]
+  shade: "#F07E1E"
+
+- type: intimacyClothingWord
+  id: Yellow
+  name: intimacy-clothing-yellow
+  words: [ yellow, lemon, mustard ]
+  shade: "#F2D02A"
+
+- type: intimacyClothingWord
+  id: Gold
+  name: intimacy-clothing-gold
+  words: [ gold, golden, brass ]
+  shade: "#C9A227"
+
+- type: intimacyClothingWord
+  id: Green
+  name: intimacy-clothing-green
+  words: [ green, lime, emerald, mint, olive, forest ]
+  shade: "#2E8B3E"
+
+- type: intimacyClothingWord
+  id: Teal
+  name: intimacy-clothing-teal
+  words: [ teal, cyan, turquoise, aqua ]
+  shade: "#1F9E9E"
+
+- type: intimacyClothingWord
+  id: Blue
+  name: intimacy-clothing-blue
+  words: [ blue, azure, cobalt, sky ]
+  shade: "#2F5FD0"
+
+- type: intimacyClothingWord
+  id: Navy
+  name: intimacy-clothing-navy
+  words: [ navy, midnight ]
+  shade: "#1D2851"
+
+- type: intimacyClothingWord
+  id: Purple
+  name: intimacy-clothing-purple
+  words: [ purple, violet, lavender, lilac, plum ]
+  shade: "#7A3FB0"
+
+- type: intimacyClothingWord
+  id: Brown
+  name: intimacy-clothing-brown
+  words: [ brown, chocolate, coffee, mocha ]
+  shade: "#6B4226"
+
+- type: intimacyClothingWord
+  id: Tan
+  name: intimacy-clothing-tan
+  words: [ tan, beige, khaki, cream, sand ]
+  shade: "#D2B48C"
+
+- type: intimacyClothingWord
+  id: Leather
+  name: intimacy-clothing-leather
+  material: true
+  words: [ leather, leathers ]
+
+- type: intimacyClothingWord
+  id: Latex
+  name: intimacy-clothing-latex
+  material: true
+  words: [ latex, nitrile, rubber, vinyl, pvc ]
+
+- type: intimacyClothingWord
+  id: Lace
+  name: intimacy-clothing-lace
+  material: true
+  words: [ lace, lacy ]
+
+- type: intimacyClothingWord
+  id: Silk
+  name: intimacy-clothing-silk
+  material: true
+  words: [ silk, silken ]
+
+- type: intimacyClothingWord
+  id: Satin
+  name: intimacy-clothing-satin
+  material: true
+  words: [ satin ]
+
+- type: intimacyClothingWord
+  id: Velvet
+  name: intimacy-clothing-velvet
+  material: true
+  words: [ velvet ]
+
+- type: intimacyClothingWord
+  id: Denim
+  name: intimacy-clothing-denim
+  material: true
+  words: [ denim ]
+
+- type: intimacyClothingWord
+  id: Knit
+  name: intimacy-clothing-knit
+  material: true
+  words: [ knit, knitted, wool, woolen, woollen ]
+
+- type: intimacyClothingWord
+  id: Sheer
+  name: intimacy-clothing-sheer
+  material: true
+  words: [ sheer, mesh, thin, seethrough ]
+
+- type: intimacyClothingWord
+  id: Fur
+  name: intimacy-clothing-fur
+  material: true
+  words: [ fur, furred, fluffy, fuzzy ]
+
+- type: intimacyClothingWord
+  id: Striped
+  name: intimacy-clothing-striped
+  material: true
+  words: [ striped, stripes, stripy ]

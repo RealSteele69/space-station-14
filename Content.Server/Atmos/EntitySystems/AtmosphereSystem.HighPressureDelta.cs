@@ -3,7 +3,6 @@ using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Maps;
-using Content.Shared.Projectiles;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio;
 using Robust.Shared.Map.Components;
@@ -15,59 +14,95 @@ namespace Content.Server.Atmos.EntitySystems;
 
 public sealed partial class AtmosphereSystem
 {
+    /// <summary>
+    /// Wind weaker than this (after the strength multiplier) moves nothing.
+    /// </summary>
     private const float MinAtmosForce = 1f;
-    private readonly EntProtoId _spaceWindProto = "SpaceWindVisual";
-    private readonly HashSet<Entity<MovedByPressureComponent>> _activePressures = new();
 
     /// <summary>
-    /// Per-tick cleanup pass for entities that the airflow system put into the in-air state.
-    /// Once an entity's <see cref="MovedByPressureComponent.ThrowingCutoffTarget"/> elapses without
-    /// being hit by another pressure delta, we land it, stop the throw and let it sleep again.
+    /// Standard gravity. Tile friction against wind scales with local gravity relative to this, so normal gravity
+    /// keeps the tuned values and zero gravity leaves nothing holding an object down.
+    /// </summary>
+    private const double StandardGravity = 9.80665;
+
+    /// <summary>
+    /// Static friction coefficient for tiles that don't set <see cref="ContentTileDefinition.MobFrictionNoInput"/>.
+    /// </summary>
+    private const float DefaultWindFriction = 0.2f;
+
+    /// <summary>
+    /// Wind force per m/s of the speed it can carry something up to. Breaches (force 150+) reach
+    /// <see cref="SpaceWindMaxVelocity"/>; a draft between rooms only nudges things along.
+    /// </summary>
+    private const float WindForcePerSpeed = 10f;
+
+    /// <summary>
+    /// The most speed (m/s) a single gust adds, so things pick up speed over a few atmos cycles.
+    /// </summary>
+    private const float MaxWindSpeedGain = 1f;
+
+    private readonly EntProtoId _spaceWindProto = "SpaceWindVisual";
+    private readonly HashSet<Entity<MovedByPressureComponent>> _activePressures = new();
+    private readonly List<Entity<MovedByPressureComponent>> _pressureCleanup = new();
+
+    /// <summary>
+    /// Per-tick cleanup for entities space wind threw. Once <see cref="MovedByPressureComponent.ThrowingCutoffTarget"/>
+    /// passes without another gust, the throw the wind started is ended. Entities that were deleted, picked up or
+    /// lost their physics are just dropped from tracking.
     /// </summary>
     private void UpdateHighPressure(float frameTime)
     {
-        // Collect first; we mutate _activePressures inside the loop.
-        var toRemove = new List<Entity<MovedByPressureComponent>>();
+        _pressureCleanup.Clear();
 
         foreach (var ent in _activePressures)
         {
-            if (!ent.Comp.Throwing
-                || _gameTiming.CurTime < ent.Comp.ThrowingCutoffTarget
-                || !TryComp(ent.Owner, out PhysicsComponent? physics))
-                continue;
-
-            if (TryComp(ent.Owner, out ThrownItemComponent? thrown))
+            var (uid, comp) = ent;
+            if (comp.Deleted
+                || !comp.Throwing
+                || TerminatingOrDeleted(uid)
+                || !TryComp(uid, out PhysicsComponent? physics)
+                || _containers.IsEntityInContainer(uid))
             {
-                _thrown.LandComponent(ent.Owner, thrown, physics, true);
-                _thrown.StopThrow(ent.Owner, thrown);
+                comp.Throwing = false;
+                _pressureCleanup.Add(ent);
+                continue;
             }
 
-            _physics.SetBodyStatus(ent.Owner, physics, BodyStatus.OnGround);
-            _physics.SetSleepingAllowed(ent.Owner, physics, true);
+            if (_gameTiming.CurTime < comp.ThrowingCutoffTarget)
+                continue;
 
-            ent.Comp.Throwing = false;
-            toRemove.Add(ent);
+            // Only end the wind's own throw; one that replaced it since (someone threw the item, a pounce) is left
+            // to finish by itself.
+            if (TryComp(uid, out ThrownItemComponent? thrown) && thrown.ThrownTime == comp.WindThrownTime)
+            {
+                _thrown.LandComponent(uid, thrown, physics, true);
+                _thrown.StopThrow(uid, thrown);
+            }
+
+            comp.Throwing = false;
+            _pressureCleanup.Add(ent);
         }
 
-        foreach (var ent in toRemove)
+        foreach (var ent in _pressureCleanup)
             _activePressures.Remove(ent);
     }
 
     /// <summary>
     /// Per-tile entry point: computes the pressure vector via the Matrix Airflow System, plays SFX/visuals,
-    /// then iterates entities on the tile and applies the throw force to any with a <see cref="MovedByPressureComponent"/>.
+    /// then pushes every entity on the tile that has a <see cref="MovedByPressureComponent"/>.
     /// </summary>
+    /// <param name="gravity">Gravitational acceleration on this grid (m/s²), 0 when weightless.</param>
+    /// <param name="gridRotation">The grid's world rotation; the solver works in grid space, physics in world space.</param>
     private void HighPressureMovements(Entity<GridAtmosphereComponent> gridAtmosphere,
         TileAtmosphere tile,
         EntityQuery<PhysicsComponent> bodies,
         EntityQuery<TransformComponent> xforms,
         EntityQuery<MovedByPressureComponent> pressureQuery,
         EntityQuery<MetaDataComponent> metas,
-        EntityQuery<ProjectileComponent> projectileQuery,
-        double gravity)
+        double gravity,
+        Angle gridRotation)
     {
         var atmosComp = gridAtmosphere.Comp;
-        var oneAtmos = Atmospherics.OneAtmosphere;
 
         // No atmos yeets — return early.
         if (!SpaceWind
@@ -75,11 +110,11 @@ public sealed partial class AtmosphereSystem
             || tile.Space)                         // Pressure differentials can't exist in a hard vacuum.
             return;
 
-        var pressure = tile.AirArchived?.Pressure;
-        if (pressure is null
-            || pressure <= atmosComp.PressureCutoff                          // Below 5 kPa: can't throw a base item.
-            || oneAtmos - atmosComp.PressureCutoff <= pressure
-            && pressure <= oneAtmos + atmosComp.PressureCutoff               // Within +-cutoff of 1 atm: skip.
+        // Wind needs a real pressure difference with a neighbour the air can reach (or space). The slow trickle of
+        // a room settling or a vent refilling it doesn't count.
+        if (tile.AirArchived is not { } air
+            || air.Pressure <= atmosComp.PressureCutoff                         // Below 5 kPa: too thin to throw anything.
+            || MaxPressureDifference(tile, air.Pressure) < atmosComp.PressureCutoff
             || !TryComp(gridAtmosphere.Owner, out MapGridComponent? mapGrid)
             || !_mapSystem.TryGetTileRef(gridAtmosphere.Owner, mapGrid, tile.GridIndices, out var tileRef))
             return;
@@ -88,13 +123,8 @@ public sealed partial class AtmosphereSystem
         if (!tileDef.SimulatedTurf)
             return;
 
-        // NOTE: This expression matches space/'s precedence quirk exactly. `*` binds tighter than `??`,
-        // so when MobFrictionNoInput is null (the default for every tile that doesn't override it) the
-        // multiplication produces a nullable double of value null, then `?? 0.2f` makes the whole thing
-        // equal to a flat 0.2 — gravity is dropped from the friction equation in that path. Adding parens
-        // here ("fixing" the math) makes humans roughly 10x harder to throw than space/'s gameplay was
-        // tuned for. Do NOT add parens.
-        var partialFrictionComposition = gravity * tileDef.MobFrictionNoInput ?? 0.2f;
+        // Static friction per kg: the tile's coefficient scaled by local gravity relative to standard gravity.
+        var frictionPerKg = gravity / StandardGravity * (tileDef.MobFrictionNoInput ?? DefaultWindFriction);
 
         var pressureVector = GetPressureVectorFromTile(atmosComp, tile);
         if (!pressureVector.IsValid())
@@ -132,6 +162,9 @@ public sealed partial class AtmosphereSystem
         if (atmosComp.SpaceWindSoundCooldown++ > atmosComp.SpaceWindSoundCooldownCycles)
             atmosComp.SpaceWindSoundCooldown = 0;
 
+        // The visuals above are parented to the grid, so they use the grid-space vector; pushes happen in world space.
+        var worldWind = gridRotation.RotateVec(pressureVector);
+
         _entSet.Clear();
         _lookup.GetLocalEntitiesIntersecting(tile.GridIndex, tile.GridIndices, _entSet, 0f);
 
@@ -141,19 +174,43 @@ public sealed partial class AtmosphereSystem
                 || !pressureQuery.TryGetComponent(entity, out var pressureComp)
                 || !pressureComp.Enabled
                 || _containers.IsEntityInContainer(entity, metas.GetComponent(entity))
-                || pressureComp.LastHighPressureMovementAirCycle >= atmosComp.UpdateCounter)
+                // Already pushed this cycle. The counter is per grid, so only compare it on the same grid.
+                || pressureComp.LastHighPressureMovementGrid == gridAtmosphere.Owner
+                && pressureComp.LastHighPressureMovementAirCycle >= atmosComp.UpdateCounter)
                 continue;
 
             ExperiencePressureDifference(
                 (entity, pressureComp),
+                gridAtmosphere.Owner,
                 atmosComp.UpdateCounter,
-                pressureVector,
-                pVecLength,
-                partialFrictionComposition,
-                projectileQuery,
+                worldWind,
+                frictionPerKg,
                 xforms.GetComponent(entity),
                 body);
         }
+    }
+
+    /// <summary>
+    /// The biggest pressure difference between <paramref name="tile"/> and a neighbour air can flow to, with space
+    /// counting as zero. Walls and other sealed sides don't count.
+    /// </summary>
+    private static float MaxPressureDifference(TileAtmosphere tile, float pressure)
+    {
+        var max = 0f;
+        for (var i = 0; i < Atmospherics.Directions; i++)
+        {
+            if (!tile.AdjacentBits.IsFlagSet((AtmosDirection) (1 << i)))
+                continue;
+
+            var adjacent = tile.AdjacentTiles[i];
+            var other = adjacent == null || adjacent.Space
+                ? 0f
+                : adjacent.AirArchived?.Pressure ?? adjacent.Air?.Pressure ?? 0f;
+
+            max = MathF.Max(max, MathF.Abs(pressure - other));
+        }
+
+        return max;
     }
 
     /// <summary>
@@ -175,69 +232,80 @@ public sealed partial class AtmosphereSystem
     }
 
     /// <summary>
-    /// Decides whether and how hard a single entity gets thrown by the local pressure vector.
-    /// Friction is computed as gravity * tileFriction * mass. If the wind force is below static friction
-    /// (and the entity isn't already floating or weightless), nothing happens.
-    /// Humanoids get a separate multiplier and may be knocked down if the torque threshold is exceeded.
+    /// Pushes one entity with the local wind (<paramref name="wind"/>, world space). The wind has to beat static
+    /// friction (local gravity × tile friction × mass, tripled while lying down) unless the entity is already
+    /// airborne or weightless. Each gust adds up to <see cref="MaxWindSpeedGain"/> m/s, never past the speed the
+    /// wind can carry it to (force / <see cref="WindForcePerSpeed"/>, capped at <see cref="SpaceWindMaxVelocity"/>).
+    /// Humanoids catch more wind (<see cref="HumanoidThrowMultiplier"/>) and a strong enough gust knocks them over.
     /// </summary>
     public void ExperiencePressureDifference(
         Entity<MovedByPressureComponent> ent,
+        EntityUid grid,
         int cycle,
-        Vector2 pressureVector,
-        float pVecLength,
-        double partialFrictionComposition,
-        EntityQuery<ProjectileComponent> projectileQuery,
+        Vector2 wind,
+        double frictionPerKg,
         TransformComponent? xform = null,
         PhysicsComponent? physics = null)
     {
         var (uid, component) = ent;
         if (!Resolve(uid, ref physics, false)
             || !Resolve(uid, ref xform)
-            || physics.BodyType == BodyType.Static
-            || physics.LinearVelocity.Length() >= SpaceWindMaxForce)
+            || physics.BodyType == BodyType.Static)
             return;
 
-        var alwaysThrow = partialFrictionComposition == 0 || physics.BodyStatus == BodyStatus.InAir;
-
-        // Coefficient of static friction in Newtons (kg * m/s^2). Tripled while prone.
-        // Claw Command - body weight is derived from the character sliders, so the raw mass would
-        // swing footing 0.65x-1.73x purely on build. GetWindResistMass damps that to 1x-1.33x: heavy
-        // characters still brace better, light ones are never worse off than default.
-        var coefficientOfFriction = partialFrictionComposition * _bodyWeight.GetWindResistMass(uid, physics.Mass);
+        // Claw Command - body weight is derived from the character sliders, so the raw mass would swing footing
+        // 0.65x-1.73x purely on build. GetWindResistMass damps that to 1x-1.33x: heavy characters still brace
+        // better, light ones are never worse off than default.
+        var mass = _bodyWeight.GetWindResistMass(uid, physics.Mass);
+        var friction = frictionPerKg * mass;
         if (_standingSystem.IsDown(uid))
-            coefficientOfFriction *= 3;
+            friction *= 3;
 
-        if (TryComp(ent.Owner, out HumanoidProfileComponent? humanoidProfile))
+        var humanoid = TryComp(uid, out HumanoidProfileComponent? humanoidProfile);
+        if (humanoid)
+            wind *= HumanoidThrowMultiplier;
+
+        var force = wind.Length();
+        if (force <= MinAtmosForce)
+            return;
+
+        var airborne = frictionPerKg <= 0 || physics.BodyStatus == BodyStatus.InAir;
+        if (!airborne && force < friction)
+            return;
+
+        // Tipping a humanoid over takes a torque of about 1/3 * mass * height² (1.75 m at height scale 1).
+        if (humanoid && SpaceWindAllowKnockdown)
         {
-            pressureVector *= HumanoidThrowMultiplier;
-
-            var pVecLength2 = pressureVector.Length();
-            if (pVecLength2 <= MinAtmosForce)
-                return;
-
-            if (SpaceWindAllowKnockdown)
-            {
-                // Quick-and-dirty torque threshold: ~1/3 * mass * height^2 for a humanoid (1.75 m default).
-                var heightSquared = MathF.Pow(humanoidProfile.Height * 1.75f, 2);
-                var knockdownThreshold = heightSquared / 3f;
-                if (knockdownThreshold <= pVecLength)
-                    _sharedStunSystem.TryKnockdown(uid, TimeSpan.FromSeconds(SpaceWindKnockdownTime), true);
-            }
+            var height = humanoidProfile!.Height * 1.75f;
+            if (force >= mass * height * height / 3f)
+                _sharedStunSystem.TryKnockdown(uid, TimeSpan.FromSeconds(SpaceWindKnockdownTime), true);
         }
 
-        if (!alwaysThrow && pVecLength < coefficientOfFriction)
+        var direction = wind / force;
+        var speedLimit = MathF.Min(force / WindForcePerSpeed, SpaceWindMaxVelocity);
+        var gain = MathF.Min(MaxWindSpeedGain, speedLimit - Vector2.Dot(physics.LinearVelocity, direction));
+        if (gain <= 0.01f || physics.LinearVelocity.Length() >= SpaceWindMaxVelocity)
+        {
+            // Already moving with the wind as fast as it can carry it: keep it airborne, add nothing.
+            if (component.Throwing)
+                component.ThrowingCutoffTarget = _gameTiming.CurTime + component.CutoffTime;
+            return;
+        }
+
+        // Thrown to fly for the cutoff time; while the wind keeps blowing the next gust re-throws it first.
+        if (!_throwing.TryThrow(uid,
+                direction * gain * (float) component.CutoffTime.TotalSeconds,
+                physics,
+                xform,
+                baseThrowSpeed: gain,
+                doSpin: MathF.Abs(physics.AngularVelocity) < SpaceWindMaxAngularVelocity))
             return;
 
-        // Add the entity's facing as a small bias on top of the wind direction.
-        var velocity = XformSystem.GetWorldRotation(uid).ToWorldVec() + pressureVector;
-
-        _throwing.TryThrow(uid, velocity, physics, xform,
-            baseThrowSpeed: 1f,
-            doSpin: physics.AngularVelocity < SpaceWindMaxAngularVelocity);
-
         component.LastHighPressureMovementAirCycle = cycle;
+        component.LastHighPressureMovementGrid = grid;
         component.Throwing = true;
         component.ThrowingCutoffTarget = _gameTiming.CurTime + component.CutoffTime;
+        component.WindThrownTime = CompOrNull<ThrownItemComponent>(uid)?.ThrownTime;
         _activePressures.Add(ent);
     }
 }

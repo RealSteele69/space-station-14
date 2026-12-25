@@ -149,6 +149,7 @@
   - TelescopicShield
   - HoloprojectorSecurity
   - BorgModuleGorillaGauntlet # _ClawCommand: riot melee cyborg module
+  - SecurityBotModule # _ClawCommand: lets robotics build Officer Beepsky (securitybot recipe)
 
 - type: technology
   id: ConcentratedLaserWeaponry

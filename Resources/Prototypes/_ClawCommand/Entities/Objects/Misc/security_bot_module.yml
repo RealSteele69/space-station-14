@@ -1,0 +1,22 @@
+# The research-gated part of the Officer Beepsky recipe (securitybot): printed at the exosuit fabricator once
+# Advanced Riot Control is researched, so science can build security bots of its own.
+- type: entity
+  parent: BaseItem
+  id: SecurityBotModule
+  name: security bot control module
+  description: Target recognition, a criminal records uplink and arrest protocols on a single board. The brain of an Officer Beepsky.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: boris
+  - type: Tag
+    tags:
+    - SecurityBotModule
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+      Glass: 200
+      Plastic: 100
+  - type: GuideHelp
+    guides:
+    - Robotics

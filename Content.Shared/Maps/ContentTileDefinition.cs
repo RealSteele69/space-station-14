@@ -112,8 +112,8 @@ public sealed partial class ContentTileDefinition : IPrototype, IInheritingProto
 
     /// <summary>
     ///     CLAW COMMAND
-    ///     "Average" static coefficient of friction for assuming a steel tile. Used as the fallback for the
-    ///     space-wind friction computation when nothing else applies (assumes rubber on steel).
+    ///     Static friction coefficient this tile gives against space wind at standard gravity. Tiles that don't
+    ///     set it use 0.2 (rubber on steel).
     /// </summary>
     [DataField]
     public float? MobFrictionNoInput;

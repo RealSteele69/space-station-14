@@ -5,7 +5,6 @@ using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Atmos.Piping.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Maps;
-using Content.Shared.Projectiles;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
@@ -398,21 +397,28 @@ namespace Content.Server.Atmos.EntitySystems
             var xforms = GetEntityQuery<TransformComponent>();
             var metas = GetEntityQuery<MetaDataComponent>();
             var pressureQuery = GetEntityQuery<MovedByPressureComponent>();
-            var projectileQuery = GetEntityQuery<ProjectileComponent>();
 
-            // The GravityComponent can live on the grid OR the map (or both, in which case both add up).
-            // Compute once here instead of per-tile.
-            var sumGravity = 0.0;
+            // The GravityComponent can live on the grid OR the map (or both); a gravity generator on a planet doesn't
+            // stack with the planet's own pull, so take the stronger. Compute once here instead of per-tile.
+            var gravity = 0.0;
             if (TryComp(ent.Owner, out GravityComponent? gridGravity) && gridGravity.Enabled)
-                sumGravity += gridGravity.Acceleration;
+                gravity = gridGravity.Acceleration;
 
             var gridMap = Transform(ent.Owner).MapUid;
             if (gridMap is not null && TryComp(gridMap, out GravityComponent? mapGravity) && mapGravity.Enabled)
-                sumGravity += mapGravity.Acceleration;
+                gravity = Math.Max(gravity, mapGravity.Acceleration);
+
+            var gridRotation = XformSystem.GetWorldRotation(ent.Owner);
 
             while (atmosphere.CurrentRunTiles.TryDequeue(out var tile))
             {
-                HighPressureMovements(ent, tile, bodies, xforms, pressureQuery, metas, projectileQuery, sumGravity);
+                HighPressureMovements(ent, tile, bodies, xforms, pressureQuery, metas, gravity, gridRotation);
+
+                // Clear the monstermos direction data for the next cycle (the atmos debug overlay reads these).
+                tile.PressureDifference = 0f;
+                tile.LastPressureDirection = tile.PressureDirection;
+                tile.PressureDirection = AtmosDirection.Invalid;
+                tile.PressureSpecificTarget = null;
                 atmosphere.HighPressureDelta.Remove(tile);
 
                 if (number++ < LagCheckIterations)
@@ -747,7 +753,9 @@ namespace Content.Server.Atmos.EntitySystems
 
                     atmosphere.ProcessingPaused = false;
                     // Next state depends on whether excited groups are enabled or not.
-                    atmosphere.State = ExcitedGroups ? AtmosphereProcessingState.ExcitedGroups : AtmosphereProcessingState.HighPressureDelta;
+                    // Claw Command - Hotspots run before HighPressureDelta now (see below), so skipping excited groups
+                    // must land on Hotspots, or fires and superconduction would never be processed.
+                    atmosphere.State = ExcitedGroups ? AtmosphereProcessingState.ExcitedGroups : AtmosphereProcessingState.Hotspots;
                     return AtmosphereProcessingCompletionState.Continue;
                 case AtmosphereProcessingState.ExcitedGroups:
                     if (!ProcessExcitedGroups(ent))

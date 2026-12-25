@@ -47,9 +47,16 @@ public sealed partial class AtmosphereSystem
             var offsetVector = new Vector2(x, y);
             offsetVector = Vector2.Normalize(offsetVector);
 
+            // Claw Command - air can't cut a corner: a diagonal neighbour walled off on both shared sides is
+            // unreachable, so it acts like a wall instead of pulling wind diagonally into the corner.
+            var cornerSealed = x != 0 && y != 0
+                && IsMasWall(gridAtmos, tile.GridIndices + new Vector2i(x, 0))
+                && IsMasWall(gridAtmos, tile.GridIndices + new Vector2i(0, y));
+
+            gridAtmos.Tiles.TryGetValue(tile.GridIndices + new Vector2i(x, y), out var tileAtmosphere);
+
             // If the tile checked doesn't exist or is space, then there's nothing to push back against our center.
-            if (!gridAtmos.Tiles.TryGetValue(tile.GridIndices + new Vector2i(x, y), out var tileAtmosphere)
-                || tileAtmosphere.Space)
+            if (!cornerSealed && (tileAtmosphere == null || tileAtmosphere.Space))
             {
                 pressureVector += offsetVector * centerPressure;
                 if (!gridAtmos.Tiles.TryGetValue(tile.GridIndices - new Vector2i(x, y), out var opposingTile)
@@ -60,7 +67,8 @@ public sealed partial class AtmosphereSystem
             }
 
             // If the tile checked is blocking airflow from this direction, the center tile's air "bounces" off it.
-            if (tileAtmosphere.AirtightData.BlockedDirections is AtmosDirection.All
+            if (cornerSealed
+                || tileAtmosphere!.AirtightData.BlockedDirections is AtmosDirection.All
                 || tileAtmosphere.AirtightData.BlockedDirections.IsFlagSet(dir)
                 || tileAtmosphere.AirArchived is null)
             {
@@ -74,7 +82,7 @@ public sealed partial class AtmosphereSystem
             }
 
             // Center tile transfers its pressure across the target.
-            var pressureDiff = centerPressure - tileAtmosphere.AirArchived.Pressure;
+            var pressureDiff = centerPressure - tileAtmosphere!.AirArchived.Pressure;
             pressureVector += offsetVector * pressureDiff;
 
             // And the pressure in the target tile resists the original target pressure.
@@ -85,5 +93,15 @@ public sealed partial class AtmosphereSystem
         // the final output will be ~(0, 0). Should any holes exist, the air will flow at an exponential rate
         // toward them while deflecting around walls.
         return pressureVector;
+    }
+
+    /// <summary>
+    ///     Claw Command - whether the tile at <paramref name="indices"/> is a full wall (blocks air on every side).
+    /// </summary>
+    private static bool IsMasWall(GridAtmosphereComponent gridAtmos, Vector2i indices)
+    {
+        return gridAtmos.Tiles.TryGetValue(indices, out var tile)
+               && !tile.Space
+               && tile.AirtightData.BlockedDirections == AtmosDirection.All;
     }
 }

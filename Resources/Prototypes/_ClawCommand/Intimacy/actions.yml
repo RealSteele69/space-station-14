@@ -9,7 +9,7 @@
   means: Hands
   order: 1
   intensity: 0.45
-  zones: [ Face, Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Groin, Thighs, Feet, Tail ]
+  zones: [ Face, Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Groin, Thighs, Feet, Tail, Breasts, Penis, Balls, Vagina ]
 
 - type: intimacyAction
   id: Stroke
@@ -17,7 +17,7 @@
   means: Hands
   order: 2
   intensity: 0.4
-  zones: [ Hair, Ears, Face, Arms, Back, Thighs, Feet, Tail ]
+  zones: [ Hair, Ears, Face, Arms, Back, Thighs, Feet, Tail, Breasts, Penis, Vagina ]
 
 - type: intimacyAction
   id: Trace
@@ -25,7 +25,7 @@
   means: Hands
   order: 3
   intensity: 0.5
-  zones: [ Lips, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Hips, Thighs, Feet ]
+  zones: [ Lips, Face, Neck, Arms, Chest, Belly, Back, LowerBack, Hips, Thighs, Feet, Breasts ]
 
 - type: intimacyAction
   id: Squeeze
@@ -33,7 +33,7 @@
   means: Hands
   order: 4
   intensity: 0.6
-  zones: [ Shoulders, Arms, Hands, Chest, Waist, Hips, Rear, Thighs, Feet ]
+  zones: [ Shoulders, Arms, Hands, Chest, Waist, Hips, Rear, Thighs, Feet, Breasts, Penis ]
 
 - type: intimacyAction
   id: Massage
@@ -50,7 +50,7 @@
   means: Hands
   order: 6
   intensity: 0.7
-  zones: [ Ears, Neck, Chest, Belly, Hips, Rear, Groin, Thighs, Feet ]
+  zones: [ Ears, Neck, Chest, Belly, Hips, Rear, Groin, Thighs, Feet, Breasts, Penis, Balls, Vagina ]
 
 - type: intimacyAction
   id: Cup
@@ -58,7 +58,7 @@
   means: Hands
   order: 7
   intensity: 0.6
-  zones: [ Face, Chest, Rear, Groin, Feet ]
+  zones: [ Face, Chest, Rear, Groin, Feet, Breasts, Balls, Vagina ]
 
 - type: intimacyAction
   id: PullClose
@@ -134,7 +134,7 @@
   order: 15
   intensity: 0.35
   feeling: Content
-  zones: [ Chest, Belly, Thighs, Back ]
+  zones: [ Chest, Belly, Thighs, Back, Breasts ]
 
 - type: intimacyAction
   id: Kiss
@@ -144,7 +144,7 @@
   intensity: 0.55
   sound:
     collection: IntimacyKiss
-  zones: [ Lips, Face, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Back, LowerBack, Hips, Rear, Groin, Thighs, Feet, Tail ]
+  zones: [ Lips, Face, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Back, LowerBack, Hips, Rear, Groin, Thighs, Feet, Tail, Breasts, Penis, Balls, Vagina ]
 
 - type: intimacyAction
   id: Lick
@@ -155,7 +155,7 @@
   requiresBare: true
   sound:
     collection: IntimacyLick
-  zones: [ Lips, Face, Ears, Neck, Hands, Chest, Belly, Groin, Thighs, Feet ]
+  zones: [ Lips, Face, Ears, Neck, Hands, Chest, Belly, Groin, Thighs, Feet, Breasts, Penis, Balls, Vagina, Rear ]
 
 - type: intimacyAction
   id: Nibble
@@ -163,7 +163,7 @@
   means: Mouth
   order: 22
   intensity: 0.65
-  zones: [ Lips, Ears, Neck, Nape, Shoulders, Hands, Hips, Thighs, Feet ]
+  zones: [ Lips, Ears, Neck, Nape, Shoulders, Hands, Hips, Thighs, Feet, Breasts ]
 
 - type: intimacyAction
   id: Nuzzle
@@ -172,7 +172,7 @@
   order: 23
   intensity: 0.4
   feeling: Content
-  zones: [ Hair, Ears, Face, Neck, Nape, Hands, Chest, Belly, Feet, Tail ]
+  zones: [ Hair, Ears, Face, Neck, Nape, Hands, Chest, Belly, Feet, Tail, Breasts, Penis, Balls, Vagina, Thighs ]
 
 - type: intimacyAction
   id: Whisper
@@ -199,7 +199,7 @@
   means: Body
   order: 30
   intensity: 0.5
-  zones: [ Chest, Belly, Back, Hips, Rear, Thighs ]
+  zones: [ Chest, Belly, Back, Hips, Rear, Thighs, Breasts ]
 
 - type: intimacyAction
   id: GrindAgainst
@@ -207,7 +207,7 @@
   means: Body
   order: 31
   intensity: 0.75
-  zones: [ Hips, Rear, Groin, Thighs ]
+  zones: [ Hips, Rear, Groin, Thighs, Penis, Vagina ]
 
 - type: intimacyAction
   id: TailWrap
@@ -216,7 +216,7 @@
   order: 40
   intensity: 0.35
   feeling: Content
-  zones: [ Arms, Hands, Waist, Thighs ]
+  zones: [ Arms, Hands, Waist, Thighs, Penis ]
 
 - type: intimacyAction
   id: TailTease
@@ -225,7 +225,7 @@
   order: 41
   intensity: 0.45
   feeling: Playful
-  zones: [ Face, Neck, Chest, Belly, Thighs ]
+  zones: [ Face, Neck, Chest, Belly, Thighs, Breasts, Penis, Balls, Vagina ]
 
 # --- With their feet ---
 
@@ -244,7 +244,7 @@
   means: Feet
   order: 51
   intensity: 0.45
-  zones: [ Face, Lips, Chest, Belly, Hands ]
+  zones: [ Face, Lips, Chest, Belly, Hands, Breasts ]
 
 - type: intimacyAction
   id: FootTease
@@ -252,4 +252,60 @@
   means: Feet
   order: 52
   intensity: 0.8
-  zones: [ Groin, Thighs ]
+  zones: [ Groin, Thighs, Penis, Balls, Vagina ]
+
+# --- Breasts and genitals ---
+
+- type: intimacyAction
+  id: Fondle
+  name: intimacy-action-fondle
+  means: Hands
+  order: 16
+  intensity: 0.65
+  zones: [ Chest, Breasts, Rear, Balls, Penis ]
+
+- type: intimacyAction
+  id: Rub
+  name: intimacy-action-rub
+  means: Hands
+  order: 17
+  intensity: 0.75
+  zones: [ Belly, Groin, Penis, Vagina, Thighs ]
+
+- type: intimacyAction
+  id: Pinch
+  name: intimacy-action-pinch
+  means: Hands
+  order: 18
+  intensity: 0.7
+  feeling: Surprised
+  zones: [ Chest, Breasts, Rear, Thighs ]
+
+- type: intimacyAction
+  id: Finger
+  name: intimacy-action-finger
+  means: Hands
+  order: 19
+  intensity: 0.9
+  requiresBare: true
+  zones: [ Lips, Vagina, Rear ]
+
+- type: intimacyAction
+  id: Suck
+  name: intimacy-action-suck
+  means: Mouth
+  order: 26
+  intensity: 0.85
+  requiresBare: true
+  sound:
+    collection: IntimacyLick
+  zones: [ Lips, Ears, Neck, Hands, Breasts, Penis, Balls, Vagina, Feet ]
+
+- type: intimacyAction
+  id: BuryFace
+  name: intimacy-action-buryface
+  means: Mouth
+  order: 27
+  intensity: 0.6
+  usesFirmness: false
+  zones: [ Hair, Neck, Chest, Breasts, Belly, Thighs, Rear, Groin ]

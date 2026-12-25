@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.Abilities.Psionics;
 using Content.Server.Chat.Systems;
 using Content.Shared._ClawCommand.BloodCult;
 using Content.Shared._ClawCommand.BloodCult.Components;
@@ -18,6 +19,7 @@ using Content.Shared.Fluids.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
@@ -39,6 +41,7 @@ public sealed partial class BloodCultAuraSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -70,9 +73,26 @@ public sealed partial class BloodCultAuraSystem : EntitySystem
                !(TryComp<BloodCultConstructComponent>(target, out var construct) && !construct.Holy);
     }
 
+    /// <summary>
+    /// A mind shield or psionic insulation (Waveform Misalignment) turns the cult's magic aside, touch spells included:
+    /// the aura is spent on them for nothing.
+    /// </summary>
+    private bool ShieldedFromMagic(EntityUid user, EntityUid aura, EntityUid target)
+    {
+        if (!HasComp<MindShieldComponent>(target) && !HasComp<PsionicInsulationComponent>(target))
+            return false;
+
+        _popup.PopupEntity(Loc.GetString("blood-cult-spells-protected"), user, user);
+        QueueDel(aura);
+        return true;
+    }
+
     private void OnStunHit(Entity<StunAuraComponent> aura, ref MeleeHitEvent args)
     {
         if (args.HitEntities.FirstOrDefault() is not { Valid: true } target || !IsValidVictim(aura, target))
+            return;
+
+        if (ShieldedFromMagic(args.User, aura, target))
             return;
 
         Incant(args.User, aura.Comp);
@@ -95,6 +115,9 @@ public sealed partial class BloodCultAuraSystem : EntitySystem
             args.HitEntities.FirstOrDefault() is not { Valid: true } target ||
             !IsValidVictim(aura, target) ||
             !TryComp<CuffableComponent>(target, out var cuffable))
+            return;
+
+        if (ShieldedFromMagic(args.User, aura, target))
             return;
 
         aura.Comp.Target = target;

@@ -28,6 +28,12 @@ public sealed partial class IntimacySystem
     /// </summary>
     private const float PositionActionLineChance = 0.6f;
 
+    /// <summary>
+    ///     How often a touch that doesn't need bare skin goes under or past clothing that allows it, instead of
+    ///     through it.
+    /// </summary>
+    private const float UnderClothesChance = 0.45f;
+
     private readonly Dictionary<string, int> _variantCounts = new();
 
     private int VariantCount(string baseKey)
@@ -144,7 +150,7 @@ public sealed partial class IntimacySystem
         EntityUid target,
         IntimacyActionPrototype action,
         IntimacyZonePrototype zone,
-        string? covered,
+        bool skin,
         List<SizeWord> sizeWords,
         (string, object)[] args)
     {
@@ -168,7 +174,7 @@ public sealed partial class IntimacySystem
             return own;
         }
 
-        if (covered == null
+        if (skin
             && action.Means is IntimacyMeans.Hands or IntimacyMeans.Feet
             && !zone.Mouth
             && _random.Prob(SpeciesSurfaceChance)
@@ -188,7 +194,7 @@ public sealed partial class IntimacySystem
         IntimacyZonePrototype zone,
         IntimacyFirmness firmness,
         IntimacyIntent intent,
-        string? covered)
+        List<CoverLayer> cover)
     {
         var a = Key(action.ID);
         var z = Key(zone.ID);
@@ -196,15 +202,28 @@ public sealed partial class IntimacySystem
         var user = Ident(actor);
         var who = Ident(target);
 
-        var through = covered == null
-            ? string.Empty
-            : Loc.GetString("intimacy-through", ("target", who), ("clothing", covered));
+        // Through the clothes, or past them to bare skin: under a skirt, panties pushed aside. Touches that need
+        // skin always go past them; others do now and then when they can.
+        var through = string.Empty;
+        var skin = cover.Count == 0;
+        if (cover.Count > 0)
+        {
+            if (BlockingLayer(cover) == null && (action.RequiresBare || _random.Prob(UnderClothesChance)))
+            {
+                through = BareVia(cover, target);
+                skin = true;
+            }
+            else
+            {
+                through = Loc.GetString("intimacy-through", ("target", who), ("clothing", cover[0].Phrase));
+            }
+        }
 
         var standing = BothStanding(session);
         var sizeWords = SizeWords(actor, target, standing ? IntimacySizeAxis.Height : IntimacySizeAxis.Overall, standing);
 
-        // Whole lines written for these two bodies come first, when they fit: the partner's species (bare skin
-        // only, a paw pad doesn't show through a boot), then the size difference.
+        // Whole lines written for these two bodies come first, when they fit: the genital's features, the partner's
+        // species (bare skin only, a paw pad doesn't show through a boot), then the size difference.
         var special = new List<string>(16);
 
         // Lines written for this touch in this very position: holding an ankle while they sit on your shoulders
@@ -212,7 +231,11 @@ public sealed partial class IntimacySystem
         if (_random.Prob(PositionActionLineChance))
             special.Add($"intimacy-act-{a}-{z}-in-{Key(session.Position.Id)}");
 
-        if (covered == null && _random.Prob(SpeciesActionLineChance))
+        // A knot, a sheath, how big: "intimacy-act-suck-penis-knot-N".
+        if (skin && zone.Genital is { } genitalPart && _random.Prob(GenitalActionLineChance))
+            special.AddRange(TagKeys($"intimacy-act-{a}-{z}", GenitalTags(target, genitalPart)));
+
+        if (skin && _random.Prob(SpeciesActionLineChance))
             special.AddRange(TagKeys($"intimacy-act-{a}-{z}", AnatomyTags(target)));
 
         if (RollSize(sizeWords, SizeActionLineChance))
@@ -225,7 +248,7 @@ public sealed partial class IntimacySystem
         {
             ("user", user),
             ("target", who),
-            ("part", ZoneName(zone, target)),
+            ("part", NarrationName(zone, target)),
             ("through", through),
             ("flourish", string.Empty),
             ("ufeet", PartName(actor, FeetZone)),
@@ -236,7 +259,7 @@ public sealed partial class IntimacySystem
 
         // A body line already says something about the bodies; otherwise the closing clause might.
         args[4] = ("flourish", key == null
-            ? PickBodyFlourish(actor, target, action, zone, covered, sizeWords, args) ?? PickFlourish(actor, target, intent)
+            ? PickBodyFlourish(actor, target, action, zone, skin, sizeWords, args) ?? PickFlourish(actor, target, intent)
             : PickFlourish(actor, target, intent));
 
         key ??= PickKey(new[]

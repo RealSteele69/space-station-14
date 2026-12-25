@@ -4,6 +4,8 @@
 # legs y23-28, feet y29-31. A zone without a shape for a view is still in the zone list, just not drawn.
 # coveredBy: inventory slots whose clothing covers the zone, outermost first.
 # level: High (head, neck) / Upper / Middle / Low, for size lines about reaching up or bending down while standing.
+# region: Head / Top / Arms / Hands / Bottom / Legs / Feet / Tail, for clothing that leaves part of the body bare.
+# coveredByMarkings: underwear worn as a marking on these layers covers the zone too (innermost).
 
 - type: intimacyZone
   id: Hair
@@ -12,6 +14,7 @@
   priority: 1
   sensitivity: 0.3
   level: High
+  region: Head
   coveredBy: [ head ]
   shapes:
     Front: [ "12,1,20,5" ]
@@ -25,7 +28,8 @@
   priority: 8
   sensitivity: 0.7
   level: High
-  coveredBy: [ head ]
+  region: Head
+  coveredBy: [ head, ears ]
   shapes:
     Front: [ "9,4,12,8", "20,4,23,8", "10,0,14,4", "18,0,22,4" ]
     Back: [ "9,4,12,8", "20,4,23,8", "10,0,14,4", "18,0,22,4" ]
@@ -38,6 +42,8 @@
   priority: 4
   sensitivity: 0.3
   level: High
+  region: Head
+  coveredBy: [ head, eyes, mask ]
   shapes:
     Front: [ "12,4,20,10" ]
     Side: [ "16,4,21,10" ]
@@ -52,6 +58,7 @@
   priority: 10
   sensitivity: 0.8
   level: High
+  region: Head
   mouth: true
   shapes:
     Front: [ "14,8,18,10" ]
@@ -64,6 +71,7 @@
   priority: 5
   sensitivity: 0.85
   level: High
+  region: Head
   coveredBy: [ neck ]
   shapes:
     Front: [ "13,10,19,12" ]
@@ -76,6 +84,7 @@
   priority: 5
   sensitivity: 0.75
   level: High
+  region: Head
   coveredBy: [ neck ]
   shapes:
     Back: [ "13,9,19,12" ]
@@ -87,7 +96,8 @@
   priority: 3
   sensitivity: 0.4
   level: Upper
-  coveredBy: [ outerClothing, jumpsuit ]
+  region: Top
+  coveredBy: [ neck, outerClothing, jumpsuit ]
   shapes:
     Front: [ "9,10,13,13", "19,10,23,13" ]
     Back: [ "9,10,13,13", "19,10,23,13" ]
@@ -100,6 +110,7 @@
   priority: 2
   sensitivity: 0.25
   level: Upper
+  region: Arms
   coveredBy: [ outerClothing, jumpsuit ]
   shapes:
     Front: [ "7,13,10,18", "22,13,25,18" ]
@@ -113,6 +124,7 @@
   priority: 6
   sensitivity: 0.35
   level: Middle
+  region: Hands
   coveredBy: [ gloves ]
   shapes:
     Front: [ "6,18,11,22", "21,18,26,22" ]
@@ -122,14 +134,13 @@
 - type: intimacyZone
   id: Chest
   name: intimacy-zone-chest
-  nameVariants:
-  - layer: Breasts
-    name: intimacy-zone-breasts
   order: 10
   priority: 3
   sensitivity: 0.7
   level: Upper
+  region: Top
   coveredBy: [ outerClothing, jumpsuit, undergarmentTop ]
+  coveredByMarkings: [ UndergarmentTop ]
   shapes:
     Front: [ "12,12,20,16" ]
     Side: [ "16,12,20,16" ]
@@ -141,6 +152,7 @@
   priority: 3
   sensitivity: 0.5
   level: Middle
+  region: Top
   coveredBy: [ outerClothing, jumpsuit ]
   shapes:
     Front: [ "13,16,19,20" ]
@@ -153,6 +165,7 @@
   priority: 3
   sensitivity: 0.55
   level: Middle
+  region: Top
   coveredBy: [ outerClothing, belt, jumpsuit ]
   shapes:
     Front: [ "10,15,13,20", "19,15,22,20" ]
@@ -165,7 +178,8 @@
   priority: 3
   sensitivity: 0.4
   level: Upper
-  coveredBy: [ outerClothing, jumpsuit ]
+  region: Top
+  coveredBy: [ back, neck, outerClothing, jumpsuit ]
   shapes:
     Back: [ "12,12,20,17" ]
     Side: [ "10,12,13,17" ]
@@ -177,6 +191,7 @@
   priority: 4
   sensitivity: 0.6
   level: Middle
+  region: Top
   coveredBy: [ outerClothing, jumpsuit ]
   shapes:
     Back: [ "13,17,19,20" ]
@@ -189,7 +204,9 @@
   priority: 3
   sensitivity: 0.6
   level: Middle
+  region: Bottom
   coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  coveredByMarkings: [ UndergarmentBottom ]
   shapes:
     Front: [ "10,20,13,24", "19,20,22,24" ]
     Back: [ "10,20,13,24", "19,20,22,24" ]
@@ -202,7 +219,9 @@
   priority: 4
   sensitivity: 0.7
   level: Low
+  region: Bottom
   coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  coveredByMarkings: [ UndergarmentBottom ]
   shapes:
     Back: [ "12,20,20,24" ]
     Side: [ "10,19,13,24" ]
@@ -214,7 +233,9 @@
   priority: 7
   sensitivity: 1
   level: Low
+  region: Bottom
   coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  coveredByMarkings: [ UndergarmentBottom ]
   shapes:
     Front: [ "14,20,18,24" ]
     Side: [ "17,20,20,24" ]
@@ -226,7 +247,8 @@
   priority: 3
   sensitivity: 0.8
   level: Low
-  coveredBy: [ outerClothing, jumpsuit ]
+  region: Legs
+  coveredBy: [ outerClothing, jumpsuit, undergarmentSocks ]
   shapes:
     Front: [ "11,24,15,28", "16,24,20,28" ]
     Back: [ "11,24,15,28", "16,24,20,28" ]
@@ -239,6 +261,7 @@
   priority: 4
   sensitivity: 0.45
   level: Low
+  region: Feet
   coveredBy: [ shoes, undergarmentSocks ]
   shapes:
     Front: [ "9,28,15,32", "16,28,22,32" ]
@@ -252,7 +275,79 @@
   priority: 9
   sensitivity: 0.75
   level: Low
+  region: Tail
   requiresAnyLayer: [ Tail, TailBehind, TailOversuit ]
   shapes:
     Back: [ "14,22,18,31" ]
     Side: [ "5,17,11,27" ]
+
+# --- Genitals: only on characters whose markings give them one (see genitals.yml). Reached wherever the chest or
+# groin is; named and described by the marking's size and features. ---
+
+- type: intimacyZone
+  id: Breasts
+  name: intimacy-zone-breasts
+  order: 10
+  priority: 8
+  sensitivity: 0.85
+  level: Upper
+  region: Top
+  requiresGenital: [ Breasts ]
+  genital: Breasts
+  reachAs: Chest
+  coveredBy: [ outerClothing, jumpsuit, undergarmentTop ]
+  coveredByMarkings: [ UndergarmentTop ]
+  shapes:
+    Front: [ "11,12,21,17" ]
+    Side: [ "17,12,21,17" ]
+
+- type: intimacyZone
+  id: Penis
+  name: intimacy-zone-penis
+  order: 17
+  priority: 10
+  sensitivity: 1
+  level: Low
+  region: Bottom
+  requiresGenital: [ Penis ]
+  genital: Penis
+  reachAs: Groin
+  coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  coveredByMarkings: [ UndergarmentBottom ]
+  shapes:
+    Front: [ "14,18,18,25" ]
+    Side: [ "18,18,22,24" ]
+
+- type: intimacyZone
+  id: Balls
+  name: intimacy-zone-balls
+  order: 17
+  priority: 9
+  sensitivity: 0.9
+  level: Low
+  region: Bottom
+  requiresGenital: [ Balls ]
+  genital: Balls
+  reachAs: Groin
+  coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  coveredByMarkings: [ UndergarmentBottom ]
+  shapes:
+    Front: [ "13,24,19,27" ]
+    Side: [ "17,23,20,26" ]
+
+- type: intimacyZone
+  id: Vagina
+  name: intimacy-zone-vagina
+  order: 17
+  priority: 10
+  sensitivity: 1
+  level: Low
+  region: Bottom
+  requiresGenital: [ Vagina ]
+  genital: Vagina
+  reachAs: Groin
+  coveredBy: [ outerClothing, jumpsuit, undergarmentBottom ]
+  coveredByMarkings: [ UndergarmentBottom ]
+  shapes:
+    Front: [ "15,21,17,25" ]
+    Side: [ "17,21,20,24" ]

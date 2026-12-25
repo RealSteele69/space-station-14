@@ -1,0 +1,922 @@
+# Claw Command - clothing as intimacy narration names it (IntimacyGarmentPrototype). Thousands of items share these
+# kinds: an item takes the highest priority kind for its slot whose keywords (words of its prototype ID or name; a
+# keyword of several words needs all of them) or tags match, else the slot's default (priority 0, no keywords).
+# Colour and material go in front of the name from clothing_words.yml ("black leather boots").
+# access: how hands get to bare skin past it (Under: slip under it, Aside: push it aside), in accessRegions only if
+# listed. sealed: nothing gets through it. exposes / exposesZones: what it leaves bare despite its slot.
+# regions: the body regions the kind names the item for (shirt-and-jeans outfits: a shirt above, jeans below).
+# Wardrobe tags work on top of this: ShirtlessClothing leaves the top bare, BottomlessClothing the bottom,
+# BottomAccessibleClothing lets hands under it below the waist.
+
+# --- Head ---
+
+- type: intimacyGarment
+  id: Hat
+  name: intimacy-garment-hat
+  slots: [ head ]
+  access: Under
+  exposesZones: [ Face, Ears ]
+
+- type: intimacyGarment
+  id: Cap
+  name: intimacy-garment-cap
+  slots: [ head ]
+  priority: 10
+  keywords: [ cap, beanie, flatcap ]
+  access: Under
+  exposesZones: [ Face, Ears ]
+
+- type: intimacyGarment
+  id: Beret
+  name: intimacy-garment-beret
+  slots: [ head ]
+  priority: 10
+  keywords: [ beret ]
+  access: Under
+  exposesZones: [ Face, Ears ]
+
+- type: intimacyGarment
+  id: Hood
+  name: intimacy-garment-hood
+  slots: [ head ]
+  priority: 10
+  keywords: [ hood ]
+  access: Under
+  exposesZones: [ Face ]
+
+- type: intimacyGarment
+  id: Bandana
+  name: intimacy-garment-bandana
+  slots: [ head, mask, neck ]
+  priority: 10
+  keywords: [ bandana ]
+  access: Aside
+  exposesZones: [ Face, Ears, Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Crown
+  name: intimacy-garment-crown
+  slots: [ head ]
+  priority: 10
+  keywords: [ crown, tiara, circlet, halo ]
+  access: Under
+  exposesZones: [ Face, Ears ]
+
+- type: intimacyGarment
+  id: HairOrnament
+  name: intimacy-garment-hair-ornament
+  slots: [ head ]
+  priority: 12
+  keywords: [ flower, headband, hairband, hairpin, ribbon, bow, clip ]
+  exposesZones: [ Hair, Face, Ears ]
+
+- type: intimacyGarment
+  id: Helmet
+  name: intimacy-garment-helmet
+  slots: [ head ]
+  priority: 15
+  keywords: [ helmet ]
+  exposesZones: [ Face ]
+
+- type: intimacyGarment
+  id: SealedHelmet
+  name: intimacy-garment-sealed-helmet
+  slots: [ head ]
+  priority: 30
+  keywords: [ hardsuit, eva, space helmet, bio, bomb, rad, firesuit, "helmet fire", "helmet atmos" ]
+  sealed: true
+
+# --- Eyes, ears, mask ---
+
+- type: intimacyGarment
+  id: Glasses
+  name: intimacy-garment-glasses
+  slots: [ eyes ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Sunglasses
+  name: intimacy-garment-sunglasses
+  slots: [ eyes ]
+  priority: 10
+  keywords: [ sunglasses, sunglass, shades ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Goggles
+  name: intimacy-garment-goggles
+  slots: [ eyes ]
+  priority: 10
+  keywords: [ goggles ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Visor
+  name: intimacy-garment-visor
+  slots: [ eyes ]
+  priority: 8
+  keywords: [ hud, visor ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Eyepatch
+  name: intimacy-garment-eyepatch
+  slots: [ eyes ]
+  priority: 12
+  keywords: [ eyepatch, patch ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Blindfold
+  name: intimacy-garment-blindfold
+  slots: [ eyes ]
+  priority: 12
+  keywords: [ blindfold ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Headset
+  name: intimacy-garment-headset
+  slots: [ ears ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Earmuffs
+  name: intimacy-garment-earmuffs
+  slots: [ ears ]
+  priority: 10
+  keywords: [ earmuffs, muffs ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Earrings
+  name: intimacy-garment-earrings
+  slots: [ ears ]
+  priority: 10
+  keywords: [ earring, earrings, piercing ]
+  exposesZones: [ Ears ]
+
+- type: intimacyGarment
+  id: Mask
+  name: intimacy-garment-mask
+  slots: [ mask ]
+  access: Aside
+
+- type: intimacyGarment
+  id: GasMask
+  name: intimacy-garment-gas-mask
+  slots: [ mask ]
+  priority: 15
+  keywords: [ gas, welding, swat ]
+  sealed: true
+
+- type: intimacyGarment
+  id: Muzzle
+  name: intimacy-garment-muzzle
+  slots: [ mask ]
+  priority: 12
+  keywords: [ muzzle, gag ]
+
+- type: intimacyGarment
+  id: Balaclava
+  name: intimacy-garment-balaclava
+  slots: [ mask ]
+  priority: 12
+  keywords: [ balaclava ]
+
+# --- Neck ---
+
+- type: intimacyGarment
+  id: Necklace
+  name: intimacy-garment-necklace
+  slots: [ neck ]
+  access: Aside
+  exposesZones: [ Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Tie
+  name: intimacy-garment-tie
+  slots: [ neck ]
+  priority: 10
+  keywords: [ tie, bowtie, necktie ]
+  access: Aside
+  exposesZones: [ Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Scarf
+  name: intimacy-garment-scarf
+  slots: [ neck ]
+  priority: 10
+  keywords: [ scarf ]
+  access: Aside
+  exposesZones: [ Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Collar
+  name: intimacy-garment-collar
+  slots: [ neck ]
+  priority: 12
+  keywords: [ collar ]
+  access: Under
+  exposesZones: [ Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Choker
+  name: intimacy-garment-choker
+  slots: [ neck ]
+  priority: 13
+  keywords: [ choker ]
+  access: Under
+  exposesZones: [ Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Stethoscope
+  name: intimacy-garment-stethoscope
+  slots: [ neck ]
+  priority: 12
+  keywords: [ stethoscope ]
+  access: Aside
+  exposesZones: [ Shoulders, Back ]
+
+- type: intimacyGarment
+  id: Cloak
+  name: intimacy-garment-cloak
+  slots: [ neck, outerClothing, back ]
+  priority: 14
+  keywords: [ cloak, cape ]
+  access: Under
+
+- type: intimacyGarment
+  id: Mantle
+  name: intimacy-garment-mantle
+  slots: [ neck, outerClothing ]
+  priority: 14
+  keywords: [ mantle, shawl, stole, poncho ]
+  access: Under
+
+# --- Outerwear ---
+
+- type: intimacyGarment
+  id: Coat
+  name: intimacy-garment-coat
+  slots: [ outerClothing ]
+  access: Under
+  accessRegions: [ Top ]
+
+- type: intimacyGarment
+  id: WinterCoat
+  name: intimacy-garment-winter-coat
+  slots: [ outerClothing ]
+  priority: 10
+  keywords: [ winter, wintercoat, parka ]
+  access: Under
+  accessRegions: [ Top ]
+
+- type: intimacyGarment
+  id: TrenchCoat
+  name: intimacy-garment-trench-coat
+  slots: [ outerClothing ]
+  priority: 10
+  keywords: [ trench, trenchcoat, duster, greatcoat ]
+  access: Under
+  accessRegions: [ Top ]
+
+- type: intimacyGarment
+  id: LabCoat
+  name: intimacy-garment-lab-coat
+  slots: [ outerClothing ]
+  priority: 12
+  keywords: [ labcoat, lab coat, "coat lab" ]
+  access: Under
+  accessRegions: [ Top, Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Jacket
+  name: intimacy-garment-jacket
+  slots: [ outerClothing ]
+  priority: 10
+  keywords: [ jacket, bomber, windbreaker, blazer, suitjacket ]
+  access: Under
+  accessRegions: [ Top ]
+  exposes: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Hoodie
+  name: intimacy-garment-hoodie
+  slots: [ outerClothing ]
+  priority: 11
+  keywords: [ hoodie ]
+  access: Under
+  accessRegions: [ Top ]
+  exposes: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Sweater
+  name: intimacy-garment-sweater
+  slots: [ outerClothing ]
+  priority: 11
+  keywords: [ sweater, jumper, cardigan, pullover ]
+  access: Under
+  accessRegions: [ Top ]
+  exposes: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: SweaterOutfit
+  name: intimacy-garment-sweater
+  slots: [ jumpsuit ]
+  regions: [ Top, Arms ]
+  priority: 11
+  keywords: [ sweater, jumper, cardigan, pullover ]
+  access: Under
+  accessRegions: [ Top ]
+
+- type: intimacyGarment
+  id: Vest
+  name: intimacy-garment-vest
+  slots: [ outerClothing ]
+  priority: 12
+  keywords: [ vest, waistcoat ]
+  access: Under
+  accessRegions: [ Top ]
+  exposes: [ Bottom, Legs, Arms ]
+
+- type: intimacyGarment
+  id: Apron
+  name: intimacy-garment-apron
+  slots: [ outerClothing ]
+  priority: 12
+  keywords: [ apron ]
+  access: Under
+  exposes: [ Arms, Legs ]
+  exposesZones: [ Back, LowerBack, Rear, Shoulders ]
+
+- type: intimacyGarment
+  id: Robe
+  name: intimacy-garment-robe
+  slots: [ outerClothing, jumpsuit ]
+  priority: 12
+  keywords: [ robe, robes, bathrobe, kimono, yukata, haori ]
+  access: Under
+
+- type: intimacyGarment
+  id: Armor
+  name: intimacy-garment-armor
+  slots: [ outerClothing ]
+  priority: 20
+  keywords: [ armor, armour, plate, bulletproof, ablative, platecarrier, carrier ]
+  sealed: true
+  exposes: [ Bottom, Legs, Arms ]
+
+- type: intimacyGarment
+  id: RiotArmor
+  name: intimacy-garment-riot-armor
+  slots: [ outerClothing ]
+  priority: 22
+  keywords: [ riot, heavy armor, juggernaut ]
+  sealed: true
+
+- type: intimacyGarment
+  id: Hardsuit
+  name: intimacy-garment-hardsuit
+  slots: [ outerClothing ]
+  priority: 30
+  keywords: [ hardsuit, softsuit, modsuit ]
+  sealed: true
+
+- type: intimacyGarment
+  id: SpaceSuit
+  name: intimacy-garment-space-suit
+  slots: [ outerClothing ]
+  priority: 28
+  keywords: [ eva, spacesuit, space suit, voidsuit, emergency, ninja ]
+  sealed: true
+
+- type: intimacyGarment
+  id: ProtectiveSuit
+  name: intimacy-garment-protective-suit
+  slots: [ outerClothing ]
+  priority: 28
+  keywords: [ bio, bomb, rad, radiation, firesuit, "suit fire", hazmat ]
+  sealed: true
+
+- type: intimacyGarment
+  id: Straitjacket
+  name: intimacy-garment-straitjacket
+  slots: [ outerClothing ]
+  priority: 25
+  keywords: [ straitjacket ]
+  exposes: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Harness
+  name: intimacy-garment-harness
+  slots: [ outerClothing, jumpsuit ]
+  priority: 25
+  keywords: [ harness ]
+  exposes: [ Top, Arms, Bottom, Legs ]
+
+# --- Uniforms and what's under the outerwear ---
+
+- type: intimacyGarment
+  id: Jumpsuit
+  name: intimacy-garment-jumpsuit
+  slots: [ jumpsuit ]
+
+- type: intimacyGarment
+  id: Jumpskirt
+  name: intimacy-garment-jumpskirt
+  slots: [ jumpsuit ]
+  priority: 12
+  keywords: [ jumpskirt ]
+  access: Under
+  accessRegions: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Dress
+  name: intimacy-garment-dress
+  slots: [ jumpsuit, outerClothing ]
+  priority: 12
+  keywords: [ dress, gown, sundress, cheongsam, qipao ]
+  access: Under
+  accessRegions: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: MaidDress
+  name: intimacy-garment-maid-dress
+  slots: [ jumpsuit, outerClothing ]
+  priority: 13
+  keywords: [ maid ]
+  access: Under
+  accessRegions: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Skirt
+  name: intimacy-garment-skirt
+  slots: [ jumpsuit ]
+  regions: [ Bottom, Legs ]
+  priority: 12
+  keywords: [ skirt, miniskirt ]
+  access: Under
+  accessRegions: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Kilt
+  name: intimacy-garment-kilt
+  slots: [ jumpsuit ]
+  regions: [ Bottom, Legs ]
+  priority: 12
+  keywords: [ kilt ]
+  access: Under
+  accessRegions: [ Bottom, Legs ]
+
+- type: intimacyGarment
+  id: Shorts
+  name: intimacy-garment-shorts
+  slots: [ jumpsuit ]
+  regions: [ Bottom, Legs ]
+  priority: 12
+  keywords: [ shorts ]
+  exposes: [ Legs ]
+
+- type: intimacyGarment
+  id: Jeans
+  name: intimacy-garment-jeans
+  slots: [ jumpsuit ]
+  regions: [ Bottom, Legs ]
+  priority: 11
+  keywords: [ jeans ]
+
+- type: intimacyGarment
+  id: Pants
+  name: intimacy-garment-pants
+  slots: [ jumpsuit ]
+  regions: [ Bottom, Legs ]
+  priority: 10
+  keywords: [ pants, trousers, slacks, sweatpants, joggers, cargo ]
+
+- type: intimacyGarment
+  id: Leggings
+  name: intimacy-garment-leggings
+  slots: [ jumpsuit ]
+  regions: [ Bottom, Legs ]
+  priority: 11
+  keywords: [ leggings, yoga ]
+
+- type: intimacyGarment
+  id: Suit
+  name: intimacy-garment-suit
+  slots: [ jumpsuit ]
+  priority: 6
+  keywords: [ suit, tuxedo, tux ]
+
+- type: intimacyGarment
+  id: Bodysuit
+  name: intimacy-garment-bodysuit
+  slots: [ jumpsuit ]
+  priority: 12
+  keywords: [ bodysuit, catsuit, unitard, plugsuit ]
+
+- type: intimacyGarment
+  id: Leotard
+  name: intimacy-garment-leotard
+  slots: [ jumpsuit ]
+  priority: 12
+  keywords: [ leotard ]
+  access: Aside
+  accessRegions: [ Bottom ]
+  exposes: [ Legs, Arms ]
+
+- type: intimacyGarment
+  id: Swimsuit
+  name: intimacy-garment-swimsuit
+  slots: [ jumpsuit ]
+  priority: 12
+  keywords: [ swimsuit, swimwear, swim ]
+  access: Aside
+  exposes: [ Legs, Arms ]
+
+- type: intimacyGarment
+  id: Bikini
+  name: intimacy-garment-bikini
+  slots: [ jumpsuit, undergarmentTop, undergarmentBottom ]
+  priority: 13
+  keywords: [ bikini, mankini ]
+  access: Aside
+  exposes: [ Legs, Arms ]
+  exposesZones: [ Belly, Back, LowerBack, Waist, Shoulders ]
+
+- type: intimacyGarment
+  id: Lingerie
+  name: intimacy-garment-lingerie
+  slots: [ jumpsuit, outerClothing ]
+  priority: 13
+  keywords: [ lingerie, teddy, babydoll, negligee, nightie, nightgown, chemise, slip ]
+  access: Aside
+  exposes: [ Legs, Arms ]
+
+- type: intimacyGarment
+  id: Overalls
+  name: intimacy-garment-overalls
+  slots: [ jumpsuit ]
+  priority: 11
+  keywords: [ overalls, coveralls, dungarees ]
+
+- type: intimacyGarment
+  id: Scrubs
+  name: intimacy-garment-scrubs
+  slots: [ jumpsuit ]
+  priority: 11
+  keywords: [ scrubs ]
+
+- type: intimacyGarment
+  id: Shirt
+  name: intimacy-garment-shirt
+  slots: [ jumpsuit ]
+  regions: [ Top, Arms ]
+  priority: 9
+  keywords: [ shirt, blouse, tshirt, polo, buttondown ]
+  access: Under
+  accessRegions: [ Top ]
+
+- type: intimacyGarment
+  id: TankTop
+  name: intimacy-garment-tank-top
+  slots: [ jumpsuit, undergarmentTop ]
+  regions: [ Top, Arms ]
+  priority: 10
+  keywords: [ tanktop, tank top, singlet ]
+  access: Under
+  accessRegions: [ Top ]
+  exposes: [ Arms ]
+  exposesZones: [ Shoulders ]
+
+- type: intimacyGarment
+  id: CropTop
+  name: intimacy-garment-crop-top
+  slots: [ jumpsuit ]
+  regions: [ Top, Arms ]
+  priority: 11
+  keywords: [ croptop, crop, tube ]
+  access: Under
+  accessRegions: [ Top ]
+  exposesZones: [ Belly, LowerBack, Waist ]
+
+- type: intimacyGarment
+  id: Turtleneck
+  name: intimacy-garment-turtleneck
+  slots: [ jumpsuit ]
+  regions: [ Top, Arms ]
+  priority: 11
+  keywords: [ turtleneck ]
+  access: Under
+  accessRegions: [ Top ]
+
+- type: intimacyGarment
+  id: Corset
+  name: intimacy-garment-corset
+  slots: [ jumpsuit, outerClothing, undergarmentTop ]
+  priority: 12
+  keywords: [ corset, bustier ]
+  exposesZones: [ Shoulders ]
+
+# --- Hands, waist, back ---
+
+- type: intimacyGarment
+  id: Gloves
+  name: intimacy-garment-gloves
+  slots: [ gloves ]
+
+- type: intimacyGarment
+  id: FingerlessGloves
+  name: intimacy-garment-fingerless-gloves
+  slots: [ gloves ]
+  priority: 10
+  keywords: [ fingerless ]
+
+- type: intimacyGarment
+  id: Gauntlets
+  name: intimacy-garment-gauntlets
+  slots: [ gloves ]
+  priority: 10
+  keywords: [ gauntlets, combat, insulated ]
+
+- type: intimacyGarment
+  id: Ring
+  name: intimacy-garment-ring
+  slots: [ gloves ]
+  priority: 12
+  keywords: [ ring, rings, bracelet ]
+  exposesZones: [ Hands ]
+
+- type: intimacyGarment
+  id: Belt
+  name: intimacy-garment-belt
+  slots: [ belt ]
+  access: Under
+
+- type: intimacyGarment
+  id: ToolBelt
+  name: intimacy-garment-tool-belt
+  slots: [ belt ]
+  priority: 10
+  keywords: [ utility, toolbelt, tool ]
+  access: Under
+
+- type: intimacyGarment
+  id: Holster
+  name: intimacy-garment-holster
+  slots: [ belt ]
+  priority: 10
+  keywords: [ holster, sheath, scabbard ]
+  access: Under
+
+- type: intimacyGarment
+  id: Sash
+  name: intimacy-garment-sash
+  slots: [ belt ]
+  priority: 10
+  keywords: [ sash, obi ]
+  access: Under
+
+- type: intimacyGarment
+  id: Bandolier
+  name: intimacy-garment-bandolier
+  slots: [ belt ]
+  priority: 10
+  keywords: [ bandolier, webbing ]
+  access: Under
+
+- type: intimacyGarment
+  id: Backpack
+  name: intimacy-garment-backpack
+  slots: [ back ]
+
+- type: intimacyGarment
+  id: Satchel
+  name: intimacy-garment-satchel
+  slots: [ back ]
+  priority: 10
+  keywords: [ satchel, messenger ]
+  access: Aside
+
+- type: intimacyGarment
+  id: DuffelBag
+  name: intimacy-garment-duffel-bag
+  slots: [ back ]
+  priority: 10
+  keywords: [ duffel, duffelbag ]
+  access: Aside
+
+# --- Feet and legs ---
+
+- type: intimacyGarment
+  id: Shoes
+  name: intimacy-garment-shoes
+  slots: [ shoes ]
+
+- type: intimacyGarment
+  id: Boots
+  name: intimacy-garment-boots
+  slots: [ shoes ]
+  priority: 10
+  keywords: [ boots, boot, jackboots, workboots, combat boots ]
+
+- type: intimacyGarment
+  id: ThighHighBoots
+  name: intimacy-garment-thigh-high-boots
+  slots: [ shoes ]
+  priority: 12
+  keywords: [ "boots thigh", thighhigh, "thigh high", kneehigh, "knee high" ]
+
+- type: intimacyGarment
+  id: CowboyBoots
+  name: intimacy-garment-cowboy-boots
+  slots: [ shoes ]
+  priority: 12
+  keywords: [ cowboy ]
+
+- type: intimacyGarment
+  id: Magboots
+  name: intimacy-garment-magboots
+  slots: [ shoes ]
+  priority: 14
+  keywords: [ magboots, mag, magnetic ]
+
+- type: intimacyGarment
+  id: Heels
+  name: intimacy-garment-heels
+  slots: [ shoes ]
+  priority: 11
+  keywords: [ heels, heel, highheels, stilettos, stiletto, pumps ]
+
+- type: intimacyGarment
+  id: Sneakers
+  name: intimacy-garment-sneakers
+  slots: [ shoes ]
+  priority: 11
+  keywords: [ sneakers, trainers, runners, tennis ]
+
+- type: intimacyGarment
+  id: Sandals
+  name: intimacy-garment-sandals
+  slots: [ shoes ]
+  priority: 11
+  keywords: [ sandals, sandal, flipflops, flip, geta ]
+
+- type: intimacyGarment
+  id: Slippers
+  name: intimacy-garment-slippers
+  slots: [ shoes ]
+  priority: 11
+  keywords: [ slippers, slipper ]
+
+- type: intimacyGarment
+  id: DressShoes
+  name: intimacy-garment-dress-shoes
+  slots: [ shoes ]
+  priority: 9
+  keywords: [ loafers, oxfords, dress, laceup, brogues ]
+
+- type: intimacyGarment
+  id: Socks
+  name: intimacy-garment-socks
+  slots: [ undergarmentSocks ]
+  exposesZones: [ Thighs ]
+
+- type: intimacyGarment
+  id: KneeSocks
+  name: intimacy-garment-knee-socks
+  slots: [ undergarmentSocks ]
+  priority: 10
+  keywords: [ knee, kneesocks, kneehigh ]
+  exposesZones: [ Thighs ]
+
+- type: intimacyGarment
+  id: ThighHighs
+  name: intimacy-garment-thigh-highs
+  slots: [ undergarmentSocks ]
+  priority: 11
+  keywords: [ thigh, thighs, thighhigh, thighhighs, "thigh high" ]
+
+- type: intimacyGarment
+  id: Stockings
+  name: intimacy-garment-stockings
+  slots: [ undergarmentSocks ]
+  priority: 12
+  keywords: [ stockings, stocking, garter ]
+
+- type: intimacyGarment
+  id: Fishnets
+  name: intimacy-garment-fishnets
+  slots: [ undergarmentSocks ]
+  priority: 13
+  keywords: [ fishnet, fishnets ]
+
+- type: intimacyGarment
+  id: Pantyhose
+  name: intimacy-garment-pantyhose
+  slots: [ undergarmentSocks ]
+  priority: 13
+  keywords: [ pantyhose, panthose, tights ]
+
+- type: intimacyGarment
+  id: LegWarmers
+  name: intimacy-garment-leg-warmers
+  slots: [ undergarmentSocks ]
+  priority: 13
+  keywords: [ warmers, legwarmers ]
+  exposesZones: [ Feet, Thighs ]
+
+# --- Underwear (items and underwear worn as markings) ---
+
+- type: intimacyGarment
+  id: UnderwearTop
+  name: intimacy-garment-undershirt
+  slots: [ undergarmentTop ]
+  access: Under
+
+- type: intimacyGarment
+  id: Bra
+  name: intimacy-garment-bra
+  slots: [ undergarmentTop ]
+  priority: 10
+  keywords: [ bra, brassiere, bralette, braalt, brathin, strapless ]
+  access: Aside
+
+- type: intimacyGarment
+  id: SportsBra
+  name: intimacy-garment-sports-bra
+  slots: [ undergarmentTop ]
+  priority: 11
+  keywords: [ sportsbra, sports bra, "bra sports", sports ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Binder
+  name: intimacy-garment-binder
+  slots: [ undergarmentTop ]
+  priority: 12
+  keywords: [ binder ]
+
+- type: intimacyGarment
+  id: Pasties
+  name: intimacy-garment-pasties
+  slots: [ undergarmentTop ]
+  priority: 12
+  keywords: [ pasties, pastie ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Underwear
+  name: intimacy-garment-underwear
+  slots: [ undergarmentBottom ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Panties
+  name: intimacy-garment-panties
+  slots: [ undergarmentBottom ]
+  priority: 10
+  keywords: [ panties, panty, knickers, lowriders, lowrides, classicpanties ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Thong
+  name: intimacy-garment-thong
+  slots: [ undergarmentBottom ]
+  priority: 12
+  keywords: [ thong, gstring, tanga ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Boxers
+  name: intimacy-garment-boxers
+  slots: [ undergarmentBottom ]
+  priority: 10
+  keywords: [ boxers, boxer, classicboxers, classicheartboxers, classicukboxers, classicstripedboxers, classiccommieboxers ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Briefs
+  name: intimacy-garment-briefs
+  slots: [ undergarmentBottom ]
+  priority: 11
+  keywords: [ briefs, brief, classicbriefs, classicboxerbriefs, boxerbrief ]
+  access: Aside
+
+- type: intimacyGarment
+  id: Jockstrap
+  name: intimacy-garment-jockstrap
+  slots: [ undergarmentBottom ]
+  priority: 12
+  keywords: [ jockstrap, jock, classicjockstrap ]
+  access: Aside
+  exposesZones: [ Rear ]
+
+- type: intimacyGarment
+  id: ChastityBelt
+  name: intimacy-garment-chastity-belt
+  slots: [ undergarmentBottom ]
+  priority: 20
+  keywords: [ chastity ]
+  sealed: true

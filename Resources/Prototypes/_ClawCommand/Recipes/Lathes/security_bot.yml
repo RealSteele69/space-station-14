@@ -1,0 +1,11 @@
+# Officer Beepsky's control module - the part that gates building security bots behind research (Advanced Riot Control).
+- type: latheRecipe
+  parent: BaseRoboticsPartRecipe
+  id: SecurityBotModule
+  result: SecurityBotModule
+  completetime: 5
+  materials:
+    Steel: 300
+    Glass: 500
+    Plastic: 300
+    Gold: 100

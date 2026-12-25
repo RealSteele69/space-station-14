@@ -1,3 +1,4 @@
+using Content.Shared.Abilities.Psionics;
 using Content.Server._ClawCommand.BloodCult.Runes;
 using Content.Server.Chat.Systems;
 using Content.Shared._ClawCommand.BloodCult;
@@ -276,7 +277,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         if (ev.Handled || !TryComp<BloodCultSpellsHolderComponent>(ev.Performer, out var holder))
             return;
 
-        if (HasComp<MindShieldComponent>(ev.Target))
+        // A psionically insulated mind (Waveform Misalignment) is as closed to the cult's magic as a shielded one.
+        if (HasComp<MindShieldComponent>(ev.Target) || HasComp<PsionicInsulationComponent>(ev.Target))
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-spells-protected"), ev.Performer, ev.Performer);
             return;

@@ -3,7 +3,9 @@
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.EntityEffects;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -75,6 +77,37 @@ public sealed partial class IntimacyZonePrototype : IPrototype
     /// </summary>
     [DataField]
     public IntimacyZoneLevel Level = IntimacyZoneLevel.Middle;
+
+    /// <summary>
+    ///     Which part of the body it's on, for clothing that leaves some of it bare (shorts, crop tops...).
+    /// </summary>
+    [DataField]
+    public IntimacyZoneRegion Region = IntimacyZoneRegion.Top;
+
+    /// <summary>
+    ///     The zone only exists on characters whose markings give them any of these (breasts, a penis...).
+    /// </summary>
+    [DataField]
+    public List<IntimacyGenitalPart> RequiresGenital = new();
+
+    /// <summary>
+    ///     The genital this zone is: narration names it by its size and shape ("heavy breasts", "knotted cock") and
+    ///     picks lines for its features.
+    /// </summary>
+    [DataField]
+    public IntimacyGenitalPart? Genital;
+
+    /// <summary>
+    ///     Reachable wherever this other zone is: breasts wherever the chest is, genitals wherever the groin is.
+    /// </summary>
+    [DataField]
+    public ProtoId<IntimacyZonePrototype>? ReachAs;
+
+    /// <summary>
+    ///     Underwear worn as a body marking on these layers covers the zone, innermost of all.
+    /// </summary>
+    [DataField]
+    public List<HumanoidVisualLayers> CoveredByMarkings = new();
 
     [DataField]
     public int Order;
@@ -268,6 +301,12 @@ public sealed partial class IntimacyRole
     /// </summary>
     [DataField]
     public List<IntimacySizeRequirement> Size = new();
+
+    /// <summary>
+    ///     Zones of whoever takes this side that have to be bare (or reachable under or past their clothes).
+    /// </summary>
+    [DataField]
+    public List<ProtoId<IntimacyZonePrototype>> RequiresBare = new();
 }
 
 /// <summary>
@@ -471,6 +510,44 @@ public sealed partial class IntimacyActivityPrototype : IPrototype
     [DataField]
     public IntimacyActivitySide AnatomyOf = IntimacyActivitySide.Partner;
 
+    /// <summary>
+    ///     Offered in every position where the lead reaches the partner like this, on top of the positions that list
+    ///     it. Either side can lead it, whoever has the reach.
+    /// </summary>
+    [DataField]
+    public IntimacyActivityReach? AnyPosition;
+
+    /// <summary>
+    ///     Genitals the lead has to have, all of them (a penis to take someone with).
+    /// </summary>
+    [DataField]
+    public List<IntimacyGenitalPart> LeadParts = new();
+
+    /// <summary>
+    ///     Genitals the partner has to have, all of them.
+    /// </summary>
+    [DataField]
+    public List<IntimacyGenitalPart> PartnerParts = new();
+
+    /// <summary>
+    ///     Zones of the lead that have to be bare (or reachable under or past their clothes).
+    /// </summary>
+    [DataField]
+    public List<ProtoId<IntimacyZonePrototype>> LeadBare = new();
+
+    /// <summary>
+    ///     Zones of the partner that have to be bare (or reachable under or past their clothes).
+    /// </summary>
+    [DataField]
+    public List<ProtoId<IntimacyZonePrototype>> PartnerBare = new();
+
+    /// <summary>
+    ///     Lines for particular bodies, first match wins: "intimacy-activity-[id]-[key]-..." when the lead and
+    ///     partner have the listed genitals. Without a match the plain lines are used.
+    /// </summary>
+    [DataField]
+    public List<IntimacyAnatomyLines> AnatomyLines = new();
+
     [DataField]
     public int Order;
 
@@ -642,4 +719,185 @@ public sealed partial class IntimacyAnatomyPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<string> Surface = new();
+}
+
+/// <summary>
+///     Claw Command - reach an activity needs (<see cref="IntimacyActivityPrototype.AnyPosition"/>): the lead touches
+///     any of <see cref="Zones"/> on the partner with <see cref="Means"/>.
+/// </summary>
+[DataDefinition]
+public sealed partial class IntimacyActivityReach
+{
+    [DataField(required: true)]
+    public IntimacyMeans Means;
+
+    [DataField(required: true)]
+    public List<ProtoId<IntimacyZonePrototype>> Zones = new();
+}
+
+/// <summary>
+///     Claw Command - a set of activity lines for particular bodies, see <see cref="IntimacyActivityPrototype.AnatomyLines"/>.
+/// </summary>
+[DataDefinition]
+public sealed partial class IntimacyAnatomyLines
+{
+    /// <summary>
+    ///     Goes into the line keys: "intimacy-activity-[id]-[key]-slow-N", "-[key]-partner-N", "-[key]-start-N"...
+    /// </summary>
+    [DataField(required: true)]
+    public string Key = string.Empty;
+
+    /// <summary>
+    ///     Genitals the lead has to have, all of them.
+    /// </summary>
+    [DataField]
+    public List<IntimacyGenitalPart> Lead = new();
+
+    /// <summary>
+    ///     Genitals the partner has to have, all of them.
+    /// </summary>
+    [DataField]
+    public List<IntimacyGenitalPart> Partner = new();
+}
+
+/// <summary>
+///     Claw Command - what a set of genital markings is: which part, how big next to the other markings of that part
+///     (measured on the sprites), and its features for narration (knot, sheath, hard...). A character's markings
+///     decide which genital zones they have and how those are named and described.
+/// </summary>
+/// <remarks>
+///     Size goes into narration as "small" (1), "big" (one below the top size of the part and up) or "huge" (the top
+///     size): <c>intimacy-act-[action]-[zone]-[size or feature]-N</c>, <c>intimacy-part-[part]-[size or feature]-N</c>.
+/// </remarks>
+[Prototype]
+public sealed partial class IntimacyGenitalPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public IntimacyGenitalPart Part;
+
+    /// <summary>
+    ///     1 is the smallest marking of the part.
+    /// </summary>
+    [DataField]
+    public int Size = 1;
+
+    /// <summary>
+    ///     Features narration can pick lines for, lower case: <c>knot</c>, <c>sheath</c>, <c>hard</c>, <c>furred</c>...
+    /// </summary>
+    [DataField]
+    public List<string> Tags = new();
+
+    [DataField(required: true)]
+    public List<ProtoId<MarkingPrototype>> Markings = new();
+}
+
+/// <summary>
+///     Claw Command - a kind of clothing as intimacy narration names it ("skirt", "boots", "panties"), with how hands
+///     get past it. Worn items are matched by their tags and the words of their prototype ID and name, so thousands
+///     of items share a few dozen kinds; the highest priority match wins. Colour and material are added on top
+///     ("black leather boots"), see <see cref="IntimacyClothingWordPrototype"/>.
+/// </summary>
+[Prototype]
+public sealed partial class IntimacyGarmentPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public LocId Name;
+
+    /// <summary>
+    ///     Inventory slots it applies to. Empty: any slot.
+    /// </summary>
+    [DataField]
+    public List<string> Slots = new();
+
+    /// <summary>
+    ///     Any of these matches. A keyword of several words needs all of them ("lab coat").
+    /// </summary>
+    [DataField]
+    public List<string> Keywords = new();
+
+    /// <summary>
+    ///     Any of these entity tags matches.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<TagPrototype>> Tags = new();
+
+    /// <summary>
+    ///     Higher wins. Slot defaults (matching everything in a slot) sit at 0.
+    /// </summary>
+    [DataField]
+    public int Priority;
+
+    /// <summary>
+    ///     The body regions this kind names the item for. A shirt-and-jeans outfit is a "shirt" on the chest and
+    ///     "jeans" below the waist. Empty: everywhere.
+    /// </summary>
+    [DataField]
+    public List<IntimacyZoneRegion> Regions = new();
+
+    [DataField]
+    public IntimacyGarmentAccess Access = IntimacyGarmentAccess.None;
+
+    /// <summary>
+    ///     The body regions <see cref="Access"/> works for (a skirt only lets hands under it to the hips and thighs, a
+    ///     jacket only to the chest). Empty: everywhere it covers.
+    /// </summary>
+    [DataField]
+    public List<IntimacyZoneRegion> AccessRegions = new();
+
+    /// <summary>
+    ///     Nothing gets through it: hardsuits, armour, sealed helmets.
+    /// </summary>
+    [DataField]
+    public bool Sealed;
+
+    /// <summary>
+    ///     Body regions it leaves bare despite its slot (shorts: legs; a crop top: nothing below the chest is zone-wise
+    ///     its business, so list the zones instead).
+    /// </summary>
+    [DataField]
+    public List<IntimacyZoneRegion> Exposes = new();
+
+    /// <summary>
+    ///     Zones it leaves bare despite its slot.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<IntimacyZonePrototype>> ExposesZones = new();
+}
+
+/// <summary>
+///     Claw Command - a colour or material clothing narration can mention ("black", "leather"), found in an item's
+///     prototype ID or name, or (colours) nearest to the colour it was painted.
+/// </summary>
+[Prototype]
+public sealed partial class IntimacyClothingWordPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public LocId Name;
+
+    /// <summary>
+    ///     A material ("leather") rather than a colour.
+    /// </summary>
+    [DataField]
+    public bool Material;
+
+    /// <summary>
+    ///     Words that mean it, lower case.
+    /// </summary>
+    [DataField]
+    public List<string> Words = new();
+
+    /// <summary>
+    ///     For colours: the shade painted clothing is matched against (nearest wins).
+    /// </summary>
+    [DataField]
+    public Color? Shade;
 }

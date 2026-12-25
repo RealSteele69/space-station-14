@@ -211,3 +211,45 @@ public enum IntimacyActivitySide : byte
     /// <summary>The lead (playing with their own feet: the lead's feet).</summary>
     Lead,
 }
+
+/// <summary>
+///     Claw Command - a genital a character has, read from their body markings (see IntimacyGenitalPrototype).
+/// </summary>
+public enum IntimacyGenitalPart : byte
+{
+    Penis,
+    Vagina,
+    Breasts,
+    Balls,
+}
+
+/// <summary>
+///     Roughly which part of the body a zone is on, for clothing that leaves some of it bare (shorts, crop tops,
+///     clothing made to be worn shirtless or without a bottom).
+/// </summary>
+public enum IntimacyZoneRegion : byte
+{
+    Head,
+    Top,
+    Arms,
+    Hands,
+    Bottom,
+    Legs,
+    Feet,
+    Tail,
+}
+
+/// <summary>
+///     How hands get past a piece of clothing to the skin beneath, for touches that need bare skin.
+/// </summary>
+public enum IntimacyGarmentAccess : byte
+{
+    /// <summary>It has to come off first.</summary>
+    None,
+
+    /// <summary>Hands slip under it: skirts, dresses, robes, hats.</summary>
+    Under,
+
+    /// <summary>It can be pushed or pulled aside: underwear, glasses, a headset.</summary>
+    Aside,
+}

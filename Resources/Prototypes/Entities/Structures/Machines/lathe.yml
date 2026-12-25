@@ -333,6 +333,7 @@
     - MechEquipment
     - PowerCells
     - PortedResearchRobotics # _ClawCommand: diagnostic HUD (ported techs)
+    - SecurityBotParts # _ClawCommand: Officer Beepsky control module (Advanced Riot Control)
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient

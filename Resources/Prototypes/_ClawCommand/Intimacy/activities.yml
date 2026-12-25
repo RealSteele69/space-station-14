@@ -65,6 +65,20 @@
   climax: true
   beatSound:
     collection: IntimacyPlap
+  leadBare: [ Groin ]
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: vaginal
+    lead: [ Penis ]
+    partner: [ Vagina ]
+  - key: taken
+    lead: [ Vagina ]
+    partner: [ Penis ]
+  - key: scissor
+    lead: [ Vagina ]
+    partner: [ Vagina ]
+  - key: penis
+    lead: [ Penis ]
 
 - type: intimacyActivity
   id: Ride
@@ -75,6 +89,14 @@
   climax: true
   beatSound:
     collection: IntimacyPlap
+  leadBare: [ Groin ]
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: vaginal
+    lead: [ Vagina ]
+    partner: [ Penis ]
+  - key: penis
+    partner: [ Penis ]
 
 - type: intimacyActivity
   id: Worship
@@ -88,6 +110,12 @@
   lineSound:
     collection: IntimacyLick
   lineSoundChance: 0.45
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: penis
+    partner: [ Penis ]
+  - key: vagina
+    partner: [ Vagina ]
 
 # --- Feet and paws ---
 
@@ -122,3 +150,93 @@
   anatomyOf: Lead
   paces: [ Slow, Steady, Fast, Frantic ]
   lineIntervals: [ 10, 8.5, 7, 6 ]
+
+# --- Sex: what the two bodies have (genitals.yml) decides which of these work and how they're narrated; clothes
+# have to be off, or out of the way, where it matters (leadBare / partnerBare). Oral and by hand go wherever the
+# reach is right (anyPosition); the rest are listed by the positions they fit. ---
+
+- type: intimacyActivity
+  id: Oral
+  name: intimacy-activity-name-oral
+  description: intimacy-activity-desc-oral
+  order: 14
+  climax: true
+  anyPosition:
+    means: Mouth
+    zones: [ Groin, Penis, Vagina ]
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: penis
+    partner: [ Penis ]
+  - key: vagina
+    partner: [ Vagina ]
+  lineSound:
+    collection: IntimacyLick
+  lineSoundChance: 0.55
+  reactionChances: [ 0.45, 0.55, 0.65, 0.75 ]
+
+- type: intimacyActivity
+  id: HandPleasure
+  name: intimacy-activity-name-handpleasure
+  description: intimacy-activity-desc-handpleasure
+  order: 15
+  climax: true
+  anyPosition:
+    means: Hands
+    zones: [ Groin, Penis, Vagina ]
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: penis
+    partner: [ Penis ]
+  - key: vagina
+    partner: [ Vagina ]
+  reactionChances: [ 0.4, 0.5, 0.6, 0.7 ]
+
+- type: intimacyActivity
+  id: Titfuck
+  name: intimacy-activity-name-titfuck
+  description: intimacy-activity-desc-titfuck
+  order: 16
+  climax: true
+  leadParts: [ Breasts ]
+  partnerParts: [ Penis ]
+  leadBare: [ Breasts ]
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: penis
+    lead: [ Breasts ]
+    partner: [ Penis ]
+  reactionChances: [ 0.4, 0.5, 0.6, 0.7 ]
+
+- type: intimacyActivity
+  id: Anal
+  name: intimacy-activity-name-anal
+  description: intimacy-activity-desc-anal
+  order: 17
+  climax: true
+  leadParts: [ Penis ]
+  leadBare: [ Groin ]
+  partnerBare: [ Rear ]
+  anatomyLines:
+  - key: penis
+    lead: [ Penis ]
+  beatSound:
+    collection: IntimacyPlap
+
+- type: intimacyActivity
+  id: SixtyNine
+  name: intimacy-activity-name-sixtynine
+  description: intimacy-activity-desc-sixtynine
+  order: 18
+  climax: true
+  mutual: true
+  leadBare: [ Groin ]
+  partnerBare: [ Groin ]
+  anatomyLines:
+  - key: penis
+    partner: [ Penis ]
+  - key: vagina
+    partner: [ Vagina ]
+  lineSound:
+    collection: IntimacyLick
+  lineSoundChance: 0.5

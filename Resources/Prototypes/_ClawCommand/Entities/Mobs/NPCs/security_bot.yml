@@ -15,6 +15,11 @@
     sprite: Mobs/Silicon/Bots/security_bot.rsi
     state: security_bot
   - type: SecurityBot
+  # Without this a crafted bot is deleted the moment it's built (construction needs its target node entity to carry
+  # the graph). Recipe: securitybot.
+  - type: Construction
+    graph: SecurityBot
+    node: bot
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-mechanical
   - type: UseDelay

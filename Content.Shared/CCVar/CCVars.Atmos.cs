@@ -17,11 +17,11 @@ public sealed partial class CCVars
         CVarDef.Create("atmos.space_wind_strength_multiplier", 1f, CVar.SERVERONLY);
 
     /// <summary>
-    ///     The maximum Force (in Newtons) that may be applied to an object by atmospheric pressure differences.
-    ///     Useful to prevent clipping through objects.
+    ///     The fastest space wind can blow anything, in m/s. Weaker winds carry things slower than this; it keeps
+    ///     objects in a long breach from building up enough speed to pass through walls.
     /// </summary>
-    public static readonly CVarDef<float> SpaceWindMaxForce =
-        CVarDef.Create("atmos.space_wind_max_force", 200f, CVar.SERVERONLY);
+    public static readonly CVarDef<float> SpaceWindMaxVelocity =
+        CVarDef.Create("atmos.space_wind_max_velocity", 15f, CVar.SERVERONLY);
 
     /// <summary>
     ///     The maximum angular velocity that space wind can spin objects at while throwing them. This one is mostly for fun.
@@ -36,8 +36,8 @@ public sealed partial class CCVars
         CVarDef.Create("atmos.space_wind_knockdown_time", 0.75f, CVar.SERVERONLY);
 
     /// <summary>
-    ///     A multiplier on the amount of force applied to Humanoid entities, as tracked by HumanoidAppearanceComponent.
-    ///     Applied after all other checks, and applies to both throwing force and how easy it is for an entity to be thrown.
+    ///     A multiplier on the wind force humanoids (HumanoidProfileComponent) catch: it decides both whether the wind
+    ///     can move them and how fast it carries them, and counts toward knocking them over.
     /// </summary>
     public static readonly CVarDef<float> AtmosHumanoidThrowMultiplier =
         CVarDef.Create("atmos.humanoid_throw_multiplier", 2f, CVar.SERVERONLY);
@@ -78,9 +78,8 @@ public sealed partial class CCVars
         CVarDef.Create("atmos.monstermos_rip_tiles", false, CVar.SERVERONLY);
 
     /// <summary>
-    ///     Taken as the cube of a tile's mass, this acts as a minimum threshold of mass for which air pressure
-    ///     calculates whether or not to rip a tile from the floor. This should be set by default to the cube of the
-    ///     game's lowest-mass tile as defined in their prototypes, but can be increased for server performance reasons.
+    ///     How much air (moles) has to rush through a tile during explosive decompression before it can rip the floor
+    ///     tile up. Only matters with <see cref="MonstermosRipTiles"/> enabled.
     /// </summary>
     public static readonly CVarDef<float> MonstermosRipTilesMinimumPressure =
         CVarDef.Create("atmos.monstermos_rip_tiles_min_pressure", 20f, CVar.SERVERONLY);

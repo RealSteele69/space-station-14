@@ -67,7 +67,6 @@ public sealed partial class BlobNodeSystem : EntitySystem
                 BlobEntity = GetNetEntity(lookupUid),
             };
             RaiseLocalEvent(lookupUid, evMob);
-            RaiseNetworkEvent(evMob, Filter.Pvs(lookupUid));
         }
     }
 

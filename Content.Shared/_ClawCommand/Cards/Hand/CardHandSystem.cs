@@ -75,6 +75,10 @@ public sealed partial class CardHandSystem : EntitySystem
         EntityUid? leftover = null;
         var cardEnt = GetEntity(args.Card);
 
+        // Claw Command - the card id comes from the client; only draw cards that are actually in this hand.
+        if (!stack.Cards.Contains(cardEnt))
+            return;
+
         if (stack.Cards.Count == 2 && pickup)
         {
             leftover = stack.Cards[0] != cardEnt ? stack.Cards[0] : stack.Cards[1];

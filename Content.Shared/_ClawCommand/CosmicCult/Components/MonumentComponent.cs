@@ -39,6 +39,12 @@ public sealed partial class MonumentComponent : Component
     public ProtoId<GlyphPrototype> SelectedGlyph;
 
     /// <summary>
+    /// Claw Command - earliest time another glyph may be scribed; each selection spawns one.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextGlyphChange;
+
+    /// <summary>
     /// the total amount of entropy that has been inserted into the monument
     /// </summary>
     [DataField, AutoNetworkedField]

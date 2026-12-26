@@ -82,12 +82,13 @@ public sealed partial class CarvingKnifeSystem : EntitySystem
         SubscribeNetworkEvent<ButtonTagPressedEvent>(OnPressed);
     }
 
-    private void OnPressed(ButtonTagPressedEvent ev)
+    private void OnPressed(ButtonTagPressedEvent ev, EntitySessionEventArgs args)
     {
         if (ev.Id != CarvingAlertedStatusEffectComponent.Id)
             return;
 
-        if (!TryGetEntity(ev.User, out var ent))
+        // Claw Command - teleport whoever sent this, not whoever the message names: the user id came from the client.
+        if (!TryGetEntity(ev.User, out var ent) || args.SenderSession.AttachedEntity != ent)
             return;
 
         if (!_statusNew.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(ent.Value, out var effects) ||

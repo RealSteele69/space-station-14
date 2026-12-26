@@ -60,14 +60,21 @@ public sealed partial class ServerPinpointerCrewSystem : EntitySystem
         if (args.ID is not int targetID)
             return;
 
+        // Claw Command - only accept someone who is actually broadcasting coordinates right now. The id comes
+        // from the client, and it used to be turned straight into an entity: any id could be tracked, and bogus
+        // ones threw on every message.
         var sensors = EntityQueryEnumerator<SuitSensorComponent>();
-        while (sensors.MoveNext(out var sensorId, out var sensorComponent))
+        while (sensors.MoveNext(out _, out var sensorComponent))
         {
-            if (sensorComponent.Mode == SuitSensorMode.SensorCords && sensorComponent.User is EntityUid user)
-            {
-                _sharedPinpointerSystem.SetTarget((uid, pinpointer), new EntityUid(targetID));
-                _sharedPinpointerSystem.SetActive((uid, pinpointer), true);
-            }
+            if (sensorComponent.Mode != SuitSensorMode.SensorCords
+                || sensorComponent.User is not { } user
+                || user.Id != targetID
+                || TerminatingOrDeleted(user))
+                continue;
+
+            _sharedPinpointerSystem.SetTarget((uid, pinpointer), user);
+            _sharedPinpointerSystem.SetActive((uid, pinpointer), true);
+            return;
         }
     }
 

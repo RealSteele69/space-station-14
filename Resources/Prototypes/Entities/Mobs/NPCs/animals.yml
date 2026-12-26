@@ -557,6 +557,11 @@
       behaviors:
       - !type:GibBehavior
         recursive: false
+  # Claw Command - frogs can be picked up, carried and put in bags like mice, and a player-controlled frog
+  # can wriggle back out. The frog sprite has no in-hand states, so a held frog isn't drawn in the hand.
+  - type: Item
+    size: Tiny
+  - type: CanEscapeInventory
 
 # Would be cool to have some functionality for the parrot to be able to sit on stuff
 - type: entity

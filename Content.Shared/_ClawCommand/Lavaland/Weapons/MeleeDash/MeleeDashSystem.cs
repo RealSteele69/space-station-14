@@ -5,6 +5,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.ActionBlocker;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Physics;
 using Content.Shared.Standing;
 using Content.Shared.Throwing;
@@ -32,6 +34,8 @@ public sealed partial class MeleeDashSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
 
     private const int DashCollisionLayer = (int) CollisionGroup.MidImpassable;
 
@@ -84,10 +88,22 @@ public sealed partial class MeleeDashSystem : EntitySystem
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay)))
             return;
 
+        // Claw Command - this request comes straight from the client: the dasher must be holding the weapon and
+        // able to move and attack, and the direction must be a real number. A NaN direction used to strip the
+        // table collision layer and then fail to throw, so the dasher never landed and walked through tables.
+        if (!_hands.IsHolding(user, weapon) || !_actionBlocker.CanMove(user) || !_actionBlocker.CanAttack(user))
+            return;
+
+        if (!float.IsFinite(msg.Direction.X) || !float.IsFinite(msg.Direction.Y))
+            return;
+
         var length = MathF.Min(msg.Direction.Length(), dash.MaxDashLength);
-        if (length <= 0f)
+        if (!float.IsFinite(length) || length <= 0f)
             return;
         var dir = msg.Direction.Normalized() * length;
+
+        if (!_throwing.TryThrow(user, dir, dash.DashForce, null, 0f, null, false, false, false, false, false))
+            return;
 
         _useDelay.TryResetDelay((weapon, delay));
 
@@ -112,7 +128,6 @@ public sealed partial class MeleeDashSystem : EntitySystem
         dashing.Weapon = weapon;
         Dirty(user, dashing);
 
-        _throwing.TryThrow(user, dir, dash.DashForce, null, 0f, null, false, false, false, false, false);
         _audio.PlayPredicted(dash.DashSound, user, user);
     }
 }

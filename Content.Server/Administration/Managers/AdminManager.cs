@@ -72,6 +72,17 @@ namespace Content.Server.Administration.Managers
             return null;
         }
 
+        /// <summary>
+        /// Claw Command - VIP records come back from GetAdminData, so the interface's default entity overload
+        /// (data != null) counted VIPs as admins: station AI takeover from anywhere, votekick immunity and more.
+        /// Same rule as the session overload: the Admin flag is required.
+        /// </summary>
+        public bool IsAdmin(EntityUid uid, bool includeDeAdmin = false)
+        {
+            var data = GetAdminData(uid, includeDeAdmin);
+            return data != null && data.HasFlag(AdminFlags.Admin);
+        }
+
         public AdminData? GetAdminData(EntityUid uid, bool includeDeAdmin = false)
         {
             if (_playerManager.TryGetSessionByEntity(uid, out var session))
@@ -192,6 +203,7 @@ namespace Content.Server.Administration.Managers
         {
             var data = await LoadAdminData(player);
             var curAdmin = _admins.GetValueOrDefault(player);
+            _vips.Remove(player); // Claw Command - re-added below if still a VIP, so losing VIP status takes effect
 
             if (data == null && curAdmin == null)
             {
@@ -229,7 +241,7 @@ namespace Content.Server.Administration.Managers
                             IsSpecialLogin = special,
                             RankId = rankId
                         };
-                        _vips.Add(player, reg);
+                        _vips[player] = reg;
                     }
                 }
                 else
@@ -373,6 +385,7 @@ namespace Content.Server.Administration.Managers
             }
             else if (e.NewStatus == SessionStatus.Disconnected)
             {
+                _vips.Remove(e.Session); // Claw Command - dropped sessions were kept forever
                 if (_admins.Remove(e.Session, out var reg ) && _cfg.GetCVar(CCVars.AdminAnnounceLogout))
                 {
                     if (reg.Data.Stealth)
@@ -412,7 +425,7 @@ namespace Content.Server.Administration.Managers
                     };
 
                     reg2.Data.Active = true;
-                    _vips.Add(session, reg2);
+                    _vips[session] = reg2;
                 }
                 return;
             }

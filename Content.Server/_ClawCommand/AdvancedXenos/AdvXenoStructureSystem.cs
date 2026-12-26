@@ -25,6 +25,7 @@ namespace Content.Server._ClawCommand.AdvancedXenos;
 /// </summary>
 public sealed partial class AdvXenoStructureSystem : EntitySystem
 {
+    [Dependency] private Robust.Shared.Containers.SharedContainerSystem _containers = default!; // Claw Command
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private AdvXenoFacehuggerSystem _hugger = default!;
@@ -330,7 +331,14 @@ public sealed partial class AdvXenoStructureSystem : EntitySystem
             // behaviours (girders, sheets, ...); anything that shrugs it off is simply deleted.
             _damage.TryChangeDamage(target, new DamageSpecifier(_proto.Index(Structural), 100000), ignoreResistances: true);
             if (!TerminatingOrDeleted(target))
+            {
+                // Claw Command - spill the contents first: deleting a locker or crate outright deleted whoever and
+                // whatever was inside it along with it.
+                foreach (var container in _containers.GetAllContainers(target))
+                    _containers.EmptyContainer(container, force: true);
+
                 QueueDel(target);
+            }
             QueueDel(ent);
             return;
         }

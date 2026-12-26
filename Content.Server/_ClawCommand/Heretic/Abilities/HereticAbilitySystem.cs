@@ -156,6 +156,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         SubscribeLocalEvent<EventHereticLivingHeart>(OnLivingHeart);
         SubscribeLocalEvent<EventHereticLivingHeartActivate>(OnLivingHeartActivate);
+        SubscribeLocalEvent<Content.Shared.GameTicking.RoundRestartCleanupEvent>(_ => _nextLivingHeart.Clear()); // Claw Command
 
         SubscribeLocalEvent<EventHereticMansusLink>(OnMansusLink);
         SubscribeLocalEvent<HereticMansusLinkDoAfter>(OnMansusLinkDoafter);
@@ -316,9 +317,28 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         _ui.OpenUi((mind, uic), HereticLivingHeartKey.Key, uid);
     }
+    /// <summary>
+    /// Claw Command - next time each heretic may use the Living Heart.
+    /// </summary>
+    private readonly Dictionary<EntityUid, TimeSpan> _nextLivingHeart = new();
+
     private void OnLivingHeartActivate(EventHereticLivingHeartActivate args)
     {
         string loc;
+
+        // Claw Command - this message arrives broadcast from any open UI. Only accept it from a heretic's own
+        // Living Heart window, for one of their own sacrifice targets, and not faster than once a second; it
+        // used to locate any mob for anyone and play global sounds without limit.
+        if (args.UiKey is not HereticLivingHeartKey
+            || args.Target is not { } netTarget
+            || !Heretic.TryGetHereticComponent(args.Actor, out var heretic, out _)
+            || !heretic.SacrificeTargets.Any(t => t.Entity == netTarget))
+            return;
+
+        var now = Timing.CurTime;
+        if (_nextLivingHeart.TryGetValue(args.Actor, out var next) && now < next)
+            return;
+        _nextLivingHeart[args.Actor] = now + TimeSpan.FromSeconds(1);
 
         var target = GetEntity(args.Target);
         if (target == null)

@@ -42,6 +42,9 @@
     - type: ZombieImmune
     - type: DoAfter
     - type: RotationVisuals
+      # Both, like the species base: getting up from a chair or bed resets the lying angle to the default,
+      # and BaseControllable's default of 0 left IPCs lying down upright after that.
+      defaultRotation: 90
       horizontalRotation: 90
     - type: Examiner
     - type: Fixtures

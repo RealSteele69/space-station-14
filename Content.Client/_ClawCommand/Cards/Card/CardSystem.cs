@@ -15,6 +15,15 @@ public sealed class CardSystem : EntitySystem
     {
         SubscribeLocalEvent<CardComponent, ComponentStartup>(OnComponentStartupEvent);
         SubscribeNetworkEvent<CardFlipUpdatedEvent>(OnFlip);
+        SubscribeLocalEvent<CardComponent, AfterAutoHandleStateEvent>(OnAfterState); // Claw Command
+    }
+
+    /// <summary>
+    /// Claw Command - flips arrive as component state now instead of one broadcast per card.
+    /// </summary>
+    private void OnAfterState(Entity<CardComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        UpdateSprite(ent, ent.Comp);
     }
 
     private void OnComponentStartupEvent(EntityUid uid, CardComponent comp, ComponentStartup args)

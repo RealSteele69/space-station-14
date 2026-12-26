@@ -34,7 +34,7 @@ public static class ReferenceImageProcessor
     /// so an image that claims to be enormous (a "decompression bomb") is refused up front.
     /// </summary>
     private const int MaxSourceDimension = 8192;
-    private const long MaxSourcePixels = 40_000_000;
+    private const long MaxSourcePixels = 24_000_000; // 24 MP covers camera photos; each decode needs 4 bytes per pixel
 
     private const int MinDimension = 16;
 

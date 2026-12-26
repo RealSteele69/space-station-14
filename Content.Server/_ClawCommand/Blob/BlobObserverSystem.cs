@@ -211,6 +211,10 @@ public sealed partial class BlobObserverSystem : SharedBlobObserverSystem
         if (component.SelectedChemId == args.SelectedId)
             return;
 
+        // Claw Command - the chem comes from the client; an undefined value threw after the points were spent.
+        if (!Enum.IsDefined(args.SelectedId))
+            return;
+
         if (!_blobCoreSystem.TryUseAbility(component.Core.Value, blobCoreComponent.SwapChemCost))
             return;
 

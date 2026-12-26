@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Shared.Body;
 using Content.Shared.Dataset;
@@ -107,6 +108,15 @@ public sealed partial class RandomGiftSystem : EntitySystem
             BuildIndex();
     }
 
+    // ClawCommand - see BuildIndex.
+    private static readonly string[] DangerousGiftComponents =
+    {
+        "MegafaunaAi", "Supermatter", "BlobCore", "BlobTile", "Kudzu", "TimedSpawner", "VoidPortal", "CosmicCorrupting",
+    };
+
+    // ClawCommand - imported admin grenades far stronger than their upstream versions (900-tile foam, a 60 s whitehole).
+    private static readonly HashSet<string> DangerousGiftIds = new() { "UltraCleanerGrenade", "WhiteholeNDA" };
+
     private void BuildIndex()
     {
         _possibleGiftsSafe.Clear();
@@ -126,9 +136,16 @@ public sealed partial class RandomGiftSystem : EntitySystem
             ? new HashSet<string>(leftOutSet.Values)
             : new HashSet<string>();
 
+        // ClawCommand - bosses, antag structures, spreaders and endless spawners are never gifts, not even "insane"
+        // ones: the Santa anomaly could hand out megafauna, the supermatter or blob cores.
+        var dangerous = DangerousGiftComponents.Where(name => Factory.TryGetRegistration(name, out _)).ToArray();
+
         foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (proto.Abstract || proto.HideSpawnMenu || proto.Components.ContainsKey(mapGridCompName) || !proto.Components.ContainsKey(physicsCompName))
+                continue;
+
+            if (DangerousGiftIds.Contains(proto.ID) || dangerous.Any(proto.Components.ContainsKey)) // ClawCommand
                 continue;
 
             // ClawCommand - hearts, lungs, limbs etc. are not gifts, even in the "any item"/"any entity" presents.

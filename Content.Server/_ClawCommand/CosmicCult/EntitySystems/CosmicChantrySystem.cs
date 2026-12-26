@@ -57,7 +57,7 @@ public sealed partial class CosmicChantrySystem : EntitySystem
             if (_timing.CurTime >= comp.CountdownTimer)
             {
                 if (!_mind.TryGetMind(comp.InternalVictim, out var mindEnt, out var mind))
-                    return;
+                    continue; // Claw Command - was return: one mindless chantry stalled every other chantry
                 mind.PreventGhosting = false;
                 var tgtpos = Transform(uid).Coordinates;
                 var colossus = Spawn(comp.Colossus, tgtpos);

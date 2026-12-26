@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using System.Text.RegularExpressions;
 using Content.Server._ClawCommand.Devil.Objectives.Components;
 using Content.Server._ClawCommand.Possession;
 using Content.Server.Explosion.EntitySystems;
@@ -57,12 +56,16 @@ public sealed partial class DevilContractSystem : EntitySystem
         ["devil-contract-contractor"] = comp => comp.ContractOwner,
     };
 
-    private Regex _clauseRegex = default!;
+    /// <summary>
+    /// Localized target names ("contractee", "contractor"), matched case-insensitively.
+    /// </summary>
+    private readonly Dictionary<string, Func<DevilContractComponent, EntityUid?>> _targetsByName =
+        new(StringComparer.OrdinalIgnoreCase);
 
     public override void Initialize()
     {
         base.Initialize();
-        InitializeRegex();
+        InitializeTargetNames();
         InitializeSpecialActions();
 
         SubscribeLocalEvent<DevilContractComponent, BeingSignedAttemptEvent>(OnContractSignAttempt);
@@ -74,12 +77,32 @@ public sealed partial class DevilContractSystem : EntitySystem
         _sawmill = Logger.GetSawmill("devil-contract");
     }
 
-    private void InitializeRegex()
+    private void InitializeTargetNames()
     {
-        var targetPattern = string.Join("|", _targetResolvers.Keys.Select(locId => Regex.Escape(Loc.GetString(locId))));
+        foreach (var (locId, resolver) in _targetResolvers)
+            _targetsByName[Loc.GetString(locId)] = resolver;
+    }
 
-        _clauseRegex = new Regex($@"^\s*(?<target>{targetPattern})\s*:\s*(?<clause>.+?)\s*$",
-            RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Multiline);
+    /// <summary>
+    /// Every "target: clause" line in the contract. Parsed line by line in linear time: the regex this
+    /// replaces backtracked quadratically on long runs of whitespace and ran on every examine, so a single
+    /// line of spaces in a contract could stall the server for half a second per click.
+    /// </summary>
+    private IEnumerable<(string Target, string Clause)> ParseClauses(string content)
+    {
+        foreach (var line in content.Split('\n'))
+        {
+            var colon = line.IndexOf(':');
+            if (colon <= 0)
+                continue;
+
+            var target = line[..colon].Trim();
+            var clause = line[(colon + 1)..].Trim();
+            if (clause.Length == 0 || !_targetsByName.ContainsKey(target))
+                continue;
+
+            yield return (target, clause);
+        }
     }
 
     private void OnGetVerbs(Entity<DevilContractComponent> contract, ref GetVerbsEvent<AlternativeVerb> args)
@@ -280,9 +303,9 @@ public sealed partial class DevilContractSystem : EntitySystem
         contract.Comp.CurrentClauses.Clear();
         var newWeight = 0;
 
-        foreach (Match match in _clauseRegex.Matches(paper.Content))
+        foreach (var (_, clauseText) in ParseClauses(paper.Content))
         {
-            if (!TryGetClause(match, out var clauseProto) || !contract.Comp.CurrentClauses.Add(clauseProto))
+            if (!TryGetClause(clauseText, out var clauseProto) || !contract.Comp.CurrentClauses.Add(clauseProto))
                 continue;
 
             newWeight += clauseProto.ClauseWeight;
@@ -291,13 +314,9 @@ public sealed partial class DevilContractSystem : EntitySystem
         contract.Comp.ContractWeight = newWeight;
     }
 
-    private bool TryGetClause(Match match, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out DevilClausePrototype? clause)
+    private bool TryGetClause(string clauseText, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out DevilClausePrototype? clause)
     {
-        clause = null;
-        if (!match.Success)
-            return false;
-
-        var clauseKey = match.Groups["clause"].Value.Trim().ToLowerInvariant().Replace(" ", "");
+        var clauseKey = clauseText.ToLowerInvariant().Replace(" ", "");
         return _prototypeManager.TryIndex(clauseKey, out clause);
     }
 
@@ -310,21 +329,17 @@ public sealed partial class DevilContractSystem : EntitySystem
 
         var processedClauses = new HashSet<string>();
 
-        foreach (Match match in _clauseRegex.Matches(paper.Content))
+        foreach (var (targetKey, clauseText) in ParseClauses(paper.Content))
         {
-            if (!match.Success)
-                continue;
+            var resolver = _targetsByName[targetKey];
 
-            var targetKey = match.Groups["target"].Value.Trim();
-            var resolver = _targetResolvers.FirstOrDefault(pair => Loc.GetString(pair.Key).Equals(targetKey, StringComparison.OrdinalIgnoreCase)).Value;
-
-            if (resolver?.Invoke(contract.Comp) is not { } targetEntity)
+            if (resolver.Invoke(contract.Comp) is not { } targetEntity)
             {
                 _sawmill.Warning($"No target for \"{targetKey}\" on contract {ToPrettyString(contract)}");
                 continue;
             }
 
-            if (!TryGetClause(match, out var clause))
+            if (!TryGetClause(clauseText, out var clause))
                 continue;
 
             // no duplicates

@@ -116,6 +116,8 @@
           layer:
             - SlipLayer
           hard: false #It's a ghostly box, it can go through walls
+    - type: CardboardBox # _ClawCommand: popping out plays the "!" reveal again; only the stealth box it inherits from is quiet
+      quiet: false
     - type: EntityStorage
       isCollidableWhenOpen: false
       openOnMove: false

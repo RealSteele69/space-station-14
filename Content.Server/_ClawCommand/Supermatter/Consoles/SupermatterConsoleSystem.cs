@@ -161,7 +161,10 @@ public sealed partial class SupermatterConsoleSystem : SharedSupermatterConsoleS
         if (focusSupermatter == null)
             return null;
 
-        var focusSupermatterXform = Transform(focusSupermatter.Value);
+        // Claw Command - TryComp: the focus comes from the client and the crystal can be deleted (delamination)
+        // while the UI is open; Transform() threw every second in both cases.
+        if (!TryComp(focusSupermatter.Value, out TransformComponent? focusSupermatterXform))
+            return null;
 
         if (!focusSupermatterXform.Anchored
             || focusSupermatterXform.GridUid != gridUid

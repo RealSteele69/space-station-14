@@ -132,9 +132,9 @@
   - type: StationEvent
     earliestStart: 15
     minimumPlayers: 1
-    weight: 2
+    weight: 1 # was 2: outbreaks were too common
     duration: 60
-    maxOccurrences: 2 # at most twice a round
+    maxOccurrences: 1 # at most once a round (was twice)
   - type: VentCrittersRule
     entries:
     - id: MobMothroach

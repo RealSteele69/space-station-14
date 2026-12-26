@@ -234,7 +234,8 @@ public sealed partial class CriticalPlayerAlertSystem
 
     private void OnModifyRemote(ICommonSession session, NetMessage msg)
     {
-        if (msg is not MsgViewVariablesModifyRemote modify)
+        // Claw Command - same gate as the engine's VV: anyone could send this and forge "VV edit" admin alerts.
+        if (msg is not MsgViewVariablesModifyRemote modify || !_conGroup.CanCommand(session, "vv"))
             return;
 
         var target = _vvSessions.GetValueOrDefault(modify.SessionId) ?? $"VV session {modify.SessionId}";

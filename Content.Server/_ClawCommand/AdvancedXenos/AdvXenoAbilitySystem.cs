@@ -279,6 +279,10 @@ public sealed partial class AdvXenoAbilitySystem : EntitySystem
         if (HasComp<MobStateComponent>(target)
             || _container.IsEntityInContainer(target)
             || HasComp<AdvXenoAcidProofComponent>(target)
+            // Claw Command - acid ends by deleting its target outright: never objective items, the nuke or its disk.
+            || HasComp<Content.Shared.Objectives.Components.StealTargetComponent>(target)
+            || HasComp<Content.Shared.Nuke.NukeDiskComponent>(target)
+            || HasComp<Content.Server.Nuke.NukeComponent>(target)
             || HasComp<MapGridComponent>(target)
             || HasComp<AdvXenoAcidedComponent>(target))
         {
@@ -374,8 +378,9 @@ public sealed partial class AdvXenoAbilitySystem : EntitySystem
             Loc.GetString("adv-xeno-transfer-prompt"),
             amount =>
             {
-                amount = Math.Abs(amount);
-                if (amount == 0 || Deleted(user) || Deleted(target) || !TryComp<AdvXenoPlasmaComponent>(target, out var targetPlasma))
+                // Claw Command - reject instead of Math.Abs, which threw on int.MinValue (and the dialog stayed
+                // open, so the reply could be replayed to throw again).
+                if (amount <= 0 || Deleted(user) || Deleted(target) || !TryComp<AdvXenoPlasmaComponent>(target, out var targetPlasma))
                     return;
 
                 if (!_interaction.InRangeUnobstructed(user, target, 1.5f))

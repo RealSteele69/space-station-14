@@ -179,6 +179,11 @@ public sealed partial class DockingConsoleSystem : SharedDockingConsoleSystem
         if (ent.Comp.Shuttle is not {} shuttle || !TryComp<DockingShuttleComponent>(shuttle, out var docking))
             return;
 
+        // _ClawCommand: already starting up, travelling or cooling down. The transit scan and Security alerts
+        // below used to run on every press before FTL itself refused, so the button spammed the radio.
+        if (HasComp<FTLComponent>(shuttle))
+            return;
+
         if (args.Index < 0 || args.Index >= docking.Destinations.Count)
             return;
 

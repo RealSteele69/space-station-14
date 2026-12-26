@@ -1,4 +1,5 @@
-﻿using Content.Server.Administration.Logs;
+﻿using Robust.Shared.Utility;
+using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
@@ -107,12 +108,15 @@ public sealed partial class TelepathicChatSystem : EntitySystem
         var admins = GetAdminClients();
         string messageWrap;
         string adminMessageWrap;
+        // Claw Command - escape like every other chat wrap, or telepaths could send markup (fake messages, huge
+        // fonts, command links) to every telepath and online admin.
+        var escaped = FormattedMessage.EscapeText(message);
 
         messageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message",
-            ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", message));
+            ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", escaped));
 
         adminMessageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message-admin",
-            ("source", source), ("message", message));
+            ("source", source), ("message", escaped));
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Telepathic chat from {ToPrettyString(source):Player}: {message}");
 
@@ -126,7 +130,7 @@ public sealed partial class TelepathicChatSystem : EntitySystem
             string psychogMessageWrap;
 
             psychogMessageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message-psychognomy",
-                ("source", descriptor.ToUpper()), ("message", message));
+                ("source", descriptor.ToUpper()), ("message", escaped));
 
             _chatManager.ChatMessageToMany(ChatChannel.Telepathic, message, psychogMessageWrap, source, hideChat, true, clients.psychog.ToList(), Color.PaleVioletRed);
         }

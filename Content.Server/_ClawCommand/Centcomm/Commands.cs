@@ -1,3 +1,4 @@
+using Robust.Shared.Network;
 using Robust.Shared.Console;
 using Robust.Shared.Player;
 using Content.Shared.Administration;
@@ -28,12 +29,34 @@ internal sealed partial class CentcommSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedSubdermalImplantSystem _implants = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!; // Claw Command
 
     private static readonly ProtoId<JobPrototype> CentcommOfficialJob = "CentralCommandOfficial";
     private static readonly ProtoId<JobPrototype> ClawCommandOfficerJob = "ClawCommandOfficer";
     private static readonly EntProtoId CentcommHeadset = "ClothingHeadsetAltCentCom";
     private static readonly EntProtoId CentcommPda = "CentcomPDA";
     private static readonly EntProtoId CentcommDeathRattle = "DeathRattleImplantCentcomm";
+
+    // Claw Command - each use spawns a fully equipped mob and leaves the last body behind, so non-admins get a
+    // cooldown instead of being able to script it.
+    private static readonly TimeSpan SpawnCooldown = TimeSpan.FromMinutes(2);
+    private readonly Dictionary<NetUserId, TimeSpan> _nextSpawn = new();
+
+    private bool SpawnOnCooldown(IConsoleShell shell, ICommonSession player)
+    {
+        if (_adminManager.HasAdminFlag(player, AdminFlags.Admin) || player.AttachedEntity == null)
+            return false;
+
+        var now = _timing.CurTime;
+        if (_nextSpawn.TryGetValue(player.UserId, out var next) && now < next)
+        {
+            shell.WriteError($"You can use this again in {(int) Math.Ceiling((next - now).TotalSeconds)} seconds.");
+            return true;
+        }
+
+        _nextSpawn[player.UserId] = now + SpawnCooldown;
+        return false;
+    }
 
     public override void Initialize()
     {
@@ -81,6 +104,9 @@ internal sealed partial class CentcommSystem : EntitySystem
             shell.WriteError("You need to be a VIP Plus tier patron for access to this command.");
             return;
         }
+
+        if (SpawnOnCooldown(shell, player)) // Claw Command
+            return;
 
         if (shell.Player.AttachedEntity is null)
         {
@@ -180,6 +206,9 @@ internal sealed partial class CentcommSystem : EntitySystem
             shell.WriteError("You need to be a VIP Plus tier patron for access to this command.");
             return;
         }
+
+        if (SpawnOnCooldown(shell, player)) // Claw Command
+            return;
 
         if (shell.Player.AttachedEntity is null)
         {

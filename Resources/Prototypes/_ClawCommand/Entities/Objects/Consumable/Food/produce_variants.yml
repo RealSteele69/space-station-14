@@ -443,6 +443,7 @@
     totalIntensity: 15
     intensitySlope: 5
     maxIntensity: 3
+    canCreateVacuum: false # Claw Command - burns, but doesn't crack the floor open to space
 
 - type: entity
   name: vanilla pod

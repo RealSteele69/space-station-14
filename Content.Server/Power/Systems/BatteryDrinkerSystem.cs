@@ -91,7 +91,8 @@ public sealed partial class BatteryDrinkerSystem : EntitySystem
             || !TryComp(uid, out PowerCellSlotComponent? batterySlot)
             || !TryComp<BatteryDrinkerSourceComponent>(args.Target.Value, out var sourceComp)
             || !_container.TryGetContainer(uid, batterySlot.CellSlotId, out var container)
-            || container.ContainedEntities is null)
+            || container.ContainedEntities is null
+            || container.ContainedEntities.Count == 0) // Claw Command - First() threw on an empty cell slot
             return;
 
         var source = args.Target.Value;

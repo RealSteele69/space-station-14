@@ -104,12 +104,20 @@ public abstract partial class SharedMonumentSystem : EntitySystem
         if (ent.Comp.Enabled && _cosmicCult.EntityIsCultist(args.Actor))
             _ui.SetUiState(ent.Owner, MonumentKey.Key, new MonumentBuiState(ent.Comp));
         else
-            _ui.CloseUi(ent.Owner, MonumentKey.Key); //close the UI if the monument isn't available
+            _ui.CloseUi(ent.Owner, MonumentKey.Key, args.Actor); // Claw Command - only for this actor; it closed everyone's
     }
 
     #region UI listeners
     private void OnGlyphSelected(Entity<MonumentComponent> ent, ref GlyphSelectedMessage args)
     {
+        // Claw Command - cultists only, unlocked glyphs only, and not faster than every 2 seconds: each selection
+        // spawns a glyph, and none of this was checked.
+        if (!_cosmicCult.EntityIsCultist(args.Actor)
+            || !ent.Comp.UnlockedGlyphs.Contains(args.GlyphProtoId)
+            || _timing.CurTime < ent.Comp.NextGlyphChange)
+            return;
+
+        ent.Comp.NextGlyphChange = _timing.CurTime + TimeSpan.FromSeconds(2);
         ent.Comp.SelectedGlyph = args.GlyphProtoId;
 
         if (!_prototype.TryIndex(args.GlyphProtoId, out var proto))
@@ -137,6 +145,9 @@ public abstract partial class SharedMonumentSystem : EntitySystem
 
     private void OnGlyphRemove(Entity<MonumentComponent> ent, ref GlyphRemovedMessage args)
     {
+        if (!_cosmicCult.EntityIsCultist(args.Actor)) // Claw Command
+            return;
+
         if (ent.Comp.CurrentGlyph is { } curGlyph) _glyph.EraseGlyph(curGlyph);
 
         _ui.SetUiState(ent.Owner, MonumentKey.Key, new MonumentBuiState(ent.Comp));

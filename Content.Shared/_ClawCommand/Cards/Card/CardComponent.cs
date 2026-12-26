@@ -7,7 +7,7 @@ namespace Content.Shared._ClawCommand.Cards.Card;
 /// <summary>
 /// This is used for...
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // Claw Command - true: client redraws on state
 public sealed partial class CardComponent : Component
 {
     /// <summary>

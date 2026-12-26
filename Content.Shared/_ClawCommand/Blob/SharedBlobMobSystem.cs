@@ -21,7 +21,6 @@ public abstract partial class SharedBlobMobSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BlobMobComponent, AttackAttemptEvent>(OnBlobAttackAttempt);
-        SubscribeNetworkEvent<BlobMobGetPulseEvent>(OnPulse);
         _tileQuery = GetEntityQuery<BlobTileComponent>();
         _mobQuery = GetEntityQuery<BlobMobComponent>();
 
@@ -31,16 +30,6 @@ public abstract partial class SharedBlobMobSystem : EntitySystem
     private void OnGetDefaultRadioChannel(Entity<BlobSpeakComponent> ent, ref GetDefaultRadioChannelEvent args)
     {
         //args.Channel = ent.Comp.Channel;
-    }
-
-    private static readonly EntProtoId HealEffect = "EffectHealPlusTripleYellow";
-
-    private void OnPulse(BlobMobGetPulseEvent ev)
-    {
-        if (!TryGetEntity(ev.BlobEntity, out var blobEntity))
-            return;
-
-        SpawnAttachedTo(HealEffect, new EntityCoordinates(blobEntity.Value, Vector2.Zero));
     }
 
     private void OnBlobAttackAttempt(EntityUid uid, BlobMobComponent component, AttackAttemptEvent args)

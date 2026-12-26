@@ -86,6 +86,16 @@ public sealed partial class RulesManager
 
         _lastFuckRulesDenied[channel.UserId] = now;
 
+        // Claw Command - one entry per distinct user, never removed: drop the stale ones now and then.
+        if (_lastFuckRulesDenied.Count > 256)
+        {
+            foreach (var (user, time) in _lastFuckRulesDenied)
+            {
+                if (now - time >= FuckRulesDeniedLogCooldown)
+                    _lastFuckRulesDenied.Remove(user);
+            }
+        }
+
         var who = _player.TryGetSessionById(channel.UserId, out var session)
             ? session.ToString()
             : channel.UserName;

@@ -947,6 +947,17 @@ namespace Content.Shared.Preferences
             // Claw Command - the other two character descriptions get the same treatment.
             var characterBackground = SanitizeFreeText(CharacterBackground, configManager.GetCVar(ClawCCVars.MaxCharacterBackgroundLength));
             var sexualInterests = SanitizeFreeText(SexualInterests, configManager.GetCVar(ClawCCVars.MaxSexualInterestsLength));
+            // Claw Command - the custom species name was only limited by the client-side builder, so a modified client
+            // could store and network strings of any size. Same rules as WithCustomSpeciesName, enforced here, and
+            // stripped of markup since it is shown in examine text.
+            var rawSpeciesName = CustomSpeciesName ?? string.Empty;
+            if (rawSpeciesName.Length > 64)
+                rawSpeciesName = rawSpeciesName[..64];
+            var customSpeciesName = Robust.Shared.Utility.FormattedMessage.RemoveMarkupPermissive(SanitizeFreeText(rawSpeciesName, 64)).Trim();
+            if (customSpeciesName.Length > 15)
+                customSpeciesName = customSpeciesName[..15];
+            if (customSpeciesName.Length is > 0 and < 3)
+                customSpeciesName = string.Empty;
 
             var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex);
 
@@ -998,6 +1009,7 @@ namespace Content.Shared.Preferences
             FlavorText = flavortext;
             CharacterBackground = characterBackground; // Claw Command
             SexualInterests = sexualInterests; // Claw Command
+            CustomSpeciesName = customSpeciesName; // Claw Command
             Age = age;
             Sex = sex;
             Voice = voice;

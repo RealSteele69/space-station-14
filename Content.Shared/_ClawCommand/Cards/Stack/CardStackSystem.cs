@@ -1,3 +1,4 @@
+using Robust.Shared.Player;
 using System.Linq;
 using Content.Shared._ClawCommand.Cards.Card;
 using Content.Shared._ClawCommand.Cards.Deck;
@@ -71,7 +72,7 @@ public sealed partial class CardStackSystem : EntitySystem
         Dirty(uid, comp);
 
         RaiseLocalEvent(uid, new CardStackQuantityChangeEvent(GetNetEntity(uid), GetNetEntity(card), StackQuantityChangeType.Removed));
-        RaiseNetworkEvent(new CardStackQuantityChangeEvent(GetNetEntity(uid), GetNetEntity(card), StackQuantityChangeType.Removed));
+        SendToViewers(new CardStackQuantityChangeEvent(GetNetEntity(uid), GetNetEntity(card), StackQuantityChangeType.Removed), uid);
         // Prevents prediction ruining things
         if (_net.IsServer && comp.Cards.Count <= 0)
         {
@@ -96,7 +97,7 @@ public sealed partial class CardStackSystem : EntitySystem
 
         Dirty(uid, comp);
         RaiseLocalEvent(uid, new CardStackQuantityChangeEvent(GetNetEntity(uid), GetNetEntity(card), StackQuantityChangeType.Added));
-        RaiseNetworkEvent(new CardStackQuantityChangeEvent(GetNetEntity(uid), GetNetEntity(card), StackQuantityChangeType.Added));
+        SendToViewers(new CardStackQuantityChangeEvent(GetNetEntity(uid), GetNetEntity(card), StackQuantityChangeType.Added), uid);
         return true;
     }
 
@@ -109,7 +110,7 @@ public sealed partial class CardStackSystem : EntitySystem
 
         Dirty(uid, comp);
         RaiseLocalEvent(uid, new CardStackReorderedEvent(GetNetEntity(uid)));
-        RaiseNetworkEvent(new CardStackReorderedEvent(GetNetEntity(uid)));
+        SendToViewers(new CardStackReorderedEvent(GetNetEntity(uid)), uid);
         return true;
     }
 
@@ -133,11 +134,10 @@ public sealed partial class CardStackSystem : EntitySystem
 
             cardComponent.Flipped = isFlipped ?? !cardComponent.Flipped;
 
-            Dirty(card, cardComponent);
-            RaiseNetworkEvent(new CardFlipUpdatedEvent(GetNetEntity(card)));
+            Dirty(card, cardComponent); // Claw Command - clients redraw from this state; no per-card broadcast
         }
 
-        RaiseNetworkEvent(new CardStackFlippedEvent(GetNetEntity(uid)));
+        SendToViewers(new CardStackFlippedEvent(GetNetEntity(uid)), uid);
         return true;
     }
 
@@ -183,10 +183,10 @@ public sealed partial class CardStackSystem : EntitySystem
             {
                 Dirty(secondStack, secondComp);
                 RaiseLocalEvent(secondStack, new CardStackQuantityChangeEvent(GetNetEntity(secondStack), null, StackQuantityChangeType.Split));
-                RaiseNetworkEvent(new CardStackQuantityChangeEvent(GetNetEntity(secondStack), null, StackQuantityChangeType.Split));
+                SendToViewers(new CardStackQuantityChangeEvent(GetNetEntity(secondStack), null, StackQuantityChangeType.Split), secondStack);
             }
             RaiseLocalEvent(firstStack, new CardStackQuantityChangeEvent(GetNetEntity(firstStack), null, StackQuantityChangeType.Joined));
-            RaiseNetworkEvent(new CardStackQuantityChangeEvent(GetNetEntity(firstStack), null, StackQuantityChangeType.Joined));
+            SendToViewers(new CardStackQuantityChangeEvent(GetNetEntity(firstStack), null, StackQuantityChangeType.Joined), firstStack);
         }
 
         return changed;
@@ -217,7 +217,7 @@ public sealed partial class CardStackSystem : EntitySystem
                 _entityManager.DeleteEntity(spawned);
             return;
         }
-        RaiseNetworkEvent(new CardStackInitiatedEvent(GetNetEntity(uid)));
+        SendToViewers(new CardStackInitiatedEvent(GetNetEntity(uid)), uid);
     }
 
     // It seems the cards don't get removed if this event is not subscribed... strange right? thanks again bin system
@@ -368,10 +368,10 @@ public sealed partial class CardStackSystem : EntitySystem
             {
                 Dirty(first, firstComp);
                 RaiseLocalEvent(first, new CardStackQuantityChangeEvent(GetNetEntity(first), null, StackQuantityChangeType.Removed));
-                RaiseNetworkEvent(new CardStackQuantityChangeEvent(GetNetEntity(first), null, StackQuantityChangeType.Removed));
+                SendToViewers(new CardStackQuantityChangeEvent(GetNetEntity(first), null, StackQuantityChangeType.Removed), first);
             }
             RaiseLocalEvent(second, new CardStackQuantityChangeEvent(GetNetEntity(second), null, StackQuantityChangeType.Added));
-            RaiseNetworkEvent(new CardStackQuantityChangeEvent(GetNetEntity(second), null, StackQuantityChangeType.Added));
+            SendToViewers(new CardStackQuantityChangeEvent(GetNetEntity(second), null, StackQuantityChangeType.Added), second);
         }
     }
 
@@ -476,4 +476,14 @@ public sealed partial class CardStackSystem : EntitySystem
     }
 
     #endregion
+
+    /// <summary>
+    /// Claw Command - stack updates go from the server to players who can see the stack. They used to be sent to
+    /// every connected client, one per card on a flip, so organizing a big deck flooded the whole server.
+    /// </summary>
+    private void SendToViewers(EntityEventArgs ev, EntityUid near)
+    {
+        if (_net.IsServer)
+            RaiseNetworkEvent(ev, Filter.Pvs(near, entityManager: EntityManager));
+    }
 }

@@ -248,6 +248,11 @@ public sealed partial class HereticRitualSystem : EntitySystem
         if (!_heretic.TryGetHereticComponent(user, out var heretic, out _))
             return;
 
+        // Claw Command - the choice comes from the client: only rituals this heretic knows. An unknown id let a
+        // modified client perform any ritual, and an invalid one threw on every later rune examine.
+        if (!heretic.KnownRituals.Contains(args.ProtoId) || !_proto.HasIndex<HereticRitualPrototype>(args.ProtoId))
+            return;
+
         heretic.ChosenRitual = args.ProtoId;
 
         var ritualName = Loc.GetString(GetRitual(heretic.ChosenRitual).LocName);

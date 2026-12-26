@@ -62,9 +62,16 @@ public abstract partial class SharedStarGazerSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnGetPosition(LaserBeamEndpointPositionEvent ev)
+    private void OnGetPosition(LaserBeamEndpointPositionEvent ev, EntitySessionEventArgs args)
     {
         if (!TryGetEntity(ev.Uid, out var uid))
+            return;
+
+        // Claw Command - only the player controlling the gazer may aim its beam, and only at a real position:
+        // any client could steer anyone's beam, and NaN coordinates were stored as the endpoint.
+        if (args.SenderSession.AttachedEntity != uid
+            || !float.IsFinite(ev.Coordinates.Position.X)
+            || !float.IsFinite(ev.Coordinates.Position.Y))
             return;
 
         if (!TryComp(uid.Value, out StarGazeComponent? starGaze) || !TryComp(uid.Value, out TransformComponent? xform))
@@ -79,6 +86,8 @@ public abstract partial class SharedStarGazerSystem : EntitySystem
         var dir = pos.Position - ourPos;
         var len = dir.Length();
         var newLen = Math.Clamp(len, starGaze.MinMaxLaserRange.X, starGaze.MinMaxLaserRange.Y);
+        if (len < 0.001f)
+            return;
         if (Math.Abs(len - newLen) > 0.01f)
             pos = new MapCoordinates(ourPos + dir * newLen / len, xform.MapID);
 

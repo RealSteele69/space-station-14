@@ -453,13 +453,12 @@ public sealed partial class ShadekinSystem : EntitySystem
     {
         var illumination = 0f;
 
-        var lightQuery = _lookup.GetEntitiesInRange(uid, 20)
-                .Where(x => HasComp<PointLightComponent>(x));
+        // Claw Command - look up lights only, not every entity within 20 tiles (this runs every second for each
+        // awakened shadekin).
+        var lightQuery = _lookup.GetEntitiesInRange<PointLightComponent>(Transform(uid).Coordinates, 20);
 
-        foreach (var light in lightQuery)
+        foreach (var (light, pointLight) in lightQuery)
         {
-            if (!TryComp<PointLightComponent>(light, out var pointLight))
-                continue;
 
             if (HasComp<DarkLightComponent>(light))
                 continue;

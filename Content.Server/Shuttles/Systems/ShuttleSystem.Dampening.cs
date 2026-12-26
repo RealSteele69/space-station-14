@@ -16,6 +16,11 @@ public sealed partial class ShuttleSystem
         if (!Resolve(uid, ref shuttle))
             return;
 
+        // Claw Command - nothing to do: every request refreshed every shuttle console on the server, so the
+        // button could be spammed to resend all of their states.
+        if (shuttle.DampeningMode == mode)
+            return;
+
         shuttle.DampeningMode = mode;
 
         if (!HasComp<FTLComponent>(uid))

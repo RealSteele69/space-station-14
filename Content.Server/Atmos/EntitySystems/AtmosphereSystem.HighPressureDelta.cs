@@ -277,7 +277,9 @@ public sealed partial class AtmosphereSystem
         if (humanoid && SpaceWindAllowKnockdown)
         {
             var height = humanoidProfile!.Height * 1.75f;
-            if (force >= mass * height * height / 3f)
+            // Claw Command - only knock over someone still standing: every gust re-knocking (and admin-logging)
+            // everyone already on the floor wrote thousands of log lines in a crowded breach.
+            if (force >= mass * height * height / 3f && !HasComp<Content.Shared.Stunnable.KnockedDownComponent>(uid))
                 _sharedStunSystem.TryKnockdown(uid, TimeSpan.FromSeconds(SpaceWindKnockdownTime), true);
         }
 

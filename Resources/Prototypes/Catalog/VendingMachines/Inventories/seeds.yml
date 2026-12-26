@@ -24,7 +24,6 @@
     CoconutSeeds: 3
     CoffeeRobustaSeeds: 3
     CoffeeSeeds: 3 # Claw Command - ported (Floof - Botany Additions)
-    CombustibleLemonSeeds: 3
     CornSeeds: 5
     CottonSeeds: 5
     CucumberSeeds: 5 # Claw Command - ported (Frontier)
@@ -73,6 +72,7 @@
     WatermelonSeeds: 5
     WhiteBeetSeeds: 3
   contrabandInventory:
+    CombustibleLemonSeeds: 3 # Claw Command - moved from the normal stock: repeat-harvest firebombs
     TobaccoSeeds: 2
     FoodSnackSemki: 2
     FlyAmanitaSeeds: 1

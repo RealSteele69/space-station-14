@@ -1,4 +1,4 @@
-# Claw Command - plastic from biomass at the biogenerator (2 biomass per sheet), so botany can supply plastic.
+# Claw Command - plastic from biomass at the biogenerator (5 biomass per sheet; 2 made plastic nearly free), so botany can supply plastic.
 
 - type: latheRecipe
   id: BioGenSheetPlastic1
@@ -11,7 +11,7 @@
   name: cc-biogenerator-plastic-1
   completetime: 1
   materials:
-    Biomass: 2
+    Biomass: 5
 
 - type: latheRecipe
   id: BioGenSheetPlastic10
@@ -24,7 +24,7 @@
   name: cc-biogenerator-plastic-10
   completetime: 1
   materials:
-    Biomass: 20
+    Biomass: 50
 
 - type: latheRecipe
   id: BioGenSheetPlastic30
@@ -37,4 +37,4 @@
   name: cc-biogenerator-plastic-30
   completetime: 1
   materials:
-    Biomass: 60
+    Biomass: 150

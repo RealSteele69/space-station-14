@@ -400,14 +400,24 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
     /// </summary>
     public static void SanitizeCustomization(Loadout loadout)
     {
+        // Raw input is capped before any sanitizing or markup parsing: the client sends these, and a huge string
+        // used to be parsed in full on the main thread before the length check threw it away.
+        const int rawSlack = 4;
+
+        if (loadout.CustomName is { Length: > Loadout.CustomNameMaxLength * rawSlack })
+            loadout.CustomName = null;
+
         if (loadout.CustomName != null)
         {
             var name = FormattedMessage.RemoveMarkupPermissive(
-                HumanoidCharacterProfile.SanitizeFreeText(loadout.CustomName, int.MaxValue)).Trim();
+                HumanoidCharacterProfile.SanitizeFreeText(loadout.CustomName, Loadout.CustomNameMaxLength * rawSlack)).Trim();
             loadout.CustomName = name.Length is >= Loadout.CustomNameMinLength and <= Loadout.CustomNameMaxLength
                 ? name
                 : null;
         }
+
+        if (loadout.CustomDescription is { Length: > Loadout.CustomDescriptionMaxLength * rawSlack })
+            loadout.CustomDescription = loadout.CustomDescription[..(Loadout.CustomDescriptionMaxLength * rawSlack)];
 
         if (loadout.CustomDescription != null)
         {

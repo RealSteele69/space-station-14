@@ -201,6 +201,7 @@
       - id: FloorLavaEntity
         amount: 1
       offset: 0, 0
+      lifetime: 60 # Claw Command - the lava used to be permanent and only admins could remove it
 
 - type: entity
   parent: AnimationStaff

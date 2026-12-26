@@ -23,6 +23,7 @@ public sealed partial class VoidPortalSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private Content.Shared.Maps.TurfSystem _turf = default!; // Claw Command
 
     public override void Initialize()
     {
@@ -75,7 +76,9 @@ public sealed partial class VoidPortalSystem : EntitySystem
         // Determine valid spawn coordinates
         EntityCoordinates spawnCoords;
         var attempts = 0;
-        const int maxAttempts = 1000; // unlikely to ever loop this many times before finding an unobstructed tile
+        // Claw Command - tiles are now checked without spawning anything, and at most 30 times. Each attempt used to
+        // spawn and delete a full portal entity (physics, light, sound), up to 1000 per wave in a walled-in pocket.
+        const int maxAttempts = 30;
 
         do
         {
@@ -89,9 +92,8 @@ public sealed partial class VoidPortalSystem : EntitySystem
                 : center;
 
             // --- Obstruction check ---
-            var tempEnt = Spawn(portal.EmptyPortal, spawnCoords);
-            var obstructed = _physics.GetEntitiesIntersectingBody(tempEnt, (int)CollisionGroup.Impassable).Count > 0;
-            QueueDel(tempEnt);
+            var obstructed = _turf.GetTileRef(spawnCoords) is { } tile
+                             && _turf.IsTileBlocked(tile, CollisionGroup.Impassable);
 
             if (!obstructed)
                 break;

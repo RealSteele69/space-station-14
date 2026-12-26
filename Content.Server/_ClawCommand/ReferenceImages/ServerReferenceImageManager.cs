@@ -76,6 +76,11 @@ public sealed partial class ServerReferenceImageManager
     private const float RequestRefillPerSecond = 2f;
     private const int MaxPendingFetches = 4;
 
+    // Claw Command - bytes of image data served per player. Requests alone allowed up to 2 MB each at 2 a second,
+    // so a modified client could pull ~4 MB/s per connection. Real use is a handful of ~100 KB pictures.
+    private const float ByteBucketSize = 24f * 1024 * 1024;
+    private const float ByteRefillPerSecond = 512f * 1024;
+
     // Small slot-state/delete requests.
     private const float SmallRequestBucketSize = 10f;
     private const float SmallRequestRefillPerSecond = 2f;
@@ -409,6 +414,8 @@ public sealed partial class ServerReferenceImageManager
         try
         {
             var data = await GetServableImage(session, hash);
+            if (data is { Length: > 0 } && !state.Bytes.TryTake(_timing.RealTime, data.Length))
+                data = null; // over the byte budget: the client retries later, as with the request limit
             SendImage(session, hash, data ?? Array.Empty<byte>());
         }
         catch (Exception e)
@@ -543,6 +550,7 @@ public sealed partial class ServerReferenceImageManager
             {
                 Requests = new TokenBucket(RequestBucketSize, RequestRefillPerSecond, now),
                 SmallRequests = new TokenBucket(SmallRequestBucketSize, SmallRequestRefillPerSecond, now),
+                Bytes = new TokenBucket(ByteBucketSize, ByteRefillPerSecond, now),
             };
             _users[userId] = state;
         }
@@ -583,6 +591,7 @@ public sealed partial class ServerReferenceImageManager
         public int PendingFetches;
         public TokenBucket Requests = default!;
         public TokenBucket SmallRequests = default!;
+        public TokenBucket Bytes = default!; // Claw Command - image bytes served
     }
 
     private sealed class TokenBucket
@@ -600,15 +609,15 @@ public sealed partial class ServerReferenceImageManager
             _last = now;
         }
 
-        public bool TryTake(TimeSpan time)
+        public bool TryTake(TimeSpan time, float amount = 1f)
         {
             _tokens = Math.Min(_capacity, _tokens + (float) (time - _last).TotalSeconds * _refillPerSecond);
             _last = time;
 
-            if (_tokens < 1f)
+            if (_tokens < amount)
                 return false;
 
-            _tokens -= 1f;
+            _tokens -= amount;
             return true;
         }
     }

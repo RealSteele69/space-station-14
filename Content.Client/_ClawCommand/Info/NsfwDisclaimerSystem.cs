@@ -14,7 +14,20 @@ public sealed partial class NsfwDisclaimerSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeNetworkEvent<ShowNsfwPopupDisclaimerMessage>(OnShowPopup);
-        _net.Disconnect += (_, _) => _window?.Close();
+        _net.Disconnect += OnDisconnect;
+    }
+
+    // Claw Command - a named handler removed on shutdown: client systems are rebuilt on every connect, and the
+    // lambda kept every old system (and its window) alive on the net manager.
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _net.Disconnect -= OnDisconnect;
+    }
+
+    private void OnDisconnect(object? sender, NetDisconnectedArgs args)
+    {
+        _window?.Close();
     }
 
     private void OnShowPopup(ShowNsfwPopupDisclaimerMessage message)

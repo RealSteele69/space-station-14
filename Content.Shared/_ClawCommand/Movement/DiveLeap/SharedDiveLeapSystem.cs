@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Climbing.Components;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -8,6 +9,7 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.MouseRotator;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Physics;
+using Content.Shared.Placeable;
 using Content.Shared.Rotation;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
@@ -18,6 +20,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 
@@ -83,6 +86,19 @@ public sealed partial class SharedDiveLeapSystem : EntitySystem
         // mask back, or the entity is left permanently able to walk through tables.
         SubscribeLocalEvent<DiveLeapingComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<DiveLeapingComponent, EntGotInsertedIntoContainerMessage>(OnInserted);
+        SubscribeLocalEvent<DiveLeapingComponent, PreventCollideEvent>(OnLeapPreventCollide);
+    }
+
+    /// <summary>
+    ///     Counters sit on the same table layer the leap clears, plus LowImpassable, so they stopped a dive dead
+    ///     where a table lets you sail over. Anything you can both climb and put things on - tables and counters -
+    ///     is passed over here instead. Clearing LowImpassable itself would also carry divers over machines and
+    ///     half-walls, which share it.
+    /// </summary>
+    private void OnLeapPreventCollide(Entity<DiveLeapingComponent> ent, ref PreventCollideEvent args)
+    {
+        if (HasComp<ClimbableComponent>(args.OtherEntity) && HasComp<PlaceableSurfaceComponent>(args.OtherEntity))
+            args.Cancelled = true;
     }
 
     /// <summary>
@@ -287,7 +303,7 @@ public sealed partial class SharedDiveLeapSystem : EntitySystem
 
         SetHorizontalPose(uid, direction, leaper);
 
-        // Clear tables and railings on the way over.
+        // Clear tables and railings on the way over (counters: see OnLeapPreventCollide).
         if (TryComp<FixturesComponent>(uid, out var fixtures))
         {
             foreach (var (key, fixture) in fixtures.Fixtures)

@@ -68,7 +68,9 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     [Dependency] private LewdReservoirSystem _reservoir = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
 
-    private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(0.2);
+    // Claw Command - once a second: every open panel rebuilds its whole state on each poll. Anything a player does
+    // already refreshes both panels at once, so this only catches changes like distance and clothing.
+    private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan ProposalLifetime = TimeSpan.FromSeconds(45);
 
     /// <summary>
@@ -507,6 +509,17 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             return;
 
         _nextRefresh = now + RefreshInterval;
+
+        // Claw Command - invite cooldowns only matter for a while; drop old ones so the table doesn't grow forever.
+        if (_lastInvite.Count > 0)
+        {
+            var keep = TimeSpan.FromSeconds(Math.Max(0f, Cfg.GetCVar(ClawCCVars.IntimacyInviteCooldown)));
+            foreach (var (key, time) in _lastInvite)
+            {
+                if (now - time >= keep)
+                    _lastInvite.Remove(key);
+            }
+        }
 
         foreach (var session in _sessionList.ToArray())
         {

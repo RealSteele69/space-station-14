@@ -2,7 +2,8 @@
 
 Claw Command's intimacy panel (the heart button when examining someone). Two players open it on each other, within
 one tile; nothing happens before that, and closing it on either side or stepping apart ends it. Positions and
-activities need the partner's yes.
+activities need the partner's yes. A player can have it open on up to three people at once (one window, a portrait
+per partner): everyone linked that way is one group of up to four, see "Groups" below.
 
 Almost everything is data. New content needs YAML and locale text; C# is only needed for new *kinds* of behaviour,
 and even then usually just a handler for one of the events below.
@@ -21,6 +22,9 @@ and even then usually just a handler for one of the events below.
 | Species anatomy (footpaws, pads, scales...) | `anatomy.yml` (`intimacyAnatomy`) | `intimacy-anatomy.ftl` |
 | Size lines and size reasons | `size:` / `sizeBy:` on positions and activities | `intimacy-size.ftl` |
 | Feet and paws | Feet means, foot positions and activities | `intimacy-feet.ftl` |
+| Group arrangements (3-4 people) | `arrangements.yml` (`intimacyArrangement`), `positions_group.yml` | `intimacy-group.ftl`, names in `intimacy-group-ui.ftl` |
+| Group activities | `group_activities.yml` (`intimacyGroupActivity`) | `intimacy-group.ftl` |
+| Ways to finish (Climax menu) | `finishes.yml` (`intimacyFinish`) | `intimacy-finish.ftl` |
 
 Code: `Content.Shared/_ClawCommand/Intimacy/` (prototypes, messages, events, the heart button),
 `Content.Server/_ClawCommand/Intimacy/` (everything that happens), `Content.Client/_ClawCommand/Intimacy/` (the window).
@@ -153,6 +157,37 @@ same ones reagents use (mood, status effects, adding chemicals, healing...):
 
 And the other way round, `IntimacySystem` offers `TryGetPartner`, `TryGetPosition`, `TryGetActivity`, `GetStance`,
 `GetMood`, `SetMood`, `StopIntimacy` and `TryNarrate`.
+
+## Groups
+
+Consent stays pairwise: every two people who have the panel open on each other share an ordinary session (their own
+position, proposal, activity). A group is everyone connected that way, at most four (`IntimacySystem.MaxGroupSize`).
+Opening the panel on someone already busy asks to join; they let you in from the portraits at the top of their window.
+
+- **Arrangements** put three or four people into places at once. Each listed pair of places uses an ordinary
+  two-person position (side A first), so touches, reach and activities between those two work as usual; linked people
+  the arrangement doesn't pair get its `fallback` (`GroupNear`). Positions only used here are `groupOnly: true`.
+  Places can be `optional` (filled when the group is big enough). Everyone given a place has to accept. While it
+  stands, the pairs can't change position on their own; anyone can ease everyone out. People with places can be a bit
+  further apart than a couple (`GroupRange`).
+- **Group activities** run one ordinary activity per link at a shared pace, each link taking the first activity its
+  two bodies allow (so every genital mix works; `variant` picks oral on the cock or on the pussy for someone with
+  both). Group lines and the links' own lines take turns.
+- Narration arguments in group lines are the places' ids (`$middle`). Keys: `intimacy-arr-<id>-N`,
+  `intimacy-gact-<id>[-<anatomy>][-<optional place>]-<start|slow|...|stop|climax-<place>>-N`.
+
+## Finishing
+
+The Climax menu lists the ways to finish (`intimacyFinish`) that fit what's going on: the running activity and who
+leads it, both bodies, and (for `zone:`) what the one finishing reaches in the position. How much comes out is the
+character's reservoir (`LewdReservoirSystem.TryTake`); `release` decides where it goes: `Inside` (stays in the
+partner as `LewdFilledComponent`, leaks onto the floor over time, overflows past 40u), `Mouth` (5u swallowed, the
+rest spills; a big load can make them sputter), `On` (`LewdMessComponent`: shows on examine for 15 minutes; a lot
+drips or floods onto the floor), `Self`, or `None` (held back at the edge). Lines are picked by amount
+(`-small/-normal/-large/-huge`). "Together" asks the partner to come at the same moment.
+
+Activities whose anatomy lines fit two different ways for these bodies (oral on someone with a cock and a pussy) get a
+button per version (`intimacy-variant-<activity>-<key>` names it).
 
 ## Rules that stay in code on purpose
 

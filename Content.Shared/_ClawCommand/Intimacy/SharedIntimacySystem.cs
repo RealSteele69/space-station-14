@@ -93,6 +93,17 @@ public abstract partial class SharedIntimacySystem : EntitySystem
     }
 
     /// <summary>
+    ///     How far apart two people with places in the same group arrangement can be: someone in front and someone
+    ///     behind have a third between them.
+    /// </summary>
+    public float GroupRange => Range + 1.2f;
+
+    public bool InIntimacyRange(EntityUid a, EntityUid b, float range)
+    {
+        return _interaction.InRangeUnobstructed(a, b, range);
+    }
+
+    /// <summary>
     ///     How <paramref name="partner"/> looks to <paramref name="viewer"/> going by where each of them stands and
     ///     which way the partner faces in the game.
     /// </summary>

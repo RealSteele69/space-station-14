@@ -1,0 +1,306 @@
+# Claw Command - two-person positions used only inside group arrangements (groupOnly: true, never offered to a
+# couple). Each describes how two places of an arrangement reach each other; see arrangements.yml. Postures have to
+# agree with the other pairs that share a place (the server warns at startup if they don't).
+# Narration: arrangements narrate themselves, so these have names and roles but no lines of their own.
+
+# Fallback for linked people an arrangement doesn't pair up: across from each other, or watching from close by.
+- type: intimacyPosition
+  id: GroupNear
+  name: intimacy-pos-name-groupnear
+  description: intimacy-pos-desc-groupnear
+  category: intimacy-category-group
+  groupOnly: true
+  order: 100
+  a:
+    name: intimacy-role-groupnear
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Back, Waist ]
+        mouth: [ Lips, Face, Ears, Neck, Hands ]
+        tail: [ Arms, Hands ]
+      Back:
+        hands: [ Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Back, Waist ]
+        mouth: [ Ears, Neck, Nape, Shoulders ]
+        tail: [ Arms, Waist ]
+      Side:
+        hands: [ Hair, Ears, Face, Neck, Shoulders, Arms, Hands, Chest, Back, Waist ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        tail: [ Arms, Waist ]
+  activities:
+  - activity: MakeOut
+
+- type: intimacyPosition
+  id: GroupAllFoursFacing
+  name: intimacy-pos-name-groupallfoursfacing
+  description: intimacy-pos-desc-groupallfoursfacing
+  category: intimacy-category-group
+  groupOnly: true
+  facing: FaceEachOther
+  order: 101
+  a:
+    name: intimacy-role-allfours
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Hands, Waist, Hips, Rear, Thighs, Groin ]
+        mouth: [ Hands, Belly, Hips, Groin, Thighs ]
+  b:
+    name: intimacy-role-kneelingbeforethem
+    posture: Kneeling
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Back, LowerBack ]
+        tail: [ Shoulders, Back ]
+  activities:
+  - activity: Oral
+    leads: [ A ]
+
+- type: intimacyPosition
+  id: GroupPressedClose
+  name: intimacy-pos-name-grouppressedclose
+  description: intimacy-pos-desc-grouppressedclose
+  category: intimacy-category-group
+  groupOnly: true
+  facing: FaceEachOther
+  order: 102
+  a:
+    name: intimacy-role-pressedclose
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist, Hips, Rear, Groin, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
+        body: [ Chest, Belly, Hips, Groin, Thighs ]
+        tail: [ Waist, Thighs ]
+        feet: [ Feet ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+  - activity: MakeLove
+
+- type: intimacyPosition
+  id: GroupSideBySideKneeling
+  name: intimacy-pos-name-groupsidebysidekneeling
+  description: intimacy-pos-desc-groupsidebysidekneeling
+  category: intimacy-category-group
+  groupOnly: true
+  order: 103
+  a:
+    name: intimacy-role-kneelingbeside
+    posture: Kneeling
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Back, Waist, Hips, Rear, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+      Back:
+        hands: [ Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Back, Waist, Hips, Rear, Thighs ]
+        mouth: [ Ears, Neck, Nape, Shoulders ]
+      Side:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Back, Waist, Hips, Rear, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+  activities:
+  - activity: MakeOut
+
+- type: intimacyPosition
+  id: GroupBetweenLegs
+  name: intimacy-pos-name-groupbetweenlegs
+  description: intimacy-pos-desc-groupbetweenlegs
+  category: intimacy-category-group
+  groupOnly: true
+  facing: FaceEachOther
+  order: 104
+  a:
+    name: intimacy-role-betweenlegs
+    posture: Kneeling
+    view: Front
+    reach:
+      Front:
+        hands: [ Chest, Belly, Waist, Hips, Groin, Thighs, Feet ]
+        mouth: [ Belly, Hips, Groin, Thighs, Feet ]
+        body: [ Hips, Groin, Thighs ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-lyingback
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Shoulders, Arms, Hands ]
+        tail: [ Arms ]
+        feet: [ Chest, Belly, Shoulders, Thighs ]
+  activities:
+  - activity: Oral
+    leads: [ A ]
+  - activity: MakeLove
+    leads: [ A ]
+  - activity: Anal
+    leads: [ A ]
+  - activity: Grind
+  - activity: FootPlay
+    leads: [ B ]
+
+- type: intimacyPosition
+  id: GroupAtTheHead
+  name: intimacy-pos-name-groupatthehead
+  description: intimacy-pos-desc-groupatthehead
+  category: intimacy-category-group
+  groupOnly: true
+  order: 105
+  a:
+    name: intimacy-role-atthehead
+    posture: Kneeling
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Chest ]
+        mouth: [ Lips, Face, Ears, Neck, Chest ]
+        tail: [ Chest, Belly ]
+  b:
+    name: intimacy-role-lyingback
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Hands, Arms, Hips, Rear, Thighs, Groin ]
+        mouth: [ Lips, Groin, Thighs ]
+  activities:
+  - activity: MakeOut
+  - activity: Oral
+    leads: [ B ]
+
+- type: intimacyPosition
+  id: GroupFacingAstride
+  name: intimacy-pos-name-groupfacingastride
+  description: intimacy-pos-desc-groupfacingastride
+  category: intimacy-category-group
+  groupOnly: true
+  facing: FaceEachOther
+  order: 106
+  a:
+    name: intimacy-role-facingastride
+    posture: Sitting
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist, Back ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders, Chest ]
+        tail: [ Waist ]
+  activities:
+  - activity: MakeOut
+
+- type: intimacyPosition
+  id: GroupChain
+  name: intimacy-pos-name-groupchain
+  description: intimacy-pos-desc-groupchain
+  category: intimacy-category-group
+  groupOnly: true
+  order: 107
+  a:
+    name: intimacy-role-chainmouth
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Waist, Hips, Rear, Groin, Thighs ]
+        mouth: [ Belly, Hips, Groin, Thighs ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-chainhips
+    posture: Lying
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Shoulders, Arms ]
+        tail: [ Shoulders ]
+        feet: [ Shoulders, Back ]
+  activities:
+  - activity: Oral
+    leads: [ A ]
+
+- type: intimacyPosition
+  id: GroupLyingSideBySide
+  name: intimacy-pos-name-grouplyingsidebyside
+  description: intimacy-pos-desc-grouplyingsidebyside
+  category: intimacy-category-group
+  groupOnly: true
+  order: 108
+  a:
+    name: intimacy-role-lyingbeside
+    posture: Lying
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+      Back:
+        hands: [ Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Back, Waist ]
+        mouth: [ Ears, Neck, Nape, Shoulders ]
+      Side:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+  activities:
+  - activity: MakeOut
+
+- type: intimacyPosition
+  id: GroupHuddle
+  name: intimacy-pos-name-grouphuddle
+  description: intimacy-pos-desc-grouphuddle
+  category: intimacy-category-group
+  groupOnly: true
+  order: 109
+  sizeBy: Height
+  a:
+    name: intimacy-role-huddle
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Neck, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Groin, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        body: [ Chest, Belly, Hips ]
+        tail: [ Waist, Thighs ]
+      Back:
+        hands: [ Hair, Ears, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Thighs ]
+        mouth: [ Hair, Ears, Neck, Nape, Shoulders ]
+        body: [ Back, Hips, Rear ]
+        tail: [ Waist, Thighs ]
+      Side:
+        hands: [ Hair, Ears, Face, Neck, Nape, Shoulders, Arms, Hands, Chest, Belly, Waist, Back, LowerBack, Hips, Rear, Thighs ]
+        mouth: [ Lips, Face, Ears, Neck, Shoulders ]
+        body: [ Hips ]
+        tail: [ Waist ]
+  activities:
+  - activity: MakeOut
+  - activity: Grind
+
+- type: intimacyPosition
+  id: GroupKneelBeforeSeated
+  name: intimacy-pos-name-groupkneelbeforeseated
+  description: intimacy-pos-desc-groupkneelbeforeseated
+  category: intimacy-category-group
+  groupOnly: true
+  facing: FaceEachOther
+  order: 110
+  a:
+    name: intimacy-role-kneeling
+    posture: Kneeling
+    view: Front
+    reach:
+      Front:
+        hands: [ Hands, Belly, Waist, Hips, Groin, Thighs, Feet ]
+        mouth: [ Belly, Hips, Groin, Thighs, Feet ]
+        tail: [ Thighs ]
+  b:
+    name: intimacy-role-seatedabove
+    posture: Sitting
+    view: Front
+    reach:
+      Front:
+        hands: [ Hair, Ears, Face, Lips, Shoulders, Hands ]
+        feet: [ Chest, Shoulders, Thighs ]
+  activities:
+  - activity: Oral
+    leads: [ A ]
+  - activity: Worship
+    leads: [ A ]
+  - activity: AdoreFeet
+    leads: [ A ]

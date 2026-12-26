@@ -103,6 +103,36 @@ public sealed class IntimacyTextTest
                     Check(genital.ID, $"intimacy-part-{part}-{tag}-1");
             }
 
+            // Groups: arrangements, their places and what they do together, each with its own narration.
+            foreach (var arrangement in proto.EnumeratePrototypes<IntimacyArrangementPrototype>())
+            {
+                Check(arrangement.ID, arrangement.Name);
+                Check(arrangement.ID, arrangement.Description);
+                Check(arrangement.ID, $"intimacy-arr-{arrangement.ID.ToLowerInvariant()}-1");
+                foreach (var slot in arrangement.Slots)
+                    Check(arrangement.ID, slot.Name);
+            }
+
+            foreach (var activity in proto.EnumeratePrototypes<IntimacyGroupActivityPrototype>())
+            {
+                Check(activity.ID, activity.Name);
+                Check(activity.ID, activity.Description);
+                var id = activity.ID.ToLowerInvariant();
+                Check(activity.ID, $"intimacy-gact-{id}-start-1");
+                foreach (var pace in activity.Paces)
+                    Check(activity.ID, $"intimacy-gact-{id}-{pace.ToString().ToLowerInvariant()}-1");
+            }
+
+            // Ways to finish: a button and a line each.
+            foreach (var finish in proto.EnumeratePrototypes<IntimacyFinishPrototype>())
+            {
+                Check(finish.ID, finish.Name);
+                if (finish.Description is { } description)
+                    Check(finish.ID, description);
+
+                Check(finish.ID, $"intimacy-finish-{finish.ID.ToLowerInvariant()}-1");
+            }
+
             Assert.That(missing, Is.Empty, "Intimacy prototypes with missing locale strings:\n" + string.Join("\n", missing));
 
             Assert.That(proto.EnumeratePrototypes<IntimacyPositionPrototype>().Count(p => p.Default), Is.EqualTo(1),

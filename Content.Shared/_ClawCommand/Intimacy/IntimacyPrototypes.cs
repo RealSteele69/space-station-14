@@ -232,6 +232,12 @@ public sealed partial class IntimacyPositionPrototype : IPrototype
     public bool CanTurnPartner;
 
     /// <summary>
+    ///     Only used inside group arrangements (<see cref="IntimacyArrangementPrototype"/>): not offered to a pair.
+    /// </summary>
+    [DataField]
+    public bool GroupOnly;
+
+    /// <summary>
     ///     Entity effects applied when the partners move into it: <c>user</c> to side A, <c>target</c> to side B.
     /// </summary>
     [DataField]

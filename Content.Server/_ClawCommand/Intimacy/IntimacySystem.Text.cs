@@ -186,6 +186,30 @@ public sealed partial class IntimacySystem
         return null;
     }
 
+    /// <summary>
+    ///     Now and then, in a group: ", even as {other} keeps them busy" when the target is doing something with someone
+    ///     else, or ", never missing a beat with {other}" when the actor is. Null otherwise.
+    /// </summary>
+    private string? GroupFlourish(EntityUid actor, EntityUid target)
+    {
+        if (GroupMembers(actor).Count < 3 || !_random.Prob(0.35f))
+            return null;
+
+        foreach (var (who, key) in new[] { (target, "intimacy-group-flourish-busy"), (actor, "intimacy-group-flourish-self-busy") })
+        {
+            foreach (var session in SessionsOf(who))
+            {
+                var other = session.Other(who);
+                if (session.Activity == null || other == actor || other == target)
+                    continue;
+
+                return PickLine(new[] { key }, ("user", Ident(actor)), ("target", Ident(target)), ("other", Ident(other)));
+            }
+        }
+
+        return null;
+    }
+
     private string ComposeActionLine(
         Session session,
         EntityUid actor,
@@ -257,10 +281,11 @@ public sealed partial class IntimacySystem
 
         var key = PickKey(special);
 
-        // A body line already says something about the bodies; otherwise the closing clause might.
-        args[4] = ("flourish", key == null
+        // A body line already says something about the bodies; otherwise the closing clause might. In a group, it can
+        // be about the others: touching someone who's busy with someone else, or while busy oneself.
+        args[4] = ("flourish", GroupFlourish(actor, target) ?? (key == null
             ? PickBodyFlourish(actor, target, action, zone, skin, sizeWords, args) ?? PickFlourish(actor, target, intent)
-            : PickFlourish(actor, target, intent));
+            : PickFlourish(actor, target, intent)));
 
         key ??= PickKey(new[]
         {
@@ -274,6 +299,23 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
+    ///     Says a line about the whole group: subtle chat from <paramref name="source"/>, every member's panel log.
+    /// </summary>
+    private void NarrateGroup(Group group, EntityUid source, string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return;
+
+        _chat.SendIntimacyNarration(source, text);
+        foreach (var uid in group.Members)
+        {
+            SendLog(uid, text);
+        }
+
+        _adminLog.Add(LogType.Intimacy, LogImpact.Low, $"{ToPrettyString(source):player} (intimacy group): {text}");
+    }
+
+    /// <summary>
     ///     Says a line to both partners and whoever is close enough to notice (the subtle chat range), puts it in
     ///     both panels' logs, and logs it for admins.
     /// </summary>
@@ -284,10 +326,11 @@ public sealed partial class IntimacySystem
 
         _chat.SendIntimacyNarration(source, text);
 
-        foreach (var uid in new[] { session.First, session.Second })
+        // Everyone in the group reads it in their panel, not just the two it's about.
+        var readers = new HashSet<EntityUid>(GroupMembers(session.First)) { session.First, session.Second };
+        foreach (var uid in readers)
         {
-            if (_openOn.TryGetValue(uid, out var on) && !TerminatingOrDeleted(on))
-                _ui.ServerSendUiMessage(on, IntimacyUiKey.Key, new IntimacyLogMessage(text), uid);
+            SendLog(uid, text);
         }
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low, $"{ToPrettyString(source):player} (intimacy): {text}");

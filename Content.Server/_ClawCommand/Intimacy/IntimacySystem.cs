@@ -69,22 +69,28 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
 
     // Claw Command - once a second: every open panel rebuilds its whole state on each poll. Anything a player does
-    // already refreshes both panels at once, so this only catches changes like distance and clothing.
+    // already refreshes the panels it touches at once, so this only catches changes like distance and clothing.
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan ProposalLifetime = TimeSpan.FromSeconds(45);
 
     /// <summary>
-    ///     Who has the panel open on whom.
+    ///     The most people one group can hold, and so the most panels one person can have open at once (minus one).
     /// </summary>
-    private readonly Dictionary<EntityUid, EntityUid> _openOn = new();
+    public const int MaxGroupSize = 4;
 
     /// <summary>
-    ///     Both partners of a session point at the same session.
+    ///     Who has the panel open on whom. One person can have it open on up to three others at once; their client
+    ///     shows all of them in one window.
     /// </summary>
-    private readonly Dictionary<EntityUid, Session> _sessions = new();
+    private readonly Dictionary<EntityUid, List<EntityUid>> _openOn = new();
+
+    /// <summary>
+    ///     Every pair session someone is in. Both partners of a session point at the same session.
+    /// </summary>
+    private readonly Dictionary<EntityUid, List<Session>> _sessionsOf = new();
 
     private readonly List<Session> _sessionList = new();
-    private readonly Dictionary<EntityUid, string> _lastSignature = new();
+    private readonly Dictionary<(EntityUid Actor, EntityUid Target), string> _lastSignature = new();
     private readonly Dictionary<(EntityUid From, EntityUid To), TimeSpan> _lastInvite = new();
     private TimeSpan _nextRefresh;
 
@@ -107,6 +113,13 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             subs.Event<IntimacyVoiceMessage>(OnVoice);
             subs.Event<IntimacyTurnPartnerMessage>(OnTurnPartner);
             subs.Event<IntimacyClimaxMessage>(OnClimax);
+            subs.Event<IntimacyLinkMessage>(OnLink);
+            subs.Event<IntimacyArrangeMessage>(OnArrange);
+            subs.Event<IntimacyGroupActivityMessage>(OnGroupActivity);
+            subs.Event<IntimacyGroupRespondMessage>(OnGroupRespond);
+            subs.Event<IntimacyGroupPaceMessage>(OnGroupPace);
+            subs.Event<IntimacyGroupStopMessage>(OnGroupStop);
+            subs.Event<IntimacyGroupLeaveMessage>(OnGroupLeave);
         });
 
         SubscribeLocalEvent<IntimacyParticipantComponent, EntityTerminatingEvent>(OnParticipantTerminating);
@@ -127,7 +140,9 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             || args.WasModified<IntimacyZonePrototype>() || args.WasModified<IntimacyActivityPrototype>()
             || args.WasModified<IntimacyVoicePrototype>() || args.WasModified<IntimacyMoodPrototype>()
             || args.WasModified<IntimacyAnatomyPrototype>() || args.WasModified<IntimacyGenitalPrototype>()
-            || args.WasModified<IntimacyGarmentPrototype>() || args.WasModified<IntimacyClothingWordPrototype>())
+            || args.WasModified<IntimacyGarmentPrototype>() || args.WasModified<IntimacyClothingWordPrototype>()
+            || args.WasModified<IntimacyArrangementPrototype>() || args.WasModified<IntimacyGroupActivityPrototype>()
+            || args.WasModified<IntimacyFinishPrototype>())
         {
             ClearCaches();
             ValidatePrototypes();
@@ -136,6 +151,10 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
 
     #region Sessions
 
+    /// <summary>
+    ///     Two people with the panel open on each other. In a group, every linked pair has its own session: its own
+    ///     position, proposal and activity, exactly as for a couple.
+    /// </summary>
     private sealed class Session
     {
         public EntityUid First;
@@ -158,6 +177,8 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
 
         public bool Ended;
 
+        public bool Has(EntityUid uid) => uid == First || uid == Second;
+
         public EntityUid Other(EntityUid uid) => uid == First ? Second : First;
 
         public IntimacyRoleSlot RoleOf(EntityUid uid) => uid == RoleA ? IntimacyRoleSlot.A : IntimacyRoleSlot.B;
@@ -176,6 +197,11 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         /// </summary>
         public IntimacyRoleSlot FromRole;
 
+        /// <summary>
+        ///     Which bodies' version of an activity (see <see cref="IntimacyActivityOption.Variant"/>).
+        /// </summary>
+        public string? Variant;
+
         public TimeSpan Expires;
     }
 
@@ -186,6 +212,16 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         public IntimacyPace Pace;
         public TimeSpan NextLine;
         public TimeSpan NextBeat;
+
+        /// <summary>
+        ///     The anatomy lines picked for it, when the bodies fit more than one.
+        /// </summary>
+        public string? Variant;
+
+        /// <summary>
+        ///     Part of a group activity: the group narrates it and sets its pace.
+        /// </summary>
+        public GroupRunning? Group;
     }
 
     protected override void OpenPanel(EntityUid user, EntityUid target)
@@ -199,14 +235,11 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         EnsureComp<IntimacyPanelComponent>(target);
         if (!_ui.HasUi(target, IntimacyUiKey.Key))
         {
-            // Slightly more than the pairing range, so standing right at the edge doesn't flicker it shut.
+            // A little more than a group's reach, so standing right at the edge doesn't flicker it shut. The server
+            // checks the real distance itself: a couple has to stay closer than this.
             _ui.SetUi(target, IntimacyUiKey.Key,
-                new InterfaceData("IntimacyBoundUserInterface", Range + 0.3f, requireInputValidation: false));
+                new InterfaceData("IntimacyBoundUserInterface", GroupRange + 0.3f, requireInputValidation: false));
         }
-
-        // One panel at a time.
-        if (_openOn.TryGetValue(user, out var previous) && previous != target)
-            _ui.CloseUi(previous, IntimacyUiKey.Key, user);
 
         _ui.OpenUi(target, IntimacyUiKey.Key, user);
     }
@@ -221,50 +254,95 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             return;
         }
 
-        _openOn[actor] = target;
-        _lastSignature.Remove(actor);
+        var mine = OpenList(actor);
+        if (!mine.Contains(target))
+            mine.Add(target);
+
+        _lastSignature.Remove((actor, target));
         EnsureComp<IntimacyParticipantComponent>(actor);
 
-        if (_openOn.TryGetValue(target, out var back) && back == actor)
+        if (IsOpenOn(target, actor))
             StartSession(target, actor);
         else
             Invite(actor, target);
 
         RefreshPanel(actor, force: true);
+
+        // They show up as someone waiting for an answer in the target's panels.
+        RefreshPanel(target, force: true);
     }
 
     private void OnPanelClosed(EntityUid target, IntimacyPanelComponent comp, BoundUIClosedEvent args)
     {
         var actor = args.Actor;
-        if (_openOn.TryGetValue(actor, out var openOn) && openOn == target)
-            _openOn.Remove(actor);
+        if (_openOn.TryGetValue(actor, out var list))
+        {
+            list.Remove(target);
+            if (list.Count == 0)
+                _openOn.Remove(actor);
+        }
 
-        _lastSignature.Remove(actor);
+        _lastSignature.Remove((actor, target));
 
-        if (_sessions.TryGetValue(actor, out var session) && session.Other(actor) == target)
+        if (TryGetSession(actor, target, out var session))
             EndSession(session, actor);
-        else if (_openOn.TryGetValue(target, out var theirs) && theirs == actor)
+        else
             RefreshPanel(target, force: true);
     }
 
     private void OnParticipantTerminating(Entity<IntimacyParticipantComponent> ent, ref EntityTerminatingEvent args)
     {
-        if (_sessions.TryGetValue(ent, out var session))
+        foreach (var session in SessionsOf(ent).ToArray())
+        {
             EndSession(session, null);
+        }
 
-        if (_openOn.Remove(ent, out var target) && !TerminatingOrDeleted(target))
-            _ui.CloseUi(target, IntimacyUiKey.Key, ent.Owner);
+        if (_openOn.Remove(ent, out var targets))
+        {
+            foreach (var target in targets)
+            {
+                if (!TerminatingOrDeleted(target))
+                    _ui.CloseUi(target, IntimacyUiKey.Key, ent.Owner);
+            }
+        }
 
         foreach (var (actor, on) in _openOn.ToArray())
         {
-            if (on == ent.Owner)
+            if (on.Remove(ent.Owner) && on.Count == 0)
                 _openOn.Remove(actor);
         }
+
+        foreach (var key in _lastSignature.Keys.ToArray())
+        {
+            if (key.Actor == ent.Owner || key.Target == ent.Owner)
+                _lastSignature.Remove(key);
+        }
+    }
+
+    private List<EntityUid> OpenList(EntityUid actor)
+    {
+        if (!_openOn.TryGetValue(actor, out var list))
+        {
+            list = new List<EntityUid>(MaxGroupSize - 1);
+            _openOn[actor] = list;
+        }
+
+        return list;
+    }
+
+    private bool IsOpenOn(EntityUid actor, EntityUid target)
+    {
+        return _openOn.TryGetValue(actor, out var list) && list.Contains(target);
+    }
+
+    private IReadOnlyList<Session> SessionsOf(EntityUid uid)
+    {
+        return _sessionsOf.TryGetValue(uid, out var list) ? list : Array.Empty<Session>();
     }
 
     private void StartSession(EntityUid first, EntityUid second)
     {
-        if (_sessions.ContainsKey(first) || _sessions.ContainsKey(second))
+        if (TryGetSession(first, second, out _))
             return;
 
         var session = new Session
@@ -275,12 +353,17 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             RoleA = first,
         };
 
-        _sessions[first] = session;
-        _sessions[second] = session;
+        AddSessionOf(first, session);
+        AddSessionOf(second, session);
         _sessionList.Add(session);
 
         EnsureComp<IntimacyParticipantComponent>(first);
         EnsureComp<IntimacyParticipantComponent>(second);
+
+        // Anyone already with one of them hears that someone new joined.
+        var before = GroupMembers(first).Concat(GroupMembers(second)).Where(u => u != first && u != second).Distinct().ToList();
+
+        RebuildGroups(first, second);
 
         foreach (var uid in new[] { first, second })
         {
@@ -289,13 +372,40 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             RaiseLocalEvent(uid, ref started);
             _popup.PopupEntity(Loc.GetString("intimacy-connected", ("partner", Identity.Entity(partner, EntityManager))),
                 uid, uid, PopupType.Medium);
-            RefreshPanel(uid, force: true);
         }
 
+        foreach (var other in before)
+        {
+            var newcomer = SessionsOf(other).Any(s => s.Has(first)) ? second : first;
+            _popup.PopupEntity(Loc.GetString("intimacy-group-joined", ("user", Ident(newcomer))), other, other, PopupType.Medium);
+        }
+
+        RefreshGroupOf(first);
         NarrateMeeting(session);
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"{ToPrettyString(first):player} and {ToPrettyString(second):player} opened the intimacy panel on each other");
+    }
+
+    private void AddSessionOf(EntityUid uid, Session session)
+    {
+        if (!_sessionsOf.TryGetValue(uid, out var list))
+        {
+            list = new List<Session>(MaxGroupSize - 1);
+            _sessionsOf[uid] = list;
+        }
+
+        list.Add(session);
+    }
+
+    private void RemoveSessionOf(EntityUid uid, Session session)
+    {
+        if (!_sessionsOf.TryGetValue(uid, out var list))
+            return;
+
+        list.Remove(session);
+        if (list.Count == 0)
+            _sessionsOf.Remove(uid);
     }
 
     /// <summary>
@@ -306,19 +416,24 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         if (session.Ended)
             return;
 
+        // Whoever else was with them, to refresh afterwards.
+        var group = GroupMembers(session.First).ToList();
+
         session.Ended = true;
         if (session.Activity != null)
             StopActivity(session, null, silent: true);
 
-        _sessions.Remove(session.First);
-        _sessions.Remove(session.Second);
+        RemoveSessionOf(session.First, session);
+        RemoveSessionOf(session.Second, session);
         _sessionList.Remove(session);
 
         foreach (var uid in session.LaidDown)
         {
-            if (!TerminatingOrDeleted(uid))
+            if (!TerminatingOrDeleted(uid) && !LaidDownElsewhere(uid, session))
                 _standing.Stand(uid);
         }
+
+        RebuildGroups(session.First, session.Second);
 
         foreach (var uid in new[] { session.First, session.Second })
         {
@@ -333,13 +448,30 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
                 _popup.PopupEntity(Loc.GetString("intimacy-ended-by-partner",
                     ("partner", Identity.Entity(closedBy.Value, EntityManager))), uid, uid, PopupType.Medium);
             }
+        }
 
-            _lastSignature.Remove(uid);
-            RefreshPanel(uid, force: true);
+        foreach (var uid in group)
+        {
+            if (!TerminatingOrDeleted(uid))
+                RefreshPanel(uid, force: true);
         }
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"Intimate session between {ToPrettyString(session.First):player} and {ToPrettyString(session.Second):player} ended");
+    }
+
+    /// <summary>
+    ///     Whether something other than <paramref name="except"/> still holds <paramref name="uid"/> down.
+    /// </summary>
+    private bool LaidDownElsewhere(EntityUid uid, Session? except)
+    {
+        foreach (var other in SessionsOf(uid))
+        {
+            if (other != except && other.LaidDown.Contains(uid))
+                return true;
+        }
+
+        return _groupOf.TryGetValue(uid, out var group) && group.Arrangement is { } arrangement && arrangement.LaidDown.Contains(uid);
     }
 
     /// <summary>
@@ -360,9 +492,13 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         _lastInvite[key] = now;
 
         var who = Identity.Entity(actor, EntityManager);
-        _popup.PopupEntity(Loc.GetString("intimacy-invite-popup", ("user", who)), target, target, PopupType.Medium);
 
-        var message = Loc.GetString("intimacy-invite-chat", ("user", who));
+        // Someone already sharing a moment gets told it'd make it a group, and that it shows up in their panel.
+        var busy = SessionsOf(target).Count > 0;
+        _popup.PopupEntity(Loc.GetString(busy ? "intimacy-invite-popup-group" : "intimacy-invite-popup", ("user", who)),
+            target, target, PopupType.Medium);
+
+        var message = Loc.GetString(busy ? "intimacy-invite-chat-group" : "intimacy-invite-chat", ("user", who));
         var wrapped = Loc.GetString("intimacy-narration-wrap", ("message", FormattedMessage.EscapeText(message)));
         _chatManager.ChatMessageToOne(ChatChannel.Subtle, message, wrapped, EntityUid.Invalid, false,
             targetActor.PlayerSession.Channel);
@@ -440,25 +576,58 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         if (!CanTakePart(user, out reason) || !CanTakePart(target, out reason))
             return false;
 
+        // Already together: nothing more to check but that they're still close.
+        if (TryGetSession(user, target, out var existing))
+        {
+            if (!InLinkRange(existing))
+            {
+                reason = Loc.GetString("intimacy-verb-too-far");
+                return false;
+            }
+
+            return true;
+        }
+
         if (!InIntimacyRange(user, target))
         {
             reason = Loc.GetString("intimacy-verb-too-far");
             return false;
         }
 
-        if (_sessions.TryGetValue(target, out var theirs) && theirs.Other(target) != user)
+        if (!IsOpenOn(user, target) && _openOn.TryGetValue(user, out var mine) && mine.Count >= MaxGroupSize - 1)
         {
-            reason = Loc.GetString("intimacy-busy", ("target", Identity.Entity(target, EntityManager)));
+            reason = Loc.GetString("intimacy-too-many-panels");
             return false;
         }
 
-        if (_sessions.TryGetValue(user, out var mine) && mine.Other(user) != target)
+        // Linking them would make one group out of both of theirs: it has to stay small enough.
+        var joined = new HashSet<EntityUid>(GroupMembers(user));
+        joined.Add(user);
+        joined.UnionWith(GroupMembers(target));
+        joined.Add(target);
+        if (joined.Count > MaxGroupSize)
         {
-            reason = Loc.GetString("intimacy-already-busy", ("partner", Identity.Entity(mine.Other(user), EntityManager)));
+            reason = Loc.GetString("intimacy-group-full", ("max", MaxGroupSize));
             return false;
         }
 
         return true;
+    }
+
+    /// <summary>
+    ///     How far apart the two can be and stay together: a couple within arm's reach, people with places in the same
+    ///     group arrangement a little further (in front and behind someone between them).
+    /// </summary>
+    private bool InLinkRange(Session session)
+    {
+        if (InIntimacyRange(session.First, session.Second))
+            return true;
+
+        return _groupOf.TryGetValue(session.First, out var group)
+               && group.Arrangement is { } arrangement
+               && arrangement.Cast.ContainsValue(session.First)
+               && arrangement.Cast.ContainsValue(session.Second)
+               && InIntimacyRange(session.First, session.Second, GroupRange);
     }
 
     private bool SessionStillValid(Session session)
@@ -467,10 +636,10 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         if (TerminatingOrDeleted(a) || TerminatingOrDeleted(b))
             return false;
 
-        if (!_openOn.TryGetValue(a, out var aOn) || aOn != b || !_openOn.TryGetValue(b, out var bOn) || bOn != a)
+        if (!IsOpenOn(a, b) || !IsOpenOn(b, a))
             return false;
 
-        return CanTakePart(a, out _) && CanTakePart(b, out _) && InIntimacyRange(a, b);
+        return CanTakePart(a, out _) && CanTakePart(b, out _) && InLinkRange(session);
     }
 
     /// <summary>
@@ -479,7 +648,38 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     /// </summary>
     private bool TryGetSession(EntityUid actor, EntityUid target, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Session? session)
     {
-        return _sessions.TryGetValue(actor, out session) && !session.Ended && session.Other(actor) == target;
+        foreach (var candidate in SessionsOf(actor))
+        {
+            if (!candidate.Ended && candidate.Other(actor) == target)
+            {
+                session = candidate;
+                return true;
+            }
+        }
+
+        session = null;
+        return false;
+    }
+
+    /// <summary>
+    ///     The session to use when an outside system asks about "the" partner of someone in a group: the one with a
+    ///     running activity, else the first.
+    /// </summary>
+    private Session? MainSession(EntityUid uid)
+    {
+        Session? first = null;
+        foreach (var session in SessionsOf(uid))
+        {
+            if (session.Ended)
+                continue;
+
+            if (session.Activity != null)
+                return session;
+
+            first ??= session;
+        }
+
+        return first;
     }
 
     #endregion
@@ -505,6 +705,8 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
                 TickActivity(session, activity, now);
         }
 
+        UpdateGroups(now);
+
         if (now < _nextRefresh)
             return;
 
@@ -527,32 +729,88 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
                 EndSession(session, null);
         }
 
+        // Panels stay open a little past arm's reach (a group spreads out). Two who stepped apart with them still open
+        // on each other pick up again as soon as they're close enough.
+        foreach (var (actor, targets) in _openOn.ToArray())
+        {
+            foreach (var target in targets.ToArray())
+            {
+                if (actor.Id < target.Id
+                    && IsOpenOn(target, actor)
+                    && !TryGetSession(actor, target, out _)
+                    && CanPair(actor, target, out _))
+                {
+                    StartSession(actor, target);
+                }
+            }
+        }
+
         foreach (var actor in _openOn.Keys.ToArray())
         {
             RefreshPanel(actor);
         }
     }
 
+    /// <summary>
+    ///     Refreshes every panel of everyone in the session's group: the group part of each panel shows them all.
+    /// </summary>
     private void RefreshBoth(Session session)
     {
-        RefreshPanel(session.First, force: true);
-        RefreshPanel(session.Second, force: true);
+        RefreshGroupOf(session.First);
+        if (!GroupMembers(session.First).Contains(session.Second))
+            RefreshPanel(session.Second, force: true);
+    }
+
+    private void RefreshGroupOf(EntityUid uid)
+    {
+        RefreshPanel(uid, force: true);
+        foreach (var member in GroupMembers(uid).ToArray())
+        {
+            if (member != uid)
+                RefreshPanel(member, force: true);
+        }
     }
 
     /// <summary>
-    ///     Sends <paramref name="actor"/> their panel state if anything in it changed.
+    ///     Sends <paramref name="actor"/> the state of each of their open panels, if anything in it changed.
     /// </summary>
     private void RefreshPanel(EntityUid actor, bool force = false)
     {
-        if (!_openOn.TryGetValue(actor, out var target) || TerminatingOrDeleted(target))
+        if (!_openOn.TryGetValue(actor, out var targets) || targets.Count == 0)
             return;
 
-        var state = BuildState(actor, target);
-        var signature = state.Signature();
-        if (!force && _lastSignature.TryGetValue(actor, out var last) && last == signature)
+        var group = BuildGroupState(actor);
+        foreach (var target in targets.ToArray())
+        {
+            if (TerminatingOrDeleted(target))
+                continue;
+
+            var state = BuildState(actor, target);
+            state.Group = group;
+            var signature = state.Signature();
+            if (!force && _lastSignature.TryGetValue((actor, target), out var last) && last == signature)
+                continue;
+
+            _lastSignature[(actor, target)] = signature;
+            _ui.ServerSendUiMessage(target, IntimacyUiKey.Key, new IntimacyStateMessage(state), actor);
+        }
+    }
+
+    /// <summary>
+    ///     Sends a line to the panel log of <paramref name="uid"/>: one log for all their panels, so through any one.
+    /// </summary>
+    private void SendLog(EntityUid uid, string text)
+    {
+        if (!_openOn.TryGetValue(uid, out var targets))
             return;
 
-        _lastSignature[actor] = signature;
-        _ui.ServerSendUiMessage(target, IntimacyUiKey.Key, new IntimacyStateMessage(state), actor);
+        foreach (var target in targets)
+        {
+            if (TerminatingOrDeleted(target))
+                continue;
+
+            _ui.ServerSendUiMessage(target, IntimacyUiKey.Key, new IntimacyLogMessage(text), uid);
+            return;
+        }
     }
 }

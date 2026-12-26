@@ -1,0 +1,351 @@
+# Claw Command - group arrangements for three or four (intimacy panel, Group tab). Each place has an id (lower case
+# letters: it's the narration argument, $middle) and a name; pairs put two places into a two-person position (side A
+# first), so touches, reach and activities between them work as usual. Linked people the arrangement doesn't pair
+# get the fallback (GroupNear: across from each other). optional places are filled when the group is big enough;
+# optional pairs are skipped when those two haven't linked (not everyone in a pile has to be with everyone).
+# Everyone given a place has to accept. Narration: intimacy-group.ftl ("intimacy-arr-<id>-N", "-<place>-N" for
+# lines that need an optional place filled).
+
+- type: intimacyArrangement
+  id: Spitroast
+  name: intimacy-arr-name-spitroast
+  description: intimacy-arr-desc-spitroast
+  order: 1
+  slots:
+  - id: middle
+    name: intimacy-slot-middle-allfours
+  - id: behind
+    name: intimacy-slot-behind
+  - id: front
+    name: intimacy-slot-front
+  pairs:
+  - a: behind
+    b: middle
+    position: AllFours
+  - a: middle
+    b: front
+    position: GroupAllFoursFacing
+    turn: false
+  activities:
+  - Spitroast
+  - BothEndsByMouth
+
+- type: intimacyArrangement
+  id: Sandwich
+  name: intimacy-arr-name-sandwich
+  description: intimacy-arr-desc-sandwich
+  order: 2
+  slots:
+  - id: middle
+    name: intimacy-slot-middle
+  - id: front
+    name: intimacy-slot-front
+  - id: back
+    name: intimacy-slot-back
+  pairs:
+  - a: back
+    b: middle
+    position: HoldFromBehind
+  - a: front
+    b: middle
+    position: GroupPressedClose
+    turn: false
+  activities:
+  - Sandwich
+  - SandwichGrind
+
+- type: intimacyArrangement
+  id: SharedWorship
+  name: intimacy-arr-name-sharedworship
+  description: intimacy-arr-desc-sharedworship
+  order: 3
+  slots:
+  - id: standing
+    name: intimacy-slot-standing
+  - id: left
+    name: intimacy-slot-kneeling-left
+  - id: right
+    name: intimacy-slot-kneeling-right
+  - id: behind
+    name: intimacy-slot-holding-behind
+    optional: true
+  pairs:
+  - a: left
+    b: standing
+    position: KneelingBefore
+  - a: right
+    b: standing
+    position: KneelingBefore
+    turn: false
+  - a: left
+    b: right
+    position: GroupSideBySideKneeling
+    turn: false
+  - a: behind
+    b: standing
+    position: HoldFromBehind
+    turn: false
+  activities:
+  - TwoMouths
+  - Worshipped
+
+- type: intimacyArrangement
+  id: CentreOfAttention
+  name: intimacy-arr-name-centreofattention
+  description: intimacy-arr-desc-centreofattention
+  order: 4
+  slots:
+  - id: centre
+    name: intimacy-slot-centre
+  - id: between
+    name: intimacy-slot-between
+  - id: head
+    name: intimacy-slot-head
+  - id: side
+    name: intimacy-slot-side
+    optional: true
+  pairs:
+  - a: between
+    b: centre
+    position: GroupBetweenLegs
+  - a: head
+    b: centre
+    position: GroupAtTheHead
+  - a: side
+    b: centre
+    position: Cuddle
+    turn: false
+  activities:
+  - CentreTaken
+  - Lavished
+
+- type: intimacyArrangement
+  id: RideAndSit
+  name: intimacy-arr-name-rideandsit
+  description: intimacy-arr-desc-rideandsit
+  order: 5
+  slots:
+  - id: beneath
+    name: intimacy-slot-beneath
+  - id: rider
+    name: intimacy-slot-rider
+  - id: sitter
+    name: intimacy-slot-sitter
+  pairs:
+  - a: rider
+    b: beneath
+    position: Astride
+  - a: sitter
+    b: beneath
+    position: FaceSitting
+    turn: false
+  - a: rider
+    b: sitter
+    position: GroupFacingAstride
+  activities:
+  - RideAndSit
+
+- type: intimacyArrangement
+  id: LapAndKneel
+  name: intimacy-arr-name-lapandkneel
+  description: intimacy-arr-desc-lapandkneel
+  order: 6
+  slots:
+  - id: seated
+    name: intimacy-slot-seated
+  - id: lap
+    name: intimacy-slot-lap
+  - id: kneeler
+    name: intimacy-slot-kneeler
+  pairs:
+  - a: seated
+    b: lap
+    position: LapFacingAway
+  - a: kneeler
+    b: lap
+    position: GroupKneelBeforeSeated
+    turn: false
+  activities:
+  - LapAndKneel
+
+- type: intimacyArrangement
+  id: DaisyChain
+  name: intimacy-arr-name-daisychain
+  description: intimacy-arr-desc-daisychain
+  order: 7
+  slots:
+  - id: first
+    name: intimacy-slot-chain-first
+  - id: second
+    name: intimacy-slot-chain-second
+  - id: third
+    name: intimacy-slot-chain-third
+  pairs:
+  - a: first
+    b: second
+    position: GroupChain
+  - a: second
+    b: third
+    position: GroupChain
+  - a: third
+    b: first
+    position: GroupChain
+  activities:
+  - DaisyChain
+
+- type: intimacyArrangement
+  id: DaisyChainFour
+  name: intimacy-arr-name-daisychainfour
+  description: intimacy-arr-desc-daisychainfour
+  order: 8
+  slots:
+  - id: first
+    name: intimacy-slot-chain-first
+  - id: second
+    name: intimacy-slot-chain-second
+  - id: third
+    name: intimacy-slot-chain-third
+  - id: fourth
+    name: intimacy-slot-chain-fourth
+  pairs:
+  - a: first
+    b: second
+    position: GroupChain
+  - a: second
+    b: third
+    position: GroupChain
+  - a: third
+    b: fourth
+    position: GroupChain
+  - a: fourth
+    b: first
+    position: GroupChain
+  activities:
+  - DaisyChainFour
+
+- type: intimacyArrangement
+  id: SideBySide
+  name: intimacy-arr-name-sidebyside
+  description: intimacy-arr-desc-sidebyside
+  order: 9
+  slots:
+  - id: lefttop
+    name: intimacy-slot-left-top
+  - id: leftbottom
+    name: intimacy-slot-left-bottom
+  - id: righttop
+    name: intimacy-slot-right-top
+  - id: rightbottom
+    name: intimacy-slot-right-bottom
+  pairs:
+  - a: lefttop
+    b: leftbottom
+    position: OnTop
+  - a: righttop
+    b: rightbottom
+    position: OnTop
+  - a: leftbottom
+    b: rightbottom
+    position: GroupLyingSideBySide
+    turn: false
+  - a: lefttop
+    b: righttop
+    position: GroupLyingSideBySide
+    turn: false
+  activities:
+  - SideBySide
+  - SideBySideKiss
+
+- type: intimacyArrangement
+  id: CuddlePile
+  name: intimacy-arr-name-cuddlepile
+  description: intimacy-arr-desc-cuddlepile
+  order: 10
+  slots:
+  - id: first
+    name: intimacy-slot-pile-first
+  - id: second
+    name: intimacy-slot-pile-second
+  - id: third
+    name: intimacy-slot-pile-third
+  - id: fourth
+    name: intimacy-slot-pile-fourth
+    optional: true
+  pairs:
+  - a: first
+    b: second
+    position: Cuddle
+    turn: false
+  - a: second
+    b: third
+    position: Cuddle
+    turn: false
+  - a: third
+    b: first
+    position: Cuddle
+    turn: false
+    optional: true
+  - a: fourth
+    b: first
+    position: Cuddle
+    turn: false
+  - a: fourth
+    b: second
+    position: Cuddle
+    turn: false
+    optional: true
+  - a: fourth
+    b: third
+    position: Cuddle
+    turn: false
+    optional: true
+  activities:
+  - Pile
+  - PileMakeOut
+
+- type: intimacyArrangement
+  id: Huddle
+  name: intimacy-arr-name-huddle
+  description: intimacy-arr-desc-huddle
+  order: 11
+  slots:
+  - id: first
+    name: intimacy-slot-huddle-first
+  - id: second
+    name: intimacy-slot-huddle-second
+  - id: third
+    name: intimacy-slot-huddle-third
+  - id: fourth
+    name: intimacy-slot-huddle-fourth
+    optional: true
+  pairs:
+  - a: first
+    b: second
+    position: GroupHuddle
+    turn: false
+  - a: second
+    b: third
+    position: GroupHuddle
+    turn: false
+  - a: third
+    b: first
+    position: GroupHuddle
+    turn: false
+    optional: true
+  - a: fourth
+    b: first
+    position: GroupHuddle
+    turn: false
+  - a: fourth
+    b: second
+    position: GroupHuddle
+    turn: false
+    optional: true
+  - a: fourth
+    b: third
+    position: GroupHuddle
+    turn: false
+    optional: true
+  activities:
+  - SharedKiss
+  - HuddleGrind

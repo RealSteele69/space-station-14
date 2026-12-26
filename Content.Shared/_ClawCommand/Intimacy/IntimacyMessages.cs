@@ -60,6 +60,21 @@ public sealed class IntimacyUiState
     public string? ClimaxBlocked;
 
     /// <summary>
+    ///     The ways the viewer can finish right now, by what's going on between them.
+    /// </summary>
+    public List<IntimacyFinishOption> Finishes = new();
+
+    /// <summary>
+    ///     The partner could finish too, so the viewer can suggest coming together.
+    /// </summary>
+    public bool CanClimaxTogether;
+
+    /// <summary>
+    ///     Everyone else the viewer is with: the same in every one of their panels.
+    /// </summary>
+    public IntimacyGroupState? Group;
+
+    /// <summary>
     ///     A string that changes whenever anything shown changes, so the server only sends real updates.
     /// </summary>
     public string Signature()
@@ -68,7 +83,13 @@ public sealed class IntimacyUiState
         sb.Append(Connected).Append('|').Append(Waiting).Append('|').Append(PartnerName).Append('|').Append(PartnerSize).Append('|')
             .Append(MyStance).Append(MyMood?.Id).Append(PartnerStance).Append(PartnerMood?.Id).Append('|')
             .Append(Position?.Id).Append(MyRole).Append(View).Append(CanTurnPartner).Append('|')
-            .Append(CanClimax).Append(ClimaxBlocked).Append('|');
+            .Append(CanClimax).Append(ClimaxBlocked).Append(CanClimaxTogether).Append('|');
+
+        foreach (var finish in Finishes)
+            sb.Append(finish.Finish.Id).Append(finish.Name).Append(';');
+
+        sb.Append('|').Append(Group?.Signature());
+        sb.Append('|');
 
         foreach (var zone in Zones)
         {
@@ -85,7 +106,7 @@ public sealed class IntimacyUiState
 
         sb.Append('|');
         foreach (var act in Activities)
-            sb.Append(act.Activity.Id).Append(act.Blocked).Append(';');
+            sb.Append(act.Activity.Id).Append(act.Variant).Append(act.Blocked).Append(';');
 
         sb.Append('|');
         foreach (var voice in Voices)
@@ -93,7 +114,7 @@ public sealed class IntimacyUiState
 
         sb.Append('|');
         if (Running is { } run)
-            sb.Append(run.Activity.Id).Append(run.Pace).Append(run.ILead).Append(run.Paces.Count);
+            sb.Append(run.Activity.Id).Append(run.Pace).Append(run.ILead).Append(run.Paces.Count).Append(run.VariantName).Append(run.Grouped);
 
         sb.Append('|');
         if (Proposal is { } prop)
@@ -169,6 +190,16 @@ public sealed class IntimacyActivityOption
     public ProtoId<IntimacyActivityPrototype> Activity;
 
     /// <summary>
+    ///     Which bodies' version it is, when more than one fits ("penis" or "vagina" for oral on someone with both).
+    /// </summary>
+    public string? Variant;
+
+    /// <summary>
+    ///     Shown next to the name for <see cref="Variant"/> ("their cock").
+    /// </summary>
+    public string? VariantName;
+
+    /// <summary>
     ///     Why the viewer can't start it. Null: they can.
     /// </summary>
     public string? Blocked;
@@ -191,6 +222,168 @@ public sealed class IntimacyRunningActivity
     ///     The viewer leads it.
     /// </summary>
     public bool ILead;
+
+    public string? VariantName;
+
+    /// <summary>
+    ///     Part of something the whole group does: pace and stopping go for everyone (Group tab).
+    /// </summary>
+    public bool Grouped;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyFinishOption
+{
+    public ProtoId<IntimacyFinishPrototype> Finish;
+
+    /// <summary>
+    ///     Ready to show ("Inside them", "Over their face").
+    /// </summary>
+    public string Name = string.Empty;
+
+    public string? Description;
+}
+
+/// <summary>
+///     Claw Command - the group around the viewer: who's in it, how they're arranged and what they do together.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupState
+{
+    /// <summary>
+    ///     Everyone in the group but the viewer.
+    /// </summary>
+    public List<IntimacyGroupMember> Members = new();
+
+    /// <summary>
+    ///     People who opened the panel on the viewer, who hasn't opened it back.
+    /// </summary>
+    public List<IntimacyGroupMember> Invites = new();
+
+    public ProtoId<IntimacyArrangementPrototype>? Arrangement;
+
+    /// <summary>
+    ///     The arrangement and who has which place ("you: in the middle · Sam: behind").
+    /// </summary>
+    public string? ArrangementText;
+
+    public List<IntimacyArrangementOption> Arrangements = new();
+    public List<IntimacyGroupActivityOption> Activities = new();
+    public IntimacyGroupRunning? Running;
+    public IntimacyGroupProposalState? Proposal;
+
+    public string Signature()
+    {
+        var sb = new StringBuilder(256);
+        foreach (var member in Members)
+            sb.Append(member.Entity).Append(member.Name).Append(member.Linked).Append(member.Status).Append(';');
+
+        sb.Append('|');
+        foreach (var invite in Invites)
+            sb.Append(invite.Entity).Append(invite.Name).Append(';');
+
+        sb.Append('|').Append(Arrangement?.Id).Append(ArrangementText).Append('|');
+        foreach (var option in Arrangements)
+        {
+            sb.Append(option.Arrangement.Id).Append(option.Blocked).Append('[');
+            foreach (var casting in option.Castings)
+                sb.Append(casting.Text).Append(';');
+            sb.Append(']');
+        }
+
+        sb.Append('|');
+        foreach (var option in Activities)
+            sb.Append(option.Activity.Id).Append(option.Blocked).Append(';');
+
+        sb.Append('|');
+        if (Running is { } run)
+            sb.Append(run.Activity.Id).Append(run.Pace).Append(run.Text);
+
+        sb.Append('|');
+        if (Proposal is { } prop)
+            sb.Append(prop.Text).Append(prop.FromMe).Append(prop.NeedsMyAnswer);
+
+        return sb.ToString();
+    }
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupMember
+{
+    public NetEntity Entity;
+    public string Name = string.Empty;
+
+    /// <summary>
+    ///     The viewer and they have the panel open on each other.
+    /// </summary>
+    public bool Linked;
+
+    /// <summary>
+    ///     Their stance and mood, or what they do right now.
+    /// </summary>
+    public string? Status;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyArrangementOption
+{
+    public ProtoId<IntimacyArrangementPrototype> Arrangement;
+
+    /// <summary>
+    ///     Why no way of placing the group works, or null.
+    /// </summary>
+    public string? Blocked;
+
+    /// <summary>
+    ///     Ways the group can take the places with the viewer in one of them, best first.
+    /// </summary>
+    public List<IntimacyCasting> Castings = new();
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyCasting
+{
+    /// <summary>
+    ///     Who takes each place, in the arrangement's order. Invalid for an empty optional place.
+    /// </summary>
+    public List<NetEntity> Cast = new();
+
+    /// <summary>
+    ///     "you: in the middle · Sam: behind · Alex: in front".
+    /// </summary>
+    public string Text = string.Empty;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupActivityOption
+{
+    public ProtoId<IntimacyGroupActivityPrototype> Activity;
+    public string? Blocked;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupRunning
+{
+    public ProtoId<IntimacyGroupActivityPrototype> Activity;
+    public IntimacyPace Pace;
+    public List<IntimacyPace> Paces = new();
+
+    /// <summary>
+    ///     Who does what with whom ("Sam takes you · you pleasure Alex with your mouth").
+    /// </summary>
+    public string Text = string.Empty;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupProposalState
+{
+    public string Text = string.Empty;
+    public bool FromMe;
+
+    /// <summary>
+    ///     The viewer has a place in it and hasn't answered yet.
+    /// </summary>
+    public bool NeedsMyAnswer;
 }
 
 [Serializable, NetSerializable]
@@ -256,9 +449,15 @@ public sealed class IntimacyProposePositionMessage(ProtoId<IntimacyPositionProto
 }
 
 [Serializable, NetSerializable]
-public sealed class IntimacyProposeActivityMessage(ProtoId<IntimacyActivityPrototype> activity) : BoundUserInterfaceMessage
+public sealed class IntimacyProposeActivityMessage(ProtoId<IntimacyActivityPrototype> activity, string? variant = null)
+    : BoundUserInterfaceMessage
 {
     public readonly ProtoId<IntimacyActivityPrototype> Activity = activity;
+
+    /// <summary>
+    ///     Which version, for bodies where more than one fits (see <see cref="IntimacyActivityOption.Variant"/>).
+    /// </summary>
+    public readonly string? Variant = variant;
 }
 
 /// <summary>
@@ -307,7 +506,60 @@ public sealed class IntimacyTurnPartnerMessage : BoundUserInterfaceMessage
 {
 }
 
+/// <summary>
+///     Finish the given way; with <see cref="Together"/>, suggest coming together instead.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class IntimacyClimaxMessage : BoundUserInterfaceMessage
+public sealed class IntimacyClimaxMessage(ProtoId<IntimacyFinishPrototype>? finish, bool together = false) : BoundUserInterfaceMessage
+{
+    public readonly ProtoId<IntimacyFinishPrototype>? Finish = finish;
+    public readonly bool Together = together;
+}
+
+/// <summary>
+///     Open the panel on someone else from this one: a group member, or someone who opened it on the viewer.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class IntimacyLinkMessage(NetEntity target) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity Target = target;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyArrangeMessage(ProtoId<IntimacyArrangementPrototype> arrangement, List<NetEntity> cast)
+    : BoundUserInterfaceMessage
+{
+    public readonly ProtoId<IntimacyArrangementPrototype> Arrangement = arrangement;
+    public readonly List<NetEntity> Cast = cast;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupActivityMessage(ProtoId<IntimacyGroupActivityPrototype> activity) : BoundUserInterfaceMessage
+{
+    public readonly ProtoId<IntimacyGroupActivityPrototype> Activity = activity;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupRespondMessage(bool accept) : BoundUserInterfaceMessage
+{
+    public readonly bool Accept = accept;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupPaceMessage(IntimacyPace pace) : BoundUserInterfaceMessage
+{
+    public readonly IntimacyPace Pace = pace;
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupStopMessage : BoundUserInterfaceMessage
+{
+}
+
+/// <summary>
+///     Leave the group arrangement: everyone eases back out of it.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class IntimacyGroupLeaveMessage : BoundUserInterfaceMessage
 {
 }

@@ -31,10 +31,11 @@ public sealed partial class IntimacySystem
         }
 
         var role = position.Symmetric ? IntimacyRoleSlot.A : msg.Role;
-        if (position.ID == session.Position && (position.Symmetric || session.RoleOf(actor) == role))
+        if (position.GroupOnly || position.ID == session.Position && (position.Symmetric || session.RoleOf(actor) == role))
             return;
 
-        if (PositionBlocked(position, role, actor, target) is { } blocked)
+        if ((ArrangementLock(session) ?? PostureConflict(session, position, role, actor)
+             ?? PositionBlocked(position, role, actor, target)) is { } blocked)
         {
             _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
             return;
@@ -69,7 +70,12 @@ public sealed partial class IntimacySystem
         if (link == null)
             return;
 
-        if (ActivityBlocked(session, link, actor, GetView(actor, target, session)) is { } blocked)
+        // A version for particular bodies has to be one these two can do.
+        var variant = msg.Variant;
+        if (variant != null && !ActivityVariants(activity, actor, target).Any(v => v.Key == variant))
+            return;
+
+        if ((ActivityGroupBlocked(session) ?? ActivityBlocked(session, link, actor, GetView(actor, target, session))) is { } blocked)
         {
             _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
             return;
@@ -80,6 +86,7 @@ public sealed partial class IntimacySystem
             Kind = IntimacyProposalKind.Activity,
             Id = activity.ID,
             From = actor,
+            Variant = variant,
             Expires = _timing.CurTime + ProposalLifetime,
         };
 
@@ -141,7 +148,8 @@ public sealed partial class IntimacySystem
         {
             case IntimacyProposalKind.Position when _proto.TryIndex<IntimacyPositionPrototype>(pending.Id, out var position):
                 // Things may have changed while the proposal waited (someone stood up from their chair).
-                if (PositionBlocked(position, pending.FromRole, pending.From, actor) is { } blocked)
+                if ((ArrangementLock(session) ?? PostureConflict(session, position, pending.FromRole, pending.From)
+                     ?? PositionBlocked(position, pending.FromRole, pending.From, actor)) is { } blocked)
                 {
                     _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
                     _popup.PopupEntity(blocked, pending.From, pending.From, PopupType.SmallCaution);
@@ -158,13 +166,18 @@ public sealed partial class IntimacySystem
                     break;
 
                 // Things may have changed while the proposal waited (clothes went back on).
-                if (ActivityBlocked(session, link, pending.From, GetView(pending.From, actor, session)) is { } activityBlocked)
+                if ((ActivityGroupBlocked(session)
+                     ?? ActivityBlocked(session, link, pending.From, GetView(pending.From, actor, session))) is { } activityBlocked)
                 {
                     _popup.PopupEntity(activityBlocked, pending.From, pending.From, PopupType.SmallCaution);
                     break;
                 }
 
-                StartActivity(session, activity, pending.From);
+                StartActivity(session, activity, pending.From, pending.Variant);
+                break;
+
+            case IntimacyProposalKind.ClimaxTogether:
+                ClimaxTogether(session, pending.From, actor, pending.Id);
                 break;
         }
 
@@ -174,7 +187,17 @@ public sealed partial class IntimacySystem
     private void OnLeavePosition(EntityUid target, IntimacyPanelComponent comp, IntimacyLeavePositionMessage msg)
     {
         var actor = msg.Actor;
-        if (!TryGetSession(actor, target, out var session) || session.Position == DefaultPosition())
+        if (!TryGetSession(actor, target, out var session))
+            return;
+
+        // In a group arrangement, easing out means the whole group does.
+        if (ArrangementLock(session) != null)
+        {
+            LeaveArrangement(actor);
+            return;
+        }
+
+        if (session.Position == DefaultPosition())
             return;
 
         var me = EnsureComp<IntimacyParticipantComponent>(actor);
@@ -260,32 +283,49 @@ public sealed partial class IntimacySystem
             _standing.Stand(uid);
     }
 
-    private void StartActivity(Session session, IntimacyActivityPrototype activity, EntityUid lead)
+    private void StartActivity(
+        Session session,
+        IntimacyActivityPrototype activity,
+        EntityUid lead,
+        string? variant = null,
+        GroupRunning? group = null)
     {
         var now = _timing.CurTime;
-        session.Activity = new RunningActivity
+        var running = new RunningActivity
         {
             Id = activity.ID,
             Lead = lead,
             Pace = activity.Paces.Count > 0 ? activity.Paces[0] : IntimacyPace.Slow,
             NextLine = now + FirstActivityLine,
             NextBeat = now + TimeSpan.FromSeconds(0.8),
+            Variant = variant,
+            Group = group,
         };
 
+        if (group != null)
+            running.Pace = FitPace(activity, group.Pace);
+
+        session.Activity = running;
+
         var partner = session.Other(lead);
-        var startKey = $"intimacy-activity-{Key(activity.ID)}-start";
-        var keys = new List<string>(8);
 
-        // Lines for these two bodies first ("intimacy-activity-oral-penis-start").
-        if (AnatomyLinesFor(activity, lead, partner) is { } anatomy)
-            keys.Add($"intimacy-activity-{Key(activity.ID)}-{anatomy.Key}-start");
+        // A group activity narrates its own start, for everyone at once.
+        if (group == null)
+        {
+            var startKey = $"intimacy-activity-{Key(activity.ID)}-start";
+            var keys = new List<string>(8);
 
-        var sizeWords = SizeWords(lead, partner, activity.SizeBy, BothStanding(session));
-        if (RollSize(sizeWords, SizeActivityStartChance))
-            keys.AddRange(SizeKeys(startKey, sizeWords));
+            // Lines for these two bodies first ("intimacy-activity-oral-penis-start").
+            if (AnatomyFor(session, running) is { } anatomy)
+                keys.Add($"intimacy-activity-{Key(activity.ID)}-{anatomy.Key}-start");
 
-        keys.Add(startKey);
-        Narrate(session, lead, PickLine(keys, ActivityArgs(lead, partner)));
+            var sizeWords = SizeWords(lead, partner, activity.SizeBy, BothStanding(session));
+            if (RollSize(sizeWords, SizeActivityStartChance))
+                keys.AddRange(SizeKeys(startKey, sizeWords));
+
+            keys.Add(startKey);
+            Narrate(session, lead, PickLine(keys, ActivityArgs(lead, partner)));
+        }
 
         var startedLead = new IntimacyActivityStartedEvent(partner, activity.ID, true);
         RaiseLocalEvent(lead, ref startedLead);
@@ -302,6 +342,11 @@ public sealed partial class IntimacySystem
             return;
 
         session.Activity = null;
+
+        // One link of a group activity dropping out: the group decides whether the rest goes on.
+        if (running.Group is { } group)
+            OnGroupLinkStopped(group, session);
+
         foreach (var uid in new[] { session.First, session.Second })
         {
             if (TerminatingOrDeleted(uid))
@@ -316,8 +361,7 @@ public sealed partial class IntimacySystem
 
         var user = by ?? running.Lead;
         var stopKeys = new List<string>(3);
-        if (_proto.TryIndex(running.Id, out var stoppedActivity)
-            && AnatomyLinesFor(stoppedActivity, running.Lead, session.Other(running.Lead)) is { } anatomy)
+        if (AnatomyFor(session, running) is { } anatomy)
         {
             stopKeys.Add($"intimacy-activity-{Key(running.Id.Id)}-{anatomy.Key}-stop");
         }
@@ -330,8 +374,15 @@ public sealed partial class IntimacySystem
     private void OnStopActivity(EntityUid target, IntimacyPanelComponent comp, IntimacyStopActivityMessage msg)
     {
         var actor = msg.Actor;
-        if (!TryGetSession(actor, target, out var session) || session.Activity == null)
+        if (!TryGetSession(actor, target, out var session) || session.Activity is not { } running)
             return;
+
+        // Part of something the whole group does: stopping it stops it for everyone.
+        if (running.Group is { } group && _groupOf.TryGetValue(actor, out var actorGroup))
+        {
+            StopGroupActivity(actorGroup, actor, group);
+            return;
+        }
 
         StopActivity(session, actor);
         RefreshBoth(session);
@@ -346,6 +397,12 @@ public sealed partial class IntimacySystem
             || !_proto.TryIndex(running.Id, out var activity)
             || !activity.Paces.Contains(msg.Pace))
         {
+            return;
+        }
+
+        if (running.Group != null)
+        {
+            SetGroupPace(actor, msg.Pace);
             return;
         }
 
@@ -377,9 +434,10 @@ public sealed partial class IntimacySystem
         var lead = running.Lead;
         var partner = session.Other(lead);
 
+        // Several beats at once in a group would drown each other out: they play a little quieter.
         if (activity.BeatSound != null && now >= running.NextBeat)
         {
-            var volume = activity.Pick(activity.BeatVolumes, running.Pace, -8f);
+            var volume = activity.Pick(activity.BeatVolumes, running.Pace, -8f) - (running.Group != null ? 3f : 0f);
             _audio.PlayPvs(activity.BeatSound, partner,
                 AudioParams.Default.WithVolume(volume).WithMaxDistance(6f).WithVariation(0.06f));
 
@@ -390,7 +448,10 @@ public sealed partial class IntimacySystem
         if (now < running.NextLine)
             return;
 
-        var lineInterval = activity.Pick(activity.LineIntervals, running.Pace, 8f);
+        // Several activities at once (a group, or someone with two partners) take turns talking, so the chat isn't
+        // flooded: each one speaks less often the more there are.
+        var concurrent = Math.Max(1, ConcurrentActivities(session));
+        var lineInterval = activity.Pick(activity.LineIntervals, running.Pace, 8f) * concurrent;
         running.NextLine = now + TimeSpan.FromSeconds(lineInterval * _random.NextFloat(0.85f, 1.2f));
 
         // Clothes went back on, or a body changed: it can't go on like this.
@@ -403,8 +464,23 @@ public sealed partial class IntimacySystem
             return;
         }
 
+        // In a group activity the group decides when each link speaks (TickGroupActivity).
+        if (running.Group != null)
+            return;
+
+        ActivityLine(session, running, activity);
+    }
+
+    /// <summary>
+    ///     One narrated beat of a running activity: a line from the lead or a reaction from the partner, reactions
+    ///     and tick effects.
+    /// </summary>
+    private void ActivityLine(Session session, RunningActivity running, IntimacyActivityPrototype activity)
+    {
+        var lead = running.Lead;
+        var partner = session.Other(lead);
         var id = Key(activity.ID);
-        var anatomy = AnatomyLinesFor(activity, lead, partner);
+        var anatomy = AnatomyFor(session, running);
         var anatomyId = anatomy != null ? $"{id}-{anatomy.Key}" : null;
         var keys = new List<string>(12);
         var speaker = lead;

@@ -164,6 +164,68 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
+    ///     The anatomy lines of a running activity: the version the two picked, else the first that fits.
+    /// </summary>
+    private IntimacyAnatomyLines? AnatomyFor(Session session, RunningActivity running)
+    {
+        if (!_proto.TryIndex(running.Id, out var activity))
+            return null;
+
+        var partner = session.Other(running.Lead);
+        if (running.Variant is { } variant)
+        {
+            foreach (var lines in activity.AnatomyLines)
+            {
+                if (lines.Key == variant && HasAllGenitals(running.Lead, lines.Lead) && HasAllGenitals(partner, lines.Partner))
+                    return lines;
+            }
+        }
+
+        return AnatomyLinesFor(activity, running.Lead, partner);
+    }
+
+    /// <summary>
+    ///     The versions of <paramref name="activity"/> these two bodies could mean, when there's more than one:
+    ///     oral on someone with both a cock and a pussy is two different things. Versions that only say less than
+    ///     another fitting one (a plain "penis" next to "vaginal") are left out. Empty when there's no choice to make.
+    /// </summary>
+    private List<IntimacyAnatomyLines> ActivityVariants(IntimacyActivityPrototype activity, EntityUid lead, EntityUid partner)
+    {
+        var fitting = new List<IntimacyAnatomyLines>();
+        foreach (var lines in activity.AnatomyLines)
+        {
+            if (HasAllGenitals(lead, lines.Lead) && HasAllGenitals(partner, lines.Partner))
+                fitting.Add(lines);
+        }
+
+        fitting.RemoveAll(lines => fitting.Any(other => other != lines && SaysMore(other, lines)));
+        if (fitting.Count < 2)
+            fitting.Clear();
+
+        return fitting;
+    }
+
+    /// <summary>
+    ///     <paramref name="more"/> asks for everything <paramref name="less"/> does and something on top.
+    /// </summary>
+    private static bool SaysMore(IntimacyAnatomyLines more, IntimacyAnatomyLines less)
+    {
+        return less.Lead.All(more.Lead.Contains)
+               && less.Partner.All(more.Partner.Contains)
+               && more.Lead.Count + more.Partner.Count > less.Lead.Count + less.Partner.Count;
+    }
+
+    /// <summary>
+    ///     How a version is named next to the activity: "intimacy-variant-[activity]-[key]", else
+    ///     "intimacy-variant-[key]".
+    /// </summary>
+    private string VariantName(IntimacyActivityPrototype activity, string key)
+    {
+        var specific = $"intimacy-variant-{Key(activity.ID)}-{key}";
+        return Loc.GetString(_loc.HasString(specific) ? specific : $"intimacy-variant-{key}");
+    }
+
+    /// <summary>
     ///     Feature keys ("intimacy-activity-oral-penis-knot") for the genitals an anatomy line set is about, in random
     ///     order: the lead's listed parts and the partner's.
     /// </summary>

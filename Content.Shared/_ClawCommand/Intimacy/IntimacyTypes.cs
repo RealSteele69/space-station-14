@@ -143,6 +143,21 @@ public enum IntimacyProposalKind : byte
 {
     Position,
     Activity,
+
+    /// <summary>
+    ///     Coming together: both climax at once when the partner says yes.
+    /// </summary>
+    ClimaxTogether,
+
+    /// <summary>
+    ///     A group arrangement (group proposals only).
+    /// </summary>
+    Arrangement,
+
+    /// <summary>
+    ///     A group activity (group proposals only).
+    /// </summary>
+    GroupActivity,
 }
 
 /// <summary>

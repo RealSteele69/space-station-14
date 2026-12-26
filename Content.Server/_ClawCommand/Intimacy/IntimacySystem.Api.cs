@@ -26,16 +26,55 @@ public sealed partial class IntimacySystem
     #region Public API
 
     /// <summary>
-    ///     Whether <paramref name="uid"/> shares a session right now, and with whom.
+    ///     Whether <paramref name="uid"/> shares a session right now, and with whom. In a group: the partner they do
+    ///     something with right now, else the first; see <see cref="GetPartners"/> for all of them.
     /// </summary>
     public bool TryGetPartner(EntityUid uid, [NotNullWhen(true)] out EntityUid? partner)
     {
         partner = null;
-        if (!_sessions.TryGetValue(uid, out var session) || session.Ended)
+        if (MainSession(uid) is not { } session)
             return false;
 
         partner = session.Other(uid);
         return true;
+    }
+
+    /// <summary>
+    ///     Everyone <paramref name="uid"/> shares a session with (up to three, in a group).
+    /// </summary>
+    public List<EntityUid> GetPartners(EntityUid uid)
+    {
+        var partners = new List<EntityUid>(MaxGroupSize - 1);
+        foreach (var session in SessionsOf(uid))
+        {
+            if (!session.Ended)
+                partners.Add(session.Other(uid));
+        }
+
+        return partners;
+    }
+
+    /// <summary>
+    ///     The group arrangement <paramref name="uid"/> has a place in, and which place.
+    /// </summary>
+    public bool TryGetArrangement(EntityUid uid, out ProtoId<IntimacyArrangementPrototype> arrangement, out string slot)
+    {
+        arrangement = default;
+        slot = string.Empty;
+        if (!_groupOf.TryGetValue(uid, out var group) || group.Arrangement is not { } current)
+            return false;
+
+        foreach (var (place, who) in current.Cast)
+        {
+            if (who != uid)
+                continue;
+
+            arrangement = current.Id;
+            slot = place;
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -45,7 +84,7 @@ public sealed partial class IntimacySystem
     {
         position = default;
         role = default;
-        if (!_sessions.TryGetValue(uid, out var session) || session.Ended)
+        if (MainSession(uid) is not { } session)
             return false;
 
         position = session.Position;
@@ -61,7 +100,7 @@ public sealed partial class IntimacySystem
         activity = default;
         pace = default;
         leading = false;
-        if (!_sessions.TryGetValue(uid, out var session) || session.Ended || session.Activity is not { } running)
+        if (MainSession(uid) is not { Activity: { } running })
             return false;
 
         activity = running.Id;
@@ -89,24 +128,30 @@ public sealed partial class IntimacySystem
             return;
 
         EnsureComp<IntimacyParticipantComponent>(uid).Mood = mood;
-        if (_sessions.TryGetValue(uid, out var session))
-            RefreshBoth(session);
-        else
-            RefreshPanel(uid, force: true);
+        RefreshGroupOf(uid);
     }
 
     /// <summary>
-    ///     Ends <paramref name="uid"/>'s session and closes both panels, e.g. when something pulls them apart.
+    ///     Ends all of <paramref name="uid"/>'s sessions and closes the panels on both sides, e.g. when something pulls
+    ///     them away. The rest of a group carries on without them.
     /// </summary>
     public void StopIntimacy(EntityUid uid)
     {
-        if (_sessions.TryGetValue(uid, out var session))
-            EndSession(session, null);
-
-        foreach (var actor in new[] { uid, session?.Other(uid) })
+        foreach (var session in SessionsOf(uid).ToArray())
         {
-            if (actor is { } a && _openOn.TryGetValue(a, out var on) && !TerminatingOrDeleted(on))
-                _ui.CloseUi(on, IntimacyUiKey.Key, a);
+            var partner = session.Other(uid);
+            EndSession(session, null);
+            if (!TerminatingOrDeleted(uid))
+                _ui.CloseUi(uid, IntimacyUiKey.Key, partner);
+        }
+
+        if (_openOn.TryGetValue(uid, out var targets))
+        {
+            foreach (var target in targets.ToArray())
+            {
+                if (!TerminatingOrDeleted(target))
+                    _ui.CloseUi(target, IntimacyUiKey.Key, uid);
+            }
         }
     }
 
@@ -116,7 +161,7 @@ public sealed partial class IntimacySystem
     /// </summary>
     public bool TryNarrate(EntityUid uid, string text)
     {
-        if (!_sessions.TryGetValue(uid, out var session) || session.Ended)
+        if (MainSession(uid) is not { } session)
             return false;
 
         Narrate(session, uid, text);
@@ -213,7 +258,8 @@ public sealed partial class IntimacySystem
 
         foreach (var position in Positions)
         {
-            if (!HasLines($"intimacy-pos-{Key(position.ID)}"))
+            // Group arrangements narrate the positions they use themselves.
+            if (!position.GroupOnly && !HasLines($"intimacy-pos-{Key(position.ID)}"))
                 Log.Warning($"intimacyPosition {position.ID} has no narration (intimacy-pos-{Key(position.ID)}-1).");
 
             foreach (var slot in new[] { IntimacyRoleSlot.A, IntimacyRoleSlot.B })
@@ -243,6 +289,8 @@ public sealed partial class IntimacySystem
                     Log.Warning($"intimacyActivity {activity.ID} anatomy lines '{lines.Key}' have no narration (intimacy-activity-{anatomyId}-slow-1).");
             }
         }
+
+        ValidateGroupPrototypes();
 
         // Every genital a zone stands for needs a plain name in narration.
         foreach (var zone in Zones)

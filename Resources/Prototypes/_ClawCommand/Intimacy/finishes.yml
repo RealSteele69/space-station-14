@@ -1,0 +1,319 @@
+# Claw Command - ways to finish (the Climax menu of the intimacy panel). Offered by what's going on:
+#   own / tags: genitals (and their features) the one finishing has; partnerParts / partnerLacks: the partner's.
+#   activities: the running activity has to be one of these (empty: any you can climax in); anatomy: its anatomy
+#   lines ("vaginal", "penis"...); role: Lead or Partner of that activity (mutual ones count as both).
+#   zone: lands on this part of the partner; needsReach: only if the one finishing reaches it in the position.
+#   release: Inside (stays in them, leaks out slowly, overflows), Mouth (swallowed, the rest spills, a lot can make
+#   them sputter), On (marks them, drips to the floor when there's a lot), Self, None (held back at the edge).
+# How much comes out is the character's own reservoir (fuller, bigger, fertile: more). Narration: intimacy-finish.ftl
+# ("intimacy-finish-<id>[-<anatomy>][-small|normal|large|huge]-N", "-clothed-N" when it lands on clothes).
+
+# --- With a cock ---
+
+- type: intimacyFinish
+  id: Inside
+  name: intimacy-finish-name-inside
+  order: 1
+  own: [ Penis ]
+  activities: [ MakeLove ]
+  anatomy: [ vaginal, penis ]
+  role: Lead
+  release: Inside
+
+- type: intimacyFinish
+  id: InsideRidden
+  name: intimacy-finish-name-insideridden
+  order: 2
+  own: [ Penis ]
+  activities: [ Ride ]
+  role: Partner
+  release: Inside
+
+- type: intimacyFinish
+  id: InsideTaken
+  name: intimacy-finish-name-insidetaken
+  order: 3
+  own: [ Penis ]
+  activities: [ MakeLove ]
+  anatomy: [ taken ]
+  role: Partner
+  release: Inside
+
+- type: intimacyFinish
+  id: InsideAnal
+  name: intimacy-finish-name-insideanal
+  order: 4
+  own: [ Penis ]
+  activities: [ Anal ]
+  role: Lead
+  release: Inside
+
+- type: intimacyFinish
+  id: Knot
+  name: intimacy-finish-name-knot
+  order: 5
+  own: [ Penis ]
+  tags: [ knot ]
+  activities: [ MakeLove, Anal ]
+  role: Lead
+  release: Inside
+
+- type: intimacyFinish
+  id: KnotRidden
+  name: intimacy-finish-name-knotridden
+  order: 6
+  own: [ Penis ]
+  tags: [ knot ]
+  activities: [ Ride ]
+  role: Partner
+  release: Inside
+
+- type: intimacyFinish
+  id: Mouth
+  name: intimacy-finish-name-mouth
+  order: 10
+  own: [ Penis ]
+  activities: [ Oral ]
+  anatomy: [ penis ]
+  role: Partner
+  release: Mouth
+
+- type: intimacyFinish
+  id: Throat
+  name: intimacy-finish-name-throat
+  order: 11
+  own: [ Penis ]
+  activities: [ Oral ]
+  anatomy: [ penis ]
+  role: Partner
+  release: Mouth
+
+- type: intimacyFinish
+  id: Tongue
+  name: intimacy-finish-name-tongue
+  order: 12
+  own: [ Penis ]
+  activities: [ Oral, HandPleasure, Titfuck ]
+  zone: Lips
+  release: Mouth
+
+- type: intimacyFinish
+  id: Mouth69
+  name: intimacy-finish-name-mouth69
+  order: 13
+  own: [ Penis ]
+  activities: [ SixtyNine ]
+  release: Mouth
+
+- type: intimacyFinish
+  id: BetweenBreasts
+  name: intimacy-finish-name-betweenbreasts
+  order: 14
+  own: [ Penis ]
+  partnerParts: [ Breasts ]
+  activities: [ Titfuck ]
+  role: Partner
+  zone: Breasts
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: InHand
+  name: intimacy-finish-name-inhand
+  order: 15
+  own: [ Penis ]
+  activities: [ HandPleasure ]
+  anatomy: [ penis ]
+  role: Partner
+  zone: Hands
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: OverFeet
+  name: intimacy-finish-name-overfeet
+  order: 16
+  own: [ Penis ]
+  activities: [ FootPlay ]
+  role: Partner
+  zone: Feet
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: Face
+  name: intimacy-finish-name-face
+  order: 20
+  own: [ Penis ]
+  zone: Face
+  release: On
+
+- type: intimacyFinish
+  id: Breasts
+  name: intimacy-finish-name-breasts
+  order: 21
+  own: [ Penis ]
+  partnerParts: [ Breasts ]
+  zone: Breasts
+  release: On
+
+- type: intimacyFinish
+  id: Chest
+  name: intimacy-finish-name-chest
+  order: 22
+  own: [ Penis ]
+  partnerLacks: [ Breasts ]
+  zone: Chest
+  release: On
+
+- type: intimacyFinish
+  id: Belly
+  name: intimacy-finish-name-belly
+  order: 23
+  own: [ Penis ]
+  zone: Belly
+  release: On
+
+- type: intimacyFinish
+  id: Back
+  name: intimacy-finish-name-back
+  order: 24
+  own: [ Penis ]
+  zone: Back
+  release: On
+
+- type: intimacyFinish
+  id: Rear
+  name: intimacy-finish-name-rear
+  order: 25
+  own: [ Penis ]
+  zone: Rear
+  release: On
+
+- type: intimacyFinish
+  id: Thighs
+  name: intimacy-finish-name-thighs
+  order: 26
+  own: [ Penis ]
+  zone: Thighs
+  release: On
+
+- type: intimacyFinish
+  id: Feet
+  name: intimacy-finish-name-feet
+  order: 27
+  own: [ Penis ]
+  zone: Feet
+  release: On
+
+- type: intimacyFinish
+  id: Hair
+  name: intimacy-finish-name-hair
+  order: 28
+  own: [ Penis ]
+  zone: Hair
+  release: On
+
+# --- With a pussy ---
+
+- type: intimacyFinish
+  id: Clench
+  name: intimacy-finish-name-clench
+  order: 40
+  own: [ Vagina ]
+  activities: [ MakeLove, Ride ]
+  anatomy: [ vaginal, taken ]
+  zone: Groin
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: Scissor
+  name: intimacy-finish-name-scissor
+  order: 41
+  own: [ Vagina ]
+  activities: [ MakeLove ]
+  anatomy: [ scissor ]
+  zone: Groin
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: OnTongue
+  name: intimacy-finish-name-ontongue
+  order: 42
+  own: [ Vagina ]
+  activities: [ Oral, Worship ]
+  anatomy: [ vagina ]
+  role: Partner
+  release: Mouth
+
+- type: intimacyFinish
+  id: SquirtFace
+  name: intimacy-finish-name-squirtface
+  order: 43
+  own: [ Vagina ]
+  activities: [ Oral, Worship, SixtyNine ]
+  zone: Face
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: AroundFingers
+  name: intimacy-finish-name-aroundfingers
+  order: 44
+  own: [ Vagina ]
+  activities: [ HandPleasure ]
+  anatomy: [ vagina ]
+  role: Partner
+  zone: Hands
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: Squirt
+  name: intimacy-finish-name-squirt
+  order: 45
+  own: [ Vagina ]
+  zone: Belly
+  release: On
+
+- type: intimacyFinish
+  id: SquirtThighs
+  name: intimacy-finish-name-squirtthighs
+  order: 46
+  own: [ Vagina ]
+  zone: Thighs
+  release: On
+
+# --- Anyone ---
+
+- type: intimacyFinish
+  id: Taken
+  name: intimacy-finish-name-taken
+  order: 50
+  activities: [ Anal ]
+  role: Partner
+  release: Self
+
+- type: intimacyFinish
+  id: Grinding
+  name: intimacy-finish-name-grinding
+  order: 51
+  activities: [ Grind ]
+  zone: Hips
+  needsReach: false
+  release: On
+
+- type: intimacyFinish
+  id: Self
+  name: intimacy-finish-name-self
+  order: 60
+  release: Self
+
+- type: intimacyFinish
+  id: Edge
+  name: intimacy-finish-name-edge
+  description: intimacy-finish-desc-edge
+  order: 70
+  release: None

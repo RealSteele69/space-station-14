@@ -49,6 +49,9 @@ public sealed partial class IntimacySystem
         _anatomies = null;
         _genitalsByMarking = null;
         _layerCache.Clear();
+        _arrangements = null;
+        _finishes = null;
+        _castingCache.Clear();
         _genitalCache.Clear();
         _variantCounts.Clear();
         ClearClothingCaches();
@@ -392,27 +395,30 @@ public sealed partial class IntimacySystem
             state.Zones.Add(entry);
         }
 
+        // In a group arrangement the pair's position belongs to the group: nothing to pick here.
+        var arrangementLock = ArrangementLock(session);
         foreach (var option in Positions)
         {
-            if (option.ID == position.ID && option.Symmetric)
+            if (option.GroupOnly || option.ID == position.ID && option.Symmetric)
                 continue;
 
             state.Positions.Add(new IntimacyPositionOption
             {
                 Position = option.ID,
-                BlockedA = PositionBlocked(option, IntimacyRoleSlot.A, actor, partner),
-                BlockedB = option.Symmetric ? null : PositionBlocked(option, IntimacyRoleSlot.B, actor, partner),
+                BlockedA = arrangementLock ?? PostureConflict(session, option, IntimacyRoleSlot.A, actor)
+                           ?? PositionBlocked(option, IntimacyRoleSlot.A, actor, partner),
+                BlockedB = option.Symmetric
+                    ? null
+                    : arrangementLock ?? PostureConflict(session, option, IntimacyRoleSlot.B, actor)
+                      ?? PositionBlocked(option, IntimacyRoleSlot.B, actor, partner),
                 SizePlay = option.DependsOnSize,
             });
         }
 
+        var groupBlocked = ActivityGroupBlocked(session);
         foreach (var link in position.Activities)
         {
-            state.Activities.Add(new IntimacyActivityOption
-            {
-                Activity = link.Activity,
-                Blocked = ActivityBlocked(session, link, actor, state.View),
-            });
+            AddActivityOptions(state, session, link, actor, partner, groupBlocked);
         }
 
         // Activities that go wherever the reach is right (oral, by hand), when either side has it here.
@@ -424,11 +430,7 @@ public sealed partial class IntimacySystem
             if (!ReachesForActivity(session, actor, partner, need) && !ReachesForActivity(session, partner, actor, need))
                 continue;
 
-            state.Activities.Add(new IntimacyActivityOption
-            {
-                Activity = activity.ID,
-                Blocked = ActivityBlocked(session, AnyPositionLink(activity), actor, state.View),
-            });
+            AddActivityOptions(state, session, AnyPositionLink(activity), actor, partner, groupBlocked);
         }
 
         if (session.Activity is { } running && _proto.TryIndex(running.Id, out var runningProto))
@@ -439,6 +441,10 @@ public sealed partial class IntimacySystem
                 Pace = running.Pace,
                 Paces = runningProto.Paces,
                 ILead = running.Lead == actor,
+                Grouped = running.Group != null,
+                VariantName = running.Variant is { } variantKey && ActivityVariants(runningProto, running.Lead, session.Other(running.Lead)).Count > 0
+                    ? VariantName(runningProto, variantKey)
+                    : null,
             };
         }
 
@@ -450,15 +456,70 @@ public sealed partial class IntimacySystem
 
         state.ClimaxBlocked = ClimaxBlocked(session, actor);
         state.CanClimax = state.ClimaxBlocked == null;
+        if (state.CanClimax)
+        {
+            foreach (var finish in AvailableFinishes(session, actor))
+            {
+                state.Finishes.Add(new IntimacyFinishOption
+                {
+                    Finish = finish.ID,
+                    Name = Loc.GetString(finish.Name, ("target", Ident(partner))),
+                    Description = finish.Description is { } description ? Loc.GetString(description, ("target", Ident(partner))) : null,
+                });
+            }
+
+            state.CanClimaxTogether = state.Finishes.Count > 0 && ClimaxBlocked(session, partner) == null
+                                      && DefaultFinish(session, partner) != null;
+        }
+
         return state;
+    }
+
+    /// <summary>
+    ///     Adds an activity to the panel, once per version when the two bodies make it ambiguous (oral on someone
+    ///     with both a cock and a pussy gets a button for each).
+    /// </summary>
+    private void AddActivityOptions(
+        IntimacyUiState state,
+        Session session,
+        IntimacyPositionActivity link,
+        EntityUid actor,
+        EntityUid partner,
+        string? groupBlocked)
+    {
+        var blocked = groupBlocked ?? ActivityBlocked(session, link, actor, state.View);
+        if (!_proto.TryIndex(link.Activity, out var activity))
+            return;
+
+        var variants = ActivityVariants(activity, actor, partner);
+        if (variants.Count == 0)
+        {
+            state.Activities.Add(new IntimacyActivityOption { Activity = link.Activity, Blocked = blocked });
+            return;
+        }
+
+        foreach (var variant in variants)
+        {
+            state.Activities.Add(new IntimacyActivityOption
+            {
+                Activity = link.Activity,
+                Variant = variant.Key,
+                VariantName = VariantName(activity, variant.Key),
+                Blocked = blocked,
+            });
+        }
     }
 
     private string WaitingReason(EntityUid actor, EntityUid partner)
     {
         var who = Identity.Entity(partner, EntityManager);
 
-        if (_openOn.TryGetValue(partner, out var theirs) && theirs != actor)
-            return Loc.GetString("intimacy-waiting-elsewhere", ("target", who));
+        if (IsOpenOn(partner, actor))
+        {
+            return CanPair(actor, partner, out var reason)
+                ? Loc.GetString("intimacy-waiting", ("target", who))
+                : reason;
+        }
 
         if (!InvitesEnabled(partner))
             return Loc.GetString("intimacy-waiting-no-invites", ("target", who));
@@ -661,6 +722,14 @@ public sealed partial class IntimacySystem
                 : Loc.GetString(fromMe ? "intimacy-proposal-position-mine" : "intimacy-proposal-position-theirs",
                     ("user", proposer), ("position", name), ("role", roleName));
         }
+        else if (pending.Kind == IntimacyProposalKind.ClimaxTogether)
+        {
+            var finish = _proto.TryIndex<IntimacyFinishPrototype>(pending.Id, out var finishProto)
+                ? Loc.GetString(finishProto.Name, ("target", Ident(session.Other(pending.From))))
+                : pending.Id;
+            state.Text = Loc.GetString(fromMe ? "intimacy-proposal-together-mine" : "intimacy-proposal-together-theirs",
+                ("user", proposer), ("finish", finish));
+        }
         else if (_proto.TryIndex<IntimacyActivityPrototype>(pending.Id, out var activity))
         {
             state.Text = Loc.GetString(fromMe ? "intimacy-proposal-activity-mine" : "intimacy-proposal-activity-theirs",
@@ -697,20 +766,5 @@ public sealed partial class IntimacySystem
             if (voice.Feminine != null || voice.Masculine != null)
                 yield return voice;
         }
-    }
-
-    private string? ClimaxBlocked(Session session, EntityUid uid)
-    {
-        if (session.Activity is not { } running
-            || !_proto.TryIndex(running.Id, out var activity)
-            || !activity.Climax)
-        {
-            return Loc.GetString("intimacy-blocked-climax-activity");
-        }
-
-        if (TryComp<IntimacyParticipantComponent>(uid, out var participant) && participant.NextClimax > _timing.CurTime)
-            return Loc.GetString("intimacy-blocked-climax-recovering");
-
-        return null;
     }
 }

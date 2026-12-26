@@ -1,0 +1,385 @@
+# Claw Command - what a group does together in an arrangement (arrangements.yml lists which). Each link runs one
+# ordinary activity between two places (lead first): the first of its list that the two bodies and their clothes
+# allow, so every mix of genitals finds something. variant picks the version for bodies with both ("penis" /
+# "vagina"); optional links are skipped when they can't happen. All links share one pace.
+# anatomyLines: group lines for particular bodies ("intimacy-gact-<id>-<key>-<stage>-N"), first match wins.
+# Narration: intimacy-group.ftl; between group lines, each link's own activity lines play.
+
+- type: intimacyGroupActivity
+  id: Spitroast
+  name: intimacy-gact-name-spitroast
+  description: intimacy-gact-desc-spitroast
+  order: 1
+  links:
+  - lead: behind
+    partner: middle
+    activities: [ MakeLove, Anal, Grind ]
+  - lead: middle
+    partner: front
+    activities: [ Oral ]
+  - lead: front
+    partner: behind
+    activities: [ MakeOut ]
+    optional: true
+  anatomyLines:
+  - key: twococks
+    parts:
+      front: [ Penis ]
+      behind: [ Penis ]
+  - key: pussies
+    parts:
+      front: [ Vagina ]
+      behind: [ Vagina ]
+
+- type: intimacyGroupActivity
+  id: BothEndsByMouth
+  name: intimacy-gact-name-bothendsbymouth
+  description: intimacy-gact-desc-bothendsbymouth
+  order: 2
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 9.5, 8, 7 ]
+  links:
+  - lead: behind
+    partner: middle
+    activities: [ Worship ]
+  - lead: middle
+    partner: front
+    activities: [ Oral ]
+
+- type: intimacyGroupActivity
+  id: Sandwich
+  name: intimacy-gact-name-sandwich
+  description: intimacy-gact-desc-sandwich
+  order: 3
+  links:
+  - lead: back
+    partner: middle
+    activities: [ Anal, MakeLove, Grind ]
+  - lead: front
+    partner: middle
+    activities: [ MakeLove, Grind ]
+  - lead: front
+    partner: back
+    activities: [ MakeOut ]
+    optional: true
+  anatomyLines:
+  - key: dp
+    parts:
+      front: [ Penis ]
+      back: [ Penis ]
+      middle: [ Vagina ]
+  - key: twococks
+    parts:
+      front: [ Penis ]
+      back: [ Penis ]
+
+- type: intimacyGroupActivity
+  id: SandwichGrind
+  name: intimacy-gact-name-sandwichgrind
+  description: intimacy-gact-desc-sandwichgrind
+  order: 4
+  links:
+  - lead: back
+    partner: middle
+    activities: [ Grind ]
+  - lead: front
+    partner: middle
+    activities: [ Grind ]
+  - lead: front
+    partner: back
+    activities: [ MakeOut ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: TwoMouths
+  name: intimacy-gact-name-twomouths
+  description: intimacy-gact-desc-twomouths
+  order: 5
+  links:
+  - lead: left
+    partner: standing
+    activities: [ Oral ]
+    variant: penis
+  - lead: right
+    partner: standing
+    activities: [ Oral ]
+    variant: vagina
+  - lead: left
+    partner: right
+    activities: [ MakeOut ]
+    optional: true
+  - lead: behind
+    partner: standing
+    activities: [ Grind ]
+    optional: true
+  anatomyLines:
+  - key: both
+    parts:
+      standing: [ Penis, Vagina ]
+  - key: cock
+    parts:
+      standing: [ Penis ]
+  - key: pussy
+    parts:
+      standing: [ Vagina ]
+
+- type: intimacyGroupActivity
+  id: Worshipped
+  name: intimacy-gact-name-worshipped
+  description: intimacy-gact-desc-worshipped
+  order: 6
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 10, 8.5, 7 ]
+  links:
+  - lead: left
+    partner: standing
+    activities: [ Worship ]
+  - lead: right
+    partner: standing
+    activities: [ AdoreFeet ]
+  - lead: behind
+    partner: standing
+    activities: [ Grind ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: CentreTaken
+  name: intimacy-gact-name-centretaken
+  description: intimacy-gact-desc-centretaken
+  order: 7
+  links:
+  - lead: between
+    partner: centre
+    activities: [ MakeLove, Anal, Oral ]
+  - lead: centre
+    partner: head
+    activities: [ Oral ]
+    optional: true
+  - lead: side
+    partner: centre
+    activities: [ MakeOut ]
+    optional: true
+  anatomyLines:
+  - key: cock
+    parts:
+      between: [ Penis ]
+
+- type: intimacyGroupActivity
+  id: Lavished
+  name: intimacy-gact-name-lavished
+  description: intimacy-gact-desc-lavished
+  order: 8
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 10, 8.5, 7 ]
+  links:
+  - lead: between
+    partner: centre
+    activities: [ Worship, Oral ]
+  - lead: head
+    partner: centre
+    activities: [ MakeOut ]
+  - lead: side
+    partner: centre
+    activities: [ Snuggle ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: RideAndSit
+  name: intimacy-gact-name-rideandsit
+  description: intimacy-gact-desc-rideandsit
+  order: 9
+  links:
+  - lead: rider
+    partner: beneath
+    activities: [ Ride, Grind ]
+  - lead: beneath
+    partner: sitter
+    activities: [ Worship ]
+  - lead: rider
+    partner: sitter
+    activities: [ MakeOut ]
+    optional: true
+  anatomyLines:
+  - key: cock
+    parts:
+      beneath: [ Penis ]
+
+- type: intimacyGroupActivity
+  id: LapAndKneel
+  name: intimacy-gact-name-lapandkneel
+  description: intimacy-gact-desc-lapandkneel
+  order: 10
+  links:
+  - lead: lap
+    partner: seated
+    activities: [ Ride, Grind ]
+  - lead: kneeler
+    partner: lap
+    activities: [ Oral, Worship ]
+  anatomyLines:
+  - key: cock
+    parts:
+      seated: [ Penis ]
+
+- type: intimacyGroupActivity
+  id: DaisyChain
+  name: intimacy-gact-name-daisychain
+  description: intimacy-gact-desc-daisychain
+  order: 11
+  paces: [ Slow, Steady, Fast, Frantic ]
+  links:
+  - lead: first
+    partner: second
+    activities: [ Oral ]
+  - lead: second
+    partner: third
+    activities: [ Oral ]
+  - lead: third
+    partner: first
+    activities: [ Oral ]
+
+- type: intimacyGroupActivity
+  id: DaisyChainFour
+  name: intimacy-gact-name-daisychain
+  description: intimacy-gact-desc-daisychain
+  order: 12
+  links:
+  - lead: first
+    partner: second
+    activities: [ Oral ]
+  - lead: second
+    partner: third
+    activities: [ Oral ]
+  - lead: third
+    partner: fourth
+    activities: [ Oral ]
+  - lead: fourth
+    partner: first
+    activities: [ Oral ]
+
+- type: intimacyGroupActivity
+  id: SideBySide
+  name: intimacy-gact-name-sidebyside
+  description: intimacy-gact-desc-sidebyside
+  order: 13
+  links:
+  - lead: lefttop
+    partner: leftbottom
+    activities: [ MakeLove, Grind ]
+  - lead: righttop
+    partner: rightbottom
+    activities: [ MakeLove, Grind ]
+  - lead: leftbottom
+    partner: rightbottom
+    activities: [ MakeOut ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: SideBySideKiss
+  name: intimacy-gact-name-sidebysidekiss
+  description: intimacy-gact-desc-sidebysidekiss
+  order: 14
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 10, 8.5, 7 ]
+  links:
+  - lead: lefttop
+    partner: leftbottom
+    activities: [ Grind ]
+  - lead: righttop
+    partner: rightbottom
+    activities: [ Grind ]
+  - lead: lefttop
+    partner: righttop
+    activities: [ MakeOut ]
+  - lead: leftbottom
+    partner: rightbottom
+    activities: [ MakeOut ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: Pile
+  name: intimacy-gact-name-pile
+  description: intimacy-gact-desc-pile
+  order: 15
+  paces: [ Slow ]
+  lineIntervals: [ 13 ]
+  groupLineChance: 0.65
+  links:
+  - lead: first
+    partner: second
+    activities: [ Snuggle ]
+  - lead: second
+    partner: third
+    activities: [ Snuggle ]
+  - lead: fourth
+    partner: first
+    activities: [ Snuggle ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: PileMakeOut
+  name: intimacy-gact-name-pilemakeout
+  description: intimacy-gact-desc-pilemakeout
+  order: 16
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 10, 8.5, 7 ]
+  links:
+  - lead: first
+    partner: second
+    activities: [ MakeOut ]
+  - lead: second
+    partner: third
+    activities: [ MakeOut ]
+  - lead: third
+    partner: first
+    activities: [ Grind ]
+    optional: true
+  - lead: fourth
+    partner: first
+    activities: [ MakeOut ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: SharedKiss
+  name: intimacy-gact-name-sharedkiss
+  description: intimacy-gact-desc-sharedkiss
+  order: 17
+  paces: [ Slow, Steady, Fast ]
+  lineIntervals: [ 10, 8.5, 7 ]
+  groupLineChance: 0.55
+  links:
+  - lead: first
+    partner: second
+    activities: [ MakeOut ]
+  - lead: second
+    partner: third
+    activities: [ MakeOut ]
+  - lead: third
+    partner: first
+    activities: [ MakeOut ]
+    optional: true
+  - lead: fourth
+    partner: first
+    activities: [ MakeOut ]
+    optional: true
+
+- type: intimacyGroupActivity
+  id: HuddleGrind
+  name: intimacy-gact-name-huddlegrind
+  description: intimacy-gact-desc-huddlegrind
+  order: 18
+  links:
+  - lead: first
+    partner: second
+    activities: [ Grind ]
+  - lead: second
+    partner: third
+    activities: [ Grind ]
+  - lead: third
+    partner: first
+    activities: [ MakeOut ]
+    optional: true
+  - lead: fourth
+    partner: first
+    activities: [ Grind ]
+    optional: true

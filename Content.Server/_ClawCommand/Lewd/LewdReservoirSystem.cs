@@ -108,6 +108,21 @@ public sealed partial class LewdReservoirSystem : EntitySystem
     /// <returns>False if there was nothing to release.</returns>
     public bool Release(EntityUid uid)
     {
+        if (!TryTake(uid, out var released))
+            return false;
+
+        Spill(uid, released, CompOrNull<LewdReservoirComponent>(uid)?.MinVisibleRelease);
+        return true;
+    }
+
+    /// <summary>
+    ///     Takes what one climax gives up out of the reservoir (a fraction of what's there, never everything), for the
+    ///     caller to put somewhere: on the floor, on or in a partner. Tells the owner how full they now feel.
+    /// </summary>
+    /// <returns>False if there was nothing to release.</returns>
+    public bool TryTake(EntityUid uid, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Solution? released)
+    {
+        released = null;
         if (!EnsureReservoir(uid)
             || !TryComp<LewdReservoirComponent>(uid, out var comp)
             || !TryGetSolution(uid, out var solution))
@@ -121,18 +136,32 @@ public sealed partial class LewdReservoirSystem : EntitySystem
 
         // Never everything at once: a fraction of whatever is there, so back-to-back attempts give less and less.
         var amount = FixedPoint2.Max(FixedPoint2.Epsilon, contents * comp.ReleaseFraction);
-        var released = _solution.SplitSolution(solution.Value, amount);
-
-        // Tiny amounts don't leave anything you'd notice on the floor.
-        if (released.Volume >= comp.MinVisibleRelease
-            && _puddle.TrySpillAt(uid, released, out var puddle, sound: false))
-        {
-            // Lets the client draw it as a varied splatter and examine describe how much is there.
-            EnsureComp<LewdSplatterComponent>(puddle);
-        }
+        released = _solution.SplitSolution(solution.Value, amount);
 
         ReportFullness((uid, comp), force: true);
         return true;
+    }
+
+    /// <summary>
+    ///     Spills bodily fluid at <paramref name="at"/> as a lewd splatter. Tiny amounts don't leave anything you'd
+    ///     notice on the floor.
+    /// </summary>
+    public void Spill(EntityUid at, Solution solution, FixedPoint2? minVisible = null)
+    {
+        if (solution.Volume < (minVisible ?? FixedPoint2.New(1)))
+            return;
+
+        // Lets the client draw it as a varied splatter and examine describe how much is there.
+        if (_puddle.TrySpillAt(at, solution, out var puddle, sound: false))
+            EnsureComp<LewdSplatterComponent>(puddle);
+    }
+
+    /// <summary>
+    ///     "cum" or "slick": what the character's reservoir holds, for text keys.
+    /// </summary>
+    public string FluidKey(EntityUid uid)
+    {
+        return TryComp<LewdReservoirComponent>(uid, out var comp) && comp.Reagent != "Cum" ? "slick" : "cum";
     }
 
     /// <summary>

@@ -262,7 +262,7 @@ public sealed partial class IntimacySystem
     private void OnSetStatus(EntityUid target, IntimacyPanelComponent comp, IntimacySetStatusMessage msg)
     {
         var actor = msg.Actor;
-        if (!_openOn.TryGetValue(actor, out var on) || on != target
+        if (!IsOpenOn(actor, target)
             || !Enum.IsDefined(msg.Stance) || !_proto.TryIndex(msg.Mood, out var newMood))
         {
             return;
@@ -334,86 +334,6 @@ public sealed partial class IntimacySystem
 
         keys.Add(turnKey);
         Narrate(session, actor, PickLine(keys, ("user", Ident(actor)), ("target", Ident(target))));
-
-        RefreshBoth(session);
-    }
-
-    private void OnClimax(EntityUid target, IntimacyPanelComponent comp, IntimacyClimaxMessage msg)
-    {
-        var actor = msg.Actor;
-        if (!TryGetSession(actor, target, out var session))
-            return;
-
-        if (ClimaxBlocked(session, actor) is { } blocked)
-        {
-            _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
-            return;
-        }
-
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
-        var cooldown = Math.Max(10f, Cfg.GetCVar(ClawCCVars.IntimacyClimaxCooldown));
-        me.NextClimax = _timing.CurTime + TimeSpan.FromSeconds(cooldown);
-        var stance = StanceKey(actor);
-        if (AfterClimaxMood() is { } afterglow)
-            me.Mood = afterglow.ID;
-
-        if (_proto.TryIndex(MoanVoice, out var moan))
-            PlayVoice(actor, moan, heated: true);
-
-        var keys = new List<string>(12);
-
-        // Lines for what they're doing and the bodies doing it: the one being taken by mouth spilling over a
-        // tongue, the one riding clenching down ("intimacy-climax-oral-penis-partner").
-        if (session.Activity is { } climaxActivity
-            && _proto.TryIndex(climaxActivity.Id, out var climaxProto)
-            && _random.Prob(0.85f))
-        {
-            var activityKey = Key(climaxProto.ID);
-            var role = actor == climaxActivity.Lead ? "lead" : "partner";
-            if (AnatomyLinesFor(climaxProto, climaxActivity.Lead, session.Other(climaxActivity.Lead)) is { } anatomy)
-                keys.Add($"intimacy-climax-{activityKey}-{anatomy.Key}-{role}");
-
-            keys.Add($"intimacy-climax-{activityKey}-{role}");
-        }
-
-        var sizeWords = SizeWords(actor, target, IntimacySizeAxis.Overall, standing: false);
-        if (RollSize(sizeWords, SizeClimaxChance))
-            keys.AddRange(SizeKeys("intimacy-climax", sizeWords));
-
-        // Their own body: how a penis or a pussy finishes.
-        var ownParts = new List<string>(2);
-        var genitals = GenitalsOf(actor);
-        if (genitals.ContainsKey(IntimacyGenitalPart.Penis))
-            ownParts.Add("intimacy-climax-penis");
-
-        if (genitals.ContainsKey(IntimacyGenitalPart.Vagina))
-            ownParts.Add("intimacy-climax-vagina");
-
-        _random.Shuffle(ownParts);
-        if (_random.Prob(0.7f))
-            keys.AddRange(ownParts);
-
-        if (stance != null)
-            keys.Add($"intimacy-climax-{stance}");
-
-        keys.Add("intimacy-climax");
-        Narrate(session, actor, PickLine(keys, ("user", Ident(actor)), ("target", Ident(target))));
-
-        // The existing fluid system: only with nothing in the way, like the self "Climax" verb.
-        if (LowerBodyExposed(actor))
-            _reservoir.Release(actor);
-
-        React(session, target, actor, IntimacyFeeling.Pleasure, 0.8f, null, _random.Prob(0.5f));
-
-        ProtoId<IntimacyActivityPrototype>? activityId = session.Activity?.Id;
-        if (activityId is { } runningId && _proto.TryIndex(runningId, out var runningActivity))
-            ApplyEffects(runningActivity.ClimaxEffects, actor, target);
-
-        var climax = new IntimacyClimaxEvent(target, activityId);
-        RaiseLocalEvent(actor, ref climax);
-
-        _adminLog.Add(LogType.Intimacy, LogImpact.Low,
-            $"{ToPrettyString(actor):player} climaxed with {ToPrettyString(target):player}");
 
         RefreshBoth(session);
     }

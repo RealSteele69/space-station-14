@@ -16,6 +16,8 @@ public sealed partial class IntimacySystem
 {
     private static readonly ProtoId<IntimacyZonePrototype> FeetZone = "Feet";
     private static readonly ProtoId<IntimacyZonePrototype> HandsZone = "Hands";
+    private static readonly ProtoId<IntimacyZonePrototype> LipsZone = "Lips";
+    private static readonly ProtoId<IntimacyZonePrototype> BellyZone = "Belly";
 
     // How often a line goes for the species when one fits.
     private const float SpeciesActionLineChance = 0.5f;

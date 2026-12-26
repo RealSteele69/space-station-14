@@ -2,38 +2,25 @@
 
 using Content.Shared._ClawCommand.Intimacy;
 using JetBrains.Annotations;
-using Robust.Client.UserInterface;
 
 namespace Content.Client._ClawCommand.Intimacy;
 
 /// <summary>
-///     Claw Command - the intimacy panel, opened by the one looking at <see cref="BoundUserInterface.Owner"/>.
-///     Closing it ends the moment for both.
+///     Claw Command - the intimacy panel on one partner (<see cref="BoundUserInterface.Owner"/>). The player can have
+///     it open on several people at once; <see cref="IntimacySystem"/> shows them all in one window. Closing it on
+///     someone ends the moment with them, for both.
 /// </summary>
 [UsedImplicitly]
 public sealed class IntimacyBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [ViewVariables]
-    private IntimacyWindow? _window;
+    private IntimacySystem? _system;
 
     protected override void Open()
     {
         base.Open();
 
-        _window = this.CreateWindow<IntimacyWindow>();
-        _window.SetPartner(Owner);
-
-        _window.OnAct += (zone, action, firmness, intent) => SendMessage(new IntimacyActMessage(zone, action, firmness, intent));
-        _window.OnProposePosition += (position, role) => SendMessage(new IntimacyProposePositionMessage(position, role));
-        _window.OnProposeActivity += activity => SendMessage(new IntimacyProposeActivityMessage(activity));
-        _window.OnRespond += accept => SendMessage(new IntimacyRespondMessage(accept));
-        _window.OnSetPace += pace => SendMessage(new IntimacySetPaceMessage(pace));
-        _window.OnStopActivity += () => SendMessage(new IntimacyStopActivityMessage());
-        _window.OnLeavePosition += () => SendMessage(new IntimacyLeavePositionMessage());
-        _window.OnTurnPartner += () => SendMessage(new IntimacyTurnPartnerMessage());
-        _window.OnClimax += () => SendMessage(new IntimacyClimaxMessage());
-        _window.OnSetStatus += (stance, mood) => SendMessage(new IntimacySetStatusMessage(stance, mood));
-        _window.OnVoice += voice => SendMessage(new IntimacyVoiceMessage(voice));
+        _system = EntMan.System<IntimacySystem>();
+        _system.Attach(this);
     }
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
@@ -43,11 +30,19 @@ public sealed class IntimacyBoundUserInterface(EntityUid owner, Enum uiKey) : Bo
         switch (message)
         {
             case IntimacyStateMessage state:
-                _window?.UpdateState(state.State);
+                _system?.ReceiveState(Owner, state.State);
                 break;
             case IntimacyLogMessage log:
-                _window?.AddLog(log.Text);
+                _system?.ReceiveLog(log.Text);
                 break;
         }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+
+        if (disposing)
+            _system?.Detach(this);
     }
 }

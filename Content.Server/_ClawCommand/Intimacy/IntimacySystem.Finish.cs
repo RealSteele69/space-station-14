@@ -24,7 +24,11 @@ public sealed partial class IntimacySystem
 {
     [Dependency] private LewdMessSystem _mess = default!;
 
-    private static readonly TimeSpan EdgeCooldown = TimeSpan.FromSeconds(20);
+    /// <summary>
+    ///     Only against double clicks and chat spam: clicks this soon after a climax are ignored, silently. The finish
+    ///     buttons stay where they are.
+    /// </summary>
+    private static readonly TimeSpan ClimaxClickGuard = TimeSpan.FromSeconds(1.5);
 
     /// <summary>
     ///     What a mouth takes before the rest spills over.
@@ -62,6 +66,9 @@ public sealed partial class IntimacySystem
             _popup.PopupEntity(blocked, actor, actor, PopupType.SmallCaution);
             return;
         }
+
+        if (TryComp<IntimacyParticipantComponent>(actor, out var participant) && participant.NextClimax > _timing.CurTime)
+            return;
 
         var finish = msg.Finish is { } id && _proto.TryIndex(id, out var chosen) ? chosen : DefaultFinish(session, actor);
         if (finish == null || !AvailableFinishes(session, actor).Contains(finish))
@@ -130,8 +137,13 @@ public sealed partial class IntimacySystem
             return Loc.GetString("intimacy-blocked-climax-activity");
         }
 
-        if (TryComp<IntimacyParticipantComponent>(uid, out var participant) && participant.NextClimax > _timing.CurTime)
+        // A server can still set a real recovery time (ic.intimacy_climax_cooldown); by default there is none.
+        if (Cfg.GetCVar(ClawCCVars.IntimacyClimaxCooldown) > 0f
+            && TryComp<IntimacyParticipantComponent>(uid, out var participant)
+            && participant.NextClimax > _timing.CurTime)
+        {
             return Loc.GetString("intimacy-blocked-climax-recovering");
+        }
 
         return null;
     }
@@ -220,7 +232,7 @@ public sealed partial class IntimacySystem
         // Holding back: right at the edge and no further. Nothing comes out, and they're ready again soon.
         if (finish.Release == IntimacyRelease.None)
         {
-            me.NextClimax = now + EdgeCooldown;
+            me.NextClimax = now + ClimaxClickGuard;
             Narrate(session, actor, PickLine(FinishKeys(finish, session, null), FinishArgs(actor, target, finish, null)));
             React(session, target, actor, IntimacyFeeling.Needy, 0.6f, null, _random.Prob(0.4f));
             _adminLog.Add(LogType.Intimacy, LogImpact.Low,
@@ -228,8 +240,8 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        var cooldown = Math.Max(10f, Cfg.GetCVar(ClawCCVars.IntimacyClimaxCooldown));
-        me.NextClimax = now + TimeSpan.FromSeconds(cooldown);
+        var cooldown = TimeSpan.FromSeconds(Math.Max(0f, Cfg.GetCVar(ClawCCVars.IntimacyClimaxCooldown)));
+        me.NextClimax = now + (cooldown > ClimaxClickGuard ? cooldown : ClimaxClickGuard);
         var stance = StanceKey(actor);
         if (AfterClimaxMood() is { } afterglow)
             me.Mood = afterglow.ID;

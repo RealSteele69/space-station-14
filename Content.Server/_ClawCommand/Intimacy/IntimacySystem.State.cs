@@ -716,11 +716,13 @@ public sealed partial class IntimacySystem
             state.MyRole = myRole;
             var name = Loc.GetString(position.Name);
             var roleName = Loc.GetString(position.GetRole(myRole).Name);
+            var otherRole = Loc.GetString(position.GetRole(Opposite(myRole)).Name);
+            var other = Ident(session.Other(viewer));
             state.Text = position.Symmetric
                 ? Loc.GetString(fromMe ? "intimacy-proposal-position-mine-symmetric" : "intimacy-proposal-position-theirs-symmetric",
                     ("user", proposer), ("position", name))
                 : Loc.GetString(fromMe ? "intimacy-proposal-position-mine" : "intimacy-proposal-position-theirs",
-                    ("user", proposer), ("position", name), ("role", roleName));
+                    ("user", proposer), ("position", name), ("role", roleName), ("other", otherRole), ("target", other));
         }
         else if (pending.Kind == IntimacyProposalKind.ClimaxTogether)
         {

@@ -7,6 +7,10 @@ intimacy-via-under = {" "}under {POSS-ADJ($target)} {$clothing}
 intimacy-via-aside = {" "}pushing {POSS-ADJ($target)} {$clothing} aside
 intimacy-via-under-then = , then under {POSS-ADJ($target)} {$clothing}
 intimacy-via-aside-then = , {POSS-ADJ($target)} {$clothing} tugged aside
+intimacy-via-open-top = , {POSS-ADJ($target)} {$clothing} unzipped down the front
+intimacy-via-open-top-then = , {POSS-ADJ($target)} {$clothing} pulled open
+intimacy-via-open-bottom = , {POSS-ADJ($target)} {$clothing} tugged down past {POSS-ADJ($target)} hips
+intimacy-via-open-bottom-then = , {POSS-ADJ($target)} {$clothing} pushed down out of the way
 
 ## Why it can't happen.
 

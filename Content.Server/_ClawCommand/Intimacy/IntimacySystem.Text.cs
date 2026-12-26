@@ -234,7 +234,7 @@ public sealed partial class IntimacySystem
         {
             if (BlockingLayer(cover) == null && (action.RequiresBare || _random.Prob(UnderClothesChance)))
             {
-                through = BareVia(cover, target);
+                through = BareVia(cover, target, zone.Region);
                 skin = true;
             }
             else

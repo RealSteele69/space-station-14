@@ -168,7 +168,7 @@ public sealed partial class IntimacySystem
     ///     How a touch on bare skin gets past the zone's clothing, as a clause (" under her skirt, pushing her panties
     ///     aside"), or empty when it's bare already.
     /// </summary>
-    private string BareVia(List<CoverLayer> layers, EntityUid target)
+    private string BareVia(List<CoverLayer> layers, EntityUid target, IntimacyZoneRegion region)
     {
         if (layers.Count == 0)
             return string.Empty;
@@ -178,7 +178,14 @@ public sealed partial class IntimacySystem
         for (var i = 0; i < layers.Count; i++)
         {
             var layer = layers[i];
-            var key = layer.Access == IntimacyGarmentAccess.Under ? "intimacy-via-under" : "intimacy-via-aside";
+            // Opened clothing reads by where: unzipped down the front above the waist, tugged down below it.
+            var key = layer.Access switch
+            {
+                IntimacyGarmentAccess.Under => "intimacy-via-under",
+                IntimacyGarmentAccess.Open when region is IntimacyZoneRegion.Top or IntimacyZoneRegion.Arms => "intimacy-via-open-top",
+                IntimacyGarmentAccess.Open => "intimacy-via-open-bottom",
+                _ => "intimacy-via-aside",
+            };
             if (i > 0)
                 key += "-then";
 

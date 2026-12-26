@@ -2,8 +2,9 @@
 # kinds: an item takes the highest priority kind for its slot whose keywords (words of its prototype ID or name; a
 # keyword of several words needs all of them) or tags match, else the slot's default (priority 0, no keywords).
 # Colour and material go in front of the name from clothing_words.yml ("black leather boots").
-# access: how hands get to bare skin past it (Under: slip under it, Aside: push it aside), in accessRegions only if
-# listed. sealed: nothing gets through it. exposes / exposesZones: what it leaves bare despite its slot.
+# access: how hands get to bare skin past it (Under: slip under it, Aside: push it aside, Open: unzip / unbutton it
+# or tug it down), in accessRegions only if listed. sealed: nothing gets through it. exposes / exposesZones: what it
+# leaves bare despite its slot.
 # regions: the body regions the kind names the item for (shirt-and-jeans outfits: a shirt above, jeans below).
 # Wardrobe tags work on top of this: ShirtlessClothing leaves the top bare, BottomlessClothing the bottom,
 # BottomAccessibleClothing lets hands under it below the waist.
@@ -261,7 +262,7 @@
   name: intimacy-garment-coat
   slots: [ outerClothing ]
   access: Under
-  accessRegions: [ Top ]
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: WinterCoat
@@ -270,7 +271,7 @@
   priority: 10
   keywords: [ winter, wintercoat, parka ]
   access: Under
-  accessRegions: [ Top ]
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: TrenchCoat
@@ -279,7 +280,7 @@
   priority: 10
   keywords: [ trench, trenchcoat, duster, greatcoat ]
   access: Under
-  accessRegions: [ Top ]
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: LabCoat
@@ -366,6 +367,7 @@
   keywords: [ armor, armour, plate, bulletproof, ablative, platecarrier, carrier ]
   sealed: true
   exposes: [ Bottom, Legs, Arms ]
+  exposesZones: [ Shoulders, Arms ]
 
 - type: intimacyGarment
   id: RiotArmor
@@ -421,6 +423,8 @@
   id: Jumpsuit
   name: intimacy-garment-jumpsuit
   slots: [ jumpsuit ]
+  access: Open
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: Jumpskirt
@@ -477,6 +481,8 @@
   priority: 12
   keywords: [ shorts ]
   exposes: [ Legs ]
+  access: Open
+  accessRegions: [ Bottom, Legs ]
 
 - type: intimacyGarment
   id: Jeans
@@ -485,6 +491,8 @@
   regions: [ Bottom, Legs ]
   priority: 11
   keywords: [ jeans ]
+  access: Open
+  accessRegions: [ Bottom, Legs ]
 
 - type: intimacyGarment
   id: Pants
@@ -493,6 +501,8 @@
   regions: [ Bottom, Legs ]
   priority: 10
   keywords: [ pants, trousers, slacks, sweatpants, joggers, cargo ]
+  access: Open
+  accessRegions: [ Bottom, Legs ]
 
 - type: intimacyGarment
   id: Leggings
@@ -501,6 +511,8 @@
   regions: [ Bottom, Legs ]
   priority: 11
   keywords: [ leggings, yoga ]
+  access: Open
+  accessRegions: [ Bottom, Legs ]
 
 - type: intimacyGarment
   id: Suit
@@ -508,6 +520,8 @@
   slots: [ jumpsuit ]
   priority: 6
   keywords: [ suit, tuxedo, tux ]
+  access: Open
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: Bodysuit
@@ -515,6 +529,8 @@
   slots: [ jumpsuit ]
   priority: 12
   keywords: [ bodysuit, catsuit, unitard, plugsuit ]
+  access: Open
+  accessRegions: [ Top, Bottom ]
 
 - type: intimacyGarment
   id: Leotard
@@ -560,6 +576,8 @@
   slots: [ jumpsuit ]
   priority: 11
   keywords: [ overalls, coveralls, dungarees ]
+  access: Open
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: Scrubs
@@ -567,6 +585,8 @@
   slots: [ jumpsuit ]
   priority: 11
   keywords: [ scrubs ]
+  access: Open
+  accessRegions: [ Top, Bottom, Legs ]
 
 - type: intimacyGarment
   id: Shirt
@@ -620,6 +640,8 @@
   exposesZones: [ Shoulders ]
 
 # --- Hands, waist, back ---
+  access: Open
+  accessRegions: [ Top ]
 
 - type: intimacyGarment
   id: Gloves

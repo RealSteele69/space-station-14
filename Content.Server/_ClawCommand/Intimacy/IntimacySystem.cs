@@ -72,6 +72,7 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     // already refreshes the panels it touches at once, so this only catches changes like distance and clothing.
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan ProposalLifetime = TimeSpan.FromSeconds(45);
+    private static readonly TimeSpan SessionGrace = TimeSpan.FromSeconds(3);
 
     /// <summary>
     ///     The most people one group can hold, and so the most panels one person can have open at once (minus one).
@@ -176,6 +177,12 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         public readonly HashSet<EntityUid> LaidDown = new();
 
         public bool Ended;
+
+        /// <summary>
+        ///     When it stopped being valid (too far apart, someone can't take part), if it isn't right now. A blip
+        ///     shorter than <see cref="SessionGrace"/> (a shove, a stumble) doesn't end it.
+        /// </summary>
+        public TimeSpan? InvalidSince;
 
         public bool Has(EntityUid uid) => uid == First || uid == Second;
 
@@ -411,7 +418,7 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     /// <summary>
     ///     Ends a session. <paramref name="closedBy"/> is the partner who closed their panel, if that's why.
     /// </summary>
-    private void EndSession(Session session, EntityUid? closedBy)
+    private void EndSession(Session session, EntityUid? closedBy, string? reason = null)
     {
         if (session.Ended)
             return;
@@ -447,6 +454,12 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             {
                 _popup.PopupEntity(Loc.GetString("intimacy-ended-by-partner",
                     ("partner", Identity.Entity(closedBy.Value, EntityManager))), uid, uid, PopupType.Medium);
+            }
+            else if (closedBy == null && reason != null)
+            {
+                // Never silently: say why it ended.
+                _popup.PopupEntity(Loc.GetString("intimacy-ended-reason",
+                    ("partner", Identity.Entity(session.Other(uid), EntityManager)), ("reason", reason)), uid, uid, PopupType.Medium);
             }
         }
 
@@ -630,6 +643,21 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
                && InIntimacyRange(session.First, session.Second, GroupRange);
     }
 
+    /// <summary>
+    ///     Why a session that isn't valid any more ended, for the popup.
+    /// </summary>
+    private string? EndReason(Session session)
+    {
+        var (a, b) = (session.First, session.Second);
+        if (TerminatingOrDeleted(a) || TerminatingOrDeleted(b))
+            return null;
+
+        if (!CanTakePart(a, out var reason) || !CanTakePart(b, out reason))
+            return reason;
+
+        return InLinkRange(session) ? null : Loc.GetString("intimacy-ended-too-far");
+    }
+
     private bool SessionStillValid(Session session)
     {
         var (a, b) = (session.First, session.Second);
@@ -725,8 +753,18 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
 
         foreach (var session in _sessionList.ToArray())
         {
-            if (!session.Ended && !SessionStillValid(session))
-                EndSession(session, null);
+            if (session.Ended)
+                continue;
+
+            if (SessionStillValid(session))
+            {
+                session.InvalidSince = null;
+                continue;
+            }
+
+            session.InvalidSince ??= now;
+            if (now - session.InvalidSince.Value >= SessionGrace || TerminatingOrDeleted(session.First) || TerminatingOrDeleted(session.Second))
+                EndSession(session, null, EndReason(session));
         }
 
         // Panels stay open a little past arm's reach (a group spreads out). Two who stepped apart with them still open

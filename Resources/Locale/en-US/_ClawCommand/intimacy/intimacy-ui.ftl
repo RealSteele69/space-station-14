@@ -8,6 +8,8 @@ intimacy-narration-wrap = [font size=11][italic][color=#FFC2DD]{$message}[/color
 
 intimacy-connected = You and {THE($partner)} are close now.
 intimacy-ended-by-partner = {CAPITALIZE(THE($partner))} drew back from the moment.
+intimacy-ended-reason = The moment with {THE($partner)} ended: {$reason}
+intimacy-ended-too-far = You drifted too far apart.
 intimacy-invite-popup = {CAPITALIZE(THE($user))} wants to be close to you.
 intimacy-invite-chat = {CAPITALIZE(THE($user))} is inviting you to an intimate moment. To accept, examine them and press the heart. To decline, just ignore it.
 
@@ -57,8 +59,8 @@ intimacy-proposal-answer-first = Answer their suggestion first.
 intimacy-proposal-declined = {CAPITALIZE(THE($target))} would rather not.
 intimacy-proposal-position-mine-symmetric = You suggested: {$position}. Waiting for an answer...
 intimacy-proposal-position-theirs-symmetric = {CAPITALIZE(THE($user))} suggests: {$position}.
-intimacy-proposal-position-mine = You suggested: {$position}, with you as the {$role}. Waiting for an answer...
-intimacy-proposal-position-theirs = {CAPITALIZE(THE($user))} suggests: {$position}, with you as the {$role}.
+intimacy-proposal-position-mine = You suggested {$position}: you as the {$role}, {THE($target)} as the {$other}. Waiting for an answer...
+intimacy-proposal-position-theirs = {CAPITALIZE(THE($user))} suggests {$position}: you as the {$role}, {OBJECT($user)} as the {$other}.
 intimacy-proposal-activity-mine = You suggested: {$activity}. Waiting for an answer...
 intimacy-proposal-activity-theirs = {CAPITALIZE(THE($user))} suggests: {$activity}.
 
@@ -100,6 +102,9 @@ intimacy-ui-zone-unreachable = Out of reach in this position.
 intimacy-ui-current-position = Now: {$position}
 intimacy-ui-propose = Suggest
 intimacy-ui-propose-as = Suggest, you as the {$role}
+intimacy-ui-propose-you = Suggest, you as:
+intimacy-ui-propose-as-tooltip = Suggest {$position}: you as the {$role}, {$partner} as the {$other}.
+intimacy-ui-propose-symmetric-tooltip = Suggest {$position} to {$partner}.
 intimacy-ui-position-current = You're already in this.
 intimacy-ui-running-you = {$activity}: you lead
 intimacy-ui-running-partner = {$activity}: {$partner} leads

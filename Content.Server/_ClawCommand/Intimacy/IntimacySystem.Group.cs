@@ -601,9 +601,6 @@ public sealed partial class IntimacySystem
         session.RoleA = roleA;
         var roleB = session.Other(roleA);
 
-        if (session.Activity is { Group: null } running && position.Activities.All(l => l.Activity != running.Id))
-            StopActivity(session, null, silent: true);
-
         if (turn)
         {
             var aToB = XformSystem.GetWorldPosition(roleB) - XformSystem.GetWorldPosition(roleA);
@@ -622,6 +619,9 @@ public sealed partial class IntimacySystem
                 }
             }
         }
+
+        if (session.Activity is { Group: null } running && !ActivityStillFits(session, running))
+            StopActivity(session, null);
 
         ApplyEffects(position.Effects, roleA, roleB);
         var changedA = new IntimacyPositionChangedEvent(roleB, position.ID, IntimacyRoleSlot.A);

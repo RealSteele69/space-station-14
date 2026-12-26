@@ -26,10 +26,11 @@ public sealed partial class ClawCCVars
         CVarDef.Create("ic.intimacy_minimum_age", 18, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    /// Seconds between two climaxes of the same character.
+    /// Seconds between two climaxes of the same character. 0 (the default): none, only a short guard against
+    /// double clicks.
     /// </summary>
     public static readonly CVarDef<float> IntimacyClimaxCooldown =
-        CVarDef.Create("ic.intimacy_climax_cooldown", 120f, CVar.SERVERONLY);
+        CVarDef.Create("ic.intimacy_climax_cooldown", 0f, CVar.SERVERONLY);
 
     /// <summary>
     /// Seconds before the same person can invite the same partner again.

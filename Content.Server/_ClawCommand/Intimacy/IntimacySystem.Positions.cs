@@ -218,9 +218,6 @@ public sealed partial class IntimacySystem
         session.Position = position.ID;
         session.RoleA = roleA;
 
-        if (session.Activity is { } running && position.Activities.All(l => l.Activity != running.Id))
-            StopActivity(session, null, silent: true);
-
         var posA = XformSystem.GetWorldPosition(roleA);
         var posB = XformSystem.GetWorldPosition(roleB);
         var aToB = posB - posA;
@@ -252,6 +249,11 @@ public sealed partial class IntimacySystem
         keys.Add(posKey);
         Narrate(session, roleA, PickLine(keys, PositionArgs(roleA, roleB)));
 
+        // What they were doing carries on if it still works here (oral wherever a mouth still reaches); otherwise it
+        // ends, and says so.
+        if (session.Activity is { Group: null } running && !ActivityStillFits(session, running))
+            StopActivity(session, null);
+
         ApplyEffects(position.Effects, roleA, roleB);
         var changedA = new IntimacyPositionChangedEvent(roleB, position.ID, IntimacyRoleSlot.A);
         RaiseLocalEvent(roleA, ref changedA);
@@ -260,6 +262,21 @@ public sealed partial class IntimacySystem
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"{ToPrettyString(roleA):player} and {ToPrettyString(roleB):player} moved into {position.ID}");
+    }
+
+    /// <summary>
+    ///     Whether a running activity can go on in the session's current position: the position offers it, or it goes
+    ///     wherever the reach is right and the lead still has that reach.
+    /// </summary>
+    private bool ActivityStillFits(Session session, RunningActivity running)
+    {
+        if (!_proto.TryIndex(running.Id, out var activity))
+            return false;
+
+        if (_proto.Index(session.Position).Activities.Any(l => l.Activity == running.Id))
+            return true;
+
+        return activity.AnyPosition is { } need && ReachesForActivity(session, running.Lead, session.Other(running.Lead), need);
     }
 
     /// <summary>

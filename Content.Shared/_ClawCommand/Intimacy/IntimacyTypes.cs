@@ -267,4 +267,10 @@ public enum IntimacyGarmentAccess : byte
 
     /// <summary>It can be pushed or pulled aside: underwear, glasses, a headset.</summary>
     Aside,
+
+    /// <summary>
+    ///     It opens: unzipped or unbuttoned down the front, or tugged down past the hips. Jumpsuits, trousers, jeans,
+    ///     shorts, suits, scrubs.
+    /// </summary>
+    Open,
 }

@@ -698,23 +698,32 @@ public sealed partial class IntimacyWindow : FancyWindow
             description.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString(position.Description)));
             entry.AddChild(description);
 
+            // One button per side, named only by the side the player would take ("One on top" / "One beneath"), so
+            // both always fit and can't be mistaken for each other. The tooltip spells out both sides.
             var buttons = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
             var id = option.Position;
+            var positionName = Loc.GetString(position.Name);
             if (position.Symmetric)
             {
-                buttons.AddChild(ProposeButton(Loc.GetString("intimacy-ui-propose"), option.BlockedA, id, IntimacyRoleSlot.A));
+                buttons.AddChild(ProposeButton(Loc.GetString("intimacy-ui-propose"), option.BlockedA,
+                    option.BlockedA ?? Loc.GetString("intimacy-ui-propose-symmetric-tooltip", ("position", positionName), ("partner", state.PartnerName)),
+                    id, IntimacyRoleSlot.A));
             }
             else
             {
+                buttons.AddChild(new Label { Text = Loc.GetString("intimacy-ui-propose-you"), StyleClasses = { "LabelSubText" }, VerticalAlignment = VAlignment.Center });
                 foreach (var slot in new[] { IntimacyRoleSlot.A, IntimacyRoleSlot.B })
                 {
+                    var mine = Loc.GetString(position.GetRole(slot).Name);
+                    var theirs = Loc.GetString(position.GetRole(slot == IntimacyRoleSlot.A ? IntimacyRoleSlot.B : IntimacyRoleSlot.A).Name);
                     var isCurrent = state.Position == id && state.MyRole == slot;
                     var blocked = slot == IntimacyRoleSlot.A ? option.BlockedA : option.BlockedB;
                     if (isCurrent)
                         blocked = Loc.GetString("intimacy-ui-position-current");
 
-                    var text = Loc.GetString("intimacy-ui-propose-as", ("role", Loc.GetString(position.GetRole(slot).Name)));
-                    buttons.AddChild(ProposeButton(text, blocked, id, slot));
+                    var tooltip = Loc.GetString("intimacy-ui-propose-as-tooltip", ("position", positionName), ("role", mine),
+                        ("partner", state.PartnerName), ("other", theirs));
+                    buttons.AddChild(ProposeButton(Capitalize(mine), blocked, blocked == null ? tooltip : $"{tooltip}\n{blocked}", id, slot));
                 }
             }
 
@@ -723,13 +732,15 @@ public sealed partial class IntimacyWindow : FancyWindow
         }
     }
 
-    private Button ProposeButton(string text, string? blocked, ProtoId<IntimacyPositionPrototype> position, IntimacyRoleSlot slot)
+    private Button ProposeButton(string text, string? blocked, string tooltip, ProtoId<IntimacyPositionPrototype> position, IntimacyRoleSlot slot)
     {
         var button = new Button
         {
             Text = text,
             Disabled = blocked != null,
-            ToolTip = blocked,
+            ToolTip = tooltip,
+            HorizontalExpand = true,
+            ClipText = true,
         };
         button.OnPressed += _ => SendToSelected(new IntimacyProposePositionMessage(position, slot));
         return button;

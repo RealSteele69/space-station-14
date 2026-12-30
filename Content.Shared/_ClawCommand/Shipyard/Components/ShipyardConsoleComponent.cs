@@ -46,10 +46,10 @@ public sealed partial class ShipyardConsoleComponent : Component
     public List<ProtoId<AccessLevelPrototype>> NewAccessLevels = new();
 
     /// <summary>
-    /// Fraction of a ship's appraised value paid out when it is sold here (before nothing else: no taxes).
+    /// Share of what was paid that selling a ship here pays back, less any part of the ship that's gone since.
     /// </summary>
     [DataField]
-    public float SellRate = 0.95f;
+    public float SellRate = 0.5f;
 
     /// <summary>
     /// Ships bought or loaded here dock only at docks with this priority tag on the console's grid.

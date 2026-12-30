@@ -139,6 +139,16 @@ public sealed partial class ShipyardSystem
     public bool TrySaveShip(EntityUid ship, NetUserId owner, string name, [NotNullWhen(true)] out SavedShipRecord? record)
     {
         record = null;
+
+        // What was paid goes with the save (the deed itself isn't saved), so the ship can still be sold later.
+        var price = 0;
+        var hull = 0;
+        if (TryComp<ShuttleDeedComponent>(ship, out var deed) && !deed.PurchasedWithVoucher)
+        {
+            price = Math.Max(0, deed.PurchasePrice);
+            hull = Math.Max(0, deed.PurchaseHullValue);
+        }
+
         if (!_shipSave.TrySerializeShip(ship, out var yaml))
             return false;
 
@@ -151,7 +161,7 @@ public sealed partial class ShipyardSystem
         // Appraised after the purge, so loose loot that was deleted doesn't count.
         var value = AppraiseShip(ship, forSale: false);
         var loadCost = (int) (value * Math.Clamp(_cfg.GetCVar(ClawCCVars.ShipyardLoadCostFraction), 0f, 10f));
-        return _storage.TryStore(owner, name, value, loadCost, yaml, out record);
+        return _storage.TryStore(owner, name, value, loadCost, yaml, out record, price, hull);
     }
 
     /// <summary>
@@ -270,13 +280,20 @@ public sealed partial class ShipyardSystem
         // Out of storage: the ship is in the round now.
         _storage.Remove(owner, record.Id);
 
+        // A ship that was bought keeps its resale value through storage: the save record carries what was paid
+        // (records live on the server, so nobody can edit them). Free and registered ships stay unsellable.
+        var price = Math.Max(0, record.PurchasePrice);
+        var hull = Math.Max(0, record.PurchaseHullValue);
+
         var (name, suffix) = SplitName(record.Name);
         PrepareShipGrid(ship, record.Name);
         var ownerName = Name(player).Trim();
         var (_, ownerSlot) = GetOwner(player);
-        AssignDeed(targetId, ship, name, suffix, ownerName, owner, ownerSlot, noResale: true);
-        AssignDeed(ship, ship, name, suffix, ownerName, owner, ownerSlot, noResale: true);
+        var noResale = price <= 0;
+        AssignDeed(targetId, ship, name, suffix, ownerName, owner, ownerSlot, noResale, price, hull);
+        AssignDeed(ship, ship, name, suffix, ownerName, owner, ownerSlot, noResale, price, hull);
         SnapshotForRepair(ship);
+        GiveShipPinpointer(player, ship, record.Name);
 
         Announce(console, "shipyard-console-docking", ("owner", ownerName), ("vessel", record.Name));
         _audio.PlayEntity(console.Comp.ConfirmSound, player, console);

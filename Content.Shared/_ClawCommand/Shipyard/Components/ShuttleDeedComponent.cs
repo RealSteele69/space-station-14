@@ -51,4 +51,11 @@ public sealed partial class ShuttleDeedComponent : Component
     /// </summary>
     [DataField]
     public int PurchasePrice;
+
+    /// <summary>
+    /// What the ship's bolted-down structure was worth when it was bought. A sale pays less if the ship has lost
+    /// part of it (wrecked, stripped); adding things never pays more.
+    /// </summary>
+    [DataField]
+    public int PurchaseHullValue;
 }

@@ -20,7 +20,7 @@ public sealed partial class ClawCCVars
     /// Bringing a saved ship back costs this fraction of what it was worth when saved.
     /// </summary>
     public static readonly CVarDef<float> ShipyardLoadCostFraction =
-        CVarDef.Create("shipyard.load_cost_fraction", 0.01f, CVar.SERVERONLY);
+        CVarDef.Create("shipyard.load_cost_fraction", 0.03f, CVar.SERVERONLY);
 
     /// <summary>
     /// When the round ends, every owned ship still in the round is saved to its owner's storage,
@@ -39,13 +39,13 @@ public sealed partial class ClawCCVars
     /// Registering a docked, unowned ship costs this fraction of its value...
     /// </summary>
     public static readonly CVarDef<float> ShipyardRegisterCostFraction =
-        CVarDef.Create("shipyard.register_cost_fraction", 0.01f, CVar.SERVERONLY);
+        CVarDef.Create("shipyard.register_cost_fraction", 0.03f, CVar.SERVERONLY);
 
     /// <summary>
     /// ...but never less than this.
     /// </summary>
     public static readonly CVarDef<int> ShipyardRegisterMinCost =
-        CVarDef.Create("shipyard.register_min_cost", 200, CVar.SERVERONLY);
+        CVarDef.Create("shipyard.register_min_cost", 600, CVar.SERVERONLY);
 
     /// <summary>
     /// Ships bigger than this many tiles can't be registered (stations, huge wrecks).

@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._ClawCommand.Bank;
@@ -105,6 +106,13 @@ public sealed class ShipyardFlowTest : GameTest
             ship = s!.Value;
             Assert.That(entMan.GetComponent<TransformComponent>(ship).MapID, Is.EqualTo(map.MapId), "ship not delivered to the station map");
 
+            // The buyer gets a pinpointer locked onto the new ship.
+            var pinpointers = entMan.AllEntities<Content.Shared.Pinpointer.PinpointerComponent>()
+                .Where(p => entMan.GetComponent<MetaDataComponent>(p).EntityPrototype?.ID == "ShipPinpointer")
+                .ToList();
+            Assert.That(pinpointers, Has.Count.EqualTo(1), "no ship pinpointer was handed out");
+            Assert.That(pinpointers[0].Comp.Target, Is.EqualTo(ship), "the pinpointer doesn't point at the ship");
+
             // With no free dock it parks in open space next to the console, clear of the station.
             var xformSys = entMan.System<SharedTransformSystem>();
             var shipBox = xformSys.GetWorldMatrix(ship).TransformBox(entMan.GetComponent<MapGridComponent>(ship).LocalAABB);
@@ -125,10 +133,39 @@ public sealed class ShipyardFlowTest : GameTest
         var dbRow = await db.GetBankBalanceAsync(session.UserId);
         Assert.That(dbRow.Balance, Is.EqualTo(start - 500), "balance not written to the database");
 
+        // Selling pays half of what was paid into the owner's account; less once part of the ship is gone.
+        await server.WaitAssertion(() =>
+        {
+            var deed = entMan.GetComponent<ShuttleDeedComponent>(id);
+            var shipyardConsole = (console, entMan.GetComponent<ShipyardConsoleComponent>(console));
+            Assert.That(deed.PurchasePrice, Is.EqualTo(500));
+            Assert.That(shipyard.GetSalePayout(shipyardConsole, deed, ship), Is.EqualTo(250), "a whole ship sells for half its price");
+
+            var anchored = new List<EntityUid>();
+            var query = entMan.EntityQueryEnumerator<TransformComponent>();
+            while (query.MoveNext(out var uid, out var xform))
+            {
+                if (xform.GridUid == ship && xform.Anchored && uid != ship)
+                    anchored.Add(uid);
+            }
+
+            Assert.That(anchored, Is.Not.Empty);
+            var before = shipyard.AppraiseHull(ship);
+            foreach (var part in anchored.Take(anchored.Count / 2))
+            {
+                entMan.DeleteEntity(part);
+            }
+
+            var damaged = shipyard.GetSalePayout(shipyardConsole, deed, ship);
+            TestContext.Out.WriteLine($"hull value {before} -> {shipyard.AppraiseHull(ship)}, payout {damaged}");
+            Assert.That(damaged, Is.LessThan(250), "a stripped ship must sell for less");
+        });
+
         SavedShipRecord? record = null;
         await server.WaitPost(() =>
         {
             Assert.That(shipyard.TrySaveShip(ship, session.UserId, "Probe KD-101", out record), Is.True, "save failed");
+            Assert.That(record!.PurchasePrice, Is.EqualTo(500), "the save must remember what was paid");
             entMan.DeleteEntity(ship);
         });
         await pair.RunTicksSync(5);

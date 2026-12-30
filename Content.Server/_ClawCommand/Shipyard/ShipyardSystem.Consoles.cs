@@ -167,9 +167,11 @@ public sealed partial class ShipyardSystem
         }
 
         var paid = usedVoucher ? 0 : vessel.Price;
-        AssignDeed(targetId, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid);
-        AssignDeed(ship, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid);
+        var hull = AppraiseHull(ship);
+        AssignDeed(targetId, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid, hull);
+        AssignDeed(ship, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid, hull);
         SnapshotForRepair(ship);
+        GiveShipPinpointer(player, ship, fullName);
 
         Announce(console, "shipyard-console-docking", ("owner", ownerName), ("vessel", fullName));
         _audio.PlayEntity(console.Comp.ConfirmSound, player, console);
@@ -239,8 +241,7 @@ public sealed partial class ShipyardSystem
 
         // Keep-on-sale items land on the console.
         MovePreservedItems(ship, console);
-        var value = AppraiseShip(ship, forSale: true);
-        var payout = noResale ? 0 : SalePayout(console.Comp, deed, value);
+        var payout = noResale ? 0 : SalePayout(console.Comp, deed, AppraiseHull(ship));
 
         QueueDel(ship);
         RemComp<ShuttleDeedComponent>(targetId);
@@ -434,7 +435,7 @@ public sealed partial class ShipyardSystem
                 deedTitle = GetFullName(deed);
                 sellValue = deed.PurchasedWithVoucher
                     ? 0
-                    : SalePayout(console.Comp, deed, AppraiseShip(ship.Value, forSale: true));
+                    : SalePayout(console.Comp, deed, AppraiseHull(ship.Value));
                 canSave = console.Comp.AllowSaving && IsOwner(deed, actor);
             }
         }
@@ -486,11 +487,26 @@ public sealed partial class ShipyardSystem
     /// <summary>
     /// Appraised value times the sell rate, but never more than what was paid times the sell rate.
     /// </summary>
-    private static int SalePayout(ShipyardConsoleComponent console, ShuttleDeedComponent deed, int appraised)
+    /// <summary>
+    /// What selling this ship at this console would pay its owner right now.
+    /// </summary>
+    public int GetSalePayout(Entity<ShipyardConsoleComponent> console, ShuttleDeedComponent deed, EntityUid ship)
     {
+        return SalePayout(console.Comp, deed, AppraiseHull(ship));
+    }
+
+    /// <summary>
+    /// The console's share (half, at the shipyard) of what was paid, less whatever share of the ship's structure is
+    /// gone since. Ships nobody paid for (free, registered) sell for nothing.
+    /// </summary>
+    private static int SalePayout(ShipyardConsoleComponent console, ShuttleDeedComponent deed, int hullNow)
+    {
+        if (deed.PurchasedWithVoucher || deed.PurchasePrice <= 0)
+            return 0;
+
         var rate = Math.Clamp(console.SellRate, 0f, 1f);
-        var value = deed.PurchasePrice > 0 ? Math.Min(appraised, deed.PurchasePrice) : appraised;
-        return (int) (value * rate);
+        var intact = deed.PurchaseHullValue > 0 ? Math.Clamp(hullNow / (double) deed.PurchaseHullValue, 0, 1) : 1;
+        return (int) Math.Round(deed.PurchasePrice * rate * intact);
     }
 
     private bool IsOwner(ShuttleDeedComponent deed, EntityUid actor)

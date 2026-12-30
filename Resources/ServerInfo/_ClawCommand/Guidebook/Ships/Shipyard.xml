@@ -22,13 +22,13 @@
 
   ## Registering your own ship
   - Built or salvaged a ship yourself? Dock it at a shipyard console and register it.
-  - The fee is 1% of its value, at least [color=gold]$200[/color]. It can be up to 700 tiles, and nobody else may be aboard.
+  - The fee is 3% of its value, at least [color=gold]$600[/color]. It can be up to 700 tiles, and nobody else may be aboard.
   - Station parts, evacuation shuttles and grids carrying a nuke can't be registered.
   - Registering removes any armament and turns stronger walls into reinforced walls.
   - Registered ships can't be sold for money.
 
   ## Selling a ship
   - Only the owner can sell, while the ship is docked at a shipyard console.
-  - You get back [color=gold]half[/color] of what you paid (or half its current value, if that's lower).
-  - Ships that were free, loaded from storage or registered sell for nothing.
+  - You get back [color=gold]half[/color] of what you paid, straight into your bank account. If part of the ship is gone (wrecked or stripped), you get that much less. Storing and loading it again doesn't change this.
+  - Ships that were free or registered sell for nothing.
 </Document>

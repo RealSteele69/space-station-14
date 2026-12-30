@@ -16,7 +16,7 @@
 - type: vessel
   id: MayflowerII
   name: SESWC Mayflower Mk. II
-  description: "Designed and produced by SESWC. Heavily Upgraded from the Mayflower MKI. This expedition capable bounty hunter's ship offers two armories, a small medical treatment bay, an expand cargo bay, two confinment cells, captain's quaters and crew quarters with additional lattice protection."
+  description: "Designed and produced by SESWC. Heavily upgraded from the Mayflower MKI. This expedition capable ship offers two lockable storage rooms, a small treatment bay, an expanded cargo bay, two holding cells, captain's quarters and crew quarters with additional lattice protection."
   price: 45840
   category: Medium
   group: Expedition

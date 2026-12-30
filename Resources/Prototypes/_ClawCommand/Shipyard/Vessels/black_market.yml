@@ -18,7 +18,7 @@
   id: Bocakillo
   parent: BaseVesselHiddenLabel
   name: Bocakillo
-  description: A tiny plastitanium vessel suited to a crew of 2 to 3 pirates. Has two broadside cannons and a rear-facing disposals launcher. Runs on plasma.
+  description: A tiny vessel suited to a crew of 2 to 3, with a rear-facing disposals launcher. Runs on plasma.
   price: 10500
   category: Small
   group: BlackMarket

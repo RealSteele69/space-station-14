@@ -3,7 +3,7 @@
 - type: vessel
   id: Apollo
   name: ID Apollo
-  description: A medium, high-performance armoured medevac and search and rescue shuttle, with an armoury and frontal boarding ramp. Manufactured by Interdyne for the civilian market.
+  description: A medium, high-performance medevac and search and rescue shuttle with a frontal boarding ramp. Manufactured by Interdyne for the civilian market.
   price: 47760
   category: Medium
   group: Medical
@@ -70,7 +70,7 @@
 - type: vessel
   id: Caladrius
   name: FSB Caladrius
-  description: A medical carrier produced by the Far Star Biotech corporation. Designed for large scale colonization support, humanitarian relief and post-disaster investigation and recovery operations.
+  description: A medical carrier produced by the Far Star Biotech corporation, with wards and treatment rooms for colonization support, humanitarian relief and post-disaster recovery operations.
   price: 76440
   category: Large
   group: Medical
@@ -96,7 +96,7 @@
 - type: vessel
   id: Eagle
   name: NM Eagle
-  description: A modern, medium-sized engineering & medical vessel. Focused on responding to shuttle distress, the Eagle comes equipped to restore most crew and shuttles to good health.
+  description: A modern, medium-sized engineering and medical vessel. Focused on responding to shuttle distress, the Eagle has the room and workshops to get crews and shuttles back on their feet.
   price: 31470
   category: Medium
   group: Medical
@@ -136,7 +136,7 @@
 - type: vessel
   id: Stasis
   name: FSB Stasis
-  description: A medium medical vessel providing cryogenic and support medical services for the traumas of deep space operations. Designed, developed and deployed by the Far Star Biotech company to render aid wherever it is needed.
+  description: A medium medical vessel with wards and treatment rooms for the traumas of deep space operations. Designed, developed and deployed by the Far Star Biotech company to render aid wherever it is needed.
   price: 24360
   category: Medium
   group: Medical
@@ -162,7 +162,7 @@
 - type: vessel
   id: Vitalis
   name: CTC Vitalis
-  description: A medium medical support vessel designed for cryogenic deployment.
+  description: A medium medical support vessel with a compact treatment ward.
   price: 32670
   category: Medium
   group: Medical

@@ -1,0 +1,20 @@
+# Handed to whoever buys or brings out a ship at a shipyard console, locked onto that ship.
+- type: entity
+  parent: PinpointerBase
+  id: ShipPinpointer
+  name: ship pinpointer
+  description: A handheld tracker locked onto your own ship. Turn it on to see which way it is. Keep upright to retain accuracy.
+  components:
+  - type: Sprite
+    layers:
+    - state: pinpointer-way
+      map: ["enum.PinpointerLayers.Base"]
+    - state: pinonnull
+      map: ["enum.PinpointerLayers.Screen"]
+      shader: unshaded
+      visible: false
+  - type: Pinpointer
+    updateTargetName: true
+    canRetarget: false
+  # It points at a ship that won't exist next round.
+  - type: ExcludeFromShipSave

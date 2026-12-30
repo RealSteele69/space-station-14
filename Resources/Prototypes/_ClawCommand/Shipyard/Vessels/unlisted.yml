@@ -4,7 +4,7 @@
   id: Drakon
   parent: BaseVesselHiddenLabel
   name: NCS Drakon
-  description: A fast brawler with heavy armor and ballistic armaments.
+  description: A fast, tough little ship.
   price: 37050
   category: Medium
   group: Custom
@@ -18,7 +18,7 @@
   id: Gadyuka
   parent: BaseVesselHiddenLabel
   name: NCS Gadyuka
-  description: A small attack craft, ideal for dealing with small threats.
+  description: A small, nimble craft.
   price: 14640
   category: Small
   group: Custom
@@ -32,7 +32,7 @@
   id: Natisk
   parent: BaseVesselHiddenLabel
   name: NCS Natisk
-  description: A tank with a layer of reinforced walls under its exterior hull, ensuring its able to send out obscene amounts of firepower.
+  description: A heavy hull with a layer of reinforced walls under its exterior plating.
   price: 23820
   category: Medium
   group: Custom
@@ -99,7 +99,7 @@
 - type: vessel
   id: Fighter
   name: NSF Fighter
-  description: Micro attack vessel used for boarding and transport of prisoners.
+  description: A micro vessel used for boarding and transporting prisoners.
   price: 8100
   category: Micro
   group: Custom

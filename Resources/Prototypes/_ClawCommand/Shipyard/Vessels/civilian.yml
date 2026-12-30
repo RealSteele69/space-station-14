@@ -176,7 +176,7 @@
 - type: vessel
   id: Bazaar
   name: SLI Bazaar
-  description: The Bazaar is a personal service vessel designed to provide a platform for merchants to sell their goods, it features two locking cargo docks, a spacious cargo hold, and a mercenary post for shop security.
+  description: The Bazaar is a personal service vessel designed to provide a platform for merchants to sell their goods, it features two locking cargo docks, a spacious cargo hold, and a front counter for the shopkeeper.
   price: 36240
   category: Medium
   group: Shipyard
@@ -322,7 +322,7 @@
 - type: vessel
   id: Lunette
   name: KC Lunette
-  description: The Lunette, named for its exterior shape, is a vessel focused on providing service, medical aide, and scientific breakthroughs for smaller vessels.
+  description: The Lunette, named for its exterior shape, is a vessel focused on providing service, treatment rooms and research space for smaller vessels.
   price: 125250
   category: Large
   group: Shipyard

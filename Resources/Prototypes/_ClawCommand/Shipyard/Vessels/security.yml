@@ -3,7 +3,7 @@
 - type: vessel
   id: Gadfly
   name: TSF Gadfly
-  description: A colony security medical ship meant for triage and limited patrol work. It comes with a full chemistry lab with a small botany setup, and a special cell for treating/storing injured prisoners. Not suitable for long-term prisoner holding.
+  description: A colony triage and patrol ship. It comes with a chemistry lab, a small botany setup, and a cell for keeping injured prisoners. Not suitable for long-term prisoner holding.
   price: 21150
   category: Medium
   group: Security
@@ -17,7 +17,7 @@
 - type: vessel
   id: Bumblebee
   name: AI Bumble Bee
-  description: A sector security vessel designed for rapid deployment of high-explosive payloads.
+  description: A light, fast sector vessel built for rapid deployment.
   price: 23520
   category: Small
   group: Security
@@ -45,7 +45,7 @@
 - type: vessel
   id: Herzyn
   name: C.C.S Herzyn
-  description: A sector combat vessel meant to dish out heavy hits and tank them in turn.
+  description: A heavy sector vessel built to take a beating and keep going.
   price: 112050
   category: Large
   group: Security
@@ -59,7 +59,7 @@
 - type: vessel
   id: Mosquito
   name: AI Mosquito
-  description: A sector security vessel designed for boarding parties.
+  description: A small, fast sector vessel built to ferry boarding parties.
   price: 9450
   category: Small
   group: Security
@@ -73,7 +73,7 @@
 - type: vessel
   id: Stalker
   name: AI Stalker
-  description: A sector security corvette designed to do most everything from patrolling to busting smugglers.
+  description: A sector corvette built for long patrols and quick pursuits.
   price: 31200
   category: Medium
   group: Security
@@ -101,7 +101,7 @@
 - type: vessel
   id: Mayhem
   name: TSF-SKR Mayhem
-  description: A corvette equipped with missiles and a small holding cell. This ship has a TSF-SKR IFF designation.
+  description: A corvette with a small holding cell. This ship has a TSF-SKR IFF designation.
   price: 39750
   category: Large
   group: Security
@@ -115,7 +115,7 @@
 - type: vessel
   id: Arrow
   name: NSF Arrow
-  description: A fighter donned with dual laser weapons and high acceleration.
+  description: "A tiny craft built for one thing: acceleration."
   price: 45750
   category: Small
   group: Security
@@ -138,7 +138,7 @@
 - type: vessel
   id: Empress
   name: NSF Empress
-  description: A large patrol vessel capable of carrying up to 4 smaller faster attack ships. The flagship vessel of colony security.
+  description: A large patrol vessel capable of carrying up to 4 smaller, faster ships. The flagship vessel of colony security.
   price: 97800
   category: Large
   group: Security
@@ -194,7 +194,7 @@
 - type: vessel
   id: Marauder
   name: NSF Marauder
-  description: A heavy corvette, the marauder class is a dedicated deep space patrol vessel outfitted with a powerful EMP device for capturing the common deep space pirate.
+  description: A heavy corvette built for long deep space patrols.
   price: 113250
   category: Large
   group: Security
@@ -206,7 +206,7 @@
 - type: vessel
   id: Paladin
   name: NSF Paladin
-  description: A small security assault craft designed for space combat equipped with an EXP-2100g mounted grenade launcher.
+  description: A small, sturdy security craft built for interdiction runs.
   price: 22830
   category: Small
   group: Security
@@ -220,7 +220,7 @@
 - type: vessel
   id: Prowler
   name: NSF Prowler
-  description: A medium-sized patrol craft, the Prowler class is a dedicated deep space pursuit vessel with an advanced sensor suite and missle armament.
+  description: A medium-sized patrol craft, the Prowler class is a dedicated deep space pursuit vessel with an advanced sensor suite.
   price: 39900
   category: Medium
   group: Security
@@ -234,7 +234,7 @@
 - type: vessel
   id: Templar
   name: NSF Templar
-  description: A small security assault craft designed for combat interdiction operations.
+  description: A small security craft designed for interdiction operations.
   price: 13650
   category: Small
   group: Security

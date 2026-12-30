@@ -4,7 +4,7 @@
   id: Aesculapian
   parent: BaseVesselHiddenLabel
   name: ID Aesculapian
-  description: A medium, syndicate-spec armoured medevac, SAR & boarding shuttle, with an armoury and frontal boarding ramp. Manufactured by Interdyne.
+  description: A medium, syndicate-spec medevac, search and rescue and boarding shuttle with a frontal boarding ramp. Manufactured by Interdyne.
   price: 39600
   category: Medium
   group: Syndicate
@@ -18,7 +18,7 @@
   id: Archer
   parent: BaseVesselHiddenLabel
   name: TSF-SKR Archer
-  description: A combat ship outfitted with 4 plasma turrets and 6 light autocannons. This ship has a military IFF designation.
+  description: A fast, rugged hull of military origin, refitted for civilian use. This ship has a military IFF designation.
   price: 26550
   category: Medium
   group: Syndicate
@@ -32,7 +32,7 @@
   id: Hunter
   parent: BaseVesselHiddenLabel
   name: Hunter
-  description: A small armored Syndicate assault shuttle, perfect for devious operations!
+  description: A small, sleek Syndicate shuttle, perfect for devious operations!
   price: 15000
   category: Small
   group: Syndicate

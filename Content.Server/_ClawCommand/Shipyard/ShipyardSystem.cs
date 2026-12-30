@@ -46,6 +46,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private ShipRepair.ShipRepairSystem _repair = default!;
     [Dependency] private ShipRestrictionSystem _restrictions = default!;
     [Dependency] private Economy.MaterialProvenanceSystem _provenance = default!;
+    [Dependency] private Content.Shared.Pinpointer.SharedPinpointerSystem _pinpointer = default!;
+    [Dependency] private Content.Shared.Hands.EntitySystems.SharedHandsSystem _hands = default!;
     [Dependency] private Content.Server.Players.PlayTimeTracking.PlayTimeTrackingManager _playTime = default!;
 
     /// <summary>
@@ -297,6 +299,18 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     }
 
     /// <summary>
+    /// Hands the player a pinpointer locked onto their ship, so they can find it wherever it was delivered.
+    /// </summary>
+    private void GiveShipPinpointer(EntityUid player, EntityUid ship, string shipName)
+    {
+        var pinpointer = Spawn("ShipPinpointer", Transform(player).Coordinates);
+        _metaData.SetEntityName(pinpointer, Loc.GetString("shipyard-pinpointer-name", ("ship", shipName)));
+        _pinpointer.SetTarget(pinpointer, ship);
+        _pinpointer.TogglePinpointer(pinpointer);
+        _hands.PickupOrDrop(player, pinpointer);
+    }
+
+    /// <summary>
     /// Readies a freshly loaded ship grid to fly: it must be a shuttle with IFF and its own name.
     /// </summary>
     private void PrepareShipGrid(EntityUid ship, string fullName)
@@ -363,7 +377,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         NetUserId? owner,
         int ownerSlot,
         bool noResale,
-        int purchasePrice = 0)
+        int purchasePrice = 0,
+        int purchaseHullValue = 0)
     {
         var deed = EnsureComp<ShuttleDeedComponent>(holder);
         deed.ShuttleUid = GetNetEntity(ship);
@@ -376,6 +391,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         deed.OwnerSlot = ownerSlot;
         deed.PurchasedWithVoucher = noResale;
         deed.PurchasePrice = purchasePrice;
+        deed.PurchaseHullValue = purchaseHullValue;
         Dirty(holder, deed);
     }
 
@@ -399,6 +415,15 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     /// <summary>
     /// What the ship and everything on it is worth, leaving out items kept on sale.
     /// </summary>
+    /// <summary>
+    /// What a ship's bolted-down structure is worth: walls, fixtures, machines, thrusters. Loose cargo doesn't count.
+    /// </summary>
+    public int AppraiseHull(EntityUid ship)
+    {
+        var price = _pricing.AppraiseGrid(ship, uid => Transform(uid).Anchored);
+        return (int) Math.Clamp(price, 0, int.MaxValue);
+    }
+
     public int AppraiseShip(EntityUid ship, bool forSale)
     {
         var price = _pricing.AppraiseGrid(ship, uid =>

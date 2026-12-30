@@ -570,6 +570,20 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 2.5,8.5
       parent: 1
+- proto: APCBasic
+  entities:
+  - uid: 596
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 8.5,-4.5
+      parent: 1
+  - uid: 606
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 17.5,11.5
+      parent: 1
 - proto: APCSuperCapacity
   entities:
   - uid: 528
@@ -725,11 +739,6 @@ entities:
     - type: Transform
       pos: 9.5,11.5
       parent: 1
-  - uid: 174
-    components:
-    - type: Transform
-      pos: 3.5,7.5
-      parent: 1
   - uid: 185
     components:
     - type: Transform
@@ -860,11 +869,6 @@ entities:
     - type: Transform
       pos: 7.5,-0.5
       parent: 1
-  - uid: 322
-    components:
-    - type: Transform
-      pos: 7.5,-2.5
-      parent: 1
   - uid: 323
     components:
     - type: Transform
@@ -904,11 +908,6 @@ entities:
     components:
     - type: Transform
       pos: 7.5,6.5
-      parent: 1
-  - uid: 339
-    components:
-    - type: Transform
-      pos: 7.5,7.5
       parent: 1
   - uid: 340
     components:
@@ -1000,11 +999,6 @@ entities:
     - type: Transform
       pos: 19.5,5.5
       parent: 1
-  - uid: 372
-    components:
-    - type: Transform
-      pos: 18.5,7.5
-      parent: 1
   - uid: 373
     components:
     - type: Transform
@@ -1049,11 +1043,6 @@ entities:
     components:
     - type: Transform
       pos: 8.5,-3.5
-      parent: 1
-  - uid: 413
-    components:
-    - type: Transform
-      pos: 12.5,-3.5
       parent: 1
   - uid: 414
     components:
@@ -1114,6 +1103,46 @@ entities:
     components:
     - type: Transform
       pos: 19.5,3.5
+      parent: 1
+  - uid: 597
+    components:
+    - type: Transform
+      pos: 8.5,-4.5
+      parent: 1
+  - uid: 598
+    components:
+    - type: Transform
+      pos: 10.5,-3.5
+      parent: 1
+  - uid: 607
+    components:
+    - type: Transform
+      pos: 17.5,11.5
+      parent: 1
+  - uid: 608
+    components:
+    - type: Transform
+      pos: 16.5,11.5
+      parent: 1
+  - uid: 624
+    components:
+    - type: Transform
+      pos: 5.5,11.5
+      parent: 1
+  - uid: 625
+    components:
+    - type: Transform
+      pos: 6.5,11.5
+      parent: 1
+  - uid: 626
+    components:
+    - type: Transform
+      pos: 13.5,11.5
+      parent: 1
+  - uid: 627
+    components:
+    - type: Transform
+      pos: 14.5,11.5
       parent: 1
 - proto: CableHV
   entities:
@@ -1193,6 +1222,116 @@ entities:
     components:
     - type: Transform
       pos: 15.5,-4.5
+      parent: 1
+  - uid: 599
+    components:
+    - type: Transform
+      pos: 8.5,-4.5
+      parent: 1
+  - uid: 600
+    components:
+    - type: Transform
+      pos: 9.5,-4.5
+      parent: 1
+  - uid: 601
+    components:
+    - type: Transform
+      pos: 10.5,-4.5
+      parent: 1
+  - uid: 602
+    components:
+    - type: Transform
+      pos: 11.5,-4.5
+      parent: 1
+  - uid: 603
+    components:
+    - type: Transform
+      pos: 12.5,-4.5
+      parent: 1
+  - uid: 604
+    components:
+    - type: Transform
+      pos: 13.5,-4.5
+      parent: 1
+  - uid: 605
+    components:
+    - type: Transform
+      pos: 14.5,-4.5
+      parent: 1
+  - uid: 609
+    components:
+    - type: Transform
+      pos: 14.5,0.5
+      parent: 1
+  - uid: 610
+    components:
+    - type: Transform
+      pos: 14.5,1.5
+      parent: 1
+  - uid: 611
+    components:
+    - type: Transform
+      pos: 14.5,2.5
+      parent: 1
+  - uid: 612
+    components:
+    - type: Transform
+      pos: 14.5,3.5
+      parent: 1
+  - uid: 613
+    components:
+    - type: Transform
+      pos: 14.5,4.5
+      parent: 1
+  - uid: 614
+    components:
+    - type: Transform
+      pos: 14.5,5.5
+      parent: 1
+  - uid: 615
+    components:
+    - type: Transform
+      pos: 14.5,6.5
+      parent: 1
+  - uid: 616
+    components:
+    - type: Transform
+      pos: 14.5,7.5
+      parent: 1
+  - uid: 617
+    components:
+    - type: Transform
+      pos: 14.5,8.5
+      parent: 1
+  - uid: 618
+    components:
+    - type: Transform
+      pos: 15.5,8.5
+      parent: 1
+  - uid: 619
+    components:
+    - type: Transform
+      pos: 15.5,9.5
+      parent: 1
+  - uid: 620
+    components:
+    - type: Transform
+      pos: 16.5,9.5
+      parent: 1
+  - uid: 621
+    components:
+    - type: Transform
+      pos: 16.5,10.5
+      parent: 1
+  - uid: 622
+    components:
+    - type: Transform
+      pos: 16.5,11.5
+      parent: 1
+  - uid: 623
+    components:
+    - type: Transform
+      pos: 17.5,11.5
       parent: 1
 - proto: CableTerminal
   entities:

@@ -2484,6 +2484,11 @@ entities:
     - type: Transform
       pos: 4.5,-9.5
       parent: 2
+  - uid: 1761
+    components:
+    - type: Transform
+      pos: -7.5,-12.5
+      parent: 2
 - proto: CableHV
   entities:
   - uid: 909

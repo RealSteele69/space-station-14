@@ -414,28 +414,221 @@
     - !type:NestedSelector
       tableId: SmokablesTable
 
+# ---------------------------------------------------------------- TalonStride city loot (rolled fresh every round)
+# Low-tier finds only: bolt-action Mosin + its ammo, knives and bats, basic helmets/vests, everyday meds and tools.
+
+- type: entityTable
+  id: CityLowTierWeaponTable
+  table: !type:GroupSelector
+    children:
+    - id: WeaponSniperMosin
+      weight: 1
+    - id: CombatKnife
+      weight: 2
+    - id: SurvivalKnife
+      weight: 2
+    - id: KitchenKnife
+      weight: 2
+    - id: Machete
+      weight: 1.5
+    - id: BaseBallBat
+      weight: 2
+    - id: Spear
+      weight: 1
+
+- type: entityTable
+  id: CityMosinAmmoTable
+  table: !type:GroupSelector
+    children:
+    - id: SpeedLoaderLightRifle
+      weight: 3
+    - id: CartridgeLightRifle
+      weight: 3
+      amount: !type:RangeNumberSelector
+        range: 2, 6
+    - id: MagazineBoxLightRifle
+      weight: 1
+
+- type: entityTable
+  id: CityArmorTable
+  table: !type:GroupSelector
+    children:
+    - id: ClothingHeadHelmetBasic
+      weight: 3
+    - id: ClothingOuterArmorBasic
+      weight: 1.5
+    - id: ClothingOuterArmorBasicSlim
+      weight: 1.5
+    - id: ClothingOuterVestWeb
+      weight: 1
+    - id: ClothingHeadHatHardhatYellow
+      weight: 2
+
+- type: entityTable
+  id: CityMedsTable
+  table: !type:GroupSelector
+    children:
+    - id: Brutepack
+      weight: 3
+    - id: Ointment
+      weight: 3
+    - id: Gauze
+      weight: 3
+    - id: Bloodpack
+      weight: 1
+    - id: Tourniquet
+      weight: 1
+    - id: EmergencyMedipen
+      weight: 1.5
+    - id: Syringe
+      weight: 0.8
+    - id: MedicatedSuture
+      weight: 0.5
+    - id: RegenerativeMesh
+      weight: 0.5
+    - id: PillCanisterTricordrazine
+      weight: 1
+    - id: PillCanisterDylovene
+      weight: 1
+    - id: PillCanisterBicaridine
+      weight: 1
+    - id: PillCanisterKelotane
+      weight: 1
+    - id: PillCanisterDexalin
+      weight: 0.8
+    - id: PillCanisterIron
+      weight: 0.6
+    - id: PillCanisterCharcoal
+      weight: 0.6
+    - id: PillCanisterHyronalin
+      weight: 0.5
+    - id: HandheldHealthAnalyzer
+      weight: 0.5
+    - id: MedkitFilled
+      weight: 0.4
+    - id: MedkitBruteFilled
+      weight: 0.3
+    - id: MedkitBurnFilled
+      weight: 0.3
+    - id: MedkitToxinFilled
+      weight: 0.3
+    - id: MedkitOxygenFilled
+      weight: 0.3
+
+- type: entityTable
+  id: CityToolsTable
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: MaintToolsTable
+      weight: 4
+    - id: Crowbar
+    - id: Wrench
+    - id: Screwdriver
+    - id: Wirecutter
+    - id: Welder
+    - id: WelderMini
+      weight: 0.7
+    - id: Multitool
+      weight: 0.7
+    - id: FlashlightLantern
+    - id: CableApcStack10
+    - id: PowerCellMedium
+      weight: 0.7
+    - id: HandheldGPSBasic
+      weight: 0.5
+    - id: RadioHandheld
+      weight: 0.7
+    - id: Flare
+    - id: Matchbox
+    - id: ClothingHandsGlovesColorYellowBudget
+      weight: 0.7
+    - id: ClothingBeltUtilityFilled
+      weight: 0.4
+    - id: ToolboxEmergencyFilled
+      weight: 0.5
+    - id: ToolboxMechanicalFilled
+      weight: 0.3
+    - id: ToolboxElectricalFilled
+      weight: 0.3
+
 - type: entityTable
   id: CityMaintLockerLoot
   table: !type:AllSelector
     children:
     - !type:NestedSelector
-      tableId: MaintToolsTable
+      tableId: CityToolsTable
       rolls: !type:RangeNumberSelector
         range: 1, 3
     - !type:NestedSelector
       tableId: CityMaintFluffTable
       rolls: !type:RangeNumberSelector
-        range: 1, 3
-    - !type:GroupSelector
-      prob: 0.3
-      children:
-      - id: Brutepack
-      - id: Ointment
-      - id: Gauze
+        range: 1, 2
+    - !type:NestedSelector
+      tableId: CityMedsTable
+      prob: 0.6
+      rolls: !type:RangeNumberSelector
+        range: 1, 2
+    - !type:NestedSelector
+      tableId: CityArmorTable
+      prob: 0.2
+    - !type:NestedSelector
+      tableId: CityLowTierWeaponTable
+      prob: 0.12
+    - !type:NestedSelector
+      tableId: CityMosinAmmoTable
+      prob: 0.15
+
+# a loose find on the floor: mostly junk and tools, sometimes meds, now and then armor, ammo or a weapon
+- type: entityTable
+  id: CityFloorLootTable
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: CityMaintFluffTable
+      weight: 5
+    - !type:NestedSelector
+      tableId: CityToolsTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: CityMedsTable
+      weight: 2.5
+    - !type:NestedSelector
+      tableId: CityArmorTable
+      weight: 0.6
+    - !type:NestedSelector
+      tableId: CityMosinAmmoTable
+      weight: 0.6
+    - !type:NestedSelector
+      tableId: CityLowTierWeaponTable
+      weight: 0.4
+
+# a survivor's stash (greenbelt campsites): better odds of gear
+- type: entityTable
+  id: CityStashLoot
+  table: !type:AllSelector
+    children:
+    - !type:NestedSelector
+      tableId: CityMedsTable
+      prob: 0.8
+      rolls: !type:RangeNumberSelector
+        range: 1, 2
+    - !type:NestedSelector
+      tableId: CityToolsTable
+      prob: 0.6
+    - !type:NestedSelector
+      tableId: CityArmorTable
+      prob: 0.4
+    - !type:NestedSelector
+      tableId: CityLowTierWeaponTable
+      prob: 0.35
+    - !type:NestedSelector
+      tableId: CityMosinAmmoTable
+      prob: 0.45
 
 - type: entity
   id: ClosetMaintenanceFilledCity
-  suffix: Filled, Random, No weapons
+  suffix: Filled, Random, City loot
   parent: ClosetMaintenance
   components:
   - type: EntityTableContainerFill
@@ -445,7 +638,7 @@
 
 - type: entity
   id: CrateGenericSteelFilledCity
-  suffix: Filled, Random, No weapons
+  suffix: Filled, Random, City loot
   parent: CrateGenericSteel
   components:
   - type: EntityTableContainerFill
@@ -455,10 +648,39 @@
 
 - type: entity
   id: CityMaintLootSpawner
-  suffix: City maintenance loot, no weapons
+  suffix: City loot
   parent: MaintenanceFluffSpawner
   components:
   - type: EntityTableSpawner
     table: !type:NestedSelector
-      tableId: CityMaintFluffTable
-      prob: 0.8
+      tableId: CityFloorLootTable
+      prob: 0.85
+
+- type: entity
+  id: CityStashSpawner
+  name: survivor stash spawner
+  suffix: City loot
+  parent: MaintenanceFluffSpawner
+  components:
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: CityStashLoot
+
+- type: entity
+  id: CityPawnArmsSpawner
+  name: pawn shop arms spawner
+  suffix: City loot
+  parent: MaintenanceFluffSpawner
+  components:
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      children:
+      - !type:NestedSelector
+        tableId: CityLowTierWeaponTable
+        prob: 0.5
+      - !type:NestedSelector
+        tableId: CityMosinAmmoTable
+        prob: 0.35
+      - !type:NestedSelector
+        tableId: CityArmorTable
+        prob: 0.35

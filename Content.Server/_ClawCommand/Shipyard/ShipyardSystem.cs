@@ -150,49 +150,74 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     private Vector2 NextStagingOffset() => new(500f + _shuttleIndex, 1f);
 
     /// <summary>
+    /// How close a plain dock may be to an arrivals, evac, cargo or other special dock and still be used.
+    /// </summary>
+    private const float SpecialDockClearance = 8f;
+
+    /// <summary>
+    /// Space kept between a ship parked in the open and any other grid.
+    /// </summary>
+    private const float ParkingMargin = 4f;
+
+    /// <summary>
     /// Brings a ship from the staging map to the console's grid. In order of preference: a free dock with the
-    /// console's dock tag; any free plain dock (no priority tag, not a cargo or arrivals dock), nearest to the
-    /// console first so the buyer can walk aboard; otherwise open space nearby. Never arrivals, evac, cargo or
-    /// other special docks.
+    /// console's dock tag; any free plain dock nearest the console (never arrivals, evac, cargo or any other
+    /// special dock, nor a plain dock right next to one). With no free dock, it parks in open space just outside
+    /// the station next to the dock it would have liked, clear of every other grid.
     /// </summary>
     public bool TryDeliverShip(EntityUid ship, EntityUid targetGrid, string dockTag, EntityCoordinates? near = null)
     {
         if (!TryComp(ship, out TransformComponent? shipXform))
             return false;
 
+        var nearPos = near is { } nearCoords ? _transform.ToMapCoordinates(nearCoords).Position : (Vector2?) null;
+
+        // Docks a ship may use, and the special ones whose surroundings it must keep clear of.
+        var tagged = new List<Entity<DockingComponent>>();
+        var plain = new List<Entity<DockingComponent>>();
+        var special = new List<Vector2>();
+        foreach (var gridDock in _docking.GetDocks(targetGrid))
+        {
+            if (TryComp<PriorityDockComponent>(gridDock, out var priority))
+            {
+                if (priority.Tag == dockTag)
+                    tagged.Add(gridDock);
+                else
+                    special.Add(_transform.GetWorldPosition(gridDock));
+            }
+            else if (gridDock.Comp.DockLegendCategory == LegendCategory.General)
+            {
+                plain.Add(gridDock);
+            }
+            else
+            {
+                special.Add(_transform.GetWorldPosition(gridDock));
+            }
+        }
+
+        plain.RemoveAll(dock =>
+        {
+            var pos = _transform.GetWorldPosition(dock);
+            return special.Any(s => (s - pos).Length() < SpecialDockClearance);
+        });
+
+        if (nearPos is { } sortFrom)
+        {
+            plain.Sort((a, b) =>
+                (_transform.GetWorldPosition(a) - sortFrom).LengthSquared()
+                .CompareTo((_transform.GetWorldPosition(b) - sortFrom).LengthSquared()));
+        }
+
         if (HasComp<ShuttleComponent>(ship))
         {
             var shipDocks = _docking.GetDocks(ship);
-            var tagged = new List<Entity<DockingComponent>>();
-            var plain = new List<Entity<DockingComponent>>();
-            foreach (var gridDock in _docking.GetDocks(targetGrid))
-            {
-                if (gridDock.Comp.Docked)
-                    continue;
-
-                if (TryComp<PriorityDockComponent>(gridDock, out var priority))
-                {
-                    if (priority.Tag == dockTag)
-                        tagged.Add(gridDock);
-                }
-                else if (gridDock.Comp.DockLegendCategory == LegendCategory.General)
-                {
-                    plain.Add(gridDock);
-                }
-            }
-
-            if (near is { } nearCoords)
-            {
-                var nearPos = _transform.ToMapCoordinates(nearCoords).Position;
-                plain.Sort((a, b) =>
-                    (_transform.GetWorldPosition(a) - nearPos).LengthSquared()
-                    .CompareTo((_transform.GetWorldPosition(b) - nearPos).LengthSquared()));
-            }
-
             foreach (var candidates in new[] { tagged, plain })
             {
                 foreach (var gridDock in candidates)
                 {
+                    if (gridDock.Comp.Docked)
+                        continue;
+
                     foreach (var shipDock in shipDocks)
                     {
                         var config = _docking.GetDockingConfig(ship, targetGrid, shipDock, shipDock.Comp, gridDock, gridDock.Comp);
@@ -206,7 +231,69 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
+        // No free dock: park next to the first choice, the shipyard dock or nearest usable dock, else the console.
+        Vector2? anchor = tagged.Count > 0 ? _transform.GetWorldPosition(tagged[0])
+            : plain.Count > 0 ? _transform.GetWorldPosition(plain[0])
+            : nearPos;
+
+        if (anchor is { } anchorPos && TryParkNear(ship, shipXform, targetGrid, anchorPos))
+            return true;
+
         return _shuttle.TryFTLProximity(ship, targetGrid);
+    }
+
+    /// <summary>
+    /// Puts a ship in open space outside <paramref name="targetGrid"/>, as close as it can to
+    /// <paramref name="anchor"/>, with its whole footprint (plus a margin) clear of every other grid.
+    /// </summary>
+    private bool TryParkNear(EntityUid ship, TransformComponent shipXform, EntityUid targetGrid, Vector2 anchor)
+    {
+        if (!TryComp<MapGridComponent>(ship, out var shipGrid)
+            || !TryComp<MapGridComponent>(targetGrid, out var stationGrid)
+            || Transform(targetGrid).MapUid is not { } mapUid)
+        {
+            return false;
+        }
+
+        var mapId = Transform(targetGrid).MapID;
+        var shipBounds = shipGrid.LocalAABB;
+        var halfSize = shipBounds.Size / 2f + new Vector2(ParkingMargin, ParkingMargin);
+
+        // Outward from the station's middle through the anchor; then fanning out to either side.
+        var stationCenter = _transform.GetWorldMatrix(targetGrid).TransformBox(stationGrid.LocalAABB).Center;
+        var outward = anchor - stationCenter;
+        outward = outward.LengthSquared() < 0.01f ? new Vector2(1f, 0f) : Vector2.Normalize(outward);
+
+        var grids = new List<Entity<MapGridComponent>>();
+        for (var turn = 0; turn <= 12; turn++)
+        {
+            // 0, +15, -15, +30, -30 ... up to 90 degrees each way.
+            var degrees = (turn + 1) / 2 * 15f * (turn % 2 == 0 ? -1f : 1f);
+            var direction = new Angle(MathHelper.DegreesToRadians(degrees)).RotateVec(outward);
+
+            for (var distance = 0f; distance <= 250f; distance += 2f)
+            {
+                var center = anchor + direction * distance;
+                var box = new Box2(center - halfSize, center + halfSize);
+
+                grids.Clear();
+                _map.FindGridsIntersecting(mapId, box, ref grids, approx: false, includeMap: false);
+                if (grids.Any(g => g.Owner != ship))
+                    continue;
+
+                if (TryComp<Robust.Shared.Physics.Components.PhysicsComponent>(ship, out var body))
+                {
+                    var physics = EntityManager.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>();
+                    physics.SetLinearVelocity(ship, Vector2.Zero, body: body);
+                    physics.SetAngularVelocity(ship, 0f, body: body);
+                }
+
+                _transform.SetCoordinates(ship, shipXform, new EntityCoordinates(mapUid, center - shipBounds.Center), rotation: Angle.Zero);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

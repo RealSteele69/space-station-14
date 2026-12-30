@@ -14,6 +14,7 @@ using Content.Shared.Mind;
 using Robust.Server.Player;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._ClawCommand.Shipyard;
 
@@ -103,6 +104,14 @@ public sealed class ShipyardFlowTest : GameTest
             Assert.That(shipyard.TryGetDeedShip(deed!, out var s), Is.True, "deed ship missing");
             ship = s!.Value;
             Assert.That(entMan.GetComponent<TransformComponent>(ship).MapID, Is.EqualTo(map.MapId), "ship not delivered to the station map");
+
+            // With no free dock it parks in open space next to the console, clear of the station.
+            var xformSys = entMan.System<SharedTransformSystem>();
+            var shipBox = xformSys.GetWorldMatrix(ship).TransformBox(entMan.GetComponent<MapGridComponent>(ship).LocalAABB);
+            var stationBox = xformSys.GetWorldMatrix(map.Grid.Owner).TransformBox(map.Grid.Comp.LocalAABB);
+            Assert.That(shipBox.Intersects(stationBox), Is.False, "the ship was parked on top of the station");
+            var consolePos = xformSys.GetWorldPosition(console);
+            Assert.That((shipBox.Center - consolePos).Length(), Is.LessThan(100f), "the ship was parked far from the console");
             tiles = entMan.System<SharedMapSystem>().GetAllTiles(ship, entMan.GetComponent<MapGridComponent>(ship)).Count();
             TestContext.Out.WriteLine($"ship {entMan.ToPrettyString(ship)} tiles {tiles}");
         });

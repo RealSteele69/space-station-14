@@ -1,0 +1,71 @@
+# Ships sold at shipyard consoles. Maps live in /Maps/_ClawCommand/Ships/.
+
+- type: vessel
+  id: Barnacle
+  parent: BaseVesselHiddenLabel
+  name: Barnacle
+  description: Nobody expects the lowly barnacle
+  price: 2690
+  category: Small
+  group: BlackMarket
+  shuttlePath: /Maps/_ClawCommand/Ships/BlackMarket/barnacle.yml
+  class:
+  - Pirate
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Bocakillo
+  parent: BaseVesselHiddenLabel
+  name: Bocakillo
+  description: A tiny plastitanium vessel suited to a crew of 2 to 3 pirates. Has two broadside cannons and a rear-facing disposals launcher. Runs on plasma.
+  price: 3500
+  category: Small
+  group: BlackMarket
+  shuttlePath: /Maps/_ClawCommand/Ships/BlackMarket/bocakillo.yml
+  class:
+  - Pirate
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Falcon
+  parent: BaseVesselHiddenLabel
+  name: Falcon
+  description: Rebuilt mining vessel made into a pirate ship with hangar bay to store vehicles, fits between 3-4 crew.
+  price: 7000
+  category: Medium
+  group: BlackMarket
+  shuttlePath: /Maps/_ClawCommand/Ships/BlackMarket/falcon.yml
+  class:
+  - Pirate
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Menace
+  parent: BaseVesselHiddenLabel
+  name: Menace
+  description: "Mail is no longer an option: you either receive it or you die."
+  price: 2850
+  category: Small
+  group: BlackMarket
+  shuttlePath: /Maps/_ClawCommand/Ships/BlackMarket/menace.yml
+  class:
+  - Pirate
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Schooner
+  parent: BaseVesselHiddenLabel
+  name: Schooner
+  description: A small wooden ship with 2 central cargo bays.
+  price: 6000
+  category: Medium
+  group: BlackMarket
+  shuttlePath: /Maps/_ClawCommand/Ships/BlackMarket/schooner.yml
+  class:
+  - Pirate
+  engine:
+  - Uranium

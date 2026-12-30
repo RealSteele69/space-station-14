@@ -41,6 +41,8 @@ public sealed partial class CargoSystem : SharedCargoSystem
     [Dependency] private MetaDataSystem _metaSystem = default!;
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private Content.Server._ClawCommand.Economy.CargoSaleValueSystem _clawSale = default!; // Claw Command
+    [Dependency] private Content.Server._ClawCommand.Economy.MaterialProvenanceSystem _clawProvenance = default!; // Claw Command
 
     [Dependency] private EntityQuery<CashComponent> _cashQuery;
     [Dependency] private EntityQuery<CargoOrderConsoleComponent> _consoleQuery;

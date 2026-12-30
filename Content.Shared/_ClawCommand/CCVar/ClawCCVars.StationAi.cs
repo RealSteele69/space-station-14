@@ -10,5 +10,5 @@ public sealed partial class ClawCCVars
     /// Separate from the general AFK timer.
     /// </summary>
     public static readonly CVarDef<int> StationAiVacateMinutes =
-        CVarDef.Create("ai.vacate_after_minutes", 25, CVar.SERVERONLY);
+        CVarDef.Create("ai.vacate_after_minutes", 20, CVar.SERVERONLY);
 }

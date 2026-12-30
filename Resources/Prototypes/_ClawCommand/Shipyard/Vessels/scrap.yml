@@ -1,0 +1,86 @@
+# Ships sold at shipyard consoles. Maps live in /Maps/_ClawCommand/Ships/.
+
+- type: vessel
+  id: Canister
+  name: UAC Canister
+  description: "Whatever you're bringing, it won't fit. Seats two. Gravity included."
+  price: 1050
+  category: Micro
+  group: Scrap
+  shuttlePath: /Maps/_ClawCommand/Ships/Scrap/canister.yml
+  class:
+  - Scrapyard
+  - Civilian
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Disciple
+  name: NSV Disciple
+  description: A cheaply made amalgamation of religious ships. For the seasoned religious assistant.
+  price: 1500
+  category: Small
+  group: Scrap
+  shuttlePath: /Maps/_ClawCommand/Ships/Scrap/disciple.yml
+  class:
+  - Scrapyard
+  - Civilian
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Nugget
+  name: SV Nugget
+  description: A flying hunk of wood and metal disguised as a kitchen shuttle. Not FDA approved.
+  price: 2060
+  category: Small
+  group: Scrap
+  shuttlePath: /Maps/_ClawCommand/Ships/Scrap/nugget.yml
+  class:
+  - Scrapyard
+  - Kitchen
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Orange
+  name: SV Orange
+  description: A cargo slash salvage shuttle made from scavenged wrecks, comes with some damage.
+  price: 3030
+  category: Small
+  group: Scrap
+  shuttlePath: /Maps/_ClawCommand/Ships/Scrap/orange.yml
+  class:
+  - Scrapyard
+  - Cargo
+  - Salvage
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Point
+  name: SV Point
+  description: Two wrecks welded together that are somehow capable of research.
+  price: 2200
+  category: Small
+  group: Scrap
+  shuttlePath: /Maps/_ClawCommand/Ships/Scrap/point.yml
+  class:
+  - Scrapyard
+  - Science
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Tide
+  name: SV Tide
+  description: A cheaply made mass-produced shuttle made from salvaged wrecks. For the seasoned assistant.
+  price: 1590
+  category: Small
+  group: Scrap
+  shuttlePath: /Maps/_ClawCommand/Ships/Scrap/tide.yml
+  class:
+  - Scrapyard
+  - Civilian
+  engine:
+  - Plasma

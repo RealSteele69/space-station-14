@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Created by EmoGarbage, reshaded by Checkraze. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792), from New Frontiers (new-frontiers-14/frontier-station-14).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "printing",
+      "delays": [
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      ]
+    },
+    {
+      "name": "unshaded"
+    }
+  ]
+}

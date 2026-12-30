@@ -2,6 +2,7 @@
 
 using Content.Server.Administration.Logs;
 using Content.Server.Afk;
+using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
 using Content.Server.Silicons.StationAi;
 using Content.Server.Station.Systems;
@@ -26,13 +27,15 @@ namespace Content.Server._ClawCommand.Silicons.StationAi;
 /// player ghosted, disconnected or not touching anything, the player is ghosted, the core emptied and the StationAi
 /// job slot reopened, so someone else can join as the AI from the lobby (with their own name and character).
 /// A player who leaves the AI for good (ghosting out, being respawned, moving into another body) frees it right away.
-/// Moderators can do the same at once with <c>clearai</c>.
+/// Moderators can do the same at once with <c>clearai</c>. Every time a slot reopens the station hears it, so the crew
+/// knows the AI is gone and someone can join as the new one.
 /// </summary>
 public sealed partial class StationAiVacancySystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IAfkManager _afk = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private ChatSystem _chatSystem = default!;
     [Dependency] private ISharedChatManager _chat = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private GhostSystem _ghost = default!;
@@ -233,6 +236,13 @@ public sealed partial class StationAiVacancySystem : EntitySystem
                 _jobs.TryRemovePlayerJobs(station.Value, user);
 
             _jobs.TryAdjustJobSlot(station.Value, AiJob, 1);
+
+            // Tell the station: the AI is gone and the job is open again.
+            _chatSystem.DispatchStationAnnouncement(station.Value,
+                Loc.GetString("station-ai-vacated-announcement", ("name", name)),
+                Loc.GetString("station-ai-vacated-announcement-sender"),
+                playDefaultSound: true,
+                colorOverride: Color.FromHex("#5fc9e6"));
         }
 
         _unattendedSince.Remove(brain);

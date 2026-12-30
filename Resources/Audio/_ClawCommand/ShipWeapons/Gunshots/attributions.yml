@@ -1,0 +1,25 @@
+- files: ["120mm_mortar.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Aurora.3. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792)."
+  source: "https://github.com/Aurorastation/Aurora.3/blob/master/sound/weapons/gunshot/ship_weapons/120mm_mortar.ogg"
+
+- files: ["cannon.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Aurora.3. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792)."
+  source: "https://github.com/Aurorastation/Aurora.3/blob/master/sound/weapons/gunshot/cannon.ogg"
+
+- files: ["leviathan_fire.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Aurora.3. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792)."
+  source: "https://github.com/Aurorastation/Aurora.3/blob/master/sound/weapons/gunshot/ship_weapons/leviathan_fire.ogg"
+
+- files: ["mortar.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Aurora.3. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792)."
+  source: "https://github.com/Aurorastation/Aurora.3/blob/master/sound/weapons/mortar.ogg"
+
+- files: ["slammer.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Aurora.3. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792)."
+  source: "https://github.com/Aurorastation/Aurora.3/blob/master/sound/weapons/gunshot/slammer.ogg"
+

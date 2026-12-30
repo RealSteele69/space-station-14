@@ -20,6 +20,7 @@ namespace Content.Server.Construction
         [Dependency] private ContainerSystem _container = default!;
         [Dependency] private StackSystem _stackSystem = default!;
         [Dependency] private SharedToolSystem _toolSystem = default!;
+        [Dependency] private Content.Server._ClawCommand.Shipyard.ShipRestrictionSystem _clawShipRestrictions = default!; // Claw Command
 
         public override void Initialize()
         {

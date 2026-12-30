@@ -1,0 +1,234 @@
+# Ships no console lists by group (mothership consoles and admins can still offer them).
+
+- type: vessel
+  id: Drakon
+  parent: BaseVesselHiddenLabel
+  name: NCS Drakon
+  description: A fast brawler with heavy armor and ballistic armaments.
+  price: 12350
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/drakon.yml
+  class:
+  - Pursuit
+  engine:
+  - AME
+
+- type: vessel
+  id: Gadyuka
+  parent: BaseVesselHiddenLabel
+  name: NCS Gadyuka
+  description: A small attack craft, ideal for dealing with small threats.
+  price: 4880
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/gadyuka.yml
+  class:
+  - Pursuit
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Natisk
+  parent: BaseVesselHiddenLabel
+  name: NCS Natisk
+  description: A tank with a layer of reinforced walls under its exterior hull, ensuring its able to send out obscene amounts of firepower.
+  price: 7940
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/natisk.yml
+  class:
+  - Pursuit
+  engine:
+  - AME
+
+- type: vessel
+  id: McDelivery
+  name: DC McDelivery
+  description: Fast food fast ship, bring the McCargo meals to the people
+  price: 1750
+  category: Micro
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/mcdelivery.yml
+  class:
+  - Civilian
+  engine:
+  - Welding
+
+- type: vessel
+  id: Alleycat
+  name: AAA Bikeshed
+  description: Questionably spaceworthy.
+  price: 5000
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/alleycat.yml
+
+- type: vessel
+  id: Cheetah
+  name: AAA Bikeshed
+  description: Questionably spaceworthy.
+  price: 5000
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/cheetah.yml
+
+- type: vessel
+  id: McBus
+  name: AAA Bikeshed
+  description: Questionably spaceworthy.
+  price: 5000
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/mcbus.yml
+
+- type: vessel
+  id: Cleric
+  name: NSF Cleric
+  description: Micro support vessel used for emergency rescues and first aid.
+  price: 3600
+  category: Micro
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/cleric.yml
+  access: Security
+  class:
+  - Medical
+  engine:
+  - APU
+
+- type: vessel
+  id: Fighter
+  name: NSF Fighter
+  description: Micro attack vessel used for boarding and transport of prisoners.
+  price: 2700
+  category: Micro
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/fighter.yml
+  access: Security
+  class:
+  - Fighter
+  engine:
+  - APU
+
+- type: vessel
+  id: Rogue
+  name: NSF Rogue
+  description: Micro assault vessel with a toggle for going dark in deep space.
+  price: 10870
+  category: Micro
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/rogue.yml
+  access: Security
+  class:
+  - Fighter
+  engine:
+  - APU
+
+- type: vessel
+  id: Broom
+  name: LVHI Broom
+  description: A cramped yet reliable shuttle for providing janitorial services.
+  price: 2200
+  category: Micro
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/broom.yml
+  access: Janitor
+  class:
+  - Civilian
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Chauffeur
+  name: NC Chauffeur
+  description: A small transport shuttle with space for 4 passengers. Comes with the latest audio entertainment technology.
+  price: 2650
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Civilian/pts.yml
+  access: Service
+  class:
+  - Civilian
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Duchess
+  name: NT Duchess
+  description: A mobile office and personal transport for the Harbor Master, based on the BB Bodkin.
+  price: 3850
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/duchess.yml
+  access: HeadOfPersonnel
+  class:
+  - Civilian
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Express
+  name: FSC Express
+  description: A small endurance shuttle for express logistics support in colony space.
+  price: 2850
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/express.yml
+  class:
+  - Cargo
+  engine:
+  - Plasma
+  - Solar
+
+- type: vessel
+  id: Harbormaster
+  name: LVHI Harbormaster
+  description: A small tugboat. Manufactured by Langstad-Voigt Heavy Industries.
+  price: 4330
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/harbormaster.yml
+  class:
+  - Civilian
+  engine:
+  - Bananium
+
+- type: vessel
+  id: MailPod
+  name: NC Mail Pod
+  description: A cramped yet reliable shuttle for delivering packages.
+  price: 2050
+  category: Micro
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/mailpod.yml
+  class:
+  - Cargo
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Parcel
+  name: NC Parcel
+  description: A reliable shuttle for delivering mail and packages.
+  price: 2550
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/parcel.yml
+  class:
+  - Cargo
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Watchdog
+  name: SBI Watchdog
+  description: "A refurbished and repainted older model of the NSF Templar for use for Mercenaries and 'repurposed' for the Station Guard, mind the gap."
+  price: 2750
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_ClawCommand/Ships/Custom/watchdog.yml
+  access: Brig
+  class:
+  - Civilian
+  engine:
+  - Plasma

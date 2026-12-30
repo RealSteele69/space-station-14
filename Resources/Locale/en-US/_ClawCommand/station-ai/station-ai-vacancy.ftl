@@ -2,6 +2,9 @@ station-ai-vacated-afk-admin = Station AI {$name} was freed after {$minutes} min
 station-ai-vacated-left-admin = Station AI {$name}'s player left it (ghosted out or respawned); its job slot is open again.
 station-ai-vacated-absent-admin = Station AI {$name} was freed after {$minutes} minutes without a player; its job slot is open again.
 
+station-ai-vacated-announcement-sender = AI Core Monitor
+station-ai-vacated-announcement = Station AI {$name} has gone offline and its core is empty. The Station AI position is open again: a new AI can join from the lobby.
+
 cmd-clearai-desc = Frees a station AI: ghosts its player, empties the core and reopens the StationAi job slot.
 cmd-clearai-help = Usage: clearai [AI or core id]
 cmd-clearai-arg = <AI or core id>

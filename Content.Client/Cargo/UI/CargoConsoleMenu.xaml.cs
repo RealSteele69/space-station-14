@@ -280,8 +280,13 @@ namespace Content.Client.Cargo.UI
 
             var i = 0;
             ActionOptions.Clear();
-            ActionOptions.AddItem(Loc.GetString("cargo-console-menu-account-action-option-withdraw"), i);
-            i++;
+            // Claw Command - cash withdrawal is off unless the server allows it.
+            if (IoCManager.Resolve<Robust.Shared.Configuration.IConfigurationManager>()
+                .GetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.CargoCashWithdrawalEnabled))
+            {
+                ActionOptions.AddItem(Loc.GetString("cargo-console-menu-account-action-option-withdraw"), i);
+                i++;
+            }
             foreach (var account in bank.Accounts.Keys)
             {
                 if (account == console.Account)

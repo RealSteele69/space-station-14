@@ -1,0 +1,453 @@
+- type: entity
+  id: WeaponTurretVespera
+  parent: BallisticArtilleryUnanchorable
+  name: ADMP-27 VESPERA Rapid-Fire Pod
+  description: A rapid-fire swarm missile pod. Saturates targets with guided warheads to overwhelm defenses. Can be remotely activated or linked to a GCS.
+  components:
+  - type: StaticPrice
+    price: 2000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/vespera.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 24276
+    startingCharge: 24276
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 16
+    minAngle: 0
+    maxAngle: 1
+    burstCooldown: 40
+    burstFireRate: 16
+    shotsPerBurst: 28
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 15000
+  - type: SpaceArtillery
+    powerChargeRate: 200
+    powerUsePassive: 750
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMissileASM417
+    fireCost: 867
+  - type: RadarBlip
+    radarColor: "#D98600"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: VesperaWeaponBoard
+
+- type: entity
+  id: WeaponTurretASM501
+  parent: BallisticArtilleryUnanchorable
+  name: ASM-501 pod
+  description: A cruiser torpedo launcher. Fires heavy torpedoes for high-damage strikes against large ships and stations. Can be remotely activated or linked to a GCS.
+  components:
+  - type: StaticPrice
+    price: 7500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/vanyk-MK2.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 250
+    powerUsePassive: 200
+  - type: BatterySelfRecharger
+    autoRechargeRate: 60
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMissileASM501
+    fireCost: 350
+  - type: RadarBlip
+    radarColor: "#D98600"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: ASM501WeaponBoard
+
+- type: entity
+  id: WeaponTurretVanyk
+  parent: BallisticArtilleryUnanchorable
+  name: ASM-302 pod
+  description: An escort missile pod. Launches guided missiles for basic ship-to-ship combat and area denial. Can be remotely activated or linked to a GCS.
+  components:
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/vanyk.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.8
+    minAngle: 0
+    maxAngle: 0
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 60
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMissileASM302
+    fireCost: 300
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 600
+    powerUseActive: 0
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1800
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#D98600"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: VanykWeaponBoard
+
+- type: entity
+  id: WeaponTurretTovek
+  parent: BallisticArtilleryUnanchorable
+  name: ADMX-23 TOVEK Hybrid EMP Pod
+  description: A hybrid EMP missile pod. Fires EMPHE warheads to disable and weaken enemy ships at long range. Can be remotely activated or linked to a GCS.
+  components:
+  - type: StaticPrice
+    price: 3000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/tovek.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 1.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 500
+  - type: SpaceArtillery
+    powerChargeRate: 500
+    powerUsePassive: 2500
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMissileASM557
+    fireCost: 17500
+  - type: RadarBlip
+    radarColor: "#0044FF"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: TovekWeaponBoard
+
+- type: entity
+  id: WeaponTurretSerpentMissile
+  parent: BallisticArtilleryUnanchorable
+  name: Serpent torpedo launcher
+  description: A light torpedo launcher developed by the Syndicate during the corporate war. Uses a self-loading system for its munitions.
+  components:
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/serpent.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 250
+    powerUsePassive: 200
+  - type: BatterySelfRecharger
+    autoRechargeRate: 60
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMissileSerpent
+    fireCost: 350
+  - type: RadarBlip
+    radarColor: "#D98600"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Heavy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: SerpentMissileWeaponBoard
+
+- type: entity
+  id: WeaponTurretTorpedoEntropy
+  parent: BallisticArtillery
+  name: Curio-1602 electron torpedo launcher "Entropy"
+  description: An odd ancient weapon, it projects a mass of electrons that seek out the positive charge of nearby targets, overloading systems and shattering sections of hull.
+  components:
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/entropy.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 250
+    powerUsePassive: 200
+  - type: BatterySelfRecharger
+    autoRechargeRate: 400
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMissileEntropy
+    fireCost: 4000
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 2.75
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Heavy
+  - type: Repairable
+    doAfterDelay: 30
+
+- type: entity
+  id: WeaponTurretASM220
+  parent: BallisticArtilleryUnanchorableCartridge
+  name: ASM-220 torpedo VLS
+  description: A heavy torpedo VLS relying on manual loading to work. Its missiles are very effective however.
+  components:
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/asm220.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 500
+    powerUsePassive: 2500
+    powerUseActive: 0
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Asm220Torpedo
+    capacity: 4
+    soundInsert:
+      path: /Audio/Items/rped.ogg
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Actions
+  - type: RadarBlip
+    radarColor: "#D98600"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: ASM220WeaponBoard
+
+- type: entity
+  id: WeaponTurretLightMunitionsBay
+  parent: BallisticArtilleryUnanchorableCartridge
+  name: GPOB-L Light Munitions Bay
+  description: A relatively small, armored munitions bay capable of holding up to two lightweight ordinance packages. Typically found on light spacecraft, particularly bombers, and provide a limited use method of damaging targets far above the user's weight class.
+  components:
+  - type: StaticPrice
+    price: 10000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/lightmunitionsbay.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: WirelessNetwork
+    range: 700
+  - type: GunSignalControl
+  - type: Gun
+    projectileSpeed: 10
+    fireRate: 0.8
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 50
+    powerUsePassive: 75
+    powerUseActive: 0
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - LightFighterOrdinance
+    capacity: 2
+    soundInsert:
+      path: /Audio/Items/rped.ogg
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Actions
+  - type: RadarBlip
+    radarColor: "#D98600"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: LightMunitionsBayWeaponBoard

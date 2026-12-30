@@ -33,6 +33,9 @@
     - id: SolarFlare
     - id: VentClog
     - id: GravityFailure
+    - id: DriftingCache
+    - id: DriftingVault
+    - id: DriftingScrap
     # Claw Command - NoosphericStorm lives here rather than with the other glimmer events because it
     # is the injector, not a symptom: it is the only one that ADDS glimmer (+65-85). CCGlimmerEventsTable
     # is fired by CCGlimmerScheduler, which needs 200 glimmer before it does anything, so if the storm

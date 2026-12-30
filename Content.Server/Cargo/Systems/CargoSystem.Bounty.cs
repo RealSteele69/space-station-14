@@ -326,6 +326,7 @@ public sealed partial class CargoSystem
     public bool IsBountyComplete(HashSet<EntityUid> entities, IEnumerable<CargoBountyItemEntry> entries, out HashSet<EntityUid> bountyEntities)
     {
         bountyEntities = new();
+        var excludeProperty = _clawProvenance.BountiesExcludeStationProperty; // Claw Command
 
         foreach (var entry in entries)
         {
@@ -337,6 +338,10 @@ public sealed partial class CargoSystem
             foreach (var entity in entities)
             {
                 if (!IsValidBountyEntry(entity, entry))
+                    continue;
+
+                // Claw Command - station property doesn't count: bounties are fetched or made, not stripped off the station or bought.
+                if (excludeProperty && _clawProvenance.IsStationProperty(entity))
                     continue;
 
                 count += _stackQuery.CompOrNull(entity)?.Count ?? 1;

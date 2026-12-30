@@ -1,0 +1,312 @@
+# Ship computers: small consoles that sit on tables or hang on walls, plus the long-range radar.
+# Art credited in the RSI meta.json files.
+
+# Tabletop computers
+
+- type: entity
+  abstract: true
+  id: BaseStructureComputerTabletop
+  suffix: Tabletop
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+      sprite: _ClawCommand/Ships/Structures/Machines/computer_tabletop.rsi
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
+      sprite: _ClawCommand/Ships/Structures/Machines/computer_tabletop.rsi
+    - map: ["enum.ComputerVisualLayers.Screen"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: ComputerVisuals
+    stateFrame: computer_tabletop
+    stateKeyboard: generic_keyboard_tabletop
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.35,0.25,0.35"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerShuttle ]
+  id: ComputerTabletopShuttle
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerShuttleSyndie ]
+  id: ComputerTabletopShuttleSyndie
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerIFF ]
+  id: ComputerTabletopIFF
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerRadar ]
+  id: ComputerTabletopRadar
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerAdvancedRadar ]
+  id: ComputerTabletopAdvancedRadar
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerAlert ]
+  id: ComputerTabletopAlert
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerAnalysisConsole ]
+  id: ComputerTabletopAnalysisConsole
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerCrewMonitoring ]
+  id: ComputerTabletopCrewMonitoring
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerCriminalRecords ]
+  id: ComputerTabletopCriminalRecords
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerId ]
+  id: ComputerTabletopId
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerMassMedia ]
+  id: ComputerTabletopMassMedia
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerMedicalRecords ]
+  id: ComputerTabletopMedicalRecords
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerPowerMonitoring ]
+  id: ComputerTabletopPowerMonitoring
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerResearchAndDevelopment ]
+  id: ComputerTabletopResearchAndDevelopment
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerSolarControl ]
+  id: ComputerTabletopSolarControl
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerStationRecords ]
+  id: ComputerTabletopStationRecords
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerSurveillanceCameraMonitor ]
+  id: ComputerTabletopSurveillanceCameraMonitor
+
+- type: entity
+  parent: [ BaseStructureComputerTabletop, ComputerSurveillanceWirelessCameraMonitor ]
+  id: ComputerTabletopSurveillanceWirelessCameraMonitor
+
+- type: entity
+  parent: ComputerBroken
+  id: ComputerTabletopBroken
+  suffix: Tabletop
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _ClawCommand/Ships/Structures/Machines/computer_tabletop.rsi
+    state: broken_tabletop
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.35,0.25,0.35"
+        density: 60
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+
+# Wall-mounted computers
+
+- type: entity
+  abstract: true
+  id: BaseStructureComputerWallmount
+  suffix: Wallmount
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+  components:
+  - type: WallMount
+    arc: 175
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Fixtures
+    fixtures: {}
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _ClawCommand/Ships/Structures/Machines/computer_wallmount.rsi
+    snapCardinals: false
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
+  - type: ComputerVisuals
+    stateFrame: computer_wallmount
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+
+- type: entity
+  parent: [ BaseStructureComputerWallmount, ComputerRadar ]
+  id: ComputerWallmountRadar
+  components:
+  - type: ComputerVisuals
+    stateScreen: screen_mass
+
+- type: entity
+  parent: [ BaseStructureComputerWallmount, ComputerAdvancedRadar ]
+  id: ComputerWallmountAdvancedRadar
+  components:
+  - type: ComputerVisuals
+    stateScreen: screen_radar
+
+- type: entity
+  parent: [ BaseStructureComputerWallmount, ComputerStationRecords ]
+  id: ComputerWallmountStationRecords
+  components:
+  - type: ComputerVisuals
+    stateScreen: screen_records
+
+# Long-range radar
+
+- type: entity
+  parent: ComputerRadar
+  id: ComputerAdvancedRadar
+  name: long-range radar computer
+  description: A radar console with three times the range of a mass scanner, for spotting far away ships and rocks.
+  components:
+  - type: ComputerVisuals
+    stateScreen: eris_control
+  - type: RadarConsole
+    maxRange: 768
+  - type: Computer
+    board: AdvancedRadarConsoleCircuitboard
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: AdvancedRadarConsoleCircuitboard
+  name: long-range radar computer board
+  description: A computer printed circuit board for a long-range radar computer.
+  components:
+  - type: Sprite
+    state: cpu_security
+  - type: ComputerBoard
+    prototype: ComputerAdvancedRadar
+
+# Mothership shipyard consoles: sell the small ships that dock with their mothership.
+
+- type: entity
+  abstract: true
+  parent: ComputerShipyard
+  id: BaseComputerShipyardMothership
+  suffix: Mothership
+  description: Buys and sells the small ships that fly with this mothership.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Custom
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Custom:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ShipyardConsole
+    allowSaving: false
+  - type: ShipyardListing
+
+- type: entity
+  parent: BaseComputerShipyardMothership
+  id: ComputerShipyardMothershipCaduceus
+  name: Caduceus shipyard console
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_medical
+  - type: PointLight
+    color: "#52b4e9"
+  - type: ShipyardListing
+    shuttles:
+    - Spirit
+    - Searchlight
+    - Beaker
+    - Eagle
+    - Apothecary
+    - Tyne
+
+- type: entity
+  parent: BaseComputerShipyardMothership
+  id: ComputerShipyardMothershipCaladrius
+  name: Caladrius shipyard console
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_medical
+  - type: PointLight
+    color: "#52b4e9"
+  - type: ShipyardListing
+    shuttles:
+    - Spirit
+    - Tyne
+
+- type: entity
+  parent: BaseComputerShipyardMothership
+  id: ComputerShipyardMothershipEmpress
+  name: Empress shipyard console
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_security
+  - type: PointLight
+    color: "#d94a4a"
+  - type: ShipyardListing
+    shuttles:
+    - Fighter
+    - Cleric
+    - Rogue
+
+- type: entity
+  parent: BaseComputerShipyardMothership
+  id: ComputerShipyardMothershipGasbender
+  name: Gasbender shipyard console
+  components:
+  - type: ShipyardListing
+    shuttles:
+    - Adder
+    - Prospector
+    - Chisel
+
+- type: entity
+  parent: BaseComputerShipyardMothership
+  id: ComputerShipyardMothershipLunette
+  name: Lunette shipyard console
+  components:
+  - type: ShipyardListing
+    shuttles:
+    - Bocadillo
+    - PTS
+    - Construct
+    - Adder
+    - Loader
+    - Legman
+    - Liquidator
+    - Honker
+
+- type: entity
+  parent: BaseComputerShipyardMothership
+  id: ComputerShipyardMothershipMcCargo
+  name: McCargo shipyard console
+  components:
+  - type: ShipyardListing
+    shuttles:
+    - McDelivery

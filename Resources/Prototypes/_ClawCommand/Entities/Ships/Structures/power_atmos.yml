@@ -1,0 +1,113 @@
+# Ship generators that come bolted down and fuelled, and pre-set pumps and filters.
+
+- type: entity
+  abstract: true
+  id: BaseGeneratorShuttle
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+
+- type: entity
+  parent: [ BaseGeneratorShuttle, PortableGeneratorPacman ]
+  id: PortableGeneratorPacmanShuttle
+  suffix: Plasma, 30 kW, Ship
+  components:
+  - type: MaterialStorage
+    storage:
+      Plasma: 1000
+
+- type: entity
+  parent: [ BaseGeneratorShuttle, PortableGeneratorSuperPacman ]
+  id: PortableGeneratorSuperPacmanShuttle
+  suffix: Uranium, 50 kW, Ship
+  components:
+  - type: MaterialStorage
+    storage:
+      Uranium: 1000
+
+- type: entity
+  parent: [ BaseGeneratorShuttle, PortableGeneratorSuperPacman ]
+  id: PortableGeneratorBananiumShuttle
+  name: D-K Jr. portable generator
+  description: |-
+    A miniaturized fission generator for ships.
+    Runs off bananium and is rated for up to 60 kW.
+  suffix: Bananium, 60 kW, Ship
+  components:
+  - type: Sprite
+    layers:
+    - state: portgen2
+      map: [ "enum.GeneratorVisualLayers.Body" ]
+    - state: portgen_on_unlit
+      map: [ "enum.GeneratorVisualLayers.Unlit" ]
+      shader: unshaded
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.GeneratorVisuals.Running:
+        enum.GeneratorVisualLayers.Body:
+          True: { state: portgen2on }
+          False: { state: portgen2 }
+        enum.GeneratorVisualLayers.Unlit:
+          True: { visible: true }
+          False: { visible: false }
+  - type: FuelGenerator
+    minTargetPower: 10000
+    maxTargetPower: 60000
+    targetPower: 60000
+    optimalPower: 60000
+    optimalBurnRate: 0.0075
+    fuelEfficiencyConstant: 0.75
+  - type: SolidFuelGeneratorAdapter
+    fuelMaterial: Bananium
+    multiplier: 0.01
+  - type: MaterialStorage
+    storageLimit: 3000
+    materialWhiteList: [Bananium]
+    storage:
+      Bananium: 1000
+  - type: PowerMonitoringDevice
+    sprite: Structures/Power/Generation/portable_generator.rsi
+    state: portgen2
+
+# Variant-style ids: the pumps and filters we parent are themselves generated variants.
+- type: entity
+  parent: GasPressurePump
+  id: !type:CreateVariants
+    values: [ GasPressurePumpOnMax ]
+  suffix: On, Max
+  components:
+  - type: GasPressurePump
+    targetPressure: 4500
+
+- type: entity
+  parent: GasFilter
+  id: !type:CreateVariants
+    values: [ GasFilterNitrogenOn ]
+  suffix: On, Nitrogen
+  components:
+  - type: GasFilter
+    filteredGas: Nitrogen
+
+- type: entity
+  parent: [ GasFilterFlipped, GasFilterNitrogenOn ]
+  id: !type:CreateVariants
+    values: [ GasFilterNitrogenOnFlipped ]
+  suffix: On, Nitrogen, Flipped
+
+- type: entity
+  parent: GasFilter
+  id: !type:CreateVariants
+    values: [ GasFilterOxygenOn ]
+  suffix: On, Oxygen
+  components:
+  - type: GasFilter
+    filteredGas: Oxygen
+
+- type: entity
+  parent: [ GasFilterFlipped, GasFilterOxygenOn ]
+  id: !type:CreateVariants
+    values: [ GasFilterOxygenOnFlipped ]
+  suffix: On, Oxygen, Flipped

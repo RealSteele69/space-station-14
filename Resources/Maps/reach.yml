@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/25/2026 17:28:12
-  entityCount: 6248
+  entityCount: 6254
 maps:
 - 1
 grids:
@@ -14887,6 +14887,13 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -24.5,-11.5
+- proto: ComputerBankATM
+  entities:
+  - uid: 6253
+    components:
+    - type: Transform
+      pos: 30.5,3.5
+      parent: 2
 - proto: ComputerCargoBounty
   entities:
   - uid: 1059
@@ -15086,6 +15093,14 @@ entities:
     - type: Transform
       parent: 2
       pos: 10.5,19.5
+- proto: ComputerShipyard
+  entities:
+  - uid: 6252
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 29.5,3.5
+      parent: 2
 - proto: ComputerShuttle
   entities:
   - uid: 2540
@@ -15130,6 +15145,32 @@ entities:
     - type: Transform
       parent: 2
       pos: 10.5,12.5
+- proto: ComputerWallmountBankATM
+  entities:
+  - uid: 6254
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -5.5,6.5
+      parent: 2
+  - uid: 6255
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 11.5,12.5
+      parent: 2
+  - uid: 6256
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -0.5,-14.5
+      parent: 2
+  - uid: 6257
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 8.5,-13.5
+      parent: 2
 - proto: ConveyorBelt
   entities:
   - uid: 1084

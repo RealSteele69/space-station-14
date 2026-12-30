@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/09/2026 18:32:51
-  entityCount: 19518
+  entityCount: 19529
 maps:
 - 1
 grids:
@@ -59420,6 +59420,13 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 25.5,46.5
+- proto: ComputerBankATM
+  entities:
+  - uid: 19532
+    components:
+    - type: Transform
+      pos: 60.5,27.5
+      parent: 2
 - proto: computerBodyScanner
   entities:
   - uid: 7210
@@ -59770,6 +59777,14 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 54.5,65.5
+- proto: ComputerShipyard
+  entities:
+  - uid: 19531
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 60.5,28.5
+      parent: 2
 - proto: ComputerShuttleCargo
   entities:
   - uid: 7257
@@ -59888,6 +59903,60 @@ entities:
     - type: Transform
       parent: 2
       pos: 12.666322,54.550915
+- proto: ComputerWallmountBankATM
+  entities:
+  - uid: 19533
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 17.5,23.5
+      parent: 2
+  - uid: 19534
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 39.5,14.5
+      parent: 2
+  - uid: 19535
+    components:
+    - type: Transform
+      pos: 3.5,-1.5
+      parent: 2
+  - uid: 19536
+    components:
+    - type: Transform
+      pos: 73.5,-21.5
+      parent: 2
+  - uid: 19537
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 40.5,33.5
+      parent: 2
+  - uid: 19538
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 18.5,41.5
+      parent: 2
+  - uid: 19539
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 29.5,-26.5
+      parent: 2
+  - uid: 19540
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 29.5,19.5
+      parent: 2
+  - uid: 19541
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 45.5,-2.5
+      parent: 2
 - proto: ConveyorBelt
   entities:
   - uid: 7276

@@ -1,0 +1,154 @@
+# Ship repair devices: rebuild a ship's walls, windows, doors, lights and furniture from the snapshot taken when
+# it was bought, brought out of storage or registered. Art credited in the RSI meta.json files.
+
+- type: Tag
+  id: ShipRepairTool
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ShipRepairDeviceBase
+  name: ship repair device
+  description: Rebuilds destroyed parts of a ship from its repair snapshot. Works on ships bought, registered or brought out at a shipyard.
+  components:
+  - type: ShipRepairTool
+  - type: Sprite
+    scale: 0.8, 0.8
+    sprite: _ClawCommand/ShipRepair/repair_device_item.rsi
+    state: item
+  - type: Item
+    sprite: _ClawCommand/ShipRepair/repair_device.rsi
+    size: Normal
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 800
+      Plastic: 400
+      Plasma: 200
+      Gold: 200
+  - type: StaticPrice
+    price: 2500
+  - type: Tag
+    tags:
+    - ShipRepairTool
+
+- type: entity
+  parent: ShipRepairDeviceBase
+  id: ShipRepairDevice
+  description: Rebuilds destroyed parts of a ship from its repair snapshot. Holds 300 charges.
+  components:
+  - type: LimitedCharges
+    maxCharges: 300
+    lastCharges: 100
+
+- type: entity
+  parent: ShipRepairDevice
+  id: ShipRepairDeviceEmpty
+  suffix: Empty
+  components:
+  - type: LimitedCharges
+    maxCharges: 300
+    lastCharges: 0
+
+- type: entity
+  parent: ShipRepairDeviceBase
+  id: ShipRepairDeviceRecharging
+  suffix: Recharging
+  description: Rebuilds destroyed parts of a ship from its repair snapshot. Holds 300 charges and slowly recharges.
+  components:
+  - type: LimitedCharges
+    maxCharges: 300
+    lastCharges: 50
+  - type: AutoRecharge
+    rechargeDuration: 5
+
+- type: entity
+  parent: ShipRepairDeviceBase
+  id: ShipRepairDeviceAdmin
+  suffix: Admin
+  components:
+  - type: ShipRepairTool
+    repairTimeMultiplier: 0
+  - type: LimitedCharges
+    maxCharges: 1000
+    lastCharges: 1000
+  - type: AutoRecharge
+    rechargeDuration: 1
+
+- type: entity
+  parent: BaseItem
+  id: ShipRepairDeviceAmmo
+  name: ship repair matter
+  description: A cartridge of repair matter for a ship repair device. 100 charges.
+  components:
+  - type: ShipRepairAmmo
+    charges: 100
+  - type: Sprite
+    sprite: _ClawCommand/ShipRepair/repair_matter.rsi
+    state: ammo-shipyard
+  - type: Item
+    sprite: _ClawCommand/ShipRepair/repair_matter.rsi
+    heldPrefix: ammo
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+      Plastic: 100
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  id: RepairGhost
+  name: repair ghost
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: InteractionOutline
+
+# Cargo
+
+- type: entity
+  parent: CrateEngineeringSecure
+  id: CrateShipRepair
+  name: ship repair crate
+  description: A ship repair device and two cartridges of repair matter.
+  components:
+  - type: StorageFill
+    contents:
+    - id: ShipRepairDevice
+    - id: ShipRepairDeviceAmmo
+      amount: 2
+
+- type: entity
+  parent: CrateEngineering
+  id: CrateShipRepairAmmo
+  name: ship repair matter crate
+  description: Three cartridges of repair matter for ship repair devices.
+  components:
+  - type: StorageFill
+    contents:
+    - id: ShipRepairDeviceAmmo
+      amount: 3
+
+- type: cargoProduct
+  id: EngineeringShipRepair
+  icon:
+    sprite: _ClawCommand/ShipRepair/repair_device_item.rsi
+    state: item
+  product: CrateShipRepair
+  cost: 4500
+  category: cargoproduct-category-name-engineering
+  group: market
+
+- type: cargoProduct
+  id: EngineeringShipRepairAmmo
+  icon:
+    sprite: _ClawCommand/ShipRepair/repair_matter.rsi
+    state: ammo-shipyard
+  product: CrateShipRepairAmmo
+  cost: 2000
+  category: cargoproduct-category-name-engineering
+  group: market

@@ -1,0 +1,431 @@
+- type: entity
+  id: CVWeaponTurretReaper
+  parent: WeaponTurretReaper
+  name: Civilian Curio-1089 tachyon lance "Reaper"
+  description: A terrifying weapon to have aimed at you, the Reaper is an ancient piece of tech capable of shattering the strongest of hulls within one or two blasts. Now made for kids.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvreaper.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 3.5
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVSuperheavy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivReaperWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretHarbringer
+  parent: WeaponTurretHarbringer
+  name: Civilian Curio-129 ion cannon "Harbringer"
+  description: One of the most powerful EMP weapons in sector, its a sign of doom for its targets. Made for all ages!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvharbringer.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 3.5
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVSuperheavy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivHarbringerWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretKargil
+  parent: WeaponTurretKargil
+  name: Civilian Kargil 203mm cannon
+  description: A (totally legal) cruiser artillery cannon that launches devastating 203mm shells for long-range ship-to-ship combat. Can be remotely activated or linked up to a GCS.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvkargil.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 3.5
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivKargilWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretType54
+  parent: WeaponTurretType54
+  name: Civilian Type-54C plasma autopulser
+  description: A rapidly firing energy weapon, dealing a large amount of damage to its targets. Takes a long time to recharge. Feels like it could give a really mean tan.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvt54.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 3.5
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVHeavy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivType54WeaponBoard
+
+- type: entity
+  id: CVWeaponTurretTovek
+  parent: WeaponTurretTovek
+  name: Civilian ADMX-23 TOVEK Hybrid EMP Pod
+  description: A hybrid EMP missile pod. Fires EMPHE warheads to disable and weaken enemy ships at long range. Can be remotely activated or linked to a GCS. Says "intended for oral use only".
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvtovek.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivTovekWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretSerpentMissile
+  parent: WeaponTurretSerpentMissile
+  name: Civilian Serpent torpedo launcher
+  description: A light torpedo launcher developed by the Syndicate during the corporate war. Uses a self-loading system for its munitions. Additional lubrication required.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvserpent.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 3.5
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVHeavy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivSerpentMissileWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretSunder
+  parent: WeaponTurretSunder
+  name: Civilian Curio-1007 proton cannon "Sunder"
+  description: A potent, ancient proton cannon, known for melting holes through both inorganic and organic matter with ease. Batteries sold separately.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvsunder.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivSunderWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretFang
+  parent: WeaponTurretFang
+  name: Civilian Fang heavy 100mm autocannon
+  description: A heavy 100mm autocannon of syndicate design, created during the corporate war. Made for shattering the hulls of NT cruisers. Uses a self-loading mechanism. Now coming to a backyard near you!
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvfang.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivFangWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretType35
+  parent: WeaponTurretType35
+  name: Civilian Type-35 MARAUDER-type plasma cannon
+  description: Launches magnetically contained balls of plasma at targets. Can be remotely activated, or linked up to a GCS. Hazardous if consumed.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvt35.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivType35WeaponBoard
+
+- type: entity
+  id: CVWeaponLaserTurretApollo
+  parent: WeaponLaserTurretApollo
+  name: Civilian L-20 Apollo Heavy Laser Cannon
+  description: A top-of-the-line heavy laser cannon, the Apollo is aptly named for its beams heating surfaces to beyond the temperature of nearby stars. Bottom weapons unavailable for comment.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvapollo.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2.5
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVHeavy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivApolloWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretRAC30
+  parent: WeaponTurretRAC30
+  name: Civilian RAC-30 Draupnir Autocannon
+  description: A more heavy duty rapid rife autocannon, firing a hail of rounds much like its namesake became a hail of spears. For outdoor use only.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvrac-30_draupnir.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivRAC30WeaponBoard
+
+- type: entity
+  id: CVWeaponTurretAK570
+  parent: WeaponTurretAK570
+  name: Civilian AK570 90mm heavy autocannon
+  description: A dual-barrel, heavy 90mm autocannon firing general-purpose APHE rounds, effective for sustained fire against medium targets. Can be remotely activated or linked up to a GCS. Ribbed for your pleasure.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvartillery.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivAK570WeaponBoard
+
+- type: entity
+  id: CVWeaponTurretDravon
+  parent: WeaponTurretDravon
+  name: Civilian ADBP-7 DRAVON 57mm Autocannon
+  description: A single-barrel autocannon. Medium artillery piece with high fire rate but relatively low impact, firing HEAT shells to damage ship armor and systems. Can be remotely activated or linked up to a GCS. please consult a doctor if an erection lasts longer than 4 hours.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvdravon.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivDravonWeaponBoard
+
+- type: entity
+  id: CVWeaponLaserTurretFlayer
+  parent: WeaponLaserTurretFlayer
+  name: Civilian Curio-183 auto-coil "Flayer"
+  description: A unique ancient weapon, the Flayer fires a storm of tungsten alloy darts at near the speed of light, barraging targets to pieces. Now in a civilian model.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvflayer.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivFlayerWeaponBoard
+
+- type: entity
+  id: CVWeaponLaserTurretL1Phalanx
+  parent: WeaponLaserTurretL1Phalanx
+  name: Civilian L-1 Phalanx
+  description: A light laser emplacement used to shred threats of all types. Now in new berry blast flavor.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvphalanx.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVLight
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivL1PhalanxWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretL85Autocannon
+  parent: WeaponTurretL85Autocannon
+  name: Civilian L85 20mm autocannon
+  description: A light 20mm ballistic autocannon designed for rapid fire and suppressing smaller targets at close range. Cheap, light, and can be remotely activated or linked up to a GCS. Results may vary.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cv50cal.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVLight
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivL85AutocannonWeaponBoard
+
+- type: entity
+  id: CVWeaponTurretM220
+  parent: WeaponTurretM220
+  name: Civilian M220 RUBICON EMP launcher
+  description: Launches EMP projectiles at ships, disabling systems with powerful electromagnetic pulses. Ideal for non-lethal engagements and can be remotely activated or linked to a GCS. shock your friends.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvrubicon.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivM220WeaponBoard
+
+- type: entity
+  id: CVWeaponTurretVanyk
+  parent: WeaponTurretVanyk
+  name: Civilian ASM-302 pod
+  description: An escort missile pod. Launches guided missiles for basic ship-to-ship combat and area denial. Can be remotely activated or linked to a GCS.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cvvanyk.rsi
+    layers:
+    - state: space_artillery
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: CVMedium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: CivVanykWeaponBoard

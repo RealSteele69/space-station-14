@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/27/2026 21:14:14
-  entityCount: 17023
+  entityCount: 17031
 maps:
 - 1
 grids:
@@ -44281,6 +44281,13 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 29.5,-27.5
       parent: 2
+- proto: ComputerBankATM
+  entities:
+  - uid: 17030
+    components:
+    - type: Transform
+      pos: -22.5,-7.5
+      parent: 2
 - proto: computerBodyScanner
   entities:
   - uid: 6702
@@ -44609,6 +44616,14 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 5.5,32.5
       parent: 2
+- proto: ComputerShipyard
+  entities:
+  - uid: 17029
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -22.5,-6.5
+      parent: 2
 - proto: ComputerShuttleCargo
   entities:
   - uid: 6750
@@ -44702,6 +44717,43 @@ entities:
     components:
     - type: Transform
       pos: 52.5,33.5
+      parent: 2
+- proto: ComputerWallmountBankATM
+  entities:
+  - uid: 17031
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 31.5,-1.5
+      parent: 2
+  - uid: 17032
+    components:
+    - type: Transform
+      pos: 22.5,26.5
+      parent: 2
+  - uid: 17033
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -4.5,-3.5
+      parent: 2
+  - uid: 17034
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 12.5,-24.5
+      parent: 2
+  - uid: 17035
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 54.5,22.5
+      parent: 2
+  - uid: 17036
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 14.5,8.5
       parent: 2
 - proto: ContainmentFieldGenerator
   entities:

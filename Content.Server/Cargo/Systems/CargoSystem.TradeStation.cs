@@ -242,13 +242,15 @@ public sealed partial class CargoSystem
     )
     {
         var goods = new HashSet<(EntityUid, OverrideSellComponent?, double)>();
+        var appraisal = _clawSale.BeginAppraisal(gridUid); // Claw Command
 
         foreach (var ent in GetEntitiesOnCargoPallets(gridUid, pallets: pallets))
         {
             if (Transform(ent).Anchored || !CanSell(ent))
                 continue;
 
-            var price = _pricing.GetPrice(ent);
+            // Claw Command - only work earns money: bounties and mined material, see CargoSaleValueSystem.
+            var price = _clawSale.GetSaleValue(ent, appraisal);
             if (price == 0)
                 continue;
             goods.Add((ent, CompOrNull<OverrideSellComponent>(ent), price));
@@ -305,9 +307,12 @@ public sealed partial class CargoSystem
         }
 
         var goods = GetPalletGoods(gridUid);
+        var saleTotal = goods.Sum(g => g.price); // Claw Command
 
         if (!SellGoods((station, bankAccount), goods))
             return;
+
+        _clawSale.PayCommission(args.Actor, ent.Owner, saleTotal); // Claw Command - the seller's cut
 
         _audio.PlayPvs(ApproveSound, ent.Owner);
         UpdatePalletConsoleInterface(ent.Owner);

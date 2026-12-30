@@ -291,6 +291,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             }
         }
 
+        // Claw Command - ship weapon shells, missiles and laser beams on the radar.
+        Content.Client._ClawCommand.ShipWeapons.Radar.ShipRadarBlips.Draw(handle, EntManager, _consoleEntity, worldToShuttle * shuttleToView, Size, UIScale);
     }
 
     /// <summary>

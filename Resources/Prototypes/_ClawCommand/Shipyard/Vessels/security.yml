@@ -1,0 +1,262 @@
+# Ships sold at shipyard consoles. Maps live in /Maps/_ClawCommand/Ships/.
+
+- type: vessel
+  id: Gadfly
+  name: TSF Gadfly
+  description: A colony security medical ship meant for triage and limited patrol work. It comes with a full chemistry lab with a small botany setup, and a special cell for treating/storing injured prisoners. Not suitable for long-term prisoner holding.
+  price: 7050
+  category: Medium
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/gadfly.yml
+  access: Security
+  class:
+  - Medical
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Bumblebee
+  name: AI Bumble Bee
+  description: A sector security vessel designed for rapid deployment of high-explosive payloads.
+  price: 7840
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/bumblebee.yml
+  access: Security
+  class:
+  - Pursuit
+  engine:
+  - APU
+
+- type: vessel
+  id: Deterrence
+  name: AI Deterrence
+  description: A carrier designed to carry Mosquito-frame craft and other light vessels as well as provide heavy fire support.
+  price: 353560
+  category: Large
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/deterrence.yml
+  access: Security
+  class:
+  - Capital
+  engine:
+  - AME
+
+- type: vessel
+  id: Herzyn
+  name: C.C.S Herzyn
+  description: A sector combat vessel meant to dish out heavy hits and tank them in turn.
+  price: 37350
+  category: Large
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/herzyn.yml
+  access: Security
+  class:
+  - Capital
+  engine:
+  - AME
+
+- type: vessel
+  id: Mosquito
+  name: AI Mosquito
+  description: A sector security vessel designed for boarding parties.
+  price: 3150
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/mosquito.yml
+  access: Security
+  class:
+  - Pursuit
+  engine:
+  - APU
+
+- type: vessel
+  id: Stalker
+  name: AI Stalker
+  description: A sector security corvette designed to do most everything from patrolling to busting smugglers.
+  price: 10400
+  category: Medium
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/stalker.yml
+  access: Security
+  class:
+  - Patrol
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Syringe
+  name: AI Syringe
+  description: A medical configuration of the Mosquito boarding vessel
+  price: 2820
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/syringe.yml
+  access: Security
+  class:
+  - Medical
+  engine:
+  - APU
+
+- type: vessel
+  id: Mayhem
+  name: TSF-SKR Mayhem
+  description: A corvette equipped with missiles and a small holding cell. This ship has a TSF-SKR IFF designation.
+  price: 13250
+  category: Large
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/mayhem.yml
+  access: Security
+  class:
+  - Pursuit
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Arrow
+  name: NSF Arrow
+  description: A fighter donned with dual laser weapons and high acceleration.
+  price: 15250
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/arrow.yml
+
+- type: vessel
+  id: Broadhead
+  name: NSF Broadhead
+  description: A medium size detective ship with facilities for autopsies, interrogations and detailed investigations.
+  price: 13450
+  category: Medium
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/broadhead.yml
+  access: Detective
+  class:
+  - Detective
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Empress
+  name: NSF Empress
+  description: A large patrol vessel capable of carrying up to 4 smaller faster attack ships. The flagship vessel of colony security.
+  price: 32600
+  category: Large
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/empress.yml
+  access: Security
+  class:
+  - Capital
+  engine:
+  - AME
+
+- type: vessel
+  id: Heimdall
+  name: NSF Heimdall
+  description: A small detective runabout for intelligence gathering and forensic work.
+  price: 7430
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/heimdall.yml
+  access: Detective
+  class:
+  - Detective
+  engine:
+  - Plasma
+
+- type: vessel
+  id: Hospitaller
+  name: NSF Hospitaller
+  description: A small security medical craft designed for emergency response and search and rescue operations.
+  price: 2830
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/hospitaller.yml
+  access: Security
+  class:
+  - Medical
+  engine:
+  - APU
+
+- type: vessel
+  id: Hypnos
+  name: NSF Hypnos
+  description: A light medium ship with a recommended crew of 2 to 3 officers, the Hypnos is a dedicated interdiction vessel outfitted with a powerful EMP device for tackling escaping vessels.
+  price: 9750
+  category: Medium
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/hypnos.yml
+  access: Security
+  class:
+  - Pursuit
+  engine:
+  - Uranium
+
+- type: vessel
+  id: Marauder
+  name: NSF Marauder
+  description: A heavy corvette, the marauder class is a dedicated deep space patrol vessel outfitted with a powerful EMP device for capturing the common deep space pirate.
+  price: 37750
+  category: Large
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/marauder.yml
+  access: Security
+  class:
+  - Capital
+
+- type: vessel
+  id: Paladin
+  name: NSF Paladin
+  description: A small security assault craft designed for space combat equipped with an EXP-2100g mounted grenade launcher.
+  price: 7610
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/paladin.yml
+  access: Security
+  class:
+  - Fighter
+  engine:
+  - APU
+
+- type: vessel
+  id: Prowler
+  name: NSF Prowler
+  description: A medium-sized patrol craft, the Prowler class is a dedicated deep space pursuit vessel with an advanced sensor suite and missle armament.
+  price: 13300
+  category: Medium
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/prowler.yml
+  access: Security
+  class:
+  - Patrol
+  engine:
+  - AME
+
+- type: vessel
+  id: Templar
+  name: NSF Templar
+  description: A small security assault craft designed for combat interdiction operations.
+  price: 4550
+  category: Small
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/templar.yml
+  access: Security
+  class:
+  - Pursuit
+  engine:
+  - APU
+
+- type: vessel
+  id: Wasp
+  name: NSF Wasp
+  description: A large expedition oriented ship for holding prisoners and making them work planetside.
+  price: 23100
+  category: Large
+  group: Security
+  shuttlePath: /Maps/_ClawCommand/Ships/Security/wasp.yml
+  access: Security
+  class:
+  - Capital
+  - Detainment
+  - Expedition
+  engine:
+  - AME

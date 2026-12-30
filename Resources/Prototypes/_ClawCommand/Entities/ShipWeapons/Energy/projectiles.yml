@@ -1,0 +1,408 @@
+- type: entity
+  id: ShipMediumPlasmaProjectile
+  parent: BaseBulletTrigger
+  name: plasma projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 1250
+        Structural: 4250
+        Heat: 350
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      color: "#FF0040"
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 2.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 6.6
+  - type: PointLight
+    color: "#FF0040"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 250
+    intensitySlope: 6
+    maxIntensity: 25
+    maxTileBreak: 0
+
+- type: entity
+  id: ShipCerberusPlasma
+  parent: BaseBulletTrigger
+  name: plasma projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 20
+        Structural: 350
+        Heat: 80
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      color: "#FF0040"
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 2.5
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 12.2
+  - type: PointLight
+    color: "#FF0040"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 18
+    intensitySlope: 10
+    maxIntensity: 15
+
+- type: entity
+  id: CerberusSpread
+  parent: ShipMediumPlasmaProjectile
+  name: cerberus spread
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: ShipCerberusPlasma
+    count: 3
+    spread: 8
+
+- type: entity
+  id: ShipAutopulserPlasmaProjectile
+  parent: BaseBulletTrigger
+  name: plasma projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 600
+        Structural: 900
+        Heat: 120
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      color: "#FF0040"
+      shader: unshaded
+    scale: 0.6, 0.6
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 1.45
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: arrow
+  - type: TimedDespawn
+    lifetime: 4.2
+  - type: PointLight
+    color: "#FF0040"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 25
+    intensitySlope: 2
+    maxIntensity: 40
+    maxTileBreak: 0
+
+- type: entity
+  id: ShipPlasmaProjectileScylla
+  parent: BaseBulletTrigger
+  name: plasma projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 10
+        Structural: 80
+        Heat: 40
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+      shader: unshaded
+    scale: 1.2, 1.2
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#00e5ff"
+    scale: 1.45
+    shape: arrow
+  - type: TimedDespawn
+    lifetime: 4.2
+  - type: PointLight
+    color: "#00e5ff"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 15
+    intensitySlope: 3
+    maxIntensity: 5
+    maxTileBreak: 0
+
+- type: entity
+  id: ShipGlassingBeamPlasmaProjectile
+  parent: BaseBulletTrigger
+  name: plasma projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 700
+        Structural: 4000
+        Heat: 5000
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      color: "#FF00AA"
+      shader: unshaded
+    scale: 1, 11
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#FF00AA"
+    scale: 2.4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: arrow
+  - type: TimedDespawn
+    lifetime: 24
+  - type: PointLight
+    color: "#FF00AA"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 120
+    intensitySlope: 9
+    maxIntensity: 70
+    maxTileBreak: 0
+
+- type: entity
+  id: ShipM25Projectile
+  parent: BaseBulletTrigger
+  name: M25 projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 15
+        Heat: 35
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      color: "#C92BCC"
+      shader: unshaded
+    scale: 0.4, 0.4
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 0.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    color: "#C92BCC"
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipRubiconProjectile
+  parent: BaseBulletTrigger
+  name: EMP projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 75
+        Heat: 115
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectOmnilaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#035EFC"
+    scale: 2
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: circle
+  - type: TimedDespawn
+    lifetime: 6.6
+  - type: PointLight
+    color: "#FB00FF"
+  - type: EmpOnTrigger
+    range: 4
+    energyConsumption: 2700000
+    disableDuration: 15
+
+- type: entity
+  id: ShipDymereProjectile
+  parent: BaseBulletTrigger
+  name: Ionized Gas Projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 10000
+        Heat: 10000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/turbolaser_shot.rsi
+    layers:
+    - state: turbolaser-shot
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 3.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 10
+  - type: PointLight
+    color: "#6BC1FF"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 1250
+    intensitySlope: 10
+    maxIntensity: 55
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipNeutronProjectile
+  parent: BaseBulletTrigger
+  name: neutron projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 1500
+        Structural: 5000
+        Heat: 1000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/ship_projectiles.rsi
+    layers:
+    - state: neutron_bolt
+    scale: 1.5, 1.5
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#ffffff"
+    scale: 2.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    color: "#ffffff"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 500
+    intensitySlope: 35
+    maxIntensity: 50
+    maxTileBreak: 0
+
+- type: entity
+  id: ShipIonProjectile
+  parent: BaseBulletTrigger
+  name: ion shot
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 750
+        Heat: 500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/ship_projectiles.rsi
+    layers:
+    - state: ion_blast
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectOmnilaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#9507fa"
+    scale: 3
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: circle
+  - type: TimedDespawn
+    lifetime: 10
+  - type: PointLight
+    color: "#FB00FF"
+  - type: EmpOnTrigger
+    range: 3
+    energyConsumption: 6000000
+    disableDuration: 55
+
+- type: entity
+  id: ShipAntiMatterProjectile
+  parent: BaseBulletTrigger
+  name: antimatter projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 200
+        Structural: 500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/ship_projectiles.rsi
+    layers:
+    - state: antimatter-particle
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#ab0707"
+    scale: 3
+    shape: circle
+  - type: TimedDespawn
+    lifetime: 4.5
+  - type: PointLight
+    color: "#ab0707"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 120
+    intensitySlope: 5
+    maxIntensity: 45
+    maxTileBreak: 4

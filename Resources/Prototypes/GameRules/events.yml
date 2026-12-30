@@ -58,6 +58,9 @@
     - id: VendorMalfunction
     - id: VentClog
     - id: GravityFailure # Claw Command
+    - id: DriftingCache # Claw Command
+    - id: DriftingVault # Claw Command
+    - id: DriftingScrap # Claw Command
 
 - type: entityTable
   id: BasicAntagEventsTable

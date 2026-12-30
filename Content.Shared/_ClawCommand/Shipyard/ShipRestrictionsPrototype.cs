@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared.Tag;
+using Robust.Shared.Prototypes;
+
+namespace Content.Shared._ClawCommand.Shipyard;
+
+/// <summary>
+/// What player ships may not have built in or keep between rounds. The rules use the "Default" one.
+/// Entries apply to the listed prototypes and everything inheriting from them.
+/// </summary>
+[Prototype]
+public sealed partial class ShipRestrictionsPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    /// <summary>
+    /// Entities defined in prototype folders with one of these names are weapons (melee, guns, ammunition,
+    /// grenades). Matched against the folder path, case-insensitively.
+    /// </summary>
+    [DataField]
+    public List<string> WeaponFolders = new() { "/Weapons/" };
+
+    /// <summary>
+    /// Weapon-folder items that are really tools or aids, not weapons.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> AllowedWeapons = new();
+
+    /// <summary>
+    /// Weapon-folder items with any of these tags are tools, not weapons.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<TagPrototype>> AllowedWeaponTags = new();
+
+    /// <summary>
+    /// Things that may never be kept aboard, whatever else they are: items and structures alike.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> ForbiddenItems = new();
+
+    /// <summary>
+    /// Anything with one of these components may never be kept aboard (cyborg modules...).
+    /// </summary>
+    [DataField]
+    public List<string> ForbiddenComponents = new();
+
+    /// <summary>
+    /// Components that make a structure ship armament: ship guns, their fire control, shield generators.
+    /// </summary>
+    [DataField]
+    public List<string> ArmamentComponents = new();
+
+    /// <summary>
+    /// Entities defined in prototype folders matching one of these are antagonist gear (cults, heretics, wizards...).
+    /// </summary>
+    [DataField]
+    public List<string> AntagFolders = new();
+
+    /// <summary>
+    /// Stores and currency in these currencies are antagonist gear: uplinks, telecrystals, spellbooks.
+    /// </summary>
+    [DataField]
+    public List<string> AntagCurrencies = new();
+
+    /// <summary>
+    /// Entities defined in prototype folders matching one of these are station engine hazards.
+    /// </summary>
+    [DataField]
+    public List<string> HazardFolders = new();
+
+    /// <summary>
+    /// Components of engine hazards: supermatter, singularity and tesla generation and containment.
+    /// </summary>
+    [DataField]
+    public List<string> HazardComponents = new();
+
+    /// <summary>
+    /// Engine hazard parts without a telling component.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> HazardEntities = new();
+
+    /// <summary>
+    /// Components of security and response team non-lethal gear: stun batons, handcuffs.
+    /// </summary>
+    [DataField]
+    public List<string> SecurityComponents = new();
+
+    /// <summary>
+    /// Security and response team non-lethal gear without a telling component (flashes).
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> SecurityEntities = new();
+
+    /// <summary>
+    /// Entities from prototype folders matching one of these, or whose editor suffix contains one of
+    /// <see cref="AdminSuffixes"/>, are admin-only.
+    /// </summary>
+    [DataField]
+    public List<string> AdminFolders = new();
+
+    [DataField]
+    public List<string> AdminSuffixes = new();
+
+    /// <summary>
+    /// Components of science gear a ship can't keep: research and technology disks, anomaly cores, glimmer sources.
+    /// </summary>
+    [DataField]
+    public List<string> ScienceComponents = new();
+
+    /// <summary>
+    /// Entities defined in prototype folders matching one of these are science gear.
+    /// </summary>
+    [DataField]
+    public List<string> ScienceFolders = new();
+
+    /// <summary>
+    /// What a lathe can only make after researching a technology of at least this tier is science gear,
+    /// and so are machines built from such boards. 0 turns this off.
+    /// </summary>
+    [DataField]
+    public int ResearchTierLimit = 2;
+
+    /// <summary>
+    /// Entities defined in prototype folders matching one of these are medical gear: medipens, hyposprays, kits,
+    /// healing items, defibrillators, analysers, surgery tools.
+    /// </summary>
+    [DataField]
+    public List<string> MedicalFolders = new();
+
+    /// <summary>
+    /// Components of medical gear and medbay machines: healing items, pills, clone pods, cryo pods.
+    /// </summary>
+    [DataField]
+    public List<string> MedicalComponents = new();
+
+    /// <summary>
+    /// Items with one of these components hold chemicals: beakers, bottles, jugs, syringes, vials.
+    /// </summary>
+    [DataField]
+    public List<string> ChemicalContainerComponents = new();
+
+    /// <summary>
+    /// Reagent groups a chemical container may hold and still be kept: food and drink.
+    /// </summary>
+    [DataField]
+    public List<string> AllowedReagentGroups = new();
+
+    /// <summary>
+    /// Material stacks made of any of these are valuable or reactive resources: gold, silver, diamond, plasma,
+    /// uranium, bananium and their ores.
+    /// </summary>
+    [DataField]
+    public List<string> ValuableMaterials = new();
+
+    /// <summary>
+    /// Gas tanks and canisters holding any of these gases are reactive resources (names of the Gas enum).
+    /// </summary>
+    [DataField]
+    public List<string> ReactiveGases = new();
+
+    /// <summary>
+    /// Structures with one of these components may not be on a player ship at all (gas miners).
+    /// </summary>
+    [DataField]
+    public List<string> BannedFixtureComponents = new();
+
+    /// <summary>
+    /// Steal objectives inheriting from these don't make their targets objective items: thieves' collections of
+    /// everyday things (lamps, stamps, figurines).
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> IgnoredObjectiveParents = new();
+
+    /// <summary>
+    /// The strongest wall a player ship may have. Walls that are stronger are replaced with it.
+    /// </summary>
+    [DataField]
+    public EntProtoId ReferenceWall = "WallReinforced";
+
+    /// <summary>
+    /// The replacement for stronger diagonal walls.
+    /// </summary>
+    [DataField]
+    public EntProtoId ReferenceDiagonalWall = "WallReinforcedDiagonal";
+}

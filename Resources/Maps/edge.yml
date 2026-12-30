@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/05/2026 03:18:36
-  entityCount: 18659
+  entityCount: 18671
 maps:
 - 1
 grids:
@@ -42492,6 +42492,13 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -1.5,-51.5
+- proto: ComputerBankATM
+  entities:
+  - uid: 18685
+    components:
+    - type: Transform
+      pos: 37.5,-16.5
+      parent: 2
 - proto: ComputerBroken
   entities:
   - uid: 6202
@@ -42699,6 +42706,14 @@ entities:
       - Arsenal
       - Experimental
       - CivilianServices
+- proto: ComputerShipyard
+  entities:
+  - uid: 18684
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 37.5,-17.5
+      parent: 2
 - proto: ComputerShuttleCargo
   entities:
   - uid: 6231
@@ -42829,6 +42844,65 @@ entities:
     - type: Transform
       parent: 2
       pos: -49.5,1.5
+- proto: ComputerWallmountBankATM
+  entities:
+  - uid: 18686
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -5.5,-11.5
+      parent: 2
+  - uid: 18687
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 16.5,-9.5
+      parent: 2
+  - uid: 18688
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -28.5,-3.5
+      parent: 2
+  - uid: 18689
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 35.5,8.5
+      parent: 2
+  - uid: 18690
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 41.5,-8.5
+      parent: 2
+  - uid: 18691
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -19.5,-10.5
+      parent: 2
+  - uid: 18692
+    components:
+    - type: Transform
+      pos: -10.5,-14.5
+      parent: 2
+  - uid: 18693
+    components:
+    - type: Transform
+      pos: -42.5,30.5
+      parent: 2
+  - uid: 18694
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 21.5,-7.5
+      parent: 2
+  - uid: 18695
+    components:
+    - type: Transform
+      pos: -26.5,33.5
+      parent: 2
 - proto: ContainmentFieldGenerator
   entities:
   - uid: 6249

@@ -579,6 +579,7 @@ public sealed partial class CargoSystem
 
         // Create the item itself
         var item = Spawn(product.Product, spawn);
+        _clawProvenance.MarkStationPurchase(item); // Claw Command - bought with station money: no bounty credit
         var itemXForm = Transform(item);
 
         // Ensure the item doesn't start anchored

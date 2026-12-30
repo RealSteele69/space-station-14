@@ -37,6 +37,15 @@ public sealed partial class CargoSystem
         if (Timing.CurTime < ent.Comp.NextAccountActionTime)
             return;
 
+        // Claw Command start - department money never leaves as cash: it would become personal money at the ATMs.
+        if (args.Account == null && !_cfg.GetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.CargoCashWithdrawalEnabled))
+        {
+            _popup.PopupCursor(Loc.GetString("cargo-console-cash-withdrawal-disabled"), args.Actor);
+            PlayDenySound(ent);
+            return;
+        }
+        // Claw Command end
+
         if (!_accessReaderSystem.IsAllowed(args.Actor, ent))
         {
             _popup.PopupCursor(Loc.GetString("cargo-console-order-not-allowed"), args.Actor);

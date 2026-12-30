@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Server._ClawCommand.Bank;
+using Content.Server.Popups;
+using Content.Server.Cargo.Systems;
+using Content.Server.Station.Systems;
+using Content.Shared._ClawCommand.CCVar;
+using Content.Shared.Database;
+using Content.Shared.GameTicking;
+using Content.Shared.Materials;
+using Content.Server.Administration.Logs;
+using Robust.Shared.Configuration;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server._ClawCommand.Economy;
+
+/// <summary>
+/// What cargo pallets pay. Only work earns money:
+/// <list type="bullet">
+/// <item>completed bounties pay their reward;</item>
+/// <item>mined material (ore and what was refined from it) pays its material price, but each material's price
+/// halves for every quota of it a station has already sold this round;</item>
+/// <item>everything else (round-start stock, loot, station parts, printed items, cargo orders) pays the
+/// <see cref="ClawCCVars.CargoSaleOtherGoodsRate"/> share of its price, nothing by default.</item>
+/// </list>
+/// The full value goes to the station. The player who sells it also gets a commission on top, paid into their
+/// personal bank account: the only way station work turns into personal money.
+/// </summary>
+public sealed partial class CargoSaleValueSystem : EntitySystem
+{
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private CargoSystem _cargo = default!;
+    [Dependency] private PricingSystem _pricing = default!;
+    [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private MaterialProvenanceSystem _provenance = default!;
+    [Dependency] private BankSystem _bank = default!;
+    [Dependency] private PopupSystem _popup = default!;
+
+    /// <summary>
+    /// Base value of each material each station has sold this round.
+    /// </summary>
+    private readonly Dictionary<EntityUid, Dictionary<ProtoId<MaterialPrototype>, double>> _sold = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _sold.Clear());
+        SubscribeLocalEvent<EntitySoldEvent>(OnSold);
+    }
+
+    /// <summary>
+    /// A running appraisal of one pallet sale: it remembers what earlier goods in the same sale already sold,
+    /// so the saturation applies across the whole load in any order.
+    /// </summary>
+    public sealed class Appraisal(EntityUid? station, Dictionary<ProtoId<MaterialPrototype>, double> sold)
+    {
+        public readonly EntityUid? Station = station;
+        public readonly Dictionary<ProtoId<MaterialPrototype>, double> Sold = sold;
+    }
+
+    public Appraisal BeginAppraisal(EntityUid gridUid)
+    {
+        var station = _station.GetOwningStation(gridUid) ?? gridUid;
+        var sold = _sold.TryGetValue(station, out var committed)
+            ? new Dictionary<ProtoId<MaterialPrototype>, double>(committed)
+            : new Dictionary<ProtoId<MaterialPrototype>, double>();
+
+        return new Appraisal(station, sold);
+    }
+
+    /// <summary>
+    /// What a pallet pays for this entity and everything inside it.
+    /// </summary>
+    public double GetSaleValue(EntityUid uid, Appraisal appraisal)
+    {
+        // A completed bounty crate pays its reward and nothing else.
+        if (_cargo.IsBountyComplete(uid, out _))
+            return _pricing.GetPrice(uid);
+
+        var materials = new Dictionary<ProtoId<MaterialPrototype>, double>();
+        CollectEarnedMaterial(uid, materials);
+
+        var quota = _cfg.GetCVar(ClawCCVars.CargoSaleSaturationQuota);
+        double value = 0;
+        double baseTotal = 0;
+        foreach (var (material, baseValue) in materials)
+        {
+            var before = appraisal.Sold.GetValueOrDefault(material);
+            value += Saturated(before, baseValue, quota);
+            appraisal.Sold[material] = before + baseValue;
+            baseTotal += baseValue;
+        }
+
+        var otherRate = _cfg.GetCVar(ClawCCVars.CargoSaleOtherGoodsRate);
+        if (otherRate > 0)
+            value += otherRate * Math.Max(0, _pricing.GetPrice(uid) - baseTotal);
+
+        return value;
+    }
+
+    /// <summary>
+    /// The value of selling <paramref name="amount"/> after <paramref name="before"/> was already sold, when
+    /// the price halves for every <paramref name="quota"/> sold: the integral of 2^(-x/quota).
+    /// </summary>
+    public static double Saturated(double before, double amount, double quota)
+    {
+        if (amount <= 0)
+            return 0;
+
+        if (quota <= 0)
+            return amount;
+
+        var k = Math.Log(2) / quota;
+        return (Math.Exp(-k * before) - Math.Exp(-k * (before + amount))) / k;
+    }
+
+    /// <summary>
+    /// Base sale value of the earned material in an entity and everything it contains, by material.
+    /// </summary>
+    private void CollectEarnedMaterial(EntityUid uid, Dictionary<ProtoId<MaterialPrototype>, double> materials)
+    {
+        var earned = _provenance.GetEarned(uid);
+        if (earned > 0 && TryComp<PhysicalCompositionComponent>(uid, out var composition))
+        {
+            foreach (var (material, volume) in composition.MaterialComposition)
+            {
+                if (!_proto.TryIndex(material, out var proto) || proto.Price <= 0)
+                    continue;
+
+                materials[material] = materials.GetValueOrDefault(material) + (double) volume * earned * proto.Price;
+            }
+        }
+
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
+            return;
+
+        foreach (var container in manager.Containers.Values)
+        {
+            foreach (var contained in container.ContainedEntities)
+            {
+                CollectEarnedMaterial(contained, materials);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Pays the seller their commission on a sale worth <paramref name="saleValue"/> to the station.
+    /// </summary>
+    public void PayCommission(EntityUid seller, EntityUid console, double saleValue)
+    {
+        var rate = Math.Clamp(_cfg.GetCVar(ClawCCVars.CargoSaleCommission), 0f, 1f);
+        var commission = (int) Math.Floor(saleValue * rate);
+        if (commission <= 0)
+            return;
+
+        if (!_bank.TryBankDeposit(seller, commission))
+        {
+            _popup.PopupEntity(Loc.GetString("cargo-sale-commission-no-account"), seller, seller);
+            return;
+        }
+
+        _popup.PopupEntity(Loc.GetString("cargo-sale-commission-paid",
+            ("amount", Shared._ClawCommand.Bank.SharedBankSystem.ToSpesoString(commission))), seller, seller);
+        _adminLog.Add(LogType.Bank, LogImpact.Low,
+            $"{ToPrettyString(seller):actor} was paid a {commission} commission for a {saleValue:0} sale at {ToPrettyString(console)}");
+    }
+
+    private void OnSold(ref EntitySoldEvent args)
+    {
+        if (!_sold.TryGetValue(args.Station, out var sold))
+        {
+            sold = new Dictionary<ProtoId<MaterialPrototype>, double>();
+            _sold[args.Station] = sold;
+        }
+
+        var materials = new Dictionary<ProtoId<MaterialPrototype>, double>();
+        foreach (var uid in args.Sold)
+        {
+            if (_cargo.IsBountyComplete(uid, out _))
+                continue;
+
+            CollectEarnedMaterial(uid, materials);
+        }
+
+        foreach (var (material, baseValue) in materials)
+        {
+            sold[material] = sold.GetValueOrDefault(material) + baseValue;
+            _adminLog.Add(LogType.Action, LogImpact.Low,
+                $"Station {ToPrettyString(args.Station)} sold mined {material} worth {baseValue:0} base; {sold[material]:0} this round");
+        }
+    }
+}

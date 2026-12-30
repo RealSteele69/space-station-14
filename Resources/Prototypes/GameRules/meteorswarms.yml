@@ -12,7 +12,7 @@
   table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
     children:
     - id: MeteorSwarmSmall
-      prob: 0.15
+      prob: 0.07 # Claw Command - was 0.15; small swarms hit rounds with no engineering
 
 - type: entityTable
   id: MeteorSwarmMildTable
@@ -150,8 +150,8 @@
   id: MeteorSwarmSmall
   components:
   - type: StationEvent
-    weight: 18
-    minimumPlayers: 5 # Claw Command - was 15; small from 5, medium from 10, large from 15
+    weight: 6 # Claw Command - was 18; rarer, they kept hitting rounds with no engineering
+    minimumPlayers: 10 # Claw Command - was 15 upstream, 5 here before; small/medium from 10, large from 15
   - type: MeteorSwarm
     meteors:
       MeteorSmall: 5 # from 7, Claw Command

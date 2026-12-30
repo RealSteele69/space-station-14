@@ -14,6 +14,7 @@ namespace Content.Server.Mining;
 public sealed partial class MiningSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private Content.Server._ClawCommand.Economy.MaterialProvenanceSystem _clawProvenance = default!; // Claw Command
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -37,7 +38,8 @@ public sealed partial class MiningSystem : EntitySystem
         var toSpawn = _random.Next(proto.MinOreYield, proto.MaxOreYield+1);
         for (var i = 0; i < toSpawn; i++)
         {
-            Spawn(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
+            var ore = Spawn(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
+            _clawProvenance.MarkMined(ore); // Claw Command - mined ore is the only earned material
         }
     }
 

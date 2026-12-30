@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/28/2026 17:44:15
-  entityCount: 28881
+  entityCount: 28892
 maps:
 - 780
 grids:
@@ -74356,6 +74356,13 @@ entities:
     - type: Transform
       pos: 7.5,-46.5
       parent: 8364
+- proto: ComputerBankATM
+  entities:
+  - uid: 28883
+    components:
+    - type: Transform
+      pos: -66.5,-5.5
+      parent: 8364
 - proto: computerBodyScanner
   entities:
   - uid: 2390
@@ -74757,6 +74764,14 @@ entities:
     - type: Transform
       pos: -26.5,-36.5
       parent: 8364
+- proto: ComputerShipyard
+  entities:
+  - uid: 28882
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -67.5,-5.5
+      parent: 8364
 - proto: ComputerShuttleCargo
   entities:
   - uid: 14854
@@ -74907,6 +74922,62 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -28.5,38.5
+      parent: 8364
+- proto: ComputerWallmountBankATM
+  entities:
+  - uid: 28884
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 20.5,-11.5
+      parent: 8364
+  - uid: 28885
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -18.5,-27.5
+      parent: 8364
+  - uid: 28886
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 36.5,-17.5
+      parent: 8364
+  - uid: 28887
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 7.5,10.5
+      parent: 8364
+  - uid: 28888
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 75.5,-3.5
+      parent: 8364
+  - uid: 28889
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -56.5,-0.5
+      parent: 8364
+  - uid: 28890
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -1.5,-58.5
+      parent: 8364
+  - uid: 28891
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -7.5,-32.5
+      parent: 8364
+  - uid: 28892
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 64.5,-4.5
       parent: 8364
 - proto: ContainmentFieldGenerator
   entities:

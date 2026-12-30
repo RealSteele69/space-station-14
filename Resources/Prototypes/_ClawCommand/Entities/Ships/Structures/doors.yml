@@ -1,0 +1,45 @@
+# Security-locked docking and external airlocks for security ships, and the brig medic's door.
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockGlassShuttleSecurityLocked
+  suffix: External, Docking, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsSecurity ]
+  - type: Wires
+    layoutId: AirlockSecurity
+
+- type: entity
+  parent: AirlockShuttle
+  id: AirlockShuttleSecurityLocked
+  suffix: External, Docking, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsSecurity ]
+  - type: Wires
+    layoutId: AirlockSecurity
+
+- type: entity
+  parent: AirlockExternalGlass
+  id: AirlockExternalGlassSecurityLocked
+  suffix: External, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsSecurity ]
+  - type: Wires
+    layoutId: AirlockSecurity
+
+- type: entity
+  parent: AirlockMedicalGlass
+  id: AirlockMedicalGlassSecurityLocked
+  suffix: Medical, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsSecurity ]
+  - type: Wires
+    layoutId: AirlockSecurity

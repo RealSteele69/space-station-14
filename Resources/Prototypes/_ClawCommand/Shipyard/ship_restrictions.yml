@@ -1,0 +1,168 @@
+# What player ships can't have built in or keep between rounds. See ShipRestrictionSystem.
+- type: shipRestrictions
+  id: Default
+  # Melee weapons, guns, ammunition, grenades, bombs and throwing weapons live in these folders.
+  weaponFolders:
+  - /Weapons/
+  - /Religion/nullrod
+  # Things kept in weapon folders that are tools or aids, not weapons.
+  # Utility and toy guns count too.
+  allowedWeapons:
+  - WeaponGrapplingGun
+  - RevolverCapGun
+  - SpeedLoaderCap
+  - BoxCartridgeCap
+  - CartridgeCap
+  - Cane
+  - CaneSheath
+  - OffsetCane
+  - WhiteCane
+  - WeaponMeleeNeedle
+  - Gohei
+  allowedWeaponTags:
+  - Pickaxe
+  - KitchenKnife
+  - Cleaver
+  - UtilityKnife
+  # Never kept aboard, on top of the categories below.
+  forbiddenItems:
+  - HandHeldMassScanner
+  - HandheldCrewMonitor
+  - Hypospray
+  - CrateCoffin
+  - PresentBase
+  - PresentTrash
+  - ExplosivePayload
+  - WetFloorSignMineExplosive
+  # Altars, and antagonist gear and leavings kept outside the antagonist folders.
+  - AltarBase
+  - AltarBaseSteel
+  - AltarBaseWood
+  - Ectoplasm
+  - ClothingHeadHatHoodCulthood
+  - ClothingOuterRobesCult
+  - ClothingShoesCult
+  - ClosetCursed
+  # Small bots: medibots, cleanbots, security bots and the like.
+  - MobSiliconBase
+  - MobSecurityBot
+  forbiddenComponents:
+  - BorgModule
+  armamentComponents:
+  - SpaceArtillery
+  - ShipGunClass
+  - ShipGunType
+  - FireControllable
+  - FireControlServer
+  - FireControlConsole
+  - ShipShieldEmitter
+  antagFolders:
+  - /BloodCult/
+  - /CosmicCult/
+  - /CultInvasion/
+  - /Heretic/
+  - /Devil/
+  - /Vampire/
+  - /Blob/
+  - /AdvancedXenos/
+  - /GangConversion/
+  - /Objects/Magic/
+  - /Changeling/
+  - /Ninja/
+  - /Wizard/
+  - /Magic/
+  - /Slasher/
+  - changeling
+  antagCurrencies:
+  - Telecrystal
+  - WizCoin
+  hazardFolders:
+  - /Supermatter/
+  hazardComponents:
+  - Supermatter
+  - SingularityGenerator
+  - Singularity
+  - TeslaEnergyBall
+  - TeslaCoil
+  - ContainmentFieldGenerator
+  - ContainmentField
+  - ParticleAcceleratorControlBox
+  - ParticleAcceleratorEmitter
+  hazardEntities:
+  - ParticleAcceleratorBase
+  - ParticleAcceleratorComputerCircuitboard
+  - TeslaGroundingRod
+  securityComponents:
+  - Handcuff
+  securityEntities:
+  - Flash
+  - SciFlash
+  adminFolders:
+  - /Debugging/
+  adminSuffixes:
+  - Admeme
+  - ADMEME
+  - Admin
+  - DEBUG
+  - Debug
+  # Science gear: disks, anomaly cores, glimmer sources and anything only researched at tier 2 or above.
+  scienceComponents:
+  - ResearchDisk
+  - TechnologyDisk
+  - AnomalyCore
+  - GlimmerSource
+  - GlimmerReactive
+  - GlimmerMonitorCartridge
+  - Anomaly
+  - XenoArtifact
+  scienceFolders:
+  - /Psionics/
+  researchTierLimit: 2
+  # Medicine and medical gear, and chemicals: food and drink are fine.
+  medicalFolders:
+  - /Specific/Medical/
+  medicalComponents:
+  - Healing
+  - Pill
+  - CryoPod
+  - CloningPod
+  chemicalContainerComponents:
+  - FitsInDispenser
+  - Injector
+  allowedReagentGroups:
+  - Foods
+  - Drinks
+  - MilkShakes
+  - FrozenTreats
+  # Valuable and reactive resources.
+  valuableMaterials:
+  - Gold
+  - Silver
+  - Diamond
+  - Plasma
+  - Uranium
+  - Bananium
+  - RawGold
+  - RawSilver
+  - RawDiamond
+  - RawPlasma
+  - RawUranium
+  - RawBananium
+  reactiveGases:
+  - Plasma
+  - Tritium
+  - Frezon
+  # Never on a player ship at all.
+  bannedFixtureComponents:
+  - GasMiner
+  # Station terminals: communications, crew monitoring (medical sensors), cameras, station and criminal records.
+  - CommunicationsConsole
+  - CrewMonitoringConsole
+  - SurveillanceCameraMonitor
+  - GeneralStationRecordConsole
+  - CriminalRecordsConsole
+  # Thieves' collections of everyday things don't make those things objective items.
+  ignoredObjectiveParents:
+  - BaseThiefStealCollectionObjective
+  referenceWall: WallReinforced
+  referenceDiagonalWall: WallReinforcedDiagonal

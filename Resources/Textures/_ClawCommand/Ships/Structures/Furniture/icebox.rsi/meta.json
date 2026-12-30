@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Icebox based on sink-fill-1 and sink_wide-fill-1 made by Topy for SS14, edited by DustyLens Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792).",
+  "states": [
+    {
+      "name": "icebox",
+      "directions": 4
+    },
+    {
+      "name": "icebox_fill-1",
+      "directions": 4
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                HorizontalExpand="True">
+    <PanelContainer.PanelOverride>
+        <gfx:StyleBoxFlat BackgroundColor="#1b1d1e" ContentMarginLeftOverride="6" ContentMarginRightOverride="6"
+                          ContentMarginTopOverride="2" ContentMarginBottomOverride="2" />
+    </PanelContainer.PanelOverride>
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="6">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+            <Label Name="VesselName" Access="Public" />
+            <Label Name="VesselInfo" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+        </BoxContainer>
+        <Label Name="Price" Access="Public" MinWidth="90" Align="Right" VAlign="Center" />
+        <Button Name="Purchase" Access="Public" Text="{Loc 'shipyard-console-purchase-button'}" MinWidth="90" />
+        <Button Name="Guidebook" Access="Public" Text="{Loc 'shipyard-console-guidebook'}" />
+    </BoxContainer>
+</PanelContainer>

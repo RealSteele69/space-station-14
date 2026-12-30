@@ -1,0 +1,67 @@
+# Drifting grids: a bluespace rift drops temporary grids near the station for salvagers and ship crews.
+# They vanish when the event ends (a warning goes out 90 s before). Maps converted from the ship port.
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseDriftingGridEvent
+  components:
+  - type: StationEvent
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+    earliestStart: 20
+    reoccurrenceDelay: 40
+    minimumPlayers: 8
+
+- type: entity
+  parent: BaseDriftingGridEvent
+  id: DriftingCache
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    weight: 4
+    startAnnouncement: station-event-drifting-cache-start
+    duration: 1350
+  - type: DriftingGridRule
+    paths:
+    - /Maps/_ClawCommand/Drifting/cache.yml
+    names:
+    - drifting-grid-name-cache
+
+- type: entity
+  parent: BaseDriftingGridEvent
+  id: DriftingVault
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    weight: 3
+    startAnnouncement: station-event-drifting-vault-start
+    duration: 1020
+  - type: DriftingGridRule
+    paths:
+    - /Maps/_ClawCommand/Drifting/vault.yml
+    - /Maps/_ClawCommand/Drifting/vaultsmall.yml
+    names:
+    - drifting-grid-name-vault
+
+- type: entity
+  parent: BaseDriftingGridEvent
+  id: DriftingScrap
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    weight: 4
+    startAnnouncement: station-event-drifting-scrap-start
+    duration: 1800
+  - type: DriftingGridRule
+    minCount: 1
+    maxCount: 3
+    paths:
+    - /Maps/_ClawCommand/Ships/Scrap/disciple.yml
+    - /Maps/_ClawCommand/Ships/Scrap/nugget.yml
+    - /Maps/_ClawCommand/Ships/Scrap/orange.yml
+    - /Maps/_ClawCommand/Ships/Scrap/point.yml
+    - /Maps/_ClawCommand/Ships/Scrap/tide.yml
+    - /Maps/_ClawCommand/Drifting/scrap_investigator.yml
+    - /Maps/_ClawCommand/Drifting/scrap_hauler.yml
+    - /Maps/_ClawCommand/Drifting/scrap_lunette.yml

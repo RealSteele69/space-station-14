@@ -33,7 +33,13 @@ public sealed partial class MiningPointsSystem : EntitySystem
     private void OnStartPrinting(Entity<MiningPointsLatheComponent> ent, ref LatheStartPrintingEvent args)
     {
         var points = args.Recipe.MiningPoints;
-        if (points > 0)
+        if (points == 0)
+            return;
+
+        // Only ore that was mined earns points, not ore that came from somewhere else.
+        var attempt = new MiningPointsAttemptEvent(args.Recipe);
+        RaiseLocalEvent(ent, ref attempt);
+        if (!attempt.Cancelled)
             AddPoints(ent.Owner, points);
     }
 

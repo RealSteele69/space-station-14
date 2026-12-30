@@ -519,4 +519,14 @@ public enum LogType
     /// Claw Command - the intimacy panel: sessions, positions, activities and every narrated line.
     /// </summary>
     Intimacy = 111,
+
+    /// <summary>
+    /// Claw Command - personal bank money moving: ATM cash in and out, job pay, admin changes.
+    /// </summary>
+    Bank = 112,
+
+    /// <summary>
+    /// Claw Command - player ships: bought, sold, saved, loaded, deeds changing hands.
+    /// </summary>
+    Shipyard = 113,
 }

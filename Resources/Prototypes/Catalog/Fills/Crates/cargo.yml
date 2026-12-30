@@ -36,8 +36,7 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - !type:NestedSelector
-          tableId: LotteryCashEntityTable
+        # Claw Command - no cash prizes: a jackpot must not become bankable money.
         - !type:NestedSelector
           tableId: LotteryJunkEntityTable
         - !type:NestedSelector

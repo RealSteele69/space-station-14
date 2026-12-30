@@ -1,0 +1,410 @@
+# Ship shield generators. While powered they project an oval shield around their grid that stops
+# incoming ship-weapon fire; damage taken raises their power draw until they overload and recharge.
+
+- type: entity
+  id: ShieldGeneratorBase
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  abstract: true
+  name: shield generator
+  components:
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -5
+    range: 30
+    enabled: false
+    sound:
+      path: /Audio/Ambience/Objects/anomaly_generator.ogg
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Structures/shield.rsi
+    snapCardinals: true
+    layers:
+    - state: control
+    - state: control_on
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#FF3333"
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194 # oxygen
+          - 0 # nitrogen
+          - 0 # carbon dioxide
+          - 6 # plasma
+          temperature: 752.48
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 600
+  - type: Repairable
+    doAfterDelay: 8
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#FF3333"
+  - type: AnimationPlayer
+  - type: LitOnPowered
+  - type: PowerSwitch
+  - type: ApcPowerReceiver
+    powerLoad: 60000
+  - type: Appearance
+  - type: ShipShieldEmitter
+    damageLimit: 108000
+    shieldPadding: 50
+    damageOverloadTimePunishment: 8
+    healPerSecond: 1700
+    damageExp: 1.05
+    baseDraw: 40000
+    maxDraw: 100000
+    unpoweredBonus: 4
+    shieldColor: "#FF3333"
+    powerUpSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/teleport_arrival.ogg
+      params:
+        pitch: 0.5
+    powerDownSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/teleport_departure.ogg
+      params:
+        pitch: 0.5
+
+# Outpost shield: the biggest bubble, sized for stations that ships and crew hide under.
+- type: entity
+  id: ShieldGeneratorPOI
+  parent: ShieldGeneratorBase
+  name: FS-421 "Fortress" outpost shield generator
+  suffix: Outpost
+  description: The Fortress. The latest and greatest in static, large-scale shielding.
+  components:
+  - type: ShipShieldEmitter
+    shieldPadding: 100
+    damageLimit: 450000
+    healPerSecond: 5400
+    damageExp: 1
+    baseDraw: 80000
+    maxDraw: 150000
+    unpoweredBonus: 7
+    powerModifier: 0.25
+    damageOverloadTimePunishment: 7
+    shieldColor: "#FF9933"
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Structures/fobshield.rsi
+    snapCardinals: true
+    layers:
+    - state: fobshield
+    - state: fobshield_on
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#FF9933"
+  - type: Anchorable
+    flags:
+    - Unanchorable
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194 # oxygen
+          - 0 # nitrogen
+          - 0 # carbon dioxide
+          - 6 # plasma
+          temperature: 752.48
+    - trigger: !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 1000
+  - type: ApcPowerReceiver
+    powerLoad: 80000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#FF9933"
+
+# Capital shield: between the outpost model and the MS-500; a roomy bubble for carriers with fighters.
+- type: entity
+  id: ShieldGeneratorCapital
+  parent: ShieldGeneratorBase
+  name: LM-212 "Vanguard" capital shield generator
+  suffix: Capital
+  description: A heavy capital shield. Good durability, quick recharge and anti-collision built in one.
+  components:
+  - type: ShipShieldEmitter
+    shieldPadding: 75
+    damageLimit: 215000
+    healPerSecond: 3600
+    damageExp: 1
+    baseDraw: 60000
+    maxDraw: 100000
+    unpoweredBonus: 6
+    damageOverloadTimePunishment: 6
+    shieldColor: "#FF0A70"
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Structures/fobshield.rsi
+    snapCardinals: true
+    layers:
+    - state: fobshield
+    - state: fobshield_on
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#FF0A70"
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194 # oxygen
+          - 0 # nitrogen
+          - 0 # carbon dioxide
+          - 6 # plasma
+          temperature: 752.48
+    - trigger: !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 1000
+  - type: ApcPowerReceiver
+    powerLoad: 60000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#FF0A70"
+
+- type: entity
+  id: ShieldGenerator
+  parent: ShieldGeneratorBase
+  name: MS-500 "Titan" shield generator
+  description: The Titan. Advanced shielding, with a quick recharge time, and excels against collisions.
+  components:
+  - type: ShipShieldEmitter
+    shieldPadding: 45
+    damageLimit: 215000
+    healPerSecond: 3600
+    damageExp: 1.05
+    baseDraw: 40000
+    maxDraw: 100000
+    unpoweredBonus: 6
+    damageOverloadTimePunishment: 6
+    shieldColor: "#FF3333"
+
+- type: entity
+  id: ShieldGeneratorMedium
+  parent: ShieldGeneratorBase
+  name: MS-250 "Aegis" shield generator
+  description: The Aegis. Advanced shielding, with a long recharge time, with very high durability.
+  components:
+  - type: ShipShieldEmitter
+    shieldPadding: 15
+    damageLimit: 168000
+    healPerSecond: 2400
+    damageExp: 1.05
+    baseDraw: 30000
+    maxDraw: 75000
+    unpoweredBonus: 5
+    damageOverloadTimePunishment: 7
+    shieldColor: "#9933FF"
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Structures/shield.rsi
+    snapCardinals: true
+    layers:
+    - state: control
+    - state: control_on
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#9933FF"
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194 # oxygen
+          - 0 # nitrogen
+          - 0 # carbon dioxide
+          - 6 # plasma
+          temperature: 752.48
+    - trigger: !type:DamageTrigger
+        damage: 750
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 400
+  - type: ApcPowerReceiver
+    powerLoad: 40000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#9933FF"
+  - type: Machine
+    board: MediumShieldBoard
+
+- type: entity
+  id: ShieldGeneratorSmall
+  parent: ShieldGeneratorBase
+  name: MS-100 "Sentinel" shield generator
+  description: The Sentinel. A good, reliable shield.
+  components:
+  - type: ShipShieldEmitter
+    shieldPadding: 30
+    damageLimit: 120000
+    healPerSecond: 1333
+    damageExp: 1.05
+    baseDraw: 20000
+    maxDraw: 60000
+    unpoweredBonus: 5
+    damageOverloadTimePunishment: 9
+    shieldColor: "#3399FF"
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Structures/shield.rsi
+    snapCardinals: true
+    layers:
+    - state: control
+    - state: control_on
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#3399FF"
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194 # oxygen
+          - 0 # nitrogen
+          - 0 # carbon dioxide
+          - 6 # plasma
+          temperature: 752.48
+    - trigger: !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 300
+  - type: ApcPowerReceiver
+    powerLoad: 20000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#3399FF"
+  - type: Machine
+    board: LightShieldBoard
+
+# Spawned at runtime by the shield system around a shielded grid.
+- type: entity
+  id: ShipShield
+  name: ship shield
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ShipShield
+  - type: ShipShieldVisuals

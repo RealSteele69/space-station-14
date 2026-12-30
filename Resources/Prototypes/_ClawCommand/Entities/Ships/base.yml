@@ -1,0 +1,24 @@
+# Shared bases for ship furniture and machines.
+
+# Mounted flat on a wall: no collision, drawn over the wall, rotates with it.
+- type: entity
+  abstract: true
+  id: BaseStructureWallmount
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    snapCardinals: false
+  - type: WallMount
+    arc: 175
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Fixtures
+    fixtures: {}

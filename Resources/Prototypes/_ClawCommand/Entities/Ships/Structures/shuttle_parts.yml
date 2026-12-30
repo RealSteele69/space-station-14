@@ -1,0 +1,213 @@
+# Small and security-hull thrusters and gyroscopes for player ships. Art credited in the RSI meta.json files.
+
+- type: entity
+  parent: Thruster
+  id: SmallThruster
+  name: small thruster
+  description: A compact thruster for small ships. Weaker than a full-size one, but it draws less power.
+  components:
+  - type: Thruster
+    thrust: 107200
+    damage:
+      types:
+        Heat: 40
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Shuttles/thruster.rsi
+    layers:
+    - state: base_small
+      map: ["enum.ThrusterVisualLayers.Base"]
+    - state: thrust_small
+      map: ["enum.ThrusterVisualLayers.ThrustOn"]
+      shader: unshaded
+      visible: false
+    - state: thrust_burn_unshaded
+      map: ["enum.ThrusterVisualLayers.ThrustingUnshaded"]
+      shader: unshaded
+      visible: false
+      offset: 0, 1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.45,0.35,0.45"
+        density: 60
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+  - type: StaticPrice
+    price: 100
+  - type: Machine
+    board: SmallThrusterMachineCircuitboard
+
+- type: entity
+  parent: Thruster
+  id: ThrusterSecurity
+  suffix: Security
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Shuttles/thruster.rsi
+    layers:
+    - state: base_sec
+      map: ["enum.ThrusterVisualLayers.Base"]
+    - state: thrust
+      map: ["enum.ThrusterVisualLayers.ThrustOn"]
+      shader: unshaded
+      visible: false
+    - state: thrust_burn_unshaded
+      map: ["enum.ThrusterVisualLayers.ThrustingUnshaded"]
+      shader: unshaded
+      visible: false
+      offset: 0, 1
+  - type: Machine
+    board: ThrusterSecurityMachineCircuitboard
+
+- type: entity
+  parent: Gyroscope
+  id: SmallGyroscope
+  name: small gyroscope
+  description: A compact gyroscope for small ships.
+  components:
+  - type: Thruster
+    thrust: 400000
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Shuttles/gyroscope.rsi
+    layers:
+    - state: base_small
+      map: ["enum.ThrusterVisualLayers.Base"]
+    - state: thrust
+      map: ["enum.ThrusterVisualLayers.ThrustOn"]
+      shader: unshaded
+      visible: false
+    - state: thrust_burn_small
+      map: ["enum.ThrusterVisualLayers.Thrusting"]
+      visible: false
+    - state: thrust_burn_unshaded
+      map: ["enum.ThrusterVisualLayers.ThrustingUnshaded"]
+      shader: unshaded
+      visible: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 190
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+  - type: StaticPrice
+    price: 100
+  - type: Machine
+    board: SmallGyroscopeMachineCircuitboard
+
+- type: entity
+  parent: Gyroscope
+  id: GyroscopeSecurity
+  suffix: Security
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Shuttles/gyroscope.rsi
+    layers:
+    - state: base_sec
+      map: ["enum.ThrusterVisualLayers.Base"]
+    - state: thrust
+      map: ["enum.ThrusterVisualLayers.ThrustOn"]
+      shader: unshaded
+      visible: false
+    - state: thrust_burn_sec
+      map: ["enum.ThrusterVisualLayers.Thrusting"]
+      visible: false
+    - state: thrust_burn_unshaded
+      map: ["enum.ThrusterVisualLayers.ThrustingUnshaded"]
+      shader: unshaded
+      visible: false
+  - type: Machine
+    board: GyroscopeSecurityMachineCircuitboard
+
+- type: entity
+  parent: SmallGyroscope
+  id: SmallGyroscopeSecurity
+  suffix: Security
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Shuttles/gyroscope.rsi
+    layers:
+    - state: base_small_sec
+      map: ["enum.ThrusterVisualLayers.Base"]
+    - state: thrust
+      map: ["enum.ThrusterVisualLayers.ThrustOn"]
+      shader: unshaded
+      visible: false
+    - state: thrust_burn_small_sec
+      map: ["enum.ThrusterVisualLayers.Thrusting"]
+      visible: false
+    - state: thrust_burn_unshaded
+      map: ["enum.ThrusterVisualLayers.ThrustingUnshaded"]
+      shader: unshaded
+      visible: false
+  - type: Machine
+    board: SmallGyroscopeSecurityMachineCircuitboard
+
+# Boards
+
+- type: entity
+  parent: ThrusterMachineCircuitboard
+  id: SmallThrusterMachineCircuitboard
+  name: small thruster machine board
+  components:
+  - type: MachineBoard
+    prototype: SmallThruster
+    stackRequirements:
+      Manipulator: 2
+      Steel: 5
+
+- type: entity
+  parent: ThrusterMachineCircuitboard
+  id: ThrusterSecurityMachineCircuitboard
+  name: security thruster machine board
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: ThrusterSecurity
+
+- type: entity
+  parent: GyroscopeMachineCircuitboard
+  id: SmallGyroscopeMachineCircuitboard
+  name: small gyroscope machine board
+  components:
+  - type: MachineBoard
+    prototype: SmallGyroscope
+    stackRequirements:
+      Manipulator: 2
+      Glass: 2
+
+- type: entity
+  parent: GyroscopeMachineCircuitboard
+  id: GyroscopeSecurityMachineCircuitboard
+  name: security gyroscope machine board
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: GyroscopeSecurity
+
+- type: entity
+  parent: GyroscopeMachineCircuitboard
+  id: SmallGyroscopeSecurityMachineCircuitboard
+  name: small security gyroscope machine board
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: SmallGyroscopeSecurity
+    stackRequirements:
+      Manipulator: 2
+      Glass: 2

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Shipyard console screens from the computers.rsi of New Frontiers (new-frontiers-14/frontier-station-14). That RSI credits: contraband by gentlebutter, animated by whatston3; cargo_market, shuttle_records, solar_screen, station_atm by whatston3; computer_expedition, computer_scrap, scrap_keyboard, scrap_key by erhardsteinhauer. Ported via HardLight (HardLight-new, commit e00d36c6f4b4c7e016dd6e2541b47f8ec77c8792).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "shipyard",
+      "directions": 4,
+      "delays": [
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "shipyard_security",
+      "directions": 4,
+      "delays": [
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "shipyard_blackmarket",
+      "directions": 4,
+      "delays": [
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "shipyard_medical",
+      "directions": 4,
+      "delays": [
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "shipyard_scrap",
+      "directions": 4,
+      "delays": [
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.3,
+          1,
+          0.3
+        ]
+      ]
+    }
+  ]
+}

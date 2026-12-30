@@ -52,6 +52,7 @@ namespace Content.Server.Lathe
         [Dependency] private StackSystem _stack = default!;
         [Dependency] private TransformSystem _transform = default!;
         [Dependency] private RadioSystem _radio = default!;
+        [Dependency] private Content.Server._ClawCommand.Economy.MaterialProvenanceSystem _clawProvenance = default!; // Claw Command
 
         /// <summary>
         /// Per-tick cache
@@ -234,6 +235,7 @@ namespace Content.Server.Lathe
                 if (currentRecipe.Result is { } resultProto)
                 {
                     var result = Spawn(resultProto, Transform(uid).Coordinates);
+                    _clawProvenance.OnLatheProduced(uid, currentRecipe, result); // Claw Command - before it merges
                     _stack.TryMergeToContacts(result);
                 }
 

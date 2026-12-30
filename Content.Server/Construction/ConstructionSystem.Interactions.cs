@@ -156,6 +156,15 @@ namespace Content.Server.Construction
             if (!CheckConditions(uid, edge.Conditions))
                 return HandleResult.False;
 
+            // Claw Command start - player ships can't be built into warships or armoured past reinforced walls.
+            if (GetCurrentGraph(uid, construction) is { } clawGraph
+                && GetNodeFromGraph(clawGraph, edge.Target) is { } clawNode
+                && _clawShipRestrictions.BlocksConstruction(uid, clawNode.Entity.GetId(uid, null, new(EntityManager))))
+            {
+                return HandleResult.False;
+            }
+            // Claw Command end
+
             var handle = HandleStep(uid, ev, step, validation, out var user, construction);
             if (handle is not HandleResult.True)
                 return handle;

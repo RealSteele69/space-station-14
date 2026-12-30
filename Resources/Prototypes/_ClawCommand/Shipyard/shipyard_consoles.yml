@@ -1,0 +1,295 @@
+# Shipyard consoles: buy, sell, save and load player ships. Screen art credited in shipyard_screens.rsi.
+
+- type: Tag
+  id: DockShipyard # Ships bought or loaded at a shipyard console dock here; without one they arrive nearby.
+
+- type: entity
+  abstract: true
+  parent: BaseComputer
+  id: ComputerShipyardBase
+  name: shipyard console
+  description: Buys and sells ships, and keeps your saved ships until you want them back.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
+      sprite: _ClawCommand/Structures/Machines/shipyard_screens.rsi
+    - map: ["enum.ComputerVisualLayers.Keys"]
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: ComputerVisuals
+    stateScreen: shipyard
+    stateKeys: telesci_key
+  - type: ShipyardConsole
+    targetIdSlot:
+      name: shipyard-console-id-slot
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+      ejectOnBreak: true
+      swap: true
+      whitelist:
+        components:
+        - IdCard
+        - ShipyardVoucher
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.ShipyardConsoleUiKey.Shipyard
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Shipyard:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      ShipyardConsole-targetId: !type:ContainerSlot
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#43ccb5"
+
+- type: entity
+  parent: ComputerShipyardBase
+  id: ComputerShipyard
+  components:
+  - type: Computer
+    board: ShipyardComputerCircuitboard
+
+- type: entity
+  parent: ComputerShipyardBase
+  id: ComputerShipyardSecurity
+  name: security shipyard console
+  description: Sells security patrol and detainment ships to security staff.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_security
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Security
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Security:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ShipyardConsole
+    shipyardChannel: Security
+  - type: AccessReader
+    access: [["Security"]]
+  - type: PointLight
+    color: "#d94a4a"
+  - type: Computer
+    board: ShipyardSecurityComputerCircuitboard
+
+- type: entity
+  parent: ComputerShipyardBase
+  id: ComputerShipyardMedical
+  name: medical shipyard console
+  description: Sells ambulance and clinic ships to medical staff.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_medical
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Medical
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Medical:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ShipyardConsole
+    shipyardChannel: Medical
+  - type: AccessReader
+    access: [["Medical"]]
+  - type: PointLight
+    color: "#52b4e9"
+  - type: Computer
+    board: ShipyardMedicalComputerCircuitboard
+
+- type: entity
+  parent: ComputerShipyardBase
+  id: ComputerShipyardExpedition
+  name: expedition shipyard console
+  description: Sells ships fitted for long salvage expeditions.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Expedition
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Expedition:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ShipyardExpeditionComputerCircuitboard
+
+- type: entity
+  parent: ComputerShipyardBase
+  id: ComputerShipyardScrap
+  name: scrapyard console
+  description: Sells patched-together ships for cheap. No refunds.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_scrap
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Scrap
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Scrap:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ShipyardConsole
+    sellRate: 0.5
+  - type: Computer
+    board: ShipyardScrapComputerCircuitboard
+
+- type: entity
+  parent: [ ComputerShipyardBase, BaseSyndicateContraband ]
+  id: ComputerShipyardSyndicate
+  name: syndicate shipyard console
+  description: Sells ships you won't find anywhere else. Nobody is told who bought what.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_blackmarket
+    stateKeys: syndie_key
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Syndicate
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Syndicate:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ShipyardConsole
+    shipyardChannel: Syndicate
+    sellRate: 0.7
+    allowSaving: false
+  - type: PointLight
+    color: "#c94242"
+  - type: Computer
+    board: ShipyardSyndicateComputerCircuitboard
+
+- type: entity
+  parent: [ ComputerShipyardBase, BaseSyndicateContraband ]
+  id: ComputerShipyardBlackMarket
+  name: black market shipyard console
+  description: Sells ships of uncertain origin. The station's security channel hears that someone bought one.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shipyard_blackmarket
+    stateKeys: syndie_key
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.BlackMarket
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.BlackMarket:
+        type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ShipyardConsole
+    shipyardChannel: null
+    secretShipyardChannel: Security
+    sellRate: 0.7
+    allowSaving: false
+  - type: PointLight
+    color: "#c94242"
+  - type: Computer
+    board: ShipyardBlackMarketComputerCircuitboard
+
+# Boards
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ShipyardComputerCircuitboard
+  name: shipyard console board
+  description: A computer printed circuit board for a shipyard console.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerShipyard
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ShipyardSecurityComputerCircuitboard
+  name: security shipyard console board
+  description: A computer printed circuit board for a security shipyard console.
+  components:
+  - type: Sprite
+    state: cpu_security
+  - type: ComputerBoard
+    prototype: ComputerShipyardSecurity
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ShipyardMedicalComputerCircuitboard
+  name: medical shipyard console board
+  description: A computer printed circuit board for a medical shipyard console.
+  components:
+  - type: Sprite
+    state: cpu_medical
+  - type: ComputerBoard
+    prototype: ComputerShipyardMedical
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ShipyardExpeditionComputerCircuitboard
+  name: expedition shipyard console board
+  description: A computer printed circuit board for an expedition shipyard console.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerShipyardExpedition
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ShipyardScrapComputerCircuitboard
+  name: scrapyard console board
+  description: A computer printed circuit board for a scrapyard console.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerShipyardScrap
+
+- type: entity
+  parent: [ BaseComputerCircuitboard, BaseSyndicateContraband ]
+  id: ShipyardSyndicateComputerCircuitboard
+  name: syndicate shipyard console board
+  description: A computer printed circuit board for a syndicate shipyard console.
+  components:
+  - type: Sprite
+    state: cpu_syndicate
+  - type: ComputerBoard
+    prototype: ComputerShipyardSyndicate
+
+- type: entity
+  parent: [ BaseComputerCircuitboard, BaseSyndicateContraband ]
+  id: ShipyardBlackMarketComputerCircuitboard
+  name: black market shipyard console board
+  description: A computer printed circuit board for a black market shipyard console.
+  components:
+  - type: Sprite
+    state: cpu_syndicate
+  - type: ComputerBoard
+    prototype: ComputerShipyardBlackMarket
+
+# Docking
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockExternalGlassShuttleShipyard
+  name: shipyard docking glass airlock
+  suffix: External, Shipyard dock
+  description: Ships bought or brought out of storage at a shipyard console dock here.
+  components:
+  - type: PriorityDock
+    tag: DockShipyard
+  - type: Docking
+    radarColor: "#43ccb5"
+    highlightedRadarColor: "#7ff0dc"

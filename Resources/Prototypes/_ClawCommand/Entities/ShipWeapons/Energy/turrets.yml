@@ -1,0 +1,1212 @@
+- type: entity
+  id: WeaponTurretType35
+  parent: BallisticArtilleryUnanchorable
+  name: Type-35 MARAUDER-type plasma cannon
+  description: Launches magnetically contained balls of plasma at targets. Can be remotely activated, or linked up to a GCS.
+  components:
+  - type: StaticPrice
+    price: 2000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/t35.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.5
+    minAngle: 0
+    maxAngle: 0
+    projectileSpeed: 140
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 350
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 500
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipMediumPlasmaProjectile
+    fireCost: 500
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 2500
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: Type35WeaponBoard
+
+- type: entity
+  id: WeaponTurretCerberus
+  parent: BallisticArtillery
+  name: Cerberus plasma scattercannon
+  description: Borrowing from the design of the Marauder, the Cerberus fires very similar shots, but in a tight spread of 3 blasts
+  components:
+  - type: StaticPrice
+    price: 2000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/cerberus.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.75
+    minAngle: 0
+    maxAngle: 0
+    projectileSpeed: 175
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 350
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 500
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: CerberusSpread
+    fireCost: 500
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1600
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 2.5
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponTurretType54
+  parent: BallisticArtilleryUnanchorable
+  name: Type-54C plasma autopulser
+  description: A rapidly firing energy weapon, dealing a large amount of damage to its targets. Takes a long time to recharge.
+  components:
+  - type: StaticPrice
+    price: 4000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/t54.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 15500
+    startingCharge: 15500
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 7
+    minAngle: 0
+    maxAngle: 5
+    projectileSpeed: 185
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 300
+  - type: SpaceArtillery
+    powerChargeRate: 700
+    powerUsePassive: 100
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipAutopulserPlasmaProjectile
+    fireCost: 450
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 2300
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponTurretType241
+  parent: BallisticArtilleryUnanchorable
+  name: Type-241 plasma lance
+  description: A devastating weapon, usually used for large scale fire support and strategic destruction.
+  components:
+  - type: StaticPrice
+    price: 50000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/t241.rsi
+    layers:
+    - state: space_artillery
+    scale: 1.5, 1.5
+  - type: Appearance
+  - type: AmmoCounter
+  - type: FireControlRotate
+  - type: Battery
+    maxCharge: 40800
+    startingCharge: 40800
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.75,-0.75,0.75,0.75
+        density: 1500
+  - type: Gun
+    projectileSpeed: 70
+    fireRate: 5
+    minAngle: 0
+    maxAngle: 0
+    burstCooldown: 60
+    burstFireRate: 13
+    shotsPerBurst: 136
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
+  - type: BatterySelfRecharger
+    autoRechargePauseTime: 60
+    autoRechargeRate: 81600
+  - type: SpaceArtillery
+    powerChargeRate: 81600
+    powerUsePassive: 25000
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipGlassingBeamPlasmaProjectile
+    fireCost: 300
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 14000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 4
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+
+- type: entity
+  id: WeaponTurretM25
+  parent: BallisticArtilleryUnanchorable
+  name: M25 mining pulser
+  description: Uses mechanisms to fire condensed energy. Destroys rock easily.
+  components:
+  - type: StaticPrice
+    price: 1500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/m25.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: WeaponTurretM25Circuitboard
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: FireControlRotate
+  - type: Gun
+    fireRate: 4.0
+    projectileSpeed: 55
+    minAngle: 0
+    maxAngle: 5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 350
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 500
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipM25Projectile
+    fireCost: 100
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1600
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 1200
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#5bc65d"
+    scale: 1
+    shape: square
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superlight
+
+- type: entity
+  id: WeaponTurretM220
+  parent: BallisticArtilleryUnanchorable
+  name: M220 RUBICON EMP launcher
+  description: Launches EMP projectiles at ships, disabling systems with powerful electromagnetic pulses. Ideal for non-lethal engagements and can be remotely activated or linked to a GCS.
+  components:
+  - type: StaticPrice
+    price: 3500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/rubicon.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.2
+    projectileSpeed: 140
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 350
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 1250
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipRubiconProjectile
+    fireCost: 500
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 2400
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#0044FF"
+    scale: 2
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: M220WeaponBoard
+
+- type: entity
+  id: WeaponTurretScylla
+  parent: BallisticArtilleryUnanchorable
+  name: Scylla plasma impulse driver
+  description: A more specialized energy weapon, the Scylla fires a massive burst of plasma projectiles down range, in a huge spew to erase large and small targets alike.
+  components:
+  - type: StaticPrice
+    price: 50000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/scylla.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 200000
+    startingCharge: 200000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    projectileSpeed: 185
+    minAngle: 0
+    maxAngle: 8
+    fireRate: 1
+    burstCooldown: 5
+    burstFireRate: 10
+    shotsPerBurst: 25
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 300
+  - type: SpaceArtillery
+    powerChargeRate: 700
+    powerUsePassive: 100
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipPlasmaProjectileScylla
+    fireCost: 200
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1200
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 2
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponTurretDymere
+  parent: BallisticArtilleryUnanchorable
+  name: ADEX-9 DYMERE Turbolaser
+  description: An iconic supercapital battery. Fires enormous ionized gas projectiles that melt through the toughest ship armor. Can be remotely activated or linked to a GCS.
+  components:
+  - type: StaticPrice
+    price: 50000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/dymere.rsi
+    layers:
+    - state: space_artillery
+    scale: 1, 1
+  - type: Appearance
+  - type: AmmoCounter
+  - type: FireControlRotate
+  - type: Battery
+    maxCharge: 40800
+    startingCharge: 40800
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.75,-0.75,0.75,0.75
+        density: 1500
+  - type: Gun
+    projectileSpeed: 250
+    fireRate: 0.75
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
+  - type: BatterySelfRecharger
+    autoRechargePauseTime: 60
+    autoRechargeRate: 81600
+  - type: SpaceArtillery
+    powerChargeRate: 81600
+    powerUsePassive: 25000
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipDymereProjectile
+    fireCost: 2400
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    shape: square
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+
+- type: entity
+  id: WeaponLaserTurretL1Phalanx
+  parent: BallisticArtilleryUnanchorable
+  name: L-1 Phalanx
+  description: A light laser emplacement, used to shred threats of all types.
+  components:
+  - type: StaticPrice
+    price: 3000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/phalanx.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 50000
+    startingCharge: 50000
+  - type: BatterySelfRecharger
+    autoRechargeRate: 500
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 10
+    minAngle: 0
+    maxAngle: 3
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 200
+    powerUsePassive: 300
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: PhalanxLaser
+    fireCost: 25
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 2500
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 2000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: ShipGunType
+    shipType: Energy
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunClass
+    shipClass: Light
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: L1PhalanxWeaponBoard
+
+- type: entity
+  id: WeaponLaserTurretPrometheus
+  parent: BallisticArtillery
+  name: Prometheus laser cannon
+  description: A heavier laser cannon mount, after the relative failure of the Apollo and its subsequent conversion into a mining laser, the Prometheus comes to the field as the new heavy laser cannon, perfect for melting through hostile hulls.
+  components:
+  - type: StaticPrice
+    price: 17500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/prometheus.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 50000
+    startingCharge: 50000
+  - type: BatterySelfRecharger
+    autoRechargeRate: 500
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: .2
+    minAngle: 0
+    maxAngle: 0
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_perforator.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 200
+    powerUsePassive: 300
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: PrometheusLaser
+    fireCost: 5000
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1800
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: ShipGunType
+    shipType: Energy
+
+- type: entity
+  id: WeaponLaserTurretApollo
+  parent: WeaponLaserTurretL1Phalanx
+  name: L-20 Apollo Heavy Laser Cannon
+  description: A top-of-the-line heavy laser cannon, the Apollo is aptly named for its beams heating surfaces to beyond the temperature of nearby stars.
+  components:
+  - type: StaticPrice
+    price: 1500000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/reaper.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 0.3
+    minAngle: 0
+    maxAngle: 0
+    soundGunshot:
+      path: /Audio/_ClawCommand/ShipWeapons/Gunshots/leviathan_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 350
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 1000
+    powerUseActive: 7500
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ApolloLaser
+    fireCost: 500
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 6000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 5500
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container {}
+      machine_parts: !type:Container {}
+      ballistic-ammo: !type:Container {}
+  - type: Machine
+    board: ApolloWeaponBoard
+
+- type: entity
+  id: WeaponTurretType241Malice
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-8640 plasma lance "Malice"
+  description: A devastating weapon, known for glassing whole fleets when used en masse
+  components:
+  - type: StaticPrice
+    price: 50000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/t241.rsi
+    layers:
+    - state: space_artillery
+    scale: 1.5, 1.5
+  - type: Appearance
+  - type: AmmoCounter
+  - type: FireControlRotate
+  - type: Battery
+    maxCharge: 40800
+    startingCharge: 40800
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.75,-0.75,0.75,0.75
+        density: 1500
+  - type: Gun
+    projectileSpeed: 70
+    fireRate: 13
+    minAngle: 0
+    maxAngle: 0
+    burstCooldown: 60
+    burstFireRate: 13
+    shotsPerBurst: 136
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
+  - type: BatterySelfRecharger
+    autoRechargePauseTime: 60
+    autoRechargeRate: 81600
+  - type: SpaceArtillery
+    powerChargeRate: 81600
+    powerUsePassive: 25000
+    powerUseActive: 0
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipGlassingBeamPlasmaProjectile
+    fireCost: 300
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 2000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 3
+    shape: square
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+
+- type: entity
+  id: WeaponTurretReaper
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-1089 tachyon lance "Reaper"
+  description: A terrifying ancient weapon, capable of shattering the strongest of hulls within one or two blasts.
+  components:
+  - type: StaticPrice
+    price: 1250000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/harbringer.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.04
+    minAngle: 0
+    maxAngle: 0
+    soundGunshot:
+      path: /Audio/_ClawCommand/ShipWeapons/Gunshots/leviathan_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 800
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 1000
+    powerUseActive: 7500
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipAntiMatterProjectile
+    fireCost: 4000
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.5,-0.5,0.5,0.5
+        density: 1500
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 14000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 4
+    shape: square
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+
+- type: entity
+  id: WeaponTurretHarbringer
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-129 ion cannon "Harbringer"
+  description: One of the most powerful EMP weapons in sector, its a sign of doom for its targets.
+  components:
+  - type: StaticPrice
+    price: 175000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/tartarus.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 50000
+    startingCharge: 50000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.025
+    minAngle: 0
+    maxAngle: 0
+    projectileSpeed: 750
+    soundGunshot:
+      path: /Audio/_ClawCommand/ShipWeapons/Gunshots/leviathan_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 500
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 500
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipIonProjectile
+    fireCost: 5000
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 14000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#0044FF"
+    scale: 4
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+
+- type: entity
+  id: WeaponTurretTartarus
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-1810 antimatter particle cannon "Tartarus"
+  description: A rare, powerful cannon mounted on larger automated defense platforms. Fires a singular particle of antimatter wrapped in energy, annihilating sections of shuttles at a time.
+  components:
+  - type: StaticPrice
+    price: 175000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/tartarus.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 50000
+    startingCharge: 50000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.4
+    minAngle: 0
+    maxAngle: 4
+    projectileSpeed: 200
+    soundGunshot:
+      path: /Audio/_ClawCommand/ShipWeapons/Gunshots/leviathan_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 500
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 500
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipAntiMatterProjectile
+    fireCost: 5000
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 8000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#ab0707"
+    scale: 2.5
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponTurretSunder
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-1007 proton cannon "Sunder"
+  description: A potent, ancient proton cannon, known for melting holes through both inorganic and organic matter with ease.
+  components:
+  - type: StaticPrice
+    price: 30000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/sunder.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 40000
+    startingCharge: 40000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 1.2
+    minAngle: 0
+    maxAngle: 4
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 350
+  - type: SpaceArtillery
+    powerChargeRate: 350
+    powerUsePassive: 500
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: SunderLaser
+    fireCost: 500
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 4000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Medium
+
+- type: entity
+  id: WeaponTurretScythe
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-1008 neutron repeater "Scythe"
+  description: A steadily firing neutron repeater, dealing solid damage to most targets. An ancient marvel of weapons technology.
+  components:
+  - type: StaticPrice
+    price: 40000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/scythe.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 30000
+    startingCharge: 30000
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 1
+    projectileSpeed: 185
+    minAngle: 0
+    maxAngle: 6
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: BatterySelfRecharger
+    autoRechargeRate: 600
+  - type: SpaceArtillery
+    powerChargeRate: 700
+    powerUsePassive: 100
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: ShipNeutronProjectile
+    fireCost: 300
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 2300
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponLaserTurretFlayer
+  parent: BallisticArtilleryUnanchorable
+  name: Curio-183 auto-coil "Flayer"
+  description: A unique ancient weapon, the Flayer fires a storm of tungsten alloy darts at near the speed of light, barraging targets to pieces.
+  components:
+  - type: StaticPrice
+    price: 25000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Turrets/flayer.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 50000
+    startingCharge: 50000
+  - type: BatterySelfRecharger
+    autoRechargeRate: 500
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 8
+    minAngle: 0
+    maxAngle: 4
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 200
+    powerUsePassive: 300
+    powerUseActive: 0
+  - type: FireControlRotate
+  - type: Actions
+  - type: BatteryAmmoProvider
+    proto: GaussRound
+    fireCost: 25
+  - type: RadarBlip
+    radarColor: "#DDFF00"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 4000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: ShipGunType
+    shipType: Ballistic
+  - type: ShipGunClass
+    shipClass: Light

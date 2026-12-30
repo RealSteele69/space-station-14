@@ -1,0 +1,28 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+            SetSize="340 260"
+            MinSize="340 200">
+    <BoxContainer Margin="10 4 10 4" Orientation="Vertical" SeparationOverride="4">
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'bank-atm-menu-balance-label'}" StyleClasses="LabelKeyText" />
+            <Label Name="BalanceLabel" Text="{Loc 'bank-atm-menu-no-bank'}" Margin="6 0 0 0" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <LineEdit Name="WithdrawEdit" HorizontalExpand="True" PlaceHolder="{Loc 'bank-atm-menu-amount-placeholder'}" />
+            <Button Name="WithdrawButton" Text="{Loc 'bank-atm-menu-withdraw-button'}" />
+        </BoxContainer>
+        <BoxContainer Name="DepositBox" Orientation="Vertical" SeparationOverride="4">
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'bank-atm-menu-deposit-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="DepositLabel" Text="{Loc 'bank-atm-menu-no-deposit'}" Margin="6 0 0 0" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'bank-atm-menu-allowance-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="AllowanceLabel" Text="-" Margin="6 0 0 0" />
+            </BoxContainer>
+            <Button Name="DepositButton" Text="{Loc 'bank-atm-menu-deposit-button'}" />
+            <Button Name="RequestButton" Text="{Loc 'bank-atm-menu-request-button'}" Visible="False" />
+            <Label Name="RequestLabel" Visible="False" FontColorOverride="#C8A040" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -1,0 +1,482 @@
+# Ship furniture and storage: sofa corner, ice box, barrels and kegs, wall freezers, weapon racks.
+# Art credited in the RSI meta.json files.
+
+- type: entity
+  parent: BenchSofaMiddle
+  id: BenchSofaCorner
+  suffix: Corner
+  components:
+  - type: Sprite
+    state: corner
+
+- type: entity
+  parent: SinkEmpty
+  id: IceboxEmpty
+  name: ice box
+  description: This delightful machine is slowly filling with ice!
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Furniture/icebox.rsi
+    layers:
+    - state: icebox
+    - map: [ "enum.SolutionContainerLayers.Fill" ]
+      state: icebox_fill-1
+      visible: false
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: icebox_fill-
+    solutionName: drainBuffer
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Ice
+        Quantity: 1
+
+- type: entity
+  parent: IceboxEmpty
+  id: Icebox
+  suffix: Ice
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ice
+        Quantity: 480
+
+- type: entity
+  parent: CrateGeneric
+  id: WoodenBarrel
+  name: wooden barrel
+  description: A musty old wooden barrel.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Storage/barrel.rsi
+    layers:
+    - state: base
+      map: [ "enum.StorageVisualLayers.Base" ]
+    - state: closed
+      map: [ "enum.StorageVisualLayers.Door" ]
+  - type: Icon
+    sprite: _ClawCommand/Ships/Structures/Storage/barrel.rsi
+    state: base
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 50
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.3,0.2,0.4"
+        density: 150
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+  - type: Climbable
+
+- type: entity
+  parent: StorageTank
+  id: WoodenKeg
+  name: wooden keg
+  description: A musty old wooden keg, with a tap attached to the front.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Storage/keg.rsi
+    layers:
+    - state: base
+  - type: ExaminableSolution
+    solution: tank
+  - type: DrawableSolution
+    solution: tank
+  - type: Spillable
+    solution: tank
+  - type: DumpableSolution
+    solution: tank
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: StaticPrice
+    price: 50
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.3,0.2,0.4"
+        density: 200
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: WoodenKeg
+  id: WoodenKegBeer
+  name: beer keg
+  description: A musty old wooden keg, with a tap attached to the front. Smells like beer.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Beer
+        Quantity: 960
+
+- type: entity
+  parent: WoodenKeg
+  id: WoodenKegRootBeer
+  name: root beer keg
+  description: A musty old wooden keg, with a tap attached to the front. Smells like root beer.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RootBeer
+        Quantity: 960
+
+- type: entity
+  parent: WoodenKeg
+  id: WoodenKegWine
+  name: wine keg
+  description: A musty old wooden keg, with a tap attached to the front. Smells like wine.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Wine
+        Quantity: 960
+
+- type: entity
+  parent: ShelfBaseReinforced
+  id: ShelfWallFreezerWhite
+  name: wall freezer
+  description: A convenient place to store perishables.
+  suffix: White
+  components:
+  - type: ExplosionResistance
+    damageCoefficient: 0.50
+  - type: AntiRottingContainer
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Storage/wall_fridge.rsi
+    layers:
+    - state: base
+      map: [ "enum.StorageVisualLayers.Base" ]
+    - state: food-0
+      map: [ "enum.StorageFillLayers.Fill" ]
+    - state: closed
+      map: [ "enum.StorageVisualLayers.Door" ]
+    - state: locked
+      map: [ "enum.LockVisualLayers.Lock" ]
+      shader: unshaded
+  - type: StorageFillVisualizer
+    maxFillLevels: 10
+    fillBaseName: food
+  - type: Storage
+    grid:
+    - 0,0,5,1
+    - 0,3,5,4
+    - 0,6,5,6
+    maxItemSize: Normal
+
+- type: entity
+  parent: ShelfWallFreezerWhite
+  id: ShelfWallFreezerDark
+  suffix: Dark
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.StorageVisualLayers.Base" ]
+      color: "#909090"
+    - state: food-0
+      map: [ "enum.StorageFillLayers.Fill" ]
+    - state: closed
+      map: [ "enum.StorageVisualLayers.Door" ]
+      color: "#909090"
+    - state: locked
+      map: [ "enum.LockVisualLayers.Lock" ]
+      shader: unshaded
+
+- type: entity
+  parent: ShelfRMetal
+  id: ShelfRMetalSecurity
+  suffix: Security
+  components:
+  - type: AccessReader
+    access: [ [ "Security" ] ]
+
+# Weapon racks
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: StructureWeaponRackBase
+  name: weapon rack
+  description: A storage unit for expedited pacification measures.
+  components:
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    snapCardinals: true
+    noRot: true
+    sprite: _ClawCommand/Ships/Structures/Furniture/weapon_rack.rsi
+    layers:
+    - state: base-gun
+      color: "#515e5e"
+  - type: Appearance
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 80
+  - type: ContainerContainer
+    containers:
+      weapon1: !type:ContainerSlot
+      weapon2: !type:ContainerSlot
+      weapon3: !type:ContainerSlot
+      weapon4: !type:ContainerSlot
+      weapon5: !type:ContainerSlot
+
+- type: entity
+  parent: StructureWeaponRackBase
+  id: StructureGunRack
+  name: gun rack
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      weapon1: &gunSlot
+        name: weapon-rack-name-stored-weapon-slot
+        whitelist:
+          components: [ Gun ]
+      weapon2: *gunSlot
+      weapon3: *gunSlot
+      weapon4: *gunSlot
+      weapon5: *gunSlot
+  - type: ItemMapper
+    sprite: _ClawCommand/Ships/Structures/Furniture/weapon_rack.rsi
+    mapLayers:
+      gun-1:
+        minCount: 1
+        whitelist:
+          components: [ Gun ]
+      gun-2:
+        minCount: 2
+        whitelist:
+          components: [ Gun ]
+      gun-3:
+        minCount: 3
+        whitelist:
+          components: [ Gun ]
+      gun-4:
+        minCount: 4
+        whitelist:
+          components: [ Gun ]
+      gun-5:
+        minCount: 5
+        whitelist:
+          components: [ Gun ]
+
+- type: entity
+  parent: [ BaseStructureWallmount, StructureGunRack ]
+  id: StructureGunRackWallmounted
+  suffix: Empty, Wallmount
+  components:
+  - type: Sprite
+    layers:
+    - state: base-gun-wall
+      color: "#515e5e"
+
+- type: entity
+  parent: StructureWeaponRackBase
+  id: StructureMeleeWeaponRack
+  name: melee weapon rack
+  suffix: Empty
+  components:
+  - type: Sprite
+    layers:
+    - state: base-melee
+      color: "#515e5e"
+  - type: ItemSlots
+    slots:
+      weapon1: &meleeSlot
+        name: weapon-rack-name-stored-weapon-slot
+        whitelist:
+          components: [ MeleeWeapon ]
+      weapon2: *meleeSlot
+      weapon3: *meleeSlot
+      weapon4: *meleeSlot
+      weapon5: *meleeSlot
+  - type: ItemMapper
+    sprite: _ClawCommand/Ships/Structures/Furniture/weapon_rack.rsi
+    mapLayers:
+      melee-1:
+        minCount: 1
+        whitelist:
+          components: [ MeleeWeapon ]
+      melee-2:
+        minCount: 2
+        whitelist:
+          components: [ MeleeWeapon ]
+      melee-3:
+        minCount: 3
+        whitelist:
+          components: [ MeleeWeapon ]
+      melee-4:
+        minCount: 4
+        whitelist:
+          components: [ MeleeWeapon ]
+      melee-5:
+        minCount: 5
+        whitelist:
+          components: [ MeleeWeapon ]
+
+- type: entity
+  parent: [ BaseStructureWallmount, StructureMeleeWeaponRack ]
+  id: StructureMeleeWeaponRackWallmounted
+  suffix: Empty, Wallmount
+  components:
+  - type: Sprite
+    layers:
+    - state: base-melee-wall
+      color: "#515e5e"
+
+- type: entity
+  parent: StructureMeleeWeaponRackWallmounted
+  id: StructureMeleeWeaponRackWallmountedSalvageFilled
+  suffix: Salvage, Filled, Wallmount
+  components:
+  - type: Sprite
+    layers:
+    - state: base-melee-wall
+      color: "#765428"
+    - state: base-melee-wall-decal
+      color: "#9a54bf"
+  - type: ContainerFill
+    containers:
+      weapon1: [ WeaponCrusher ]
+      weapon2: [ Pickaxe ]
+
+- type: entity
+  parent: StructureWeaponRackBase
+  id: StructurePistolRack
+  name: sidearm rack
+  suffix: Empty
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.10,-0.10,0.10,0.10"
+        density: 500
+        mask:
+        - TabletopMachineMask
+  - type: Sprite
+    layers:
+    - state: base-pistol
+      color: "#515e5e"
+  - type: ItemSlots
+    slots:
+      weapon1: &pistolSlot
+        name: weapon-rack-name-stored-weapon-slot
+        whitelist:
+          tags: [ Sidearm ]
+      weapon2: *pistolSlot
+      weapon3: *pistolSlot
+      weapon4: *pistolSlot
+  - type: ItemMapper
+    sprite: _ClawCommand/Ships/Structures/Furniture/weapon_rack.rsi
+    mapLayers:
+      pistol-1:
+        minCount: 1
+        whitelist:
+          tags: [ Sidearm ]
+      pistol-2:
+        minCount: 2
+        whitelist:
+          tags: [ Sidearm ]
+      pistol-3:
+        minCount: 3
+        whitelist:
+          tags: [ Sidearm ]
+      pistol-4:
+        minCount: 4
+        whitelist:
+          tags: [ Sidearm ]
+
+- type: entity
+  parent: [ BaseStructureWallmount, StructurePistolRack ]
+  id: StructurePistolRackWallmounted
+  suffix: Empty, Wallmount
+  components:
+  - type: Sprite
+    layers:
+    - state: base-pistol-wall
+      color: "#515e5e"
+
+# Crates
+
+- type: entity
+  parent: CrateFreezer
+  id: CrateMaterialBiomass
+  name: biomass crate
+  description: Biomass for a cloning pod or a biogenerator.
+  components:
+  - type: StorageFill
+    contents:
+    - id: MaterialBiomass
+      amount: 3
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialsBasicFilled
+  name: materials crate
+  suffix: Filled, Basic Materials
+  components:
+  - type: StorageFill
+    contents:
+    - id: SheetSteel
+    - id: SheetGlass
+    - id: SheetPlastic
+    - id: MaterialWoodPlank

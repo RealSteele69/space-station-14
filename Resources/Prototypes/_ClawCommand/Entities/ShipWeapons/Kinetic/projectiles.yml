@@ -1,0 +1,683 @@
+- type: entity
+  id: 20mmBulletBase
+  parent: BaseBullet
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 50
+        Blunt: 50
+        Piercing: 75
+  - type: ShipWeaponProjectile
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    radius: 3.5
+    energy: 0.5
+  - type: RadarBlip
+    scale: 0.35
+    requireNoGrid: true
+    shape: triangle
+    visibleFromOtherGrids: true
+
+- type: entity
+  id: 20mmBulletArmorPiercing
+  parent: 20mmBulletBase
+  name: 20mm AP bullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 25
+        Blunt: 37.5
+        Piercing: 100
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/50_armorpiercing_machinegun_casing.rsi
+    layers:
+    - state: base-projectile
+  - type: PointLight
+    color: orange
+
+- type: entity
+  id: 57mmBulletArmorPiercing
+  parent: 20mmBulletBase
+  name: 57mm AP bullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 50
+        Blunt: 50
+        Piercing: 150
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/50_armorpiercing_machinegun_casing.rsi
+    layers:
+    - state: base-projectile
+  - type: PointLight
+    color: orange
+
+- type: entity
+  id: 30mmBullet
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 350
+        Blunt: 100
+        Piercing: 125
+  - type: ShipWeaponProjectile
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    radius: 3.5
+    energy: 0.5
+  - type: RadarBlip
+    scale: 1.15
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: arrow
+    radarColor: "#1df1f5"
+
+- type: entity
+  id: 90mmBulletBase
+  parent: BaseBulletTrigger
+  abstract: true
+  name: shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    radius: 3.5
+    energy: 0.5
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 1
+    requireNoGrid: true
+    shape: triangle
+    visibleFromOtherGrids: true
+
+- type: entity
+  id: 90mmBulletExplosiveBase
+  parent: 90mmBulletBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+
+- type: entity
+  id: 90mmBulletArmorPiercing
+  parent: 90mmBulletExplosiveBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 875
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+  - type: Explosive
+    maxIntensity: 30
+    intensitySlope: 2
+    totalIntensity: 4
+    maxTileBreak: 0
+  - type: PointLight
+    color: orange
+
+- type: entity
+  id: 100mmBullet
+  parent: 90mmBulletExplosiveBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 2250
+        Blunt: 200
+        Piercing: 400
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+  - type: Explosive
+    totalIntensity: 40
+    intensitySlope: 3
+    maxIntensity: 8
+    maxTileBreak: 0
+  - type: PointLight
+    color: orange
+
+- type: entity
+  id: ShipMiniRailgunProjectile
+  parent: BaseBulletTrigger
+  name: M194 CHARONETTE 280mm 10.25 kg slug
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 55000
+        Blunt: 3000
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#c51515"
+    scale: 3
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 2.2
+  - type: PointLight
+    color: "#19AFFF"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 2500
+    intensitySlope: 50
+    maxIntensity: 800
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipDravonProjectile
+  parent: BaseBulletTrigger
+  name: DRAVON 57mm projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 120
+        Piercing: 210
+        Structural: 420
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/57_shell.rsi
+    layers:
+    - state: 57-shell
+    scale: 1, 1
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 2.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+    radarColor: "#1df1f5"
+  - type: TimedDespawn
+    lifetime: 7
+  - type: PointLight
+    color: "#FCBA03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 40
+    intensitySlope: 5
+    maxIntensity: 25
+    maxTileBreak: 0
+
+- type: entity
+  id: ShipLongbowProjectile
+  parent: BaseBulletTrigger
+  name: longbow 140mm HEAT projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 3500
+        Piercing: 4000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+    scale: 1.25, 1.25
+  - type: Ammo
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 3.25
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: arrow
+    radarColor: "#f7dc0c"
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    color: "#FCBA03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 400
+    intensitySlope: 18
+    maxIntensity: 1900
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipCyrexaProjectile
+  parent: BaseBulletTrigger
+  name: CYREXA 220mm projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 6500
+        Blunt: 10000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+    scale: 2, 2
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 3.25
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 5.15
+  - type: PointLight
+    color: "#FCBA03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 1300
+    intensitySlope: 18
+    maxIntensity: 1900
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipBoforsProjectile
+  parent: BaseBulletTrigger
+  name: Bofors 255mm projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 8500
+        Blunt: 12000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+    scale: 2, 2
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 2.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 7
+  - type: PointLight
+    color: "#fc5a03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 1000
+    intensitySlope: 25
+    maxIntensity: 75
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipKargilProjectile
+  parent: BaseBulletTrigger
+  name: Kargil 203mm projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 6000
+        Blunt: 7500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+    scale: 2, 2
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 2.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 5.15
+  - type: PointLight
+    color: "#fc8c03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 750
+    intensitySlope: 35
+    maxIntensity: 50
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipHadesProjectile
+  parent: BaseBulletTrigger
+  name: HADES 305mm projectile
+  description: I feel a primal fear. The omen comes for me.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 12500
+        Blunt: 15000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+    scale: 3, 3
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 4.25
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 10
+  - type: PointLight
+    color: "#ff9100"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 1250
+    intensitySlope: 5
+    maxIntensity: 1450
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: AdderBullet
+  parent: 20mmBulletBase
+  name: Adder canister shot
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 350
+        Piercing: 125
+  - type: ShipWeaponProjectile
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/50_armorpiercing_machinegun_casing.rsi
+    layers:
+    - state: base-projectile
+  - type: PointLight
+    color: orange
+
+- type: entity
+  id: AdderSpread
+  parent: AdderBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: AdderBullet
+    count: 6
+    spread: 5
+
+- type: entity
+  id: ShipShardProjectile
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 300
+        Blunt: 50
+        Piercing: 50
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/57_shell.rsi
+    layers:
+    - state: 57-shell
+    scale: 1, 1
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 2.5
+    shape: triangle
+    radarColor: "#1df1f5"
+  - type: TimedDespawn
+    lifetime: 5
+  - type: PointLight
+    color: "#FCBA03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 12
+    intensitySlope: 2
+    maxIntensity: 2
+    maxTileBreak: 1
+
+- type: entity
+  id: ShipHydraProjectile
+  parent: BaseBulletTrigger
+  name: Hydra 200mm projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 6000
+        Blunt: 8000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+    layers:
+    - state: base-projectile
+    scale: 2, 2
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 3.25
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 18
+  - type: PointLight
+    color: "#FCBA03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 1000
+    intensitySlope: 18
+    maxIntensity: 1750
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipPinholeProjectile
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 400
+        Blunt: 200
+        Piercing: 100
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/57_shell.rsi
+    layers:
+    - state: 57-shell
+    scale: 0.8, 2
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 2.5
+    shape: arrow
+    radarColor: "#1df1f5"
+  - type: TimedDespawn
+    lifetime: 4
+  - type: PointLight
+    color: "#FCBA03"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 20
+    intensitySlope: 5
+    maxIntensity: 5
+    maxTileBreak: 1
+  - type: ProjectileKnockback
+    knockback: 75
+
+- type: entity
+  id: ShipRailgunProjectile
+  parent: BaseBulletTrigger
+  name: M381 CHARON 280mm 26.5 kg slug
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 90000
+        Blunt: 5000
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#CF0E0E"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 1.7
+  - type: PointLight
+    color: "#19AFFF"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 7500
+    intensitySlope: 100
+    maxIntensity: 6000
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipRailgunProjectileSubnuclear
+  parent: BaseBulletTrigger
+  name: M381 CHARON 280mm 26.5 kg slug
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 125000
+        Blunt: 5000
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#0DFF00"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 3
+  - type: PointLight
+    color: "#19AFFF"
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 25000
+    intensitySlope: 100
+    maxIntensity: 11000
+    maxTileBreak: 0
+  - type: GatheringProjectile
+
+- type: entity
+  id: ShipTarnyxProjectile
+  parent: BaseBulletTrigger
+  name: TARNYX 150mm EMP projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 1000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/150_shell.rsi
+    layers:
+    - state: 150-shell
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#035EFC"
+    scale: 1.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: circle
+  - type: TimedDespawn
+    lifetime: 5
+  - type: PointLight
+    color: "#FB00FF"
+  - type: EmpOnTrigger
+    range: 10
+    energyConsumption: 500000
+    disableDuration: 5.5
+
+- type: entity
+  id: ShipTarnyxApProjectile
+  parent: BaseBulletTrigger
+  name: TARNYX 150mm AP projectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 12000
+        Blunt: 3000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/150_shell.rsi
+    layers:
+    - state: 150-shell
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    scale: 1.75
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 5

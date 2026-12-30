@@ -1,0 +1,61 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      SetSize="960 680"
+                      MinSize="760 480">
+    <BoxContainer Orientation="Vertical" Margin="6 2 6 6" SeparationOverride="4">
+        <!-- Account and deed -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'shipyard-console-balance-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="BalanceLabel" Margin="6 0 0 0" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'shipyard-console-deed-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="DeedLabel" Margin="6 0 0 0" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'shipyard-console-appraisal-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="SellValueLabel" Margin="6 0 0 0" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="TargetIdButton" Access="Public" MinWidth="160" />
+            <Button Name="SellShipButton" Text="{Loc 'shipyard-console-sell-button'}" StyleClasses="Caution" Disabled="True" />
+            <Button Name="SaveShipButton" Text="{Loc 'shipyard-console-save-button'}" Disabled="True" />
+            <Label Name="NoticeLabel" HorizontalExpand="True" Margin="8 0 0 0" StyleClasses="LabelSubText" ClipText="True" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
+            <!-- Catalogue -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="2" SeparationOverride="4">
+                <Label Text="{Loc 'shipyard-console-catalogue-label'}" StyleClasses="LabelHeading" />
+                <LineEdit Name="SearchBar" PlaceHolder="{Loc 'shipyard-console-search-placeholder'}" HorizontalExpand="True" />
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <OptionButton Name="Sizes" Prefix="{Loc 'shipyard-console-menu-size-label'}" HorizontalExpand="True" />
+                    <OptionButton Name="Classes" Prefix="{Loc 'shipyard-console-menu-class-label'}" HorizontalExpand="True" />
+                    <OptionButton Name="Engines" Prefix="{Loc 'shipyard-console-menu-engine-label'}" HorizontalExpand="True" />
+                </BoxContainer>
+                <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="Vessels" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
+                </ScrollContainer>
+            </BoxContainer>
+
+            <!-- Saved ships -->
+            <BoxContainer Name="SavedShipsPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc 'shipyard-console-saved-label'}" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                    <Label Name="StorageCountLabel" StyleClasses="LabelSubText" />
+                </BoxContainer>
+                <Label Text="{Loc 'shipyard-console-saved-help'}" StyleClasses="LabelSubText" />
+                <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="SavedShips" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
+                </ScrollContainer>
+                <BoxContainer Name="RegisterPanel" Orientation="Vertical" SeparationOverride="4" Visible="False">
+                    <Label Text="{Loc 'shipyard-console-register-label'}" StyleClasses="LabelHeading" />
+                    <Label Text="{Loc 'shipyard-console-register-help'}" StyleClasses="LabelSubText" />
+                    <BoxContainer Name="RegisterShips" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -1,0 +1,107 @@
+# Ship machines: fax and holopad that reach other ships, a wall jukebox, the ship's telecom server and the
+# bluespace stash that is kept when the ship is saved. Art credited in the RSI meta.json files.
+
+- type: entity
+  parent: FaxMachineBase
+  id: FaxMachineShip
+  suffix: Ship
+  components:
+  - type: PowerSwitch
+
+- type: entity
+  parent: HolopadLongRange
+  id: HolopadShip
+  name: ship holopad
+  description: A floor-mounted device for projecting holographic images to other ships and stations.
+  suffix: Ship
+  components:
+  - type: Telephone
+    ringTone: /Audio/Machines/double_ring.ogg
+    listeningRange: 4
+    compatibleRanges:
+    - Grid
+    - Map
+    - Unlimited
+    ignoreTelephonesOnSameGrid: false
+  - type: AccessReader
+    access: []
+  - type: PowerSwitch
+
+- type: entity
+  parent: HolopadShip
+  id: HolopadShipSyndicate
+  suffix: Ship, Syndicate
+  components:
+  - type: Telephone
+    unlistedNumber: true
+
+- type: entity
+  parent: [ BaseStructureWallmount, Jukebox ]
+  id: JukeboxWallmount
+  suffix: Wallmount
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Machines/jukebox_wallmount.rsi
+    layers:
+    - state: "off"
+      map: [ "enum.JukeboxVisualLayers.Base" ]
+
+- type: entity
+  parent: TelecomServer
+  id: TelecomServerFilledShip
+  suffix: Ship
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyMedical
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: BluespaceStash
+  name: bluespace stash
+  description: A storage unit that folds its contents into bluespace. What you leave in it stays when the ship is put into storage.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Storage/bluespace_stash.rsi
+    state: bluespace-stash
+    noRot: true
+  - type: Transform
+    noRot: true
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 15
+        layer:
+        - WallLayer
+  - type: InteractionOutline
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: Storage
+    grid:
+    - 0,0,25,20
+    maxItemSize: Ginormous
+    blacklist:
+      components:
+      - StorageFill
+      - PresetIdCard
+      - IdCard
+      - Access
+      - Store
+      - Cash
+      - Headset
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: PersistOnShipSave
+  - type: StaticPrice
+    price: 500

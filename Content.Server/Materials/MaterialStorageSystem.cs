@@ -32,6 +32,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
     [Dependency] private StackSystem _stackSystem = default!;
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private Content.Server._ClawCommand.Economy.MaterialProvenanceSystem _clawProvenance = default!; // Claw Command
 
     public override void Initialize()
     {
@@ -48,7 +49,8 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
 
         foreach (var (material, amount) in component.Storage)
         {
-            SpawnMultipleFromMaterial(amount, material, Transform(uid).Coordinates);
+            var dropped = SpawnMultipleFromMaterial(amount, material, Transform(uid).Coordinates);
+            _clawProvenance.OnMaterialEjected(uid, material, dropped); // Claw Command
         }
     }
 
@@ -116,6 +118,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
             return;
 
         var mats = SpawnMultipleFromMaterial(volume, material, Transform(uid.Value).Coordinates, out _);
+        _clawProvenance.OnMaterialEjected(uid.Value, material.ID, mats); // Claw Command - before they merge
         foreach (var mat in mats.Where(mat => !TerminatingOrDeleted(mat)))
         {
             _stackSystem.TryMergeToContacts(mat);
@@ -141,6 +144,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
                 ("machine", receiver),
                 ("item", toInsert)),
             receiver);
+        _clawProvenance.OnMaterialInserted(receiver, toInsert, composition); // Claw Command
         QueueDel(toInsert);
 
         // Logging
@@ -202,6 +206,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
             amount = Math.Min(maxAmount.Value, amount);
 
         var spawned = SpawnMultipleFromMaterial(amount, material, coordinates.Value, out var overflow);
+        _clawProvenance.OnMaterialEjected(entity, material, spawned); // Claw Command
 
         TryChangeMaterialAmount(entity, material, -(amount - overflow), component);
         return spawned;

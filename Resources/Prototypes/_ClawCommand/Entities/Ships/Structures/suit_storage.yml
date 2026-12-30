@@ -1,0 +1,57 @@
+# Wall-mounted suit storage units. Art credited in suit_storage_wall.rsi/meta.json.
+
+- type: entity
+  parent: [ BaseStructureWallmount, BaseWallCloset, SuitStorageBase ]
+  id: SuitStorageWallmount
+  name: suit wallstorage unit
+  description: A suit storage unit that hangs on the wall.
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Ships/Structures/Storage/suit_storage_wall.rsi
+    layers:
+    - state: generic
+      map: [ enum.StorageVisualLayers.Base ]
+    - state: generic_door
+      map: [ enum.StorageVisualLayers.Door ]
+    - state: locked
+      map: [ enum.LockVisualLayers.Lock ]
+      shader: unshaded
+  - type: EntityStorageVisuals
+    stateBaseClosed: generic
+    stateDoorOpen: generic_open
+    stateDoorClosed: generic_door
+  - type: EntityStorage
+    closeSound:
+      path: /Audio/Machines/windoor_open.ogg
+    openSound:
+      path: /Audio/Machines/windoor_open.ogg
+  - type: AccessReader
+    access: []
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageAtmos ]
+  id: SuitStorageWallmountAtmos
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageEVA ]
+  id: SuitStorageWallmountEVA
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageEVAPrisoner ]
+  id: SuitStorageWallmountEVAPrisoner
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageEVASyndicate ]
+  id: SuitStorageWallmountEVASyndicate
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageSalv ]
+  id: SuitStorageWallmountSalv
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageSec ]
+  id: SuitStorageWallmountSec
+
+- type: entity
+  parent: [ SuitStorageWallmount, SuitStorageShipCaptain ]
+  id: SuitStorageWallmountShipCaptain

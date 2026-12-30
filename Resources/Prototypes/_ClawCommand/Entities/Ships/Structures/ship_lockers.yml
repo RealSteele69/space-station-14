@@ -1,0 +1,270 @@
+# Ship versions of head-of-staff lockers and suit storages: the ship's own gear, no station-only items,
+# and no access lock (ships grant their buyers no owner access).
+
+- type: entity
+  parent: LockerCaptain
+  id: LockerShipCaptainFilled
+  suffix: Ship, Filled
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterArmorCaptainCarapace
+
+- type: entity
+  parent: LockerCaptain
+  id: LockerShipCaptainFilledHardsuit
+  suffix: Ship, Filled, Hardsuit
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterArmorCaptainCarapace
+    - id: ClothingOuterHardsuitLuxury
+    - id: ClothingMaskGasCaptain
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: LockerChiefEngineer
+  id: LockerShipChiefEngineerFilled
+  suffix: Ship, Filled
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingEyesGlassesMeson
+    - id: ClothingHandsGlovesColorYellow
+    - id: RCD
+    - id: RCDAmmo
+    - id: TRayScanner
+
+- type: entity
+  parent: LockerChiefEngineer
+  id: LockerShipChiefEngineerFilledHardsuit
+  suffix: Ship, Filled, Hardsuit
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingEyesGlassesMeson
+    - id: ClothingHandsGlovesColorYellow
+    - id: RCD
+    - id: RCDAmmo
+    - id: TRayScanner
+    - id: ClothingMaskGasAtmos
+    - id: ClothingOuterHardsuitEngineering
+    - id: ClothingShoesBootsMag
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: LockerChiefMedicalOfficer
+  id: LockerShipChiefMedicalOfficerFilled
+  suffix: Ship, Filled
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBackpackDuffelSurgeryFilled
+    - id: ClothingEyesHudMedical
+    - id: Multitool
+    - id: DefibrillatorCompact
+    - id: MedTekCartridge
+    - id: ClothingBeltMedicalFilled
+
+- type: entity
+  parent: LockerChiefMedicalOfficer
+  id: LockerShipChiefMedicalOfficerFilledHardsuit
+  suffix: Ship, Filled, Hardsuit
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBackpackDuffelSurgeryFilled
+    - id: ClothingEyesHudMedical
+    - id: Multitool
+    - id: DefibrillatorCompact
+    - id: MedTekCartridge
+    - id: ClothingBeltMedicalFilled
+    - id: ClothingMaskBreathMedical
+    - id: ClothingOuterHardsuitEVA
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: LockerQuarterMaster
+  id: LockerShipQuarterMasterFilled
+  suffix: Ship, Filled
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBeltUtilityEngineering
+
+- type: entity
+  parent: LockerQuarterMaster
+  id: LockerShipQuarterMasterFilledHardsuit
+  suffix: Ship, Filled, Hardsuit
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBeltUtilityEngineering
+    - id: AirTankFilled
+    - id: ClothingMaskGasExplorer
+    - id: ClothingOuterHardsuitLuxury
+
+- type: entity
+  parent: LockerResearchDirector
+  id: LockerShipResearchDirectorFilled
+  suffix: Ship, Filled
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBeltUtilityEngineering
+
+- type: entity
+  parent: LockerResearchDirector
+  id: LockerShipResearchDirectorFilledHardsuit
+  suffix: Ship, Filled, Hardsuit
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBeltUtilityEngineering
+    - id: ClothingMaskBreath
+    - id: ClothingOuterHardsuitEVA
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: LockerParamedic
+  id: LockerShipParamedicFilled
+  suffix: Ship, Filled
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingBeltMedicalEMTFilled
+    - id: MedkitFilled
+    - id: ClothingEyesHudMedical
+
+- type: entity
+  parent: LockerParamedic
+  id: LockerShipParamedicFilledHardsuit
+  suffix: Ship, Filled, Hardsuit
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterHardsuitEVA
+    - id: ClothingEyesHudMedical
+    - id: ClothingHandsGlovesLatex
+    - id: ClothingMaskSterile
+    - id: ClothingBeltMedicalEMTFilled
+    - id: MedkitFilled
+    - id: AirTankFilled
+    - id: ClothingMaskBreathMedical
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageShipCaptain
+  suffix: Ship, Captain
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterHardsuitLuxury
+    - id: ClothingMaskGasCaptain
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageShipCE
+  suffix: Ship, Chief Engineer
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingMaskGasAtmos
+    - id: ClothingOuterHardsuitEngineering
+    - id: ClothingShoesBootsMag
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageShipCMO
+  suffix: Ship, Chief Medical Officer
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingMaskBreathMedical
+    - id: ClothingOuterHardsuitEVA
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageShipRD
+  suffix: Ship, Research Director
+  components:
+  - type: AccessReader
+    access: []
+  - type: StorageFill
+    contents:
+    - id: ClothingMaskBreath
+    - id: ClothingOuterHardsuitEVA
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: JetpackMiniFilled
+
+- type: entity
+  parent: Dresser
+  id: DresserShipCaptainFilled
+  suffix: Ship, Captain
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingHeadHatCaptain
+    - id: ClothingHeadHatCapcap
+    - id: ClothingUniformJumpsuitCapFormal
+    - id: ClothingUniformJumpskirtCapFormalDress
+    - id: ClothingHandsGlovesCaptain
+    - id: ClothingOuterWinterCap
+
+- type: entity
+  parent: GunSafe
+  id: GunSafeShuttleCaptain
+  name: shuttle safe
+  description: A ship's safe for weapons and valuables.
+  components:
+  - type: AccessReader
+    access: []

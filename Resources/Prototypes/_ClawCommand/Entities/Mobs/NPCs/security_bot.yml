@@ -48,7 +48,7 @@
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/taser2.ogg
   - type: BatteryAmmoProvider
-    proto: BulletDisablerSmgStunning
+    proto: BulletDisabler # the security disabler pistol's bolt (30 stamina + slowdown, 4 to stamcrit), like an officer's
     fireCost: 1
   - type: MobThresholds
     thresholds:

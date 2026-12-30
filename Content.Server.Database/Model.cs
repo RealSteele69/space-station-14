@@ -371,6 +371,7 @@ namespace Content.Server.Database
         public string CustomSpeciesName { get; set; } = ""; // Claw Command
         public string CharacterBackground { get; set; } = ""; // Claw Command - lore / personality description
         public string SexualInterests { get; set; } = ""; // Claw Command
+
         public int SpawnPriority { get; set; } = 0;
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();
@@ -586,6 +587,12 @@ namespace Content.Server.Database
         public List<AdminLogPlayer> AdminLogs { get; set; } = null!;
 
         public DateTime? LastReadRules { get; set; }
+
+        /// <summary>
+        /// Claw Command - the player's personal bank balance, one per account and shared by all their
+        /// characters. Server-only: nothing the client sends touches it. Null until the account is first opened.
+        /// </summary>
+        public int? BankBalance { get; set; }
 
         public List<AdminNote> AdminNotesReceived { get; set; } = null!;
         public List<AdminNote> AdminNotesCreated { get; set; } = null!;

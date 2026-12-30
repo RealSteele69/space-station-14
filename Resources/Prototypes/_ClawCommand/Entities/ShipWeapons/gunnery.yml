@@ -1,0 +1,283 @@
+# Gunnery control: servers hold the processing power that ship guns on the same grid register against,
+# consoles give crew the targeting radar.
+
+- type: entity
+  id: GunneryServerBase
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  abstract: true
+  name: gunnery control server
+  description: Manages the remote operation of ship weapons.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/telecomms.rsi
+    snapCardinals: true
+    layers:
+    - state: telecom-nopower
+    - state: telecom-stripe
+    - state: telecom-on
+      shader: unshaded
+      visible: false
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: variant-sec
+  - type: Appearance
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/server_fans.ogg
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: ExaminableBattery
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  id: GunneryServerLow
+  parent: GunneryServerBase
+  name: low-power gunnery control server
+  components:
+  - type: Machine
+    board: MachineGCSLowCircuitboard
+  - type: FireControlServer
+    processingPower: 24
+  - type: Battery
+    # Charged by the power net through ApcPowerReceiverBattery, so it must not be networked.
+    netsync: false
+    maxCharge: 125
+    startingCharge: 125
+  - type: ApcPowerReceiver
+    powerLoad: 250
+  - type: ApcPowerReceiverBattery
+    idleLoad: 5
+    batteryRechargeRate: 300
+    batteryRechargeEfficiency: 0.95
+
+- type: entity
+  id: GunneryServerMedium
+  parent: GunneryServerBase
+  name: medium-power gunnery control server
+  components:
+  - type: Machine
+    board: MachineGCSMediumCircuitboard
+  - type: FireControlServer
+    processingPower: 42
+  - type: Battery
+    # Charged by the power net through ApcPowerReceiverBattery, so it must not be networked.
+    netsync: false
+    maxCharge: 250
+    startingCharge: 250
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: ApcPowerReceiverBattery
+    idleLoad: 10
+    batteryRechargeRate: 600
+    batteryRechargeEfficiency: 0.95
+
+- type: entity
+  id: GunneryServerHigh
+  parent: GunneryServerBase
+  name: high-power gunnery control server
+  components:
+  - type: Machine
+    board: MachineGCSHighCircuitboard
+  - type: FireControlServer
+    processingPower: 60
+  - type: Battery
+    # Charged by the power net through ApcPowerReceiverBattery, so it must not be networked.
+    netsync: false
+    maxCharge: 500
+    startingCharge: 500
+  - type: ApcPowerReceiver
+    powerLoad: 1000
+  - type: ApcPowerReceiverBattery
+    idleLoad: 20
+    batteryRechargeRate: 1200
+    batteryRechargeEfficiency: 0.95
+
+- type: entity
+  id: GunneryServerUltra
+  parent: GunneryServerBase
+  name: ultra-high-power gunnery control server
+  components:
+  - type: Machine
+    board: MachineGCSUltraCircuitboard
+  - type: FireControlServer
+    processingPower: 90
+  - type: Battery
+    # Charged by the power net through ApcPowerReceiverBattery, so it must not be networked.
+    netsync: false
+    maxCharge: 1000
+    startingCharge: 1000
+  - type: ApcPowerReceiver
+    powerLoad: 2000
+  - type: ApcPowerReceiverBattery
+    idleLoad: 50
+    batteryRechargeRate: 2400
+    batteryRechargeEfficiency: 0.95
+
+# Capital-ship and station servers can be anchored but not unanchored.
+- type: entity
+  id: GunneryServerOmega
+  parent: GunneryServerBase
+  name: omega-high-power gunnery control server
+  components:
+  - type: Machine
+    board: MachineGCSUltraCircuitboard
+  - type: FireControlServer
+    processingPower: 150
+  - type: Battery
+    # Charged by the power net through ApcPowerReceiverBattery, so it must not be networked.
+    netsync: false
+    maxCharge: 2000
+    startingCharge: 2000
+  - type: ApcPowerReceiver
+    powerLoad: 4000
+  - type: ApcPowerReceiverBattery
+    idleLoad: 100
+    batteryRechargeRate: 4800
+    batteryRechargeEfficiency: 0.95
+  - type: Anchorable
+    flags:
+    - Anchorable
+
+- type: entity
+  id: GunneryServerStation
+  parent: GunneryServerBase
+  name: station gunnery control server
+  components:
+  - type: Machine
+    board: MachineGCSStationCircuitboard
+  - type: FireControlServer
+    processingPower: 3000
+  - type: Battery
+    # Charged by the power net through ApcPowerReceiverBattery, so it must not be networked.
+    netsync: false
+    maxCharge: 2500
+    startingCharge: 2500
+  - type: ApcPowerReceiver
+    powerLoad: 5000
+  - type: ApcPowerReceiverBattery
+    idleLoad: 50
+    batteryRechargeRate: 6000
+    batteryRechargeEfficiency: 0.95
+  - type: Anchorable
+    flags:
+    - Anchorable
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerGunneryConsole
+  name: gunnery control console
+  description: Interfaces with the gunnery control server to operate ship weapons.
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
+      sprite: _ClawCommand/ShipWeapons/Structures/gunnery_console.rsi
+    - map: ["enum.ComputerVisualLayers.Screen"]
+      sprite: _ClawCommand/ShipWeapons/Structures/gunnery_console.rsi
+    - map: ["enum.ComputerVisualLayers.Keys"]
+      sprite: _ClawCommand/ShipWeapons/Structures/gunnery_console.rsi
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: ComputerVisuals
+    stateKeyboard: gunnery_keyboard
+    stateScreen: gunnery_screen
+    stateKeys: gunnery_keys
+  - type: FireControlConsole
+  - type: ActivatableUI
+    key: enum.FireControlConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.FireControlConsoleUiKey.Key:
+        type: FireControlConsoleBoundUserInterface
+        requireInputValidation: false
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: RadarConsole
+    maxRange: 1500
+  - type: Computer
+    board: GunneryControlComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#ff8400"
+  - type: TargetSeekerAlert
+    targetGainSound:
+      path: /Audio/_ClawCommand/ShipWeapons/Effects/Alerts/rwr_beep.ogg
+    distanceAlertSettings:
+    - maximumDistance: 220
+      sound:
+        path: /Audio/_ClawCommand/ShipWeapons/Effects/Alerts/launchwarning.ogg
+        params:
+          loop: true
+          volume: 0.9
+          pitch: 1.05
+    - maximumDistance: 400
+      sound:
+        path: /Audio/_ClawCommand/ShipWeapons/Effects/Alerts/master_caution.ogg
+        params:
+          loop: true
+          volume: 1.3
+          pitch: 1.15
+    - maximumDistance: 650
+      sound:
+        path: /Audio/_ClawCommand/ShipWeapons/Effects/Alerts/master_caution.ogg
+        params:
+          loop: true
+          volume: 1.2
+          pitch: 1.05
+          variation: 0.05
+
+- type: entity
+  parent: ComputerGunneryConsole
+  id: ComputerTabletopGunneryConsole
+  suffix: Tabletop
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Structures/computer_tabletop.rsi
+    drawdepth: SmallObjects
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
+      sprite: _ClawCommand/ShipWeapons/Structures/gunnery_console.rsi
+    - map: ["enum.ComputerVisualLayers.Keys"]
+      sprite: _ClawCommand/ShipWeapons/Structures/gunnery_console.rsi
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      sprite: Structures/Machines/computers.rsi
+  - type: ComputerVisuals
+    stateFrame: computer_tabletop
+    stateKeyboard: generic_keyboard_tabletop
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.25,-0.35,0.25,0.35"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer

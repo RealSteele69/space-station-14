@@ -1,0 +1,177 @@
+#nullable enable
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Utility;
+using Content.Server._ClawCommand.Shipyard;
+using Content.Shared._ClawCommand.Shipyard.Prototypes;
+using Robust.Shared.Containers;
+using Robust.Shared.EntitySerialization.Systems;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.Tests._ClawCommand.Shipyard;
+
+/// <summary>
+/// Claw Command - the ships a shipyard sells are civilian blueprints: nothing in them, or in what their lockers
+/// and crates fill with, may be armament, a wall stronger than reinforced, or anything a player ship can't keep.
+/// </summary>
+[TestFixture]
+public sealed class VesselBlueprintTest : GameTest
+{
+    private static readonly string[] Vessels = GameDataScrounger.PrototypesOfKind<VesselPrototype>();
+
+    public override PoolSettings PoolSettings => PsDisconnected;
+
+    [Test]
+    [TestCaseSource(nameof(Vessels))]
+    public async Task BlueprintIsCivilian(string vesselId)
+    {
+        var server = Pair.Server;
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+        var vessel = protoMan.Index<VesselPrototype>(vesselId);
+        if (vessel.Abstract)
+            Assert.Ignore("abstract vessel");
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var mapLoader = entMan.System<MapLoaderSystem>();
+        var mapSystem = entMan.System<SharedMapSystem>();
+        var restrictions = entMan.System<ShipRestrictionSystem>();
+
+        var problems = new List<string>();
+        await server.WaitPost(() =>
+        {
+            // Not initialised: exactly what the blueprint holds, before any locker fills itself.
+            mapSystem.CreateMap(out var mapId, runMapInit: false);
+            Assert.That(mapLoader.TryLoadGrid(mapId, vessel.ShuttlePath, out var grid), $"{vessel.ShuttlePath} did not load");
+
+            foreach (var (_, proto) in BlueprintEntities(entMan, grid!.Value.Owner))
+            {
+                if (restrictions.BlueprintReplacement(proto) is not { } replacement || replacement.Id != proto.ID)
+                    problems.Add($"{proto.ID} ({restrictions.GetRestriction(proto)}, fill: {restrictions.FirstRestrictedContent(proto) ?? "-"})");
+            }
+
+            mapSystem.DeleteMap(mapId);
+        });
+
+        Assert.That(problems.Distinct().ToList(), Is.Empty, $"{vesselId} ({vessel.ShuttlePath}) holds restricted things");
+    }
+
+    /// <summary>
+    /// Not a check: rewrites the blueprints so <see cref="BlueprintIsCivilian"/> passes. Restricted things are
+    /// removed, stronger walls become reinforced walls, and lockers or crates that could fill with restricted
+    /// things become their plain parent. Run by hand with CLAW_BLUEPRINT_OUT set to the folder to write into
+    /// (the Resources folder of the checkout); only blueprints that change are written.
+    /// </summary>
+    [Test]
+    [Explicit]
+    public async Task CleanBlueprints()
+    {
+        var outRoot = System.Environment.GetEnvironmentVariable("CLAW_BLUEPRINT_OUT");
+        if (string.IsNullOrEmpty(outRoot))
+            Assert.Ignore("CLAW_BLUEPRINT_OUT not set");
+
+        var server = Pair.Server;
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var mapLoader = entMan.System<MapLoaderSystem>();
+        var mapSystem = entMan.System<SharedMapSystem>();
+        var xformSys = entMan.System<SharedTransformSystem>();
+        var containers = entMan.System<SharedContainerSystem>();
+        var restrictions = entMan.System<ShipRestrictionSystem>();
+
+        var paths = protoMan.EnumeratePrototypes<VesselPrototype>()
+            .Where(v => !v.Abstract)
+            .Select(v => v.ShuttlePath)
+            .Distinct()
+            .ToList();
+
+        await server.WaitPost(() =>
+        {
+            foreach (var path in paths)
+            {
+                mapSystem.CreateMap(out var mapId, runMapInit: false);
+                if (!mapLoader.TryLoadGrid(mapId, path, out var loaded))
+                {
+                    TestContext.Out.WriteLine($"BLUEPRINT {path}: did not load");
+                    continue;
+                }
+
+                var grid = loaded.Value.Owner;
+                var removed = 0;
+                var replaced = 0;
+                foreach (var (uid, proto) in BlueprintEntities(entMan, grid).ToList())
+                {
+                    if (!entMan.EntityExists(uid))
+                        continue;
+
+                    var replacement = restrictions.BlueprintReplacement(proto);
+                    if (replacement?.Id == proto.ID)
+                        continue;
+
+                    if (replacement == null)
+                    {
+                        entMan.DeleteEntity(uid);
+                        removed++;
+                        continue;
+                    }
+
+                    var xform = entMan.GetComponent<TransformComponent>(uid);
+                    var rotation = xform.LocalRotation;
+                    EntityUid swapped;
+                    if (containers.TryGetContainingContainer((uid, null, null), out var container))
+                    {
+                        containers.Remove(uid, container, force: true);
+                        swapped = entMan.SpawnEntity(replacement, MapCoordinates.Nullspace);
+                        containers.Insert(swapped, container, force: true);
+                    }
+                    else
+                    {
+                        var coords = xform.Coordinates;
+                        swapped = entMan.SpawnEntity(replacement, coords);
+                        xformSys.SetLocalRotation(swapped, rotation);
+                    }
+
+                    // Keep the name a mapper gave it.
+                    var oldMeta = entMan.GetComponent<MetaDataComponent>(uid);
+                    if (oldMeta.EntityName != proto.Name)
+                        entMan.System<MetaDataSystem>().SetEntityName(swapped, oldMeta.EntityName);
+
+                    entMan.DeleteEntity(uid);
+                    replaced++;
+                }
+
+                if (removed + replaced > 0)
+                {
+                    var target = Path.Combine(outRoot, path.ToRelativePath().ToString());
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    using (var writer = new StreamWriter(target))
+                    {
+                        Assert.That(mapLoader.TrySaveGrid(grid, writer), $"{path} did not save");
+                    }
+
+                    TestContext.Out.WriteLine($"BLUEPRINT {path}: removed {removed}, replaced {replaced}");
+                }
+
+                mapSystem.DeleteMap(mapId);
+            }
+        });
+    }
+
+    /// <summary>
+    /// Everything on a blueprint's grid with its prototype, contained things included.
+    /// </summary>
+    private static IEnumerable<(EntityUid Uid, EntityPrototype Proto)> BlueprintEntities(IEntityManager entMan, EntityUid grid)
+    {
+        var query = entMan.AllEntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var meta, out var xform))
+        {
+            if (uid == grid || xform.GridUid != grid || meta.EntityPrototype is not { } proto)
+                continue;
+
+            yield return (uid, proto);
+        }
+    }
+}

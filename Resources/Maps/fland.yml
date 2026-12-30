@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 05/28/2026 23:01:00
-  entityCount: 36126
+  entityCount: 36128
 maps:
 - 1
 grids:
@@ -96508,6 +96508,13 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 84.5,-12.5
       parent: 13329
+- proto: ComputerBankATM
+  entities:
+  - uid: 36128
+    components:
+    - type: Transform
+      pos: -40.5,-24.5
+      parent: 13329
 - proto: computerBodyScanner
   entities:
   - uid: 13336
@@ -97048,6 +97055,13 @@ entities:
     components:
     - type: Transform
       pos: 15.5,-29.5
+      parent: 13329
+- proto: ComputerShipyard
+  entities:
+  - uid: 36127
+    components:
+    - type: Transform
+      pos: -39.5,-24.5
       parent: 13329
 - proto: ComputerShuttleCargo
   entities:

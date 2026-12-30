@@ -1,0 +1,98 @@
+# Personal bank ATMs: cash in, cash out. Art credited in the RSI meta.json.
+
+- type: entity
+  abstract: true
+  id: BaseBankATM
+  name: bank ATM
+  description: Deposit cash into your personal bank account, or withdraw it as cash.
+  components:
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUI
+    key: enum.BankATMMenuUiKey.ATM
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.BankATMMenuUiKey.ATM:
+        type: BankATMBoundUserInterface
+  - type: BankATM
+    cashSlot:
+      name: bank-ATM-cashSlot
+      insertSound: /Audio/Machines/scanning.ogg
+      ejectSound: /Audio/Machines/tray_eject.ogg
+      ejectOnBreak: true
+      swap: false
+      whitelist:
+        components:
+        - Cash
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      bank-ATM-cashSlot: !type:ContainerSlot
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#3db83b"
+  - type: LitOnPowered
+
+- type: entity
+  parent: [ BaseBankATM, BaseMachinePowered, BaseMachineDestructible ]
+  id: ComputerBankATM
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Structures/Machines/atm/atm.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: ApcPowerReceiver
+    powerLoad: 200
+
+- type: entity
+  parent: ComputerBankATM
+  id: ComputerWithdrawBankATM
+  name: withdraw-only bank ATM
+  description: Withdraws money from your personal bank account as cash. It has no slot for deposits.
+  components:
+  - type: BankATM
+    canDeposit: false
+
+- type: entity
+  parent: [ BaseBankATM, BaseWallmountMachine ]
+  id: ComputerWallmountBankATM
+  suffix: Wallmount
+  components:
+  - type: Sprite
+    sprite: _ClawCommand/Structures/Machines/atm/wall_atm.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: ComputerWallmountBankATM
+  id: ComputerWallmountWithdrawBankATM
+  name: withdraw-only bank ATM
+  description: Withdraws money from your personal bank account as cash. It has no slot for deposits.
+  components:
+  - type: BankATM
+    canDeposit: false

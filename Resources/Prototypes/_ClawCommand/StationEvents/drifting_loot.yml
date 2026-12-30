@@ -1,0 +1,75 @@
+# Loot markers used inside drifting caches, vaults and scrap wrecks.
+
+- type: entity
+  abstract: true
+  parent: MarkerBase
+  id: DriftingLootSpawnerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+
+- type: entity
+  parent: DriftingLootSpawnerBase
+  id: DriftingLootCashSpawner
+  name: drifting cash spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Economy/cash.rsi
+      state: cash_100
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      prob: 0.8
+      children:
+      - id: SpaceCash10
+        weight: 70
+      - id: SpaceCash100
+        weight: 30
+
+- type: entity
+  parent: DriftingLootSpawnerBase
+  id: DriftingLootMaterialsSpawner
+  name: drifting materials spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Materials/Sheets/metal.rsi
+      state: steel_3
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: SheetSteel
+        weight: 4
+      - id: SheetGlass
+        weight: 3
+      - id: SheetPlastic
+        weight: 2
+      - id: SheetPlasteel
+        weight: 1
+
+- type: entity
+  parent: DriftingLootSpawnerBase
+  id: DriftingLootValuableSpawner
+  name: drifting valuables spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Materials/materials.rsi
+      state: diamond
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: SheetPlasma
+        weight: 3
+      - id: IngotSilver
+        weight: 3
+      - id: IngotGold
+        weight: 2
+      - id: SheetUranium
+        weight: 2
+      - id: MaterialDiamond
+        weight: 1

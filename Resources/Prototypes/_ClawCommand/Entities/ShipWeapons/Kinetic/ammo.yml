@@ -1,0 +1,150 @@
+- type: entity
+  id: 57mmCartridgeBase
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+  - type: Item
+    size: Tiny
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+    muzzleFlash: null
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: SpaceGarbage
+
+- type: entity
+  id: 57mmCartridgeArmorPiercing
+  parent: 57mmCartridgeBase
+  name: 57mm depleted uranium cartridge
+  description: An armor-piercing 57mm cartridge, tipped with depleted uranium.
+  components:
+  - type: CartridgeAmmo
+    proto: 57mmBulletArmorPiercing
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/50_armorpiercing_machinegun_casing.rsi
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+
+- type: entity
+  id: 90mmShellBase
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+  - type: Item
+    size: Normal
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+    muzzleFlash: null
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: SpaceGarbage
+
+- type: entity
+  id: 90mmShellArmorPiercing
+  parent: 90mmShellBase
+  name: 90mm depleted uranium shell
+  description: An artillery shell with a depleted uranium tip.
+  components:
+  - type: CartridgeAmmo
+    proto: 90mmBulletArmorPiercing
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/630_armorpiercing_shell_casing.rsi
+
+- type: entity
+  id: CharonSlugAmmo
+  parent: BaseGrenade
+  name: M381 CHARON 280mm 26.5kg slug cartridge
+  description: An all-in-one package containing the plasma gas for ionization in the linear accelerator and the slug itself.
+  components:
+  - type: Tag
+    tags:
+    - CharonSlug
+  - type: Item
+    size: Huge
+  - type: CartridgeAmmo
+    proto: ShipRailgunProjectile
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/charonslug.rsi
+    layers:
+    - state: railgun_slug
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+
+- type: entity
+  id: CharonSubnuclearSlugAmmo
+  parent: BaseGrenade
+  name: M381 CHARON 280mm 26.5kg subnuclear slug cartridge
+  description: An all-in-one package containing the plasma gas for ionization in the linear accelerator and the slug itself. This one carries a subnuclear payload.
+  components:
+  - type: Tag
+    tags:
+    - CharonSlug
+  - type: Item
+    size: Huge
+  - type: CartridgeAmmo
+    proto: ShipRailgunProjectileSubnuclear
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/charonslug.rsi
+    layers:
+    - state: subnuclear
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+
+- type: entity
+  id: 150mmEmpShell
+  parent: BaseGrenade
+  name: 150mm EMP shell
+  description: A chemically-propelled EMP shell, used in 150mm cannons such as the TARNYX. Nothing fancy.
+  components:
+  - type: Tag
+    tags:
+    - 150mmShell
+  - type: Item
+    size: Huge
+  - type: CartridgeAmmo
+    proto: ShipTarnyxProjectile
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/150mmtarnyx.rsi
+    layers:
+    - state: 150mm_emp
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+
+- type: entity
+  id: 150mmApShell
+  parent: BaseGrenade
+  name: 150mm AP shell
+  description: A chemically-propelled AP shell for 150mm cannons. It's not very good, as most 150mm cannons are optimized for EMP shells. It's a crude method, and it certainly wouldn't pass a naval inspection.
+  components:
+  - type: Tag
+    tags:
+    - 150mmShell
+  - type: Item
+    size: Huge
+  - type: CartridgeAmmo
+    proto: ShipTarnyxApProjectile
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/150mmtarnyx.rsi
+    layers:
+    - state: 150mm_standard
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals

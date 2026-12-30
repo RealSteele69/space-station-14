@@ -1,0 +1,747 @@
+- type: entity
+  id: BaseTorpedo
+  abstract: true
+  name: BaseTorpedo
+  description: If you can see this you're probably dead!
+  components:
+  - type: Clickable
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0
+    angularDamping: 0
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeCircle
+          radius: 1
+        density: 1500
+        layer:
+        - WallLayer
+        mask:
+        - MachineMask
+  - type: Projectile
+    impactEffect: BulletImpactEffect
+    damage:
+      types:
+        Piercing: 14
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+  - type: TimedDespawn
+    lifetime: 10
+  - type: TriggerOnCollide
+    fixtureID: projectile
+
+- type: entity
+  id: ShipMissileASM417
+  parent: BaseBulletTrigger
+  name: ASM-417 Mini Missile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 450
+        Blunt: 65
+        Heat: 10
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/mini_rocket.rsi
+    layers:
+    - state: mini-rocket
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffect
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 1
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: hexagon
+  - type: TimedDespawn
+    lifetime: 3.5
+  - type: PointLight
+    radius: 3.5
+    color: orange
+    energy: 0.5
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 75
+    intensitySlope: 8
+    maxIntensity: 25
+    maxTileBreak: 0
+  - type: GatheringProjectile
+  - type: TargetSeeking
+    acceleration: 300
+    detectionRange: 500
+    scanArc: 35
+    launchSpeed: 150
+    maxSpeed: 180
+    trackDelay: 0.1
+
+- type: entity
+  id: ShipMissileASM302
+  parent: BaseBulletTrigger
+  name: ASM-302 missile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 1000
+        Blunt: 175
+        Heat: 50
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: frag
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffect
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 1.5
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: hexagon
+  - type: TimedDespawn
+    lifetime: 4.5
+  - type: PointLight
+    radius: 3.5
+    color: orange
+    energy: 0.5
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 150
+    intensitySlope: 10
+    maxIntensity: 55
+    maxTileBreak: 0
+  - type: GatheringProjectile
+  - type: TargetSeeking
+    acceleration: 200
+    detectionRange: 600
+    scanArc: 40
+    launchSpeed: 90
+    maxSpeed: 210
+    trackDelay: 0.2
+
+- type: entity
+  id: ShipMissileASM501
+  parent: BaseBulletTrigger
+  name: ASM-501 missile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 15000
+        Blunt: 2000
+        Heat: 500
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: frag
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: hexagon
+  - type: TimedDespawn
+    lifetime: 15
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    maxIntensity: 6000
+    intensitySlope: 30
+    totalIntensity: 6000
+    maxTileBreak: 0
+  - type: GatheringProjectile
+  - type: TargetSeeking
+    acceleration: 50
+    detectionRange: 600
+    scanArc: 30
+    launchSpeed: 25
+    maxSpeed: 30
+    trackDelay: 2
+
+- type: entity
+  id: ShipMissileASM557
+  parent: BaseBulletTrigger
+  name: ASM-557 Hybrid EMP Missile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 7500
+        Heat: 30
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/hybrid_missile.rsi
+    layers:
+    - state: hybrid-missile
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffect
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#FB00FF"
+    scale: 1
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: hexagon
+  - type: TimedDespawn
+    lifetime: 6.5
+  - type: PointLight
+    radius: 3.5
+    color: orange
+    energy: 0.5
+  - type: EmpOnTrigger
+    range: 5
+    energyConsumption: 2700000
+    disableDuration: 10
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    totalIntensity: 100
+    intensitySlope: 10
+    maxIntensity: 50
+    maxTileBreak: 0
+  - type: GatheringProjectile
+  - type: TargetSeeking
+    acceleration: 200
+    detectionRange: 600
+    scanArc: 45
+    launchSpeed: 50
+    maxSpeed: 125
+    trackDelay: 0.6
+
+- type: entity
+  id: ShipMissileSerpent
+  parent: BaseTorpedo
+  name: serpent torpedo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 12500
+        Blunt: 1500
+        Heat: 500
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: frag
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: hexagon
+  - type: TimedDespawn
+    lifetime: 15
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: DefaultShipGun
+    maxIntensity: 4500
+    intensitySlope: 20
+    totalIntensity: 4500
+    maxTileBreak: 0
+  - type: GatheringProjectile
+  - type: TargetSeeking
+    acceleration: 50
+    detectionRange: 600
+    scanArc: 30
+    launchSpeed: 25
+    maxSpeed: 30
+    trackDelay: 2
+
+- type: entity
+  id: ShipMissileEntropy
+  parent: BaseTorpedo
+  name: electron torpedo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Shock: 200
+        Heat: 200
+        Structural: 4000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/ship_projectiles.rsi
+    layers:
+    - state: electron-torpedo
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#f5ee1b"
+    scale: 4
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 15
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 350
+    intensitySlope: 5
+    totalIntensity: 550
+  - type: TargetSeeking
+    acceleration: 30
+    detectionRange: 1000
+    scanArc: 45
+    launchSpeed: 25
+    maxSpeed: 100
+    trackDelay: 2
+  - type: EmpOnTrigger
+    range: 7
+    energyConsumption: 2900000
+    disableDuration: 14
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Meteor
+    damageTypes:
+      types:
+        Blunt: 0.5
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 2500
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:ExplodeBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ShipMissileASM220HE
+  parent: BaseTorpedo
+  name: ASM-220 torpedo (HE)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 6500
+        Blunt: 10000
+        Heat: 500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/mini_rocket.rsi
+    layers:
+    - state: mini-rocket
+    scale: 3, 3
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#ffff00"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 25
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 2000
+    intensitySlope: 30
+    totalIntensity: 7000
+    maxTileBreak: 0
+  - type: TargetSeeking
+    acceleration: 20
+    detectionRange: 750
+    scanArc: 75
+    launchSpeed: 25
+    maxSpeed: 70
+    trackDelay: 3
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Meteor
+    damageTypes:
+      types:
+        Blunt: 1
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 2500
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:ExplodeBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ShipMissileASM220LOSAT
+  parent: BaseTorpedo
+  name: ASM-220 LOSAT hyper-penetrator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 25000
+        Blunt: 5000
+    deleteOnCollide: false
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/mini_rocket.rsi
+    layers:
+    - state: mini-rocket
+    scale: 3, 3
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#00ffff"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 15
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: TargetSeeking
+    acceleration: 70
+    detectionRange: 750
+    scanArc: 15
+    launchSpeed: 45
+    maxSpeed: 250
+    trackDelay: 1
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 300
+    intensitySlope: 90
+    totalIntensity: 500
+    maxTileBreak: 0
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeCircle
+          radius: 0.3
+        density: 1500
+        hard: true
+        layer:
+        - LargeMobLayer
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Meteor
+    damageTypes:
+      types:
+        Blunt: 5
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 85000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:ExplodeBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ShipMissileASM220ECM
+  parent: BaseTorpedo
+  name: ASM-220 torpedo (ECM)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 350
+        Blunt: 200
+        Heat: 50
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Projectiles/mini_rocket.rsi
+    layers:
+    - state: mini-rocket
+    scale: 3, 3
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#00b8ff"
+    scale: 4
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 15
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 300
+    intensitySlope: 4
+    totalIntensity: 1000
+    maxTileBreak: 0
+  - type: TargetSeeking
+    acceleration: 20
+    detectionRange: 750
+    scanArc: 45
+    launchSpeed: 25
+    maxSpeed: 70
+    trackDelay: 3
+  - type: EmpOnTrigger
+    range: 7
+    energyConsumption: 2900000
+    disableDuration: 20
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Meteor
+    damageTypes:
+      types:
+        Blunt: 0.5
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 2500
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:ExplodeBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: LightFighterOrdinanceGPOProjectile
+  parent: BaseBulletTrigger
+  name: GPO-L 50kg Unguided Bomb
+  description: Just passing by.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 6500
+        Blunt: 7500
+        Heat: 500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/GPO.rsi
+    layers:
+    - state: GPO
+    scale: 1, 1
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#ffff00"
+    scale: 2
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: square
+  - type: TimedDespawn
+    lifetime: 30
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 1500
+    intensitySlope: 30
+    totalIntensity: 4000
+    maxTileBreak: 0
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 50
+        layer:
+        - WallLayer
+        mask:
+        - MachineMask
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Meteor
+    damageTypes:
+      types:
+        Blunt: 1
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:ExplodeBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: LightFighterOrdinanceZenithProjectile
+  parent: BaseBulletTrigger
+  name: ASM(LF) "Zenith" Anti-Ship Warhead
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 5000
+        Blunt: 600
+        Heat: 1000
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/zenith.rsi
+    layers:
+    - state: zenith
+    scale: 1, 1
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffect
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#ffff00"
+    scale: 2
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 10
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 1000
+    intensitySlope: 10
+    totalIntensity: 4000
+    maxTileBreak: 0
+  - type: TargetSeeking
+    acceleration: 15
+    detectionRange: 750
+    scanArc: 35
+    launchSpeed: 20
+    maxSpeed: 70
+    trackDelay: 0.5
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 10
+        layer:
+        - WallLayer
+        mask:
+        - MachineMask
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Meteor
+    damageTypes:
+      types:
+        Blunt: 0.5
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:ExplodeBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: LightFighterOrdinanceQuasarProjectile
+  parent: BaseBulletTrigger
+  name: QUASAR hyperpenetrator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 15000
+        Piercing: 1500
+  - type: Sprite
+    sprite: _ClawCommand/ShipWeapons/Ammunition/quasar.rsi
+    layers:
+    - state: quasarshot
+    scale: 0.7, 0.7
+  - type: Ammo
+    muzzleFlash: MuzzleFlashEffect
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#CF0E0E"
+    scale: 2
+    visibleFromOtherGrids: true
+    requireNoGrid: true
+    shape: triangle
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: PointLight
+    radius: 5
+    color: green
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBombShipGun
+    maxIntensity: 500
+    intensitySlope: 10
+    totalIntensity: 500
+    maxTileBreak: 0
+  - type: TargetSeeking
+    acceleration: 200
+    detectionRange: 1
+    scanArc: 1
+    launchSpeed: 500
+    maxSpeed: 500
+    trackDelay: 1

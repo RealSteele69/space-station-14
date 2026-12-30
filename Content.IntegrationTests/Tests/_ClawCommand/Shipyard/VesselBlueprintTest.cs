@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
-using Content.IntegrationTests.Utility;
 using Content.Server._ClawCommand.Shipyard;
 using Content.Shared._ClawCommand.Shipyard.Prototypes;
 using Robust.Shared.Containers;
@@ -21,20 +20,16 @@ namespace Content.IntegrationTests.Tests._ClawCommand.Shipyard;
 [TestFixture]
 public sealed class VesselBlueprintTest : GameTest
 {
-    private static readonly string[] Vessels = GameDataScrounger.PrototypesOfKind<VesselPrototype>();
-
     public override PoolSettings PoolSettings => PsDisconnected;
 
+    /// <summary>
+    /// Every shop blueprint at once, on one server: loading 130-odd ships one test each takes far longer.
+    /// </summary>
     [Test]
-    [TestCaseSource(nameof(Vessels))]
-    public async Task BlueprintIsCivilian(string vesselId)
+    public async Task BlueprintsAreCivilian()
     {
         var server = Pair.Server;
         var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var vessel = protoMan.Index<VesselPrototype>(vesselId);
-        if (vessel.Abstract)
-            Assert.Ignore("abstract vessel");
-
         var entMan = server.ResolveDependency<IEntityManager>();
         var mapLoader = entMan.System<MapLoaderSystem>();
         var mapSystem = entMan.System<SharedMapSystem>();
@@ -43,24 +38,44 @@ public sealed class VesselBlueprintTest : GameTest
         var problems = new List<string>();
         await server.WaitPost(() =>
         {
-            // Not initialised: exactly what the blueprint holds, before any locker fills itself.
-            mapSystem.CreateMap(out var mapId, runMapInit: false);
-            Assert.That(mapLoader.TryLoadGrid(mapId, vessel.ShuttlePath, out var grid), $"{vessel.ShuttlePath} did not load");
-
-            foreach (var (_, proto) in BlueprintEntities(entMan, grid!.Value.Owner))
+            foreach (var vessel in protoMan.EnumeratePrototypes<VesselPrototype>())
             {
-                if (restrictions.BlueprintReplacement(proto) is not { } replacement || replacement.Id != proto.ID)
-                    problems.Add($"{proto.ID} ({restrictions.GetRestriction(proto)}, fill: {restrictions.FirstRestrictedContent(proto) ?? "-"})");
-            }
+                if (vessel.Abstract)
+                    continue;
 
-            mapSystem.DeleteMap(mapId);
+                // Not initialised: exactly what the blueprint holds, before any locker fills itself.
+                mapSystem.CreateMap(out var mapId, runMapInit: false);
+                if (!mapLoader.TryLoadGrid(mapId, vessel.ShuttlePath, out var grid))
+                {
+                    problems.Add($"{vessel.ID}: {vessel.ShuttlePath} did not load");
+                    mapSystem.DeleteMap(mapId);
+                    continue;
+                }
+
+                var found = new SortedSet<string>();
+                foreach (var (_, proto) in BlueprintEntities(entMan, grid.Value.Owner))
+                {
+                    if (restrictions.BlueprintReplacement(proto) is not { } replacement || replacement.Id != proto.ID)
+                        found.Add($"{proto.ID} ({restrictions.GetRestriction(proto)}, fill: {restrictions.FirstRestrictedContent(proto) ?? "-"})");
+                }
+
+                if (found.Count > 0)
+                    problems.Add($"{vessel.ID} ({vessel.ShuttlePath}): {string.Join("; ", found)}");
+
+                mapSystem.DeleteMap(mapId);
+            }
         });
 
-        Assert.That(problems.Distinct().ToList(), Is.Empty, $"{vesselId} ({vessel.ShuttlePath}) holds restricted things");
+        foreach (var problem in problems)
+        {
+            TestContext.Out.WriteLine($"BLUEPRINTPROBLEM {problem}");
+        }
+
+        Assert.That(problems, Is.Empty, $"{problems.Count} shop blueprints hold restricted things; see BLUEPRINTPROBLEM lines");
     }
 
     /// <summary>
-    /// Not a check: rewrites the blueprints so <see cref="BlueprintIsCivilian"/> passes. Restricted things are
+    /// Not a check: rewrites the blueprints so <see cref="BlueprintsAreCivilian"/> passes. Restricted things are
     /// removed, stronger walls become reinforced walls, and lockers or crates that could fill with restricted
     /// things become their plain parent. Run by hand with CLAW_BLUEPRINT_OUT set to the folder to write into
     /// (the Resources folder of the checkout); only blueprints that change are written.

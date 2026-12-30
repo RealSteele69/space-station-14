@@ -268,8 +268,8 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         var proto = MetaData(uid).EntityPrototype;
         var restriction = proto != null ? GetRestriction(proto) : ShipRestriction.None;
 
-        // Encryption keys built into an intercom or a telecom server are part of it, not stored.
-        if (restriction == ShipRestriction.Comms && IsInsideStructure(uid))
+        // A structure's own parts (machine boards, radio keys in an intercom) belong to it, not stored.
+        if (restriction != ShipRestriction.None && !IsStructural(restriction) && IsBuiltInPart(uid))
             return ShipRestriction.None;
 
         // Gas containers count for what they hold now, not what they were filled with.
@@ -318,8 +318,11 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         if (!rules.ChemicalContainerComponents.Any(name => _factory.TryGetRegistration(name, out var reg) && HasComp(uid, reg.Type)))
             return false;
 
-        foreach (var (_, solution) in _solutions.EnumerateSolutions((uid, null)))
+        foreach (var (name, solution) in _solutions.EnumerateSolutions((uid, null)))
         {
+            if (name != null && rules.IgnoredSolutions.Contains(name))
+                continue;
+
             if (HasDisallowedReagent(solution.Comp.Solution, rules))
                 return true;
         }
@@ -426,10 +429,11 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         return false;
     }
 
-    private bool IsInsideStructure(EntityUid uid)
+    private bool IsBuiltInPart(EntityUid uid)
     {
         return _container.TryGetContainingContainer((uid, null, null), out var container)
-               && !HasComp<ItemComponent>(container.Owner);
+               && !HasComp<ItemComponent>(container.Owner)
+               && Rules.BuiltInContainers.Contains(container.ID);
     }
 
     public ShipRestriction GetRestriction(EntityPrototype proto)
@@ -456,14 +460,18 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     {
         var rules = Rules;
 
+        if (InheritsAny(proto, rules.AlwaysAllowed))
+            return ShipRestriction.None;
+
         foreach (var name in rules.ArmamentComponents)
         {
             if (proto.Components.ContainsKey(name))
                 return ShipRestriction.Armament;
         }
 
+        // Banned structures; a handheld version of one (a crew monitor) just may not be kept.
         if (rules.BannedFixtureComponents.Any(name => proto.Components.ContainsKey(name)))
-            return ShipRestriction.BannedFixture;
+            return proto.HasComp<ItemComponent>(_factory) ? ShipRestriction.Listed : ShipRestriction.BannedFixture;
 
         if (IsAdminOnly(proto, rules))
             return ShipRestriction.Admin;
@@ -505,16 +513,6 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
             return ShipRestriction.Medical;
         }
 
-        // A machine built from a restricted board is restricted the same way: the board would be lost otherwise.
-        if (proto.TryGetComponent<Content.Server.Construction.Components.MachineComponent>(out var machine, _factory)
-            && machine.Board is { } machineBoard
-            && _proto.TryIndex<EntityPrototype>(machineBoard, out var machineBoardProto)
-            && GetRestriction(machineBoardProto) is var machineRestriction
-            && machineRestriction != ShipRestriction.None
-            && !IsStructural(machineRestriction))
-        {
-            return machineRestriction;
-        }
 
         if (InheritsAny(proto, rules.ForbiddenItems)
             || rules.ForbiddenComponents.Any(name => proto.Components.ContainsKey(name)))
@@ -548,7 +546,9 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
             return ShipRestriction.Weapon;
 
         if (rules.ChemicalContainerComponents.Any(name => proto.Components.ContainsKey(name))
-            && _solutions.EnumerateSolutions(proto).Any(s => HasDisallowedReagent(s.Solution, rules)))
+            && (_solutions.EnumerateSolutions(proto).Any(s => !rules.IgnoredSolutions.Contains(s.Id) && HasDisallowedReagent(s.Solution, rules))
+                || proto.TryGetComponent<Content.Shared.Chemistry.Components.SolutionComponent>(out var ownSolution, _factory)
+                && HasDisallowedReagent(ownSolution.Solution, rules)))
         {
             return ShipRestriction.Chemical;
         }
@@ -799,15 +799,16 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     public string? FirstRestrictedContent(EntityPrototype proto)
     {
         var isStructure = !proto.HasComp<ItemComponent>(_factory);
-        foreach (var id in PossibleContents(proto))
+        var builtIn = Rules.BuiltInContainers;
+        foreach (var (container, id) in PossibleContents(proto))
         {
             if (!_proto.TryIndex(id, out var content))
                 continue;
 
             var restriction = GetRestriction(content);
 
-            // Keys built into a structure (intercoms, telecom servers) are part of it.
-            if (restriction == ShipRestriction.Comms && isStructure)
+            // A structure's own parts (keys in an intercom or telecom server) belong to it.
+            if (isStructure && container != null && builtIn.Contains(container) && !IsStructural(restriction))
                 restriction = ShipRestriction.None;
 
             if (restriction != ShipRestriction.None && restriction != ShipRestriction.StrongWall)
@@ -820,35 +821,35 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         return null;
     }
 
-    private IEnumerable<EntProtoId> PossibleContents(EntityPrototype proto)
+    private IEnumerable<(string? Container, EntProtoId Id)> PossibleContents(EntityPrototype proto)
     {
         if (proto.TryGetComponent<Content.Shared.Storage.Components.StorageFillComponent>(out var storageFill, _factory))
         {
             foreach (var entry in storageFill.Contents)
             {
                 if (entry.PrototypeId is { } id)
-                    yield return id;
+                    yield return (null, id);
             }
         }
 
         if (proto.TryGetComponent<Content.Shared.Containers.ContainerFillComponent>(out var containerFill, _factory))
         {
-            foreach (var list in containerFill.Containers.Values)
+            foreach (var (container, list) in containerFill.Containers)
             {
                 foreach (var id in list)
                 {
-                    yield return id;
+                    yield return (container, id);
                 }
             }
         }
 
         if (proto.TryGetComponent<Content.Shared.Containers.EntityTableContainerFillComponent>(out var tableFill, _factory))
         {
-            foreach (var table in tableFill.Containers.Values)
+            foreach (var (container, table) in tableFill.Containers)
             {
                 foreach (var (id, _) in _entityTable.ListSpawns(table))
                 {
-                    yield return id;
+                    yield return (container, id);
                 }
             }
         }

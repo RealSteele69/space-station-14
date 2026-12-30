@@ -77,3 +77,8 @@ cmd-bankdeny-done = Denied request #{$id} from {$player} ({$amount}).
 cmd-bankdecision-unknown = There is no waiting request #{$id}.
 cmd-bankdecision-id-hint = <request id>
 cmd-bankdecision-note-hint = [note]
+
+## Lobby
+
+bank-lobby-balance = Bank balance: {$balance}
+bank-lobby-balance-unknown = Bank balance: loading...

@@ -1,6 +1,20 @@
 # What player ships can't have built in or keep between rounds. See ShipRestrictionSystem.
 - type: shipRestrictions
   id: Default
+  # Never restricted: entertainment screens that happen to be camera monitors, botany swabs, body bags.
+  alwaysAllowed:
+  - ComputerTelevision
+  - WallmountTelevision
+  - BoxMouthSwab
+  - DiseaseSwab
+  - BodyBag
+  - BoxBodyBag
+  # A structure's own parts stay with it.
+  builtInContainers:
+  - machine_board
+  - machine_parts
+  - board
+  - key_slots
   # Melee weapons, guns, ammunition, grenades, bombs and throwing weapons live in these folders.
   weaponFolders:
   - /Weapons/
@@ -122,13 +136,15 @@
   medicalFolders:
   - /Specific/Medical/
   medicalComponents:
-  - Healing
   - Pill
   - CryoPod
   - CloningPod
   chemicalContainerComponents:
   - FitsInDispenser
   - Injector
+  - MixableSolution
+  ignoredSolutions:
+  - composite
   allowedReagentGroups:
   - Foods
   - Drinks

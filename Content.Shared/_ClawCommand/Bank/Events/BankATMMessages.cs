@@ -25,3 +25,12 @@ public sealed class BankWithdrawMessage(int amount) : BoundUserInterfaceMessage
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class BankDepositApprovalRequestMessage : BoundUserInterfaceMessage;
+
+/// <summary>
+/// Sent to a player whenever their account balance is loaded or changes, so the lobby can show it.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class BankBalanceUpdatedEvent(int balance) : EntityEventArgs
+{
+    public readonly int Balance = balance;
+}

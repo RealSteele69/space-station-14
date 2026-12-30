@@ -213,6 +213,10 @@ public sealed partial class BankSystem : SharedBankSystem
         if (!_balances.TryGetValue(key, out var balance))
             return;
 
+        // The lobby shows it too, before the player has a body.
+        if (_players.TryGetSessionById(key, out var session))
+            RaiseNetworkEvent(new Shared._ClawCommand.Bank.Events.BankBalanceUpdatedEvent(balance), session.Channel);
+
         var query = EntityQueryEnumerator<BankAccountComponent>();
         while (query.MoveNext(out var uid, out var account))
         {

@@ -16,6 +16,19 @@ public sealed partial class ShipRestrictionsPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
+    /// Always allowed, whatever the other rules say (televisions, mouth swabs, body bags...).
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> AlwaysAllowed = new();
+
+    /// <summary>
+    /// Containers of a structure that hold its own parts: machine boards and parts, computer boards, radio keys.
+    /// What is in them belongs to the structure and stays with it.
+    /// </summary>
+    [DataField]
+    public List<string> BuiltInContainers = new();
+
+    /// <summary>
     /// Entities defined in prototype folders with one of these names are weapons (melee, guns, ammunition,
     /// grenades). Matched against the folder path, case-insensitively.
     /// </summary>
@@ -141,6 +154,12 @@ public sealed partial class ShipRestrictionsPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<string> ChemicalContainerComponents = new();
+
+    /// <summary>
+    /// Solutions that describe what a container is made of rather than what it holds.
+    /// </summary>
+    [DataField]
+    public List<string> IgnoredSolutions = new();
 
     /// <summary>
     /// Reagent groups a chemical container may hold and still be kept: food and drink.

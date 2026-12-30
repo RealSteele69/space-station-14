@@ -3,7 +3,7 @@
 
   The Supply department, also known as [color=cyan]Cargo[/color], supplies the station with necessary resources, such as fuel and raw materials, and comfort resources, such as lottery tickets and plushies.
 
-  They raise the [color=cyan]spesos[/color] (the currency of the station) for this through many methods, such as taking bounties, selling miscellaneous items, and salvaging, allowing them to purchase a wide variety of equipment from off-station for any crew member's needs. It is Cargo's job to fulfill the needs of the rest of the station.
+  They raise the [color=cyan]spesos[/color] (the currency of the station) for this through many methods, such as taking bounties and selling mined ore, allowing them to purchase a wide variety of equipment from off-station for any crew member's needs. It is Cargo's job to fulfill the needs of the rest of the station.
 
   ## Personnel
 
@@ -19,7 +19,7 @@
 
   The main struggle of any Cargo department is not having enough money.
 
-  Cargo makes their money by selling things at the [color=cyan]Trading Station[/color]. Almost everything on the station has economic value that you can sell, as seen via the [color=cyan]appraisal tool[/color]. That value then further increases when you sell it as part of a [textlink="bounty" link="CargoBounties"].
+  Cargo makes their money by selling things at the [color=cyan]Trading Station[/color]: completed [textlink="bounties" link="CargoBounties"], and ore mined from rock along with what's refined from it. Other goods sell for nothing; see [textlink="Selling cargo" link="ClawCargoSelling"]. Whoever sells also earns a personal commission.
 
   <Box>
     <GuideEntityEmbed Entity="AppraisalTool"/>
@@ -41,7 +41,7 @@
 
   Now, you can take those spesos and bring them back to the station and deposit them into the [color=cyan]Cargo Request Computer[/color].
 
-  You can also make even more money by completing [textlink="bounties" link="CargoBounties"] or selling valuable items from [textlink="salvage" link="Salvage"].
+  Most of your money comes from completing [textlink="bounties" link="CargoBounties"] and from ore brought back by [textlink="salvage" link="Salvage"].
 
   ## Ordering
 

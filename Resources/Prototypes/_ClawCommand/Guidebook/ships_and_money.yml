@@ -1,0 +1,38 @@
+# Personal money, player ships and what they can keep between rounds.
+
+- type: guideEntry
+  id: ClawShipsAndMoney
+  name: guide-entry-claw-ships-and-money
+  text: "/ServerInfo/_ClawCommand/Guidebook/Ships/ShipsAndMoney.xml"
+  priority: 5
+  children:
+  - ClawBank
+  - ClawShipyard
+  - ClawShipStorage
+  - ClawShipRules
+  - ClawCargoSelling
+
+- type: guideEntry
+  id: ClawBank
+  name: guide-entry-claw-bank
+  text: "/ServerInfo/_ClawCommand/Guidebook/Ships/Bank.xml"
+
+- type: guideEntry
+  id: ClawShipyard
+  name: guide-entry-claw-shipyard
+  text: "/ServerInfo/_ClawCommand/Guidebook/Ships/Shipyard.xml"
+
+- type: guideEntry
+  id: ClawShipStorage
+  name: guide-entry-claw-ship-storage
+  text: "/ServerInfo/_ClawCommand/Guidebook/Ships/ShipStorage.xml"
+
+- type: guideEntry
+  id: ClawShipRules
+  name: guide-entry-claw-ship-rules
+  text: "/ServerInfo/_ClawCommand/Guidebook/Ships/ShipRules.xml"
+
+- type: guideEntry
+  id: ClawCargoSelling
+  name: guide-entry-claw-cargo-selling
+  text: "/ServerInfo/_ClawCommand/Guidebook/Ships/CargoSelling.xml"

@@ -5,7 +5,7 @@
   parent: BaseVesselHiddenLabel
   name: ID Aesculapian
   description: A medium, syndicate-spec armoured medevac, SAR & boarding shuttle, with an armoury and frontal boarding ramp. Manufactured by Interdyne.
-  price: 13200
+  price: 39600
   category: Medium
   group: Syndicate
   shuttlePath: /Maps/_ClawCommand/Ships/Syndicate/aesculapian.yml
@@ -19,7 +19,7 @@
   parent: BaseVesselHiddenLabel
   name: TSF-SKR Archer
   description: A combat ship outfitted with 4 plasma turrets and 6 light autocannons. This ship has a military IFF designation.
-  price: 8850
+  price: 26550
   category: Medium
   group: Syndicate
   shuttlePath: /Maps/_ClawCommand/Ships/Syndicate/copperhead.yml
@@ -33,7 +33,7 @@
   parent: BaseVesselHiddenLabel
   name: Hunter
   description: A small armored Syndicate assault shuttle, perfect for devious operations!
-  price: 5000
+  price: 15000
   category: Small
   group: Syndicate
   shuttlePath: /Maps/_ClawCommand/Ships/Syndicate/hunter.yml
@@ -47,7 +47,7 @@
   parent: BaseVesselHiddenLabel
   name: Infiltrator
   description: A Syndicate nuclear operative infiltration ship.
-  price: 8750
+  price: 26250
   category: Medium
   group: Syndicate
   shuttlePath: /Maps/_ClawCommand/Ships/Syndicate/infiltrator.yml
@@ -61,7 +61,7 @@
   parent: BaseVesselHiddenLabel
   name: CS Swordfish-F
   description: "A retired Cybersun 'Swordfish' torpedo bomber repurposed for hauling sensitive goods."
-  price: 10000
+  price: 30000
   category: Medium
   group: Syndicate
   shuttlePath: /Maps/_ClawCommand/Ships/Syndicate/swordfishf.yml

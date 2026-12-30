@@ -26,8 +26,8 @@ public sealed partial class ClawCCVars
         CVarDef.Create("cargo.sale_other_goods_rate", 0f, CVar.SERVERONLY);
 
     /// <summary>
-    /// Whether station property can't count toward a cargo bounty: everything that existed at round start, goods
-    /// bought with station money, and stacks split from or merged with either.
+    /// Whether goods bought with station money (and stacks split from or merged with them) can't count toward a cargo
+    /// bounty. Things found around the station always count.
     /// </summary>
     public static readonly CVarDef<bool> CargoBountyExcludeStationProperty =
         CVarDef.Create("cargo.bounty_exclude_station_property", true, CVar.SERVERONLY);
@@ -37,5 +37,12 @@ public sealed partial class ClawCCVars
     /// of the full value going to the station. Only sales that earn money pay it: bounties and mined material.
     /// </summary>
     public static readonly CVarDef<float> CargoSaleCommission =
-        CVarDef.Create("cargo.sale_commission", 0.33f, CVar.SERVERONLY);
+        CVarDef.Create("cargo.sale_commission", 0.2f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Ore and materials that appear on a wreck, planet or expedition grid within this many seconds of the grid
+    /// loading count as found there and sell like mined ore. Anything made there later doesn't.
+    /// </summary>
+    public static readonly CVarDef<float> CargoFoundMaterialWindowSeconds =
+        CVarDef.Create("cargo.found_material_window_seconds", 180f, CVar.SERVERONLY);
 }

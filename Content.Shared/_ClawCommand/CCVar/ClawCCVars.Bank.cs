@@ -26,14 +26,14 @@ public sealed partial class ClawCCVars
     /// Pay per interval for jobs without their own jobPay prototype.
     /// </summary>
     public static readonly CVarDef<int> BankPayDefault =
-        CVarDef.Create("bank.pay_default", 1600, CVar.SERVERONLY);
+        CVarDef.Create("bank.pay_default", 400, CVar.SERVERONLY);
 
     /// <summary>
     /// Cash a player may deposit at ATMs per round, on top of what they withdrew themselves that round.
     /// More needs a staff approval, requested at the ATM.
     /// </summary>
     public static readonly CVarDef<int> BankDepositCapPerRound =
-        CVarDef.Create("bank.deposit_cap_per_round", 1000, CVar.SERVERONLY);
+        CVarDef.Create("bank.deposit_cap_per_round", 5000, CVar.SERVERONLY);
 
     /// <summary>
     /// Discord webhook that receives ATM deposit approval requests and their outcome. Empty: in-game only.

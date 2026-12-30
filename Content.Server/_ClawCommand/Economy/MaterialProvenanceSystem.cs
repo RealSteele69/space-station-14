@@ -3,7 +3,6 @@
 using Content.Server._ClawCommand.Economy.Components;
 using Content.Shared._ClawCommand.CCVar;
 using Content.Shared._ClawCommand.Lavaland.Salvage;
-using Content.Shared.GameTicking;
 using Content.Shared.Lathe;
 using Content.Shared.Materials;
 using Content.Shared.Research.Prototypes;
@@ -16,31 +15,42 @@ namespace Content.Server._ClawCommand.Economy;
 /// <summary>
 /// Where things came from, for the economy.
 /// <list type="bullet">
-/// <item>Earned material: ore dug out of rock is earned; refining and moving it keeps it earned. Nothing else is,
-/// so round-start stock, loot, deconstructed station parts and cargo orders have no material sale value.
+/// <item>Earned material: ore dug out of rock, and ore and materials found away from the station (lavaland, asteroids,
+/// salvage wrecks, expeditions), including what spawned there at round start. Refining and moving it keeps it
+/// earned. Station stock, deconstructed station parts, player-ship stock and cargo orders are not earned.
 /// Earned units are conserved: splitting, merging, machines and lathes never give out more than went in.</item>
-/// <item>Station property: everything that existed when the round started, goods bought with station money, and
-/// stacks split from or merged with either. It can't be used for cargo bounties.</item>
+/// <item>Station purchases: goods bought with station money, and stacks split from or merged with them. They can't be
+/// used for cargo bounties, so the seller's commission can't be farmed by buying bounty items.</item>
 /// </list>
 /// </summary>
 public sealed partial class MaterialProvenanceSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private Content.Server.Station.Systems.ServerStationSystem _station = default!;
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!;
+
+    /// <summary>
+    /// When each grid came into the world. Material counts as found out there only if it appeared while its grid
+    /// was being loaded or generated, not if someone made it there later.
+    /// </summary>
+    private readonly Dictionary<EntityUid, TimeSpan> _gridBorn = new();
 
     private EntityQuery<EarnedMaterialComponent> _earnedQuery;
     private EntityQuery<StackComponent> _stackQuery;
     private EntityQuery<StationPropertyComponent> _propertyQuery;
 
     /// <summary>
-    /// Every entity whose id is at most this existed at round start: ids only ever grow. -1 before a round starts.
+    /// Earned units the last shrink of each stack took off this tick, so a split right after can hand them to the
+    /// new stack. Per stack: the new stack's own count change happens in between.
     /// </summary>
-    private int _roundstartMaxId = -1;
+    private readonly Dictionary<EntityUid, int> _lastShrink = new();
 
-    /// <summary>
-    /// Earned units the last shrink of a stack took off, so a split right after can hand them to the new stack.
-    /// </summary>
-    private (EntityUid Stack, int Earned)? _lastShrink;
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        _lastShrink.Clear();
+    }
 
     public override void Initialize()
     {
@@ -50,9 +60,10 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
         _stackQuery = GetEntityQuery<StackComponent>();
         _propertyQuery = GetEntityQuery<StationPropertyComponent>();
 
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _roundstartMaxId = -1);
-
+        SubscribeLocalEvent<GridInitializeEvent>(OnGridInitialized);
+        SubscribeLocalEvent<Robust.Shared.Map.Components.MapGridComponent, MapInitEvent>(OnGridMapInit);
+        SubscribeLocalEvent<Content.Shared.GameTicking.RoundRestartCleanupEvent>(_ => _gridBorn.Clear());
+        SubscribeLocalEvent<MaterialComponent, MapInitEvent>(OnMaterialMapInit);
         SubscribeLocalEvent<EarnedMaterialComponent, StackCountChangedEvent>(OnEarnedCountChanged);
         SubscribeLocalEvent<StackComponent, StackSplitEvent>(OnStackSplit);
         SubscribeLocalEvent<StackMergeEvent>(OnStackMerge);
@@ -60,34 +71,104 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
         SubscribeLocalEvent<LatheComponent, MiningPointsAttemptEvent>(OnMiningPointsAttempt);
     }
 
-    #region Round start
+    #region Found off-station
 
     /// <summary>
-    /// The round counts as started once the station is initialised and the first crew have spawned.
+    /// Material that comes into being away from the station and away from player ships was found out there: it's
+    /// earned. Machines, splits and cargo orders set their own status right after, so this never launders anything.
     /// </summary>
-    private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
+    private void OnGridInitialized(GridInitializeEvent ev)
     {
-        if (ev.New != GameRunLevel.InRound)
-            return;
-
-        var max = -1;
-        var query = AllEntityQuery<MetaDataComponent>();
-        while (query.MoveNext(out var uid, out _))
-        {
-            if (uid.Id > max)
-                max = uid.Id;
-        }
-
-        _roundstartMaxId = max;
+        _gridBorn[ev.EntityUid] = _timing.CurTime;
     }
 
     /// <summary>
-    /// Whether this is station property: it existed at round start, was bought with station money, or is a stack
-    /// made from such.
+    /// A grid loaded in advance (a planet waiting for the round to start) only fills up when its map initialises.
+    /// </summary>
+    private void OnGridMapInit(Entity<Robust.Shared.Map.Components.MapGridComponent> ent, ref MapInitEvent args)
+    {
+        _gridBorn[ent.Owner] = _timing.CurTime;
+    }
+
+    private void OnMaterialMapInit(Entity<MaterialComponent> ent, ref MapInitEvent args)
+    {
+        if (!IsOffStation(ent.Owner) || !AppearedWithItsGrid(ent.Owner))
+            return;
+
+        // Fully earned whatever the stack's count ends up being once the spawner sets it.
+        EnsureComp<EarnedMaterialComponent>(ent).Earned = int.MaxValue;
+    }
+
+    /// <summary>
+    /// Whether this appeared while its grid was being loaded or generated: part of a wreck, a planet, an expedition.
+    /// Something built or broken down there later doesn't count, so station materials can't be laundered that way.
+    /// </summary>
+    /// <summary>
+    /// How long ago a grid came into the world, if it is known.
+    /// </summary>
+    public TimeSpan? GridAge(EntityUid grid)
+    {
+        return _gridBorn.TryGetValue(grid, out var born) ? _timing.CurTime - born : null;
+    }
+
+    private bool AppearedWithItsGrid(EntityUid uid)
+    {
+        if (Transform(uid).GridUid is not { } grid || !_gridBorn.TryGetValue(grid, out var born))
+            return false;
+
+        var window = TimeSpan.FromSeconds(Math.Max(0, _cfg.GetCVar(ClawCCVars.CargoFoundMaterialWindowSeconds)));
+        return _timing.CurTime - born <= window;
+    }
+
+    /// <summary>
+    /// Whether this is away from the station: not on a station's grid and not on a player's ship.
+    /// </summary>
+    public bool IsOffStation(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (_station.GetOwningStation(uid, xform) != null)
+            return false;
+
+        if (xform.GridUid is { } grid
+            && (HasComp<Content.Shared._ClawCommand.Shipyard.Components.ShuttleDeedComponent>(grid)
+                || _station.GetOwningStation(grid) != null))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Takes away any earned status from everything on a grid: for a ship fresh from the shipyard.
+    /// </summary>
+    public void ClearEarned(EntityUid grid)
+    {
+        var query = EntityQueryEnumerator<EarnedMaterialComponent, TransformComponent>();
+        var clear = new List<EntityUid>();
+        while (query.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.GridUid == grid)
+                clear.Add(uid);
+        }
+
+        foreach (var uid in clear)
+        {
+            RemComp<EarnedMaterialComponent>(uid);
+        }
+    }
+
+    #endregion
+
+    #region Station purchases
+
+    /// <summary>
+    /// Whether this was bought with station money, or is a stack split from or merged with something that was.
+    /// Things found around the station are not: fetching them is what bounties are for.
     /// </summary>
     public bool IsStationProperty(EntityUid uid)
     {
-        return uid.Id <= _roundstartMaxId || _propertyQuery.HasComp(uid);
+        return _propertyQuery.HasComp(uid);
     }
 
     /// <summary>
@@ -96,6 +177,7 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
     public void MarkStationPurchase(EntityUid uid)
     {
         EnsureComp<StationPropertyComponent>(uid);
+        RemComp<EarnedMaterialComponent>(uid);
         if (!TryComp<Robust.Shared.Containers.ContainerManagerComponent>(uid, out var manager))
             return;
 
@@ -142,7 +224,8 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
     {
         if (earned <= 0)
         {
-            RemCompDeferred<EarnedMaterialComponent>(uid);
+            if (_earnedQuery.TryComp(uid, out var none))
+                none.Earned = 0;
             return;
         }
 
@@ -157,22 +240,21 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
     {
         if (args.NewCount >= comp.Earned)
         {
-            _lastShrink = null;
+            _lastShrink.Remove(uid);
             return;
         }
 
         var lost = comp.Earned - Math.Max(0, args.NewCount);
         comp.Earned = Math.Max(0, args.NewCount);
-        _lastShrink = (uid, lost);
+        _lastShrink[uid] = lost;
     }
 
     private void OnStackSplit(Entity<StackComponent> ent, ref StackSplitEvent args)
     {
-        // The split already took its units off the original: what earned units that took go to the new stack.
-        if (_lastShrink is { } shrink && shrink.Stack == ent.Owner)
-            SetEarned(args.NewId, shrink.Earned);
-
-        _lastShrink = null;
+        // The split already took its units off the original: what earned units that took go to the new stack, and
+        // nothing else (the new stack may have been marked as found if it was split off away from the station).
+        _lastShrink.Remove(ent.Owner, out var moved);
+        SetEarned(args.NewId, moved);
 
         if (IsStationProperty(ent.Owner))
             EnsureComp<StationPropertyComponent>(args.NewId);
@@ -230,15 +312,13 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
     /// </summary>
     public void OnMaterialEjected(EntityUid machine, ProtoId<MaterialPrototype> material, IEnumerable<EntityUid> spawned)
     {
-        if (!TryComp<MaterialCreditComponent>(machine, out var credit)
-            || !credit.Credit.TryGetValue(material, out var available)
-            || available <= 0)
-        {
-            return;
-        }
+        var credit = CompOrNull<MaterialCreditComponent>(machine);
+        var available = credit?.Credit.GetValueOrDefault(material) ?? 0;
 
         foreach (var stack in spawned)
         {
+            // Machines only give out what earned credit they have, wherever they stand.
+            SetEarned(stack, 0);
             if (!TryComp<PhysicalCompositionComponent>(stack, out var composition)
                 || !composition.MaterialComposition.TryGetValue(material, out var perUnit)
                 || perUnit <= 0)
@@ -249,13 +329,14 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
             var count = _stackQuery.TryComp(stack, out var stackComp) ? stackComp.Count : 1;
             var earned = Math.Min(count, available / perUnit);
             if (earned <= 0)
-                break;
+                continue;
 
             available -= earned * perUnit;
             SetEarned(stack, earned);
         }
 
-        SetCredit(credit, material, available);
+        if (credit != null)
+            SetCredit(credit, material, available);
     }
 
     /// <summary>
@@ -269,7 +350,10 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
             return;
 
         if (!TryComp<MaterialCreditComponent>(lathe, out var credit) || !CreditCovers(lathe, credit, recipe))
+        {
+            SetEarned(result, 0);
             return;
+        }
 
         foreach (var (material, amount) in RecipeCost(lathe, recipe))
         {

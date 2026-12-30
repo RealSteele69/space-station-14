@@ -1,0 +1,26 @@
+<Document>
+  # Bank, Pay & ATMs
+
+  ## Your account
+  - One balance per [bold]player account[/bold], shared by every character you play.
+  - It starts at [color=gold]$3,000[/color] the first time your account is opened.
+  - It stays between rounds and is shown in the [bold]lobby[/bold].
+
+  ## Earning money
+  - [bold]Job pay:[/bold] every 20 minutes you spend working your job, your pay goes straight into your account. Most jobs pay $500–$700, heads of staff $750 or more. Time spent AFK or away from your body doesn't count.
+  - [bold]Cargo commission:[/bold] whoever presses [italic]Sell[/italic] at a cargo pallet console gets [color=gold]20%[/color] of the sale's value as personal money. See [textlink="Selling cargo" link="ClawCargoSelling"].
+
+  ## ATMs
+  <Box>
+    <GuideEntityEmbed Entity="ComputerBankATM"/>
+    <GuideEntityEmbed Entity="ComputerWallmountBankATM"/>
+  </Box>
+  - [bold]Withdraw[/bold] cash ([color=cyan]spesos[/color]) from your balance at any time.
+  - [bold]Deposit[/bold] cash by putting it in the ATM's slot.
+  - Each round you can deposit up to [color=gold]$5,000[/color] of cash you found or were given. Cash you withdrew yourself this round can always go back in.
+  - Need to deposit more? Press [italic]Request staff approval[/italic] at the ATM. Staff will look at it and you'll be told their answer.
+
+  ## Good to know
+  - Cash never stays aboard a stored ship. Deposit it before you store your ship.
+  - Department money can't be paid out as cash; it only buys things for the station.
+</Document>

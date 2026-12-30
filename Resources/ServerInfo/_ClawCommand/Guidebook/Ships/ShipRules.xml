@@ -1,0 +1,72 @@
+<Document>
+  # What Ships Can't Keep
+
+  Player ships are [bold]civilian[/bold]. Nothing on this page stays aboard between rounds: it is removed when a ship is [bold]stored[/bold], [bold]loaded[/bold] or [bold]bought[/bold], wherever it's kept on the ship, even in stashes and ship lockers. You can still bring these things aboard during a round.
+
+  Ships in the shipyard catalogue never come with any of it.
+
+  Tap a heading to open it.
+
+  ## Never on a player ship
+  <Expandable Title="Armament and armour">
+    - Ship guns and cannons, turrets and sentry turrets, gunnery consoles and fire-control servers, and their circuit boards.
+    - Shield generators.
+    - Walls stronger than [bold]reinforced walls[/bold] (plastitanium, xenoborg, indestructible walls). They are swapped for reinforced walls.
+    - You can't build these or bolt them down on your ship.
+  </Expandable>
+  <Expandable Title="Station equipment">
+    - Communications consoles.
+    - Crew monitoring (medical sensors) consoles and handheld crew monitors.
+    - Camera consoles and telescreens. Televisions are fine.
+    - Station records and criminal records consoles.
+    - Gas miners.
+    - The circuit boards for all of these.
+  </Expandable>
+
+  ## Not kept between rounds
+  <Expandable Title="Weapons">
+    - Guns of every kind, including tasers and disablers, and all ammunition, magazines and speed loaders.
+    - Melee weapons: swords, knives, spears, batons, axes (fire axes too), knuckle dusters and the like.
+    - Grenades (flashbangs and smoke grenades too), bombs, explosives and landmines.
+    - Throwing weapons: throwing knives and stars, bolas and the like.
+    - [bold]Allowed:[/bold] tools that happen to hurt (crowbars, wrenches, toolboxes), pickaxes and mining drills, kitchen knives, cleavers, utility knives, canes, the grappling gun and toy cap guns.
+  </Expandable>
+  <Expandable Title="Security and command gear">
+    - Anything marked as [color=#ff6666]contraband[/color] when examined: syndicate gear, security and command clothing and equipment, department-restricted gear and grand-theft items.
+    - Handcuffs, zip ties, straitjackets and flashes.
+    - ID cards and PDAs.
+    - Headsets and encryption keys. Keys built into intercoms and telecom servers stay with them.
+  </Expandable>
+  <Expandable Title="Objectives and antagonists">
+    - Items that antagonist objectives target (the hypospray, crew monitors, the nuke disk, head cloaks and the like). Everyday thief collectibles such as lamps and stamps are fine.
+    - Cult, heretic, devil, vampire, blob, changeling, ninja and wizard gear, including runes, runed metal, ectoplasm and other things they leave behind.
+    - Uplinks and telecrystals, spellbooks and other magic items.
+    - Altars and coffins.
+  </Expandable>
+  <Expandable Title="Medical and chemicals">
+    - Medicine and medical gear: medipens, hyposprays, medkits, brute packs and ointment, gauze, pills, defibrillators, health analysers, surgical tools.
+    - Cryo pods and cloning pods.
+    - Beakers, bottles, jugs, syringes and other chemical containers holding anything that isn't food or drink.
+    - [bold]Allowed:[/bold] food, drinks (alcohol, soda and juice too), empty containers, body bags and mouth swabs.
+  </Expandable>
+  <Expandable Title="Science">
+    - Research disks and technology disks.
+    - Anomalies, anomaly cores and xenoartifacts.
+    - Glimmer equipment.
+    - Items that are only unlocked by research of tier 2 or higher, including their circuit boards. Machines already built into your ship (thrusters, gyroscopes and the like) are fine.
+    - Cyborg modules.
+  </Expandable>
+  <Expandable Title="Valuable and dangerous resources">
+    - Gold, silver, diamond, plasma, uranium and bananium, as ore, sheets or ingots.
+    - Gas tanks and canisters holding plasma, tritium or frezon.
+    - Supermatter, singularity and tesla equipment: generators, particle accelerator parts, containment field generators, tesla coils and grounding rods.
+    - [bold]Allowed:[/bold] steel, glass, plastic, wood and other common materials; oxygen, nitrogen and air tanks.
+  </Expandable>
+  <Expandable Title="Everything else">
+    - Cash. Deposit it at an ATM first; you can't store a ship with cash aboard.
+    - Presents and gifts.
+    - Mutated or custom-grown seeds, produce and plants. Ordinary seed packets are fine.
+    - Small bots: medibots, cleanbots, security bots and the like.
+    - Admin and debug items.
+  </Expandable>
+</Document>

@@ -1,287 +1,287 @@
 # Job pay into personal bank accounts, paid every bank.pay_interval_minutes (20 by default).
-# Jobs not listed get bank.pay_default. Scale: 1600 minimum, +100-200 for hazard and specialisation, command 3000+.
+# Jobs not listed get bank.pay_default. Scale: 400 minimum, +50 for hazard and specialisation, command 750+.
 
 - type: jobPay
   id: JobPayCaptain
   job: Captain
-  pay: 3200
+  pay: 800
 
 - type: jobPay
   id: JobPayHeadOfPersonnel
   job: HeadOfPersonnel
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayHeadOfSecurity
   job: HeadOfSecurity
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayChiefMedicalOfficer
   job: ChiefMedicalOfficer
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayChiefEngineer
   job: ChiefEngineer
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayResearchDirector
   job: ResearchDirector
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayQuartermaster
   job: Quartermaster
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayAdmiralClaw
   job: AdmiralClaw
-  pay: 3200
+  pay: 800
 
 - type: jobPay
   id: JobPayClawCommandOfficer
   job: ClawCommandOfficer
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayClawCommandMaid
   job: ClawCommandMaid
-  pay: 2200
+  pay: 550
 
 - type: jobPay
   id: JobPayDetective
   job: Detective
-  pay: 3800
+  pay: 950
 
 - type: jobPay
   id: JobPaySecurityCadet
   job: SecurityCadet
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPayWarden
   job: Warden
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPaySecurityOfficer
   job: SecurityOfficer
-  pay: 2800
+  pay: 700
 
 - type: jobPay
   id: JobPaySeniorOfficer
   job: SeniorOfficer
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayPrisoner
   job: Prisoner
-  pay: 500
+  pay: 125
 
 - type: jobPay
   id: JobPayParamedic
   job: Paramedic
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayMedicalIntern
   job: MedicalIntern
-  pay: 2200
+  pay: 550
 
 - type: jobPay
   id: JobPayChemist
   job: Chemist
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayMedicalDoctor
   job: MedicalDoctor
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPaySeniorPhysician
   job: SeniorPhysician
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPayPsychologist
   job: Psychologist
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayResearchAssistant
   job: ResearchAssistant
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayScientist
   job: Scientist
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPaySeniorResearcher
   job: SeniorResearcher
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPayForensicMantis
   job: ForensicMantis
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPayAnomaly
   job: Anomaly
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayTechnicalAssistant
   job: TechnicalAssistant
-  pay: 2200
+  pay: 550
 
 - type: jobPay
   id: JobPayAtmosphericTechnician
   job: AtmosphericTechnician
-  pay: 2800
+  pay: 700
 
 - type: jobPay
   id: JobPayStationEngineer
   job: StationEngineer
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPaySeniorEngineer
   job: SeniorEngineer
-  pay: 2800
+  pay: 700
 
 - type: jobPay
   id: JobPaySalvageSpecialist
   job: SalvageSpecialist
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPayCargoTechnician
   job: CargoTechnician
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPaySeniorCourier
   job: SeniorCourier
-  pay: 2200
+  pay: 550
 
 - type: jobPay
   id: JobPayMusician
   job: Musician
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayMime
   job: Mime
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayClown
   job: Clown
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayLawyer
   job: Lawyer
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayReporter
   job: Reporter
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayServiceWorker
   job: ServiceWorker
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayLibrarian
   job: Librarian
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayChaplain
   job: Chaplain
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayJanitor
   job: Janitor
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayChef
   job: Chef
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayBotanist
   job: Botanist
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayBartender
   job: Bartender
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayTramDriver
   job: TramDriver
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayPassenger
   job: Passenger
-  pay: 1600
+  pay: 400
 
 - type: jobPay
   id: JobPayVisitor
   job: Visitor
-  pay: 1600
+  pay: 400
 
 - type: jobPay
   id: JobPayBorg
   job: Borg
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayStationAi
   job: StationAi
-  pay: 3000
+  pay: 750
 
 - type: jobPay
   id: JobPayDogborgEngineering
   job: DogborgEngineering
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayDogborgJanitor
   job: DogborgJanitor
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayDogborgMedical
   job: DogborgMedical
-  pay: 2400
+  pay: 600
 
 - type: jobPay
   id: JobPayDogborgMining
   job: DogborgMining
-  pay: 2000
+  pay: 500
 
 - type: jobPay
   id: JobPayDogborgSecurity
   job: DogborgSecurity
-  pay: 2600
+  pay: 650
 
 - type: jobPay
   id: JobPayDogborgService
   job: DogborgService
-  pay: 2000
+  pay: 500

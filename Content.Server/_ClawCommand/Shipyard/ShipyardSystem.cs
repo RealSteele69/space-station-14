@@ -45,6 +45,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShipRepair.ShipRepairSystem _repair = default!;
     [Dependency] private ShipRestrictionSystem _restrictions = default!;
+    [Dependency] private Economy.MaterialProvenanceSystem _provenance = default!;
+    [Dependency] private Content.Server.Players.PlayTimeTracking.PlayTimeTrackingManager _playTime = default!;
 
     /// <summary>
     /// Where ships are loaded before they fly in. Made on first use each round.
@@ -220,6 +222,31 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     /// <summary>
     /// Remembers what the ship looks like now, so a ship repair device can rebuild it later.
     /// </summary>
+    /// <summary>
+    /// Whether the player has played long enough in total to own ships; tells them how long is left if not.
+    /// </summary>
+    private bool CheckPlaytime(EntityUid console, EntityUid player)
+    {
+        var hours = _cfg.GetCVar(ClawCCVars.ShipyardMinPlaytimeHours);
+        if (hours <= 0)
+            return true;
+
+        if (!_players.TryGetSessionByEntity(player, out var session))
+            return false;
+
+        var required = TimeSpan.FromHours(hours);
+        var played = _playTime.GetOverallPlaytime(session);
+        if (played >= required)
+            return true;
+
+        var left = required - played;
+        Deny(console, player, "shipyard-console-playtime-required",
+            ("required", (int) Math.Ceiling(hours)),
+            ("hours", (int) left.TotalHours),
+            ("minutes", left.Minutes));
+        return false;
+    }
+
     private void SnapshotForRepair(EntityUid ship)
     {
         _repair.GenerateRepairData(ship);

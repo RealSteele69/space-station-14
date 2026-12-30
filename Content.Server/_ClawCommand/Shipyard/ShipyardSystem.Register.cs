@@ -119,6 +119,9 @@ public sealed partial class ShipyardSystem
         if (!_enabled || !console.Comp.AllowSaving || !TryConsumeActionDelay(player))
             return;
 
+        if (!CheckPlaytime(console, player))
+            return;
+
         if (console.Comp.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId
             || !HasComp<IdCardComponent>(targetId))
         {

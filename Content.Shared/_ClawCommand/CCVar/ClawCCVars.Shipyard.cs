@@ -52,4 +52,10 @@ public sealed partial class ClawCCVars
     /// </summary>
     public static readonly CVarDef<int> ShipyardRegisterMaxTiles =
         CVarDef.Create("shipyard.register_max_tiles", 700, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Total hours a player must have played before they can buy, register, store or load a ship. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> ShipyardMinPlaytimeHours =
+        CVarDef.Create("shipyard.min_playtime_hours", 3f, CVar.SERVERONLY);
 }

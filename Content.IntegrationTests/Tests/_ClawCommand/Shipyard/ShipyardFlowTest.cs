@@ -60,6 +60,9 @@ public sealed class ShipyardFlowTest : GameTest
         EntityUid mob = default, console = default, id = default;
         await server.WaitPost(() =>
         {
+            // The test player has no playtime.
+            server.ResolveDependency<Robust.Shared.Configuration.IConfigurationManager>()
+                .SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ShipyardMinPlaytimeHours, 0f);
             mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var mind = mindSys.CreateMind(session.UserId, "Probe");
             mindSys.SetUserId(mind, session.UserId);

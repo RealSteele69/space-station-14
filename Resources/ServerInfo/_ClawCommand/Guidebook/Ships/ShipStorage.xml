@@ -1,0 +1,26 @@
+<Document>
+  # Storing & Loading Ships
+
+  ## Storing your ship
+  - Dock your ship at a shipyard console, put your ID with the deed in, and press [italic]Save to storage[/italic].
+  - You must be the owner, [bold]everyone must be off the ship[/bold], and there must be [bold]no cash aboard[/bold].
+  - The ship leaves and goes into your account's storage. You can keep up to [color=gold]5 ships[/color].
+  - Ships you own are also [bold]stored automatically at round end[/bold].
+
+  ## Loading it again
+  - Pick it from your stored ships at a shipyard console, press [italic]Bring out[/italic], and pay the load fee: 1% of the ship's value, usually a few hundred.
+  - It arrives just like a newly bought ship. Loading takes it out of storage, so store it again when you're done.
+
+  ## What comes back
+  <Expandable Title="Kept with the ship" Expanded="true">
+    - The hull, floors, walls, windows and doors.
+    - Lights, machines, computers, furniture and everything bolted down.
+    - Whatever you hid in [bold]secret stashes[/bold] and what's in [bold]ship lockers[/bold].
+    - Wiring, pipes and the ship's power setup.
+  </Expandable>
+  <Expandable Title="Not kept">
+    - Loose items lying around, and the contents of ordinary lockers, crates and bags.
+    - Everything on [textlink="What ships can't keep" link="ClawShipRules"], wherever it's stored.
+    - People, animals and bots.
+  </Expandable>
+</Document>

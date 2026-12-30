@@ -340,7 +340,7 @@ public sealed partial class CargoSystem
                 if (!IsValidBountyEntry(entity, entry))
                     continue;
 
-                // Claw Command - station property doesn't count: bounties are fetched or made, not stripped off the station or bought.
+                // Claw Command - goods bought with station money don't count: the seller's commission can't be bought.
                 if (excludeProperty && _clawProvenance.IsStationProperty(entity))
                     continue;
 

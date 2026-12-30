@@ -1,0 +1,20 @@
+<Document>
+  # Selling Cargo
+
+  ## What sells
+  - [bold]Bounties[/bold]: a completed bounty crate pays its full reward.
+  - [bold]Ore and materials[/bold]: ore you dig out of rock, and ore, sheets and ingots you find out there on lavaland, asteroids, salvage wrecks and expeditions. Refining them keeps them sellable.
+  - [bold]Nothing else[/bold]: the station's own materials and stock, station parts, loot that isn't ore or materials, printed items and anything cargo ordered all sell for $0.
+  - Anything bought through cargo doesn't count toward a bounty. Things you find around the station do.
+
+  ## Prices drop as you sell
+  The more of one material the station sells in a round, the less it pays. Each time the station sells about $5,000 worth of a material, its price halves. Mixing materials pays best.
+
+  ## Your commission
+  - The station gets the full value of every sale.
+  - Whoever presses [italic]Sell[/italic] at the pallet console also gets [color=gold]20%[/color] of the sale's value paid into their personal bank account.
+
+  ## Station money
+  - Department money can be moved between departments but [bold]can't be withdrawn as cash[/bold].
+  - The lottery crate is no longer sold.
+</Document>

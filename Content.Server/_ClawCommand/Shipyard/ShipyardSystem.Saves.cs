@@ -64,6 +64,9 @@ public sealed partial class ShipyardSystem
         if (!_enabled || !console.Comp.AllowSaving || !TryConsumeActionDelay(player))
             return;
 
+        if (!CheckPlaytime(console, player))
+            return;
+
         if (console.Comp.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId
             || !TryComp<ShuttleDeedComponent>(targetId, out var deed))
         {
@@ -196,6 +199,9 @@ public sealed partial class ShipyardSystem
     {
         var player = args.Actor;
         if (!_enabled || !console.Comp.AllowSaving || !TryConsumeActionDelay(player))
+            return;
+
+        if (!CheckPlaytime(console, player))
             return;
 
         if (console.Comp.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId
@@ -336,6 +342,7 @@ public sealed partial class ShipyardSystem
 
         // Saves made under older rules may still hold things a player ship can't have.
         _restrictions.EnforceAll(ship);
+        _provenance.ClearEarned(ship);
 
         var stack = new Stack<EntityUid>();
         stack.Push(ship);

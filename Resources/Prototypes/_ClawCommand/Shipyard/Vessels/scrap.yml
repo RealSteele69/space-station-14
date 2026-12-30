@@ -4,7 +4,7 @@
   id: Canister
   name: UAC Canister
   description: "Whatever you're bringing, it won't fit. Seats two. Gravity included."
-  price: 1050
+  price: 3150
   category: Micro
   group: Scrap
   shuttlePath: /Maps/_ClawCommand/Ships/Scrap/canister.yml
@@ -18,7 +18,7 @@
   id: Disciple
   name: NSV Disciple
   description: A cheaply made amalgamation of religious ships. For the seasoned religious assistant.
-  price: 1500
+  price: 4500
   category: Small
   group: Scrap
   shuttlePath: /Maps/_ClawCommand/Ships/Scrap/disciple.yml
@@ -32,7 +32,7 @@
   id: Nugget
   name: SV Nugget
   description: A flying hunk of wood and metal disguised as a kitchen shuttle. Not FDA approved.
-  price: 2060
+  price: 6180
   category: Small
   group: Scrap
   shuttlePath: /Maps/_ClawCommand/Ships/Scrap/nugget.yml
@@ -46,7 +46,7 @@
   id: Orange
   name: SV Orange
   description: A cargo slash salvage shuttle made from scavenged wrecks, comes with some damage.
-  price: 3030
+  price: 9090
   category: Small
   group: Scrap
   shuttlePath: /Maps/_ClawCommand/Ships/Scrap/orange.yml
@@ -61,7 +61,7 @@
   id: Point
   name: SV Point
   description: Two wrecks welded together that are somehow capable of research.
-  price: 2200
+  price: 6600
   category: Small
   group: Scrap
   shuttlePath: /Maps/_ClawCommand/Ships/Scrap/point.yml
@@ -75,7 +75,7 @@
   id: Tide
   name: SV Tide
   description: A cheaply made mass-produced shuttle made from salvaged wrecks. For the seasoned assistant.
-  price: 1590
+  price: 4770
   category: Small
   group: Scrap
   shuttlePath: /Maps/_ClawCommand/Ships/Scrap/tide.yml

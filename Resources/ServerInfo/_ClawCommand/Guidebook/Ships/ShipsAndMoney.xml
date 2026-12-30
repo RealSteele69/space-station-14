@@ -1,0 +1,23 @@
+<Document>
+  # Money & Ships
+
+  Some things stay with you from round to round: [color=gold]your bank balance[/color] and [color=gold]the ships you own[/color]. Everything else starts fresh every shift.
+
+  <Box>
+    <GuideEntityEmbed Entity="ComputerBankATM" Caption="ATM"/>
+    <GuideEntityEmbed Entity="ComputerShipyard" Caption="Shipyard console"/>
+  </Box>
+
+  ## The short version
+  - You have [bold]one bank balance per player account[/bold], shared by all your characters. It is shown in the lobby.
+  - You [bold]earn money by working[/bold]: job pay every 20 minutes, and a commission when you sell cargo.
+  - Spend it at the [color=cyan]shipyard console[/color] in arrivals on [bold]your own ship[/bold], which you can store and bring back in later rounds.
+  - Player ships are [bold]civilian[/bold]. Weapons, station gear and anything valuable to the station or antagonists never stays aboard between rounds.
+
+  ## Pages
+  - [textlink="Bank, pay & ATMs" link="ClawBank"]: how you earn money and use cash.
+  - [textlink="Getting a ship" link="ClawShipyard"]: buying, building, registering and selling ships.
+  - [textlink="Storing & loading ships" link="ClawShipStorage"]: keeping your ship between rounds.
+  - [textlink="What ships can't keep" link="ClawShipRules"]: the full list of what's not allowed.
+  - [textlink="Selling cargo" link="ClawCargoSelling"]: what sells, and your commission.
+</Document>

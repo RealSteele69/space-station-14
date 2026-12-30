@@ -1,0 +1,34 @@
+<Document>
+  # Getting a Ship
+
+  <Box>
+    <GuideEntityEmbed Entity="ComputerShipyard"/>
+  </Box>
+
+  ## Before you start
+  - You need [color=gold]3 hours of total playtime[/color] on the server to buy, register, store or load ships.
+  - Put your [bold]ID card[/bold] in the shipyard console in arrivals. The ship's [bold]deed[/bold] goes on that card; one ship per card at a time.
+
+  ## Buying a ship
+  - Pick a ship from the catalogue. The price comes out of your bank balance.
+  - The ship arrives at a shipyard dock, or the nearest free dock, or in open space next to the station.
+  - The ship belongs to [bold]your player account[/bold], so any of your characters can manage it.
+  - Prices run from about [color=gold]$2,000[/color] for the smallest ships to well over [color=gold]$100,000[/color] for the biggest.
+
+  ## Building and expanding
+  - Build on your ship like anywhere else: floors, walls, girders, machines.
+  - Your ship can't get ship weapons, turrets, shields, gas miners, station terminals, or walls stronger than [bold]reinforced walls[/bold]. Building or bolting those down on your ship is refused.
+  - The [bold]ship repair tool[/bold] rebuilds your ship to how it was when you bought, loaded or registered it.
+
+  ## Registering your own ship
+  - Built or salvaged a ship yourself? Dock it at a shipyard console and register it.
+  - The fee is 1% of its value, at least [color=gold]$200[/color]. It can be up to 700 tiles, and nobody else may be aboard.
+  - Station parts, evacuation shuttles and grids carrying a nuke can't be registered.
+  - Registering removes any armament and turns stronger walls into reinforced walls.
+  - Registered ships can't be sold for money.
+
+  ## Selling a ship
+  - Only the owner can sell, while the ship is docked at a shipyard console.
+  - You get back [color=gold]half[/color] of what you paid (or half its current value, if that's lower).
+  - Ships that were free, loaded from storage or registered sell for nothing.
+</Document>

@@ -4,7 +4,7 @@
   id: Apollo
   name: ID Apollo
   description: A medium, high-performance armoured medevac and search and rescue shuttle, with an armoury and frontal boarding ramp. Manufactured by Interdyne for the civilian market.
-  price: 15920
+  price: 47760
   category: Medium
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/apollo.yml
@@ -17,7 +17,7 @@
   id: Akupara
   name: UW Akupara
   description: A medium full-feature botanical research biodome equipped to help a botanist fully interact with their plants in almost any way conceivable.
-  price: 7120
+  price: 21360
   category: Medium
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/akupara.yml
@@ -30,7 +30,7 @@
   id: Apothecary
   name: FSB Apothecary
   description: A small medical and chemistry support vessel. Deployed by the Far Star Biotech company to provide aid and medical services to the colonies.
-  price: 5310
+  price: 15930
   category: Small
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/apothecary.yml
@@ -44,7 +44,7 @@
   id: Beaker
   name: SBI Beaker
   description: A fully functional Chemistry Lab. Perfect for the prospecting chemist or high school chemistry teachers. Yeah, Science!
-  price: 6500
+  price: 19500
   category: Small
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/beaker.yml
@@ -57,7 +57,7 @@
   id: Caduceus
   name: NM Caduceus
   description: A former humanitarian vessel, the Caduceus now works as the best mobile hospital money can buy.
-  price: 17950
+  price: 53850
   category: Large
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/caduceus.yml
@@ -71,7 +71,7 @@
   id: Caladrius
   name: FSB Caladrius
   description: A medical carrier produced by the Far Star Biotech corporation. Designed for large scale colonization support, humanitarian relief and post-disaster investigation and recovery operations.
-  price: 25480
+  price: 76440
   category: Large
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/caladrius.yml
@@ -84,7 +84,7 @@
   id: Druid
   name: FSB Druid
   description: A medium service vessel providing botanical and chemical services to support the needs of the colonies. Designed, developed and deployed by the Far Star Biotech company to render aid wherever it is needed.
-  price: 6530
+  price: 19590
   category: Medium
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/druid.yml
@@ -97,7 +97,7 @@
   id: Eagle
   name: NM Eagle
   description: A modern, medium-sized engineering & medical vessel. Focused on responding to shuttle distress, the Eagle comes equipped to restore most crew and shuttles to good health.
-  price: 10490
+  price: 31470
   category: Medium
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/eagle.yml
@@ -111,7 +111,7 @@
   id: Searchlight
   name: LVHI Searchlight
   description: A small vessel outfitted for the search and recovery of wounded NT personnel. Manufactured by Langstad-Voigt Heavy Industries.
-  price: 3750
+  price: 11250
   category: Small
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/searchlight.yml
@@ -124,7 +124,7 @@
   id: Spirit
   name: FSB Spirit
   description: The FSB Spirit is a search and rescue shuttle for experienced colony medics.
-  price: 2350
+  price: 7050
   category: Small
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/spirit.yml
@@ -137,7 +137,7 @@
   id: Stasis
   name: FSB Stasis
   description: A medium medical vessel providing cryogenic and support medical services for the traumas of deep space operations. Designed, developed and deployed by the Far Star Biotech company to render aid wherever it is needed.
-  price: 8120
+  price: 24360
   category: Medium
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/stasis.yml
@@ -150,7 +150,7 @@
   id: Tyne
   name: BB Tyne
   description: A small, agile lifeboat with an exterior deck and survivor cabin for search and rescue operations.
-  price: 3200
+  price: 9600
   category: Small
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/tyne.yml
@@ -163,7 +163,7 @@
   id: Vitalis
   name: CTC Vitalis
   description: A medium medical support vessel designed for cryogenic deployment.
-  price: 10890
+  price: 32670
   category: Medium
   group: Medical
   shuttlePath: /Maps/_ClawCommand/Ships/Medical/vitalis.yml

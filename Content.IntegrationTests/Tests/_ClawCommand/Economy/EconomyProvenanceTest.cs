@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._ClawCommand.Economy;
@@ -57,6 +58,10 @@ public sealed class EconomyProvenanceTest : GameTest
 
         await server.WaitAssertion(() =>
         {
+            // The test grid counts as "away from the station": switch off the found-out-there rule here.
+            server.ResolveDependency<Robust.Shared.Configuration.IConfigurationManager>()
+                .SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.CargoFoundMaterialWindowSeconds, 0f);
+
             // Split and merge: unearned units leave first, earned ones are never created.
             var mined = entMan.SpawnEntity("SpaceQuartz1", map.GridCoords);
             stacks.SetCount((mined, null), 5);
@@ -141,6 +146,103 @@ public sealed class EconomyProvenanceTest : GameTest
             Assert.That(provenance.IsStationProperty(own), Is.False);
             Assert.That(stacks.TryMergeStacks(split, own, out _), Is.True);
             Assert.That(provenance.IsStationProperty(own), Is.True, "merging station property in taints the stack");
+        });
+    }
+
+    /// <summary>
+    /// Ore and materials that come with a wreck or planet sell like mined ore; bought ones and what machines make from
+    /// unearned material don't.
+    /// </summary>
+    [Test]
+    public async Task FoundOffStationMaterialSells()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var provenance = entMan.System<MaterialProvenanceSystem>();
+        var sale = entMan.System<CargoSaleValueSystem>();
+        var stacks = entMan.System<StackSystem>();
+        var storage = entMan.System<MaterialStorageSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            server.ResolveDependency<Robust.Shared.Configuration.IConfigurationManager>()
+                .SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.CargoFoundMaterialWindowSeconds, 180f);
+
+            // The test grid was just loaded and isn't a station: like a fresh wreck.
+            var found = entMan.SpawnEntity("SheetSteel", map.GridCoords);
+            Assert.That(provenance.GetEarned(found), Is.EqualTo(30), "material lying on a wreck counts as found");
+            Assert.That(sale.GetSaleValue(found, sale.BeginAppraisal(map.Grid)), Is.GreaterThan(0));
+
+            var half = stacks.Split((found, null), 10, map.GridCoords)!.Value;
+            Assert.That(provenance.GetEarned(half) + provenance.GetEarned(found), Is.EqualTo(30), "splitting keeps it found");
+
+            var bought = entMan.SpawnEntity("SheetSteel", map.GridCoords);
+            provenance.MarkStationPurchase(bought);
+            Assert.That(provenance.GetEarned(bought), Is.EqualTo(0), "cargo orders are never found material");
+
+            // A machine with no earned credit gives out nothing earned, even out on a wreck.
+            var lathe = entMan.SpawnEntity("Autolathe", map.GridCoords);
+            entMan.RemoveComponent<Content.Server.Power.Components.ApcPowerReceiverComponent>(lathe);
+            var user = entMan.SpawnEntity(null, map.GridCoords);
+            Assert.That(storage.TryInsertMaterialEntity(user, bought, lathe), Is.True);
+            var ejected = storage.EjectMaterial(lathe, "Steel");
+            Assert.That(ejected, Is.Not.Empty);
+            Assert.That(ejected.Sum(e => provenance.GetEarned(e)), Is.EqualTo(0), "laundering through a lathe out there");
+        });
+
+        // Things built or broken down there later don't count: the grid is long loaded by then.
+        await server.WaitPost(() => server.ResolveDependency<Robust.Shared.Configuration.IConfigurationManager>()
+            .SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.CargoFoundMaterialWindowSeconds, 0f));
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            var later = entMan.SpawnEntity("SheetSteel", map.GridCoords);
+            Assert.That(provenance.GetEarned(later), Is.EqualTo(0), "made on a grid long after it loaded");
+        });
+    }
+
+    /// <summary>
+    /// Things found around the station fill bounties (prison uniforms from the prison lockers); things bought
+    /// through cargo don't, so the seller's commission can't be bought with station money.
+    /// </summary>
+    [Test]
+    public async Task BountiesTakeFoundItemsNotPurchases()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+        var provenance = entMan.System<MaterialProvenanceSystem>();
+        var cargo = entMan.System<Content.Server.Cargo.Systems.CargoSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var bounty = protoMan.Index<Content.Shared.Cargo.Prototypes.CargoBountyPrototype>("BountyPrisonUniform");
+
+            var found = new HashSet<EntityUid>();
+            for (var i = 0; i < 4; i++)
+            {
+                found.Add(entMan.SpawnEntity("ClothingUniformJumpsuitPrisoner", map.GridCoords));
+            }
+
+            Assert.That(cargo.IsBountyComplete(found, bounty.Entries, out _), Is.True,
+                "uniforms found on the station should fill the bounty");
+
+            var bought = new HashSet<EntityUid>();
+            for (var i = 0; i < 4; i++)
+            {
+                var uniform = entMan.SpawnEntity("ClothingUniformJumpsuitPrisoner", map.GridCoords);
+                provenance.MarkStationPurchase(uniform);
+                bought.Add(uniform);
+            }
+
+            Assert.That(cargo.IsBountyComplete(bought, bounty.Entries, out _), Is.False,
+                "uniforms bought through cargo must not fill the bounty");
         });
     }
 

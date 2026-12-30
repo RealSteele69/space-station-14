@@ -4,7 +4,7 @@
   id: Bottle
   name: JDB Bottle
   description: Custom-made for ColComm and licensed through the Jell Design Bureau, this fast and low-cost atmospheric harvester is frequently repurposed by mercenaries on a budget.
-  price: 6540
+  price: 19620
   category: Small
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/bottle.yml
@@ -17,7 +17,7 @@
   id: MayflowerII
   name: SESWC Mayflower Mk. II
   description: "Designed and produced by SESWC. Heavily Upgraded from the Mayflower MKI. This expedition capable bounty hunter's ship offers two armories, a small medical treatment bay, an expand cargo bay, two confinment cells, captain's quaters and crew quarters with additional lattice protection."
-  price: 15280
+  price: 45840
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/mayflowerii.yml
@@ -30,7 +30,7 @@
   id: Peacekeeper
   name: SCC Peacekeeper
   description: A fairly old, yet reliable ship, formally issued to Peacekeepers involved in cross-corporate skirmishes. Its built to have everything a group of 3-4 might need to stay alive and relatively happy if such conflicts were to drag on for a while.
-  price: 11740
+  price: 35220
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/peacekeeper.yml
@@ -43,7 +43,7 @@
   id: Ambition
   name: UAC Ambition
   description: Declassified gas production and distribution platform seized in a hostile takeover of an Atmosian conglomerate. For the ultimate insurgent.
-  price: 21500
+  price: 64500
   category: Large
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/ambition.yml
@@ -57,7 +57,7 @@
   id: Gasbender
   name: LVHI Gasbender
   description: The Gasbender is a medium-sized engineering vessel outfitted for deep space construction projects. Features atmospherics setup with mixing/ignition chamber. Designed to work in pair with smaller salvage ship. Manufactured by Langstad-Voigt Heavy Industries.
-  price: 10650
+  price: 31950
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/gasbender.yml
@@ -71,7 +71,7 @@
   id: Anchor
   name: KC Anchor
   description: A large luxury cruiser capable of long ranged travel acrossed the sector, expedition capable.
-  price: 19970
+  price: 59910
   category: Large
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/anchor.yml
@@ -85,7 +85,7 @@
   id: Brigand
   name: LVHI Brigand
   description: "Civilian conversion of an old military light frigate from the early days of humanity's expansion to the stars, predating FTL technology. Manufactured by Langstad-Voigt Heavy Industries."
-  price: 7310
+  price: 21930
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/brigand.yml
@@ -98,7 +98,7 @@
   id: Charon
   name: EIS Charon
   description: Originally built as a roll-on, roll-off transport for heavy terraforming equipment. Since its obsolescence and appearance on the secondary market, the Charon has become a favorite of upfitters for the broad possibilities afforded by its open equipment bay. A product of Endurance Industrial Shipyards.
-  price: 11240
+  price: 33720
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/charon.yml
@@ -111,7 +111,7 @@
   id: DecadeDove
   name: DYS Dove
   description: Versatile expedition-capable multi-purpose light freighter.
-  price: 11230
+  price: 33690
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/decadedove.yml
@@ -124,7 +124,7 @@
   id: Dragonfly
   name: DYS Dragonfly
   description: Highly modular salvaging vessel welded together from smaller re-purposed hulls.
-  price: 11700
+  price: 35100
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/dragonfly.yml
@@ -137,7 +137,7 @@
   id: Gourd
   name: SLI Gourd
   description: The Gourd is a Science/Expedition vessel with a dedicated blast chamber.
-  price: 21160
+  price: 63480
   category: Large
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/gourd.yml
@@ -152,7 +152,7 @@
   id: Pathfinder
   name: KC Pathfinder
   description: Once a scout ship serving with the Nanotrasen Marine Expeditionary Forces, this now decommissioned expedition capable ship can be yours!
-  price: 5300
+  price: 15900
   category: Small
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/pathfinder.yml
@@ -165,7 +165,7 @@
   id: Phantom
   name: NTC Phantom
   description: An agile multi-functional bounty hunting and expedition ship.
-  price: 13500
+  price: 40500
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/phantom.yml
@@ -180,7 +180,7 @@
   id: Sprinter
   name: KC Sprinter
   description: A light freighter often picked by bounty hunters due to its quick acceleration, expedition capable.
-  price: 8510
+  price: 25530
   category: Medium
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/sprinter.yml
@@ -193,7 +193,7 @@
   id: Wisp
   name: NTC Wisp
   description: A small, fast salvage and expedition ship.
-  price: 5960
+  price: 17880
   category: Small
   group: Expedition
   shuttlePath: /Maps/_ClawCommand/Ships/Expedition/wisp.yml

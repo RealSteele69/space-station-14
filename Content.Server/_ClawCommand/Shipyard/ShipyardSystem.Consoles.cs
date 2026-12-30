@@ -54,6 +54,9 @@ public sealed partial class ShipyardSystem
         if (!_enabled || !TryConsumeActionDelay(player))
             return;
 
+        if (!CheckPlaytime(console, player))
+            return;
+
         if (console.Comp.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId)
         {
             Deny(console, player, "shipyard-console-no-idcard");
@@ -138,6 +141,8 @@ public sealed partial class ShipyardSystem
 
         // Player ships are civilian: no armament, no armour above reinforced walls, nothing restricted aboard.
         _restrictions.EnforceAll(ship);
+        // Stock that came with the ship was bought, not found.
+        _provenance.ClearEarned(ship);
 
         if (console.Comp.NewAccessLevels.Count > 0 && TryComp<AccessComponent>(targetId, out var access))
         {

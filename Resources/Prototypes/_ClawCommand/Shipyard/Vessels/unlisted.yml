@@ -5,7 +5,7 @@
   parent: BaseVesselHiddenLabel
   name: NCS Drakon
   description: A fast brawler with heavy armor and ballistic armaments.
-  price: 12350
+  price: 37050
   category: Medium
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/drakon.yml
@@ -19,7 +19,7 @@
   parent: BaseVesselHiddenLabel
   name: NCS Gadyuka
   description: A small attack craft, ideal for dealing with small threats.
-  price: 4880
+  price: 14640
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/gadyuka.yml
@@ -33,7 +33,7 @@
   parent: BaseVesselHiddenLabel
   name: NCS Natisk
   description: A tank with a layer of reinforced walls under its exterior hull, ensuring its able to send out obscene amounts of firepower.
-  price: 7940
+  price: 23820
   category: Medium
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/natisk.yml
@@ -46,7 +46,7 @@
   id: McDelivery
   name: DC McDelivery
   description: Fast food fast ship, bring the McCargo meals to the people
-  price: 1750
+  price: 5250
   category: Micro
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/mcdelivery.yml
@@ -59,7 +59,7 @@
   id: Alleycat
   name: AAA Bikeshed
   description: Questionably spaceworthy.
-  price: 5000
+  price: 15000
   category: Medium
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/alleycat.yml
@@ -68,7 +68,7 @@
   id: Cheetah
   name: AAA Bikeshed
   description: Questionably spaceworthy.
-  price: 5000
+  price: 15000
   category: Medium
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/cheetah.yml
@@ -77,7 +77,7 @@
   id: McBus
   name: AAA Bikeshed
   description: Questionably spaceworthy.
-  price: 5000
+  price: 15000
   category: Medium
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/mcbus.yml
@@ -86,7 +86,7 @@
   id: Cleric
   name: NSF Cleric
   description: Micro support vessel used for emergency rescues and first aid.
-  price: 3600
+  price: 10800
   category: Micro
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/cleric.yml
@@ -100,7 +100,7 @@
   id: Fighter
   name: NSF Fighter
   description: Micro attack vessel used for boarding and transport of prisoners.
-  price: 2700
+  price: 8100
   category: Micro
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/fighter.yml
@@ -114,7 +114,7 @@
   id: Rogue
   name: NSF Rogue
   description: Micro assault vessel with a toggle for going dark in deep space.
-  price: 10870
+  price: 32610
   category: Micro
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/rogue.yml
@@ -128,7 +128,7 @@
   id: Broom
   name: LVHI Broom
   description: A cramped yet reliable shuttle for providing janitorial services.
-  price: 2200
+  price: 6600
   category: Micro
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/broom.yml
@@ -142,7 +142,7 @@
   id: Chauffeur
   name: NC Chauffeur
   description: A small transport shuttle with space for 4 passengers. Comes with the latest audio entertainment technology.
-  price: 2650
+  price: 7950
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Civilian/pts.yml
@@ -156,7 +156,7 @@
   id: Duchess
   name: NT Duchess
   description: A mobile office and personal transport for the Harbor Master, based on the BB Bodkin.
-  price: 3850
+  price: 11550
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/duchess.yml
@@ -170,7 +170,7 @@
   id: Express
   name: FSC Express
   description: A small endurance shuttle for express logistics support in colony space.
-  price: 2850
+  price: 8550
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/express.yml
@@ -184,7 +184,7 @@
   id: Harbormaster
   name: LVHI Harbormaster
   description: A small tugboat. Manufactured by Langstad-Voigt Heavy Industries.
-  price: 4330
+  price: 12990
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/harbormaster.yml
@@ -197,7 +197,7 @@
   id: MailPod
   name: NC Mail Pod
   description: A cramped yet reliable shuttle for delivering packages.
-  price: 2050
+  price: 6150
   category: Micro
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/mailpod.yml
@@ -210,7 +210,7 @@
   id: Parcel
   name: NC Parcel
   description: A reliable shuttle for delivering mail and packages.
-  price: 2550
+  price: 7650
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/parcel.yml
@@ -223,7 +223,7 @@
   id: Watchdog
   name: SBI Watchdog
   description: "A refurbished and repainted older model of the NSF Templar for use for Mercenaries and 'repurposed' for the Station Guard, mind the gap."
-  price: 2750
+  price: 8250
   category: Small
   group: Custom
   shuttlePath: /Maps/_ClawCommand/Ships/Custom/watchdog.yml

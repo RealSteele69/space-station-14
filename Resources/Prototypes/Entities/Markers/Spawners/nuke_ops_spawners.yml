@@ -32,9 +32,8 @@
       weight: 0.5
     - id: ClothingBackpackDuffelSyndicateDecoyKitFilled
       weight: 0.75
-    - id: BriefcaseSyndieLobbyingBundleFilled
-      amount: !type:RangeNumberSelector
-        range: 1, 2
+    # Claw Command - no free Lobbying Bundles (7,500 spesos each) at the operatives' base: the one an uplink sells is
+    # the most any operative gets in a round.
     - id: ChameleonProjector
     - id: CameraBug
     - id: SyndicateJawsOfLife

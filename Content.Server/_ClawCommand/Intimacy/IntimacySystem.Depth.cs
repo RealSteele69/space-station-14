@@ -28,9 +28,6 @@ namespace Content.Server._ClawCommand.Intimacy;
 /// </remarks>
 public sealed partial class IntimacySystem
 {
-    private static readonly TimeSpan DepthCooldown = TimeSpan.FromSeconds(1.2);
-    private static readonly TimeSpan DepthAskCooldown = TimeSpan.FromSeconds(4);
-
     /// <summary>
     ///     Chance a running line is about how deep it is rather than only the pace.
     /// </summary>
@@ -154,48 +151,10 @@ public sealed partial class IntimacySystem
         return Loc.GetString(_loc.HasString(specific) ? specific : $"intimacy-depth-name-{Key(depth)}");
     }
 
-    private void OnSetDepth(EntityUid target, IntimacyPanelComponent comp, IntimacySetDepthMessage msg)
-    {
-        var actor = msg.Actor;
-        if (!TryGetSession(actor, target, out var session)
-            || session.Activity is not { } running
-            || !TryGetDepthInfo(session, running, out var info)
-            || !AvailableDepths(info).Contains(msg.Depth))
-        {
-            return;
-        }
-
-        var current = DepthOf(running, info);
-        if (msg.Depth == current)
-            return;
-
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
-        var now = _timing.CurTime;
-        if (now < me.NextDepth)
-            return;
-
-        var decider = DepthDecider(session, running, out _, out _);
-        if (actor != decider)
-        {
-            me.NextDepth = now + DepthAskCooldown;
-            AskDepth(session, info, actor, decider, current, msg.Depth);
-
-            // Asked of someone who says yes to everything: they give it.
-            if (AutoAccepts(decider))
-                SetDepth(session, running, info, decider, current, msg.Depth);
-
-            return;
-        }
-
-        me.NextDepth = now + DepthCooldown;
-        SetDepth(session, running, info, actor, current, msg.Depth);
-    }
-
     private void SetDepth(Session session, RunningActivity running, DepthInfo info, EntityUid decider,
         IntimacyDepth current, IntimacyDepth depth)
     {
         running.Depth = depth;
-        running.NextLine = _timing.CurTime + TimeSpan.FromSeconds(3);
         NarrateDepthChange(session, running, info, decider, current, depth);
         RefreshBoth(session);
 

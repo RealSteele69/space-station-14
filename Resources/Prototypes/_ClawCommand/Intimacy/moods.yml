@@ -1,8 +1,8 @@
-# Claw Command - moods of the intimacy panel. Players pick one; it changes how they react to being touched.
-# reactionChance: multiplies the chance to react at all. heat: added to how heated reactions are (heated moans
-# above 0.7). heated: sounds made from the panel by hand use their heated versions.
-# feelings: what reactions express in this mood, weighted (Content, Pleasure, Needy, Peak, Playful, Shy, Surprised,
-# Assertive, Restrained); empty lets the touch decide.
+# Claw Command - moods of the intimacy panel. Players pick one; it colours the sounds they make on their turn.
+# reactionChance: multiplies how often a sound comes with a line about how it feels. heat: makes their sounds louder
+# (x5 dB). heated: their sounds use the heated versions.
+# feelings: what those lines express in this mood, weighted (Content, Pleasure, Needy, Peak, Playful, Shy, Surprised,
+# Assertive, Restrained), among the feelings of the sound picked; empty lets the touch and the sound decide.
 # Text: intimacy-react-<id lower case>-N (reactions) and intimacy-mood-<id lower case>-N (switching to it), see
 # Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-reactions.ftl. Set textKey to use other keys.
 

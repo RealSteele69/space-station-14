@@ -109,6 +109,19 @@ public sealed class IntimacyTextTest
                 }
             }
 
+            // Turns: taking a moment, holding still (inside or not), staying inside after finishing, starting again.
+            Check("turns", "intimacy-turn-savour-1");
+            foreach (var prefix in new[] { "intimacy-held", "intimacy-held-after" })
+            {
+                Check("turns", $"{prefix}-1");
+                Check("turns", $"{prefix}-body-giving-1");
+                Check("turns", $"{prefix}-mouth-giving-1");
+                Check("turns", $"{prefix}-knot-giving-1");
+            }
+
+            foreach (var key in new[] { "body-taking", "mouth-taking", "knot-taking", "lead", "partner", "resume" })
+                Check("turns", $"intimacy-held-{key}-1");
+
             foreach (var mood in proto.EnumeratePrototypes<IntimacyMoodPrototype>())
             {
                 Check(mood.ID, mood.Name);

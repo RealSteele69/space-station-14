@@ -1,13 +1,13 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      MinSize="860 640"
-                      SetSize="1020 780">
+                      MinSize="880 660"
+                      SetSize="1060 820">
     <!-- Claw Command - the intimacy panel. Along the top everyone you're with; on the left the one picked, large (pick a
-         part on their body: names show near the mouse), your voices and the position under it; on the right your own
-         stance and mood in one strip, what's happening now (always there while it runs), and two tabs: Touch and
-         Together (plus Group with three or more). Text first; section colours carry the kind of thing (touch pink,
-         together red, positions violet, climax hot pink, group teal, you gold); icons only on a few obvious small
-         buttons; descriptions are tooltips. -->
+         part on their body: names show near the mouse) and the position under it; on the right your own stance and mood
+         in one strip, whose turn it is, and your turn in three steps: a sound, one thing to do (Touch, Keep going,
+         Climax, Together, Group, or just take a moment), and confirming it. Under it all, "happening now": the whole
+         scene in full sentences, everyone's last turn included. Text first; section colours carry the kind of thing
+         (touch pink, together red, positions violet, climax hot pink, group teal, you gold); descriptions are tooltips. -->
     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
         <!-- Closing the window (Escape, the x) while with someone asks first: it ends things with everyone in it. -->
         <PanelContainer Name="LeavePanel" StyleClasses="BackgroundDark" Visible="False">
@@ -41,8 +41,6 @@
                     <BoxContainer Name="PositionBox" Orientation="Horizontal" HorizontalExpand="True" />
                     <Button Name="TurnButton" />
                 </BoxContainer>
-                <Label Name="VoiceLabel" />
-                <GridContainer Name="VoiceGrid" Columns="4" HSeparationOverride="3" VSeparationOverride="3" />
             </BoxContainer>
             <!-- Everything to do -->
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
@@ -59,7 +57,6 @@
                 </PanelContainer>
                 <PanelContainer Name="SettingsPanel" StyleClasses="BackgroundDark" Visible="False">
                     <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="3">
-                        <CheckBox Name="AutoReactBox" />
                         <CheckBox Name="InvitesBox" />
                         <CheckBox Name="AutoAcceptBox" />
                         <CheckBox Name="NarrationFarBox" />
@@ -92,108 +89,154 @@
                         </BoxContainer>
                     </BoxContainer>
                 </PanelContainer>
-                <!-- What's happening now: pace, depth, climax and stop. Outside the tabs, so it never goes away while it runs. -->
-                <PanelContainer Name="RunningPanel" StyleClasses="BackgroundDark">
+                <!-- Whose turn it is, everyone in order, and (on your turn) the three steps; skipping a stalled turn. -->
+                <PanelContainer Name="TurnPanel" StyleClasses="BackgroundDark">
                     <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="5">
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <BoxContainer Name="RunningTitle" Orientation="Horizontal" HorizontalExpand="True" />
-                            <BoxContainer Name="StopHolder" Orientation="Horizontal" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <Label Name="TurnTitle" VerticalAlignment="Center" />
+                            <Label Name="TurnOrderLabel" HorizontalExpand="True" VerticalAlignment="Center" ClipText="True" />
+                            <BoxContainer Name="SkipHolder" Orientation="Horizontal" />
                         </BoxContainer>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <Label Name="PaceLabel" MinWidth="58" VerticalAlignment="Center" />
-                            <BoxContainer Name="PaceHolder" HorizontalExpand="True" />
-                        </BoxContainer>
-                        <BoxContainer Name="DepthRow" Orientation="Vertical" SeparationOverride="2">
-                            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                                <Label Name="DepthLabel" MinWidth="58" VerticalAlignment="Center" />
-                                <BoxContainer Name="DepthHolder" HorizontalExpand="True" />
-                            </BoxContainer>
-                            <Label Name="DepthHint" ClipText="True" />
-                        </BoxContainer>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <BoxContainer Name="ClimaxHolder" Orientation="Horizontal" HorizontalExpand="True" />
-                            <CheckBox Name="TogetherBox" VerticalAlignment="Center" />
-                        </BoxContainer>
-                        <!-- The ways to climax, only while opened with the Climax button above. -->
-                        <BoxContainer Name="ClimaxPanel" Orientation="Vertical" SeparationOverride="4" Visible="False">
-                            <Label Name="FinishHint" />
-                            <GridContainer Name="FinishGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" />
-                        </BoxContainer>
+                        <BoxContainer Name="StepBar" Orientation="Horizontal" SeparationOverride="4" />
                     </BoxContainer>
                 </PanelContainer>
-                <!-- Tab buttons with icons (the tab container's own titles can't draw them). -->
-                <BoxContainer Name="TabBar" Orientation="Horizontal" SeparationOverride="0" />
-                <TabContainer Name="Tabs" VerticalExpand="True">
-                    <!-- Touch -->
-                    <BoxContainer Name="TouchTab" Orientation="Vertical" Margin="6" SeparationOverride="6">
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <Label Name="FirmnessLabel" MinWidth="58" VerticalAlignment="Center" />
-                            <BoxContainer Name="FirmnessHolder" HorizontalExpand="True" />
-                        </BoxContainer>
-                        <BoxContainer Name="ZoneHeader" Orientation="Horizontal" SeparationOverride="6" />
-                        <Label Name="ZoneCoverLabel" ClipText="True" />
-                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                            <GridContainer Name="ActionGrid" Columns="4" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
-                        </ScrollContainer>
-                        <RichTextLabel Name="TouchHint" HorizontalExpand="True" />
+                <!-- What's running between you (and Stop, which works at any time). Pace and depth are set on your turn. -->
+                <PanelContainer Name="RunningPanel" StyleClasses="BackgroundDark">
+                    <BoxContainer Orientation="Horizontal" Margin="8 4" SeparationOverride="6">
+                        <BoxContainer Name="RunningTitle" Orientation="Horizontal" HorizontalExpand="True" />
+                        <BoxContainer Name="StopHolder" Orientation="Horizontal" />
                     </BoxContainer>
-                    <!-- Together: things to do, then positions as tiles with category filters -->
-                    <ScrollContainer Name="TogetherTab" HScrollEnabled="False">
-                        <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5" HorizontalExpand="True">
-                            <BoxContainer Name="ActivitiesTitle" Orientation="Horizontal" />
-                            <Label Name="NoActivitiesLabel" />
-                            <GridContainer Name="ActivityGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
-                            <Label Name="ActivitiesBlockedHint" />
-                            <BoxContainer Orientation="Horizontal" SeparationOverride="6" Margin="0 8 8 0">
-                                <BoxContainer Name="PositionsTitle" Orientation="Horizontal" HorizontalExpand="True" />
-                                <BoxContainer Name="LeaveHolder" Orientation="Horizontal" />
+                </PanelContainer>
+                <!-- The steps of a turn: one page each, and one for waiting while it's someone else's. -->
+                <TabContainer Name="Steps" VerticalExpand="True">
+                    <!-- 1: a sound, or none -->
+                    <BoxContainer Name="SoundStep" Orientation="Vertical" Margin="6" SeparationOverride="6">
+                        <BoxContainer Name="SoundTitle" Orientation="Horizontal" />
+                        <RichTextLabel Name="SoundHint" HorizontalExpand="True" />
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <GridContainer Name="VoiceGrid" Columns="4" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                        </ScrollContainer>
+                        <BoxContainer Name="SoundButtons" Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Right" />
+                    </BoxContainer>
+                    <!-- 2: one thing to do -->
+                    <BoxContainer Name="DoStep" Orientation="Vertical" SeparationOverride="4">
+                        <!-- Choice buttons (the tab container's own titles can't be coloured). -->
+                        <BoxContainer Name="TabBar" Orientation="Horizontal" SeparationOverride="0" />
+                        <TabContainer Name="Tabs" VerticalExpand="True">
+                            <!-- Touch: with what, where, how -->
+                            <BoxContainer Name="TouchTab" Orientation="Vertical" Margin="6" SeparationOverride="6">
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                    <Label Name="MeansLabel" MinWidth="58" VerticalAlignment="Center" />
+                                    <BoxContainer Name="MeansRow" Orientation="Horizontal" SeparationOverride="3" HorizontalExpand="True" />
+                                </BoxContainer>
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                    <Label Name="FirmnessLabel" MinWidth="58" VerticalAlignment="Center" />
+                                    <BoxContainer Name="FirmnessHolder" HorizontalExpand="True" />
+                                </BoxContainer>
+                                <BoxContainer Name="ZoneHeader" Orientation="Horizontal" SeparationOverride="6" />
+                                <Label Name="ZoneCoverLabel" ClipText="True" />
+                                <RichTextLabel Name="ZoneMeansLabel" HorizontalExpand="True" />
+                                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                                    <GridContainer Name="ActionGrid" Columns="4" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                                </ScrollContainer>
+                                <RichTextLabel Name="TouchHint" HorizontalExpand="True" />
                             </BoxContainer>
-                            <BoxContainer Name="CategoryRow" Orientation="Horizontal" SeparationOverride="2" />
-                            <!-- Picking a side, after clicking a position that has two. -->
-                            <PanelContainer Name="SidePanel" StyleClasses="BackgroundDark" Visible="False" Margin="0 0 8 0">
-                                <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="5">
-                                    <BoxContainer Name="SideTitle" Orientation="Horizontal" />
-                                    <BoxContainer Name="SideButtons" Orientation="Horizontal" SeparationOverride="4" />
+                            <!-- Keep going: pace (or holding still) and depth -->
+                            <BoxContainer Name="MoveTab" Orientation="Vertical" Margin="6" SeparationOverride="8">
+                                <BoxContainer Name="MoveTitle" Orientation="Horizontal" />
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                    <Label Name="PaceLabel" MinWidth="58" VerticalAlignment="Center" />
+                                    <BoxContainer Name="PaceHolder" HorizontalExpand="True" />
                                 </BoxContainer>
-                            </PanelContainer>
-                            <GridContainer Name="PositionGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
-                            <!-- Positions that don't work right now (hover for why), after the ones that do. -->
-                            <Label Name="BlockedPositionsLabel" Margin="0 6 0 0" />
-                            <GridContainer Name="BlockedPositionGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
-                        </BoxContainer>
-                    </ScrollContainer>
-                    <!-- Group -->
-                    <ScrollContainer Name="GroupTab" HScrollEnabled="False">
-                        <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="6" HorizontalExpand="True">
-                            <BoxContainer Name="GroupMembersTitle" Orientation="Horizontal" />
-                            <BoxContainer Name="GroupMemberList" Orientation="Vertical" SeparationOverride="2" Margin="8 0 0 0" />
-                            <PanelContainer Name="ArrangementPanel" StyleClasses="BackgroundDark">
-                                <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="4">
-                                    <RichTextLabel Name="ArrangementLabel" HorizontalExpand="True" />
-                                    <BoxContainer Name="LeaveArrangementHolder" Orientation="Horizontal" HorizontalAlignment="Right" />
-                                </BoxContainer>
-                            </PanelContainer>
-                            <PanelContainer Name="GroupRunningPanel" StyleClasses="BackgroundDark">
-                                <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="4">
+                                <BoxContainer Name="DepthRow" Orientation="Vertical" SeparationOverride="2">
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                                        <BoxContainer Name="GroupRunningTitle" Orientation="Horizontal" HorizontalExpand="True" />
-                                        <BoxContainer Name="GroupStopHolder" Orientation="Horizontal" />
+                                        <Label Name="DepthLabel" MinWidth="58" VerticalAlignment="Center" />
+                                        <BoxContainer Name="DepthHolder" HorizontalExpand="True" />
                                     </BoxContainer>
-                                    <RichTextLabel Name="GroupRunningLinks" />
-                                    <BoxContainer Name="GroupPaceHolder" HorizontalExpand="True" />
-                                    <Label Name="GroupClimaxHint" />
+                                    <Label Name="DepthHint" ClipText="True" />
                                 </BoxContainer>
-                            </PanelContainer>
-                            <BoxContainer Name="GroupActivitiesTitle" Orientation="Horizontal" />
-                            <GridContainer Name="GroupActivityGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
-                            <BoxContainer Name="ArrangementsTitle" Orientation="Horizontal" />
-                            <BoxContainer Name="ArrangementList" Orientation="Vertical" SeparationOverride="8" Margin="0 0 8 0" />
-                        </BoxContainer>
-                    </ScrollContainer>
+                                <Label Name="MoveHint" />
+                                <BoxContainer Name="MoveButtons" Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Right" />
+                            </BoxContainer>
+                            <!-- Climax: every way to finish that fits -->
+                            <BoxContainer Name="ClimaxTab" Orientation="Vertical" Margin="6" SeparationOverride="6">
+                                <Label Name="FinishHint" />
+                                <CheckBox Name="TogetherBox" />
+                                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                                    <GridContainer Name="FinishGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                                </ScrollContainer>
+                            </BoxContainer>
+                            <!-- Together: things to do, then positions as tiles with category filters -->
+                            <ScrollContainer Name="TogetherTab" HScrollEnabled="False">
+                                <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5" HorizontalExpand="True">
+                                    <BoxContainer Name="ActivitiesTitle" Orientation="Horizontal" />
+                                    <Label Name="NoActivitiesLabel" />
+                                    <GridContainer Name="ActivityGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                                    <Label Name="ActivitiesBlockedHint" />
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="6" Margin="0 8 8 0">
+                                        <BoxContainer Name="PositionsTitle" Orientation="Horizontal" HorizontalExpand="True" />
+                                        <BoxContainer Name="LeaveHolder" Orientation="Horizontal" />
+                                    </BoxContainer>
+                                    <BoxContainer Name="CategoryRow" Orientation="Horizontal" SeparationOverride="2" />
+                                    <!-- Picking a side, after clicking a position that has two. -->
+                                    <PanelContainer Name="SidePanel" StyleClasses="BackgroundDark" Visible="False" Margin="0 0 8 0">
+                                        <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="5">
+                                            <BoxContainer Name="SideTitle" Orientation="Horizontal" />
+                                            <BoxContainer Name="SideButtons" Orientation="Horizontal" SeparationOverride="4" />
+                                        </BoxContainer>
+                                    </PanelContainer>
+                                    <GridContainer Name="PositionGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                                    <!-- Positions that don't work right now (hover for why), after the ones that do. -->
+                                    <Label Name="BlockedPositionsLabel" Margin="0 6 0 0" />
+                                    <GridContainer Name="BlockedPositionGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                                </BoxContainer>
+                            </ScrollContainer>
+                            <!-- Group -->
+                            <ScrollContainer Name="GroupTab" HScrollEnabled="False">
+                                <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="6" HorizontalExpand="True">
+                                    <BoxContainer Name="GroupMembersTitle" Orientation="Horizontal" />
+                                    <BoxContainer Name="GroupMemberList" Orientation="Vertical" SeparationOverride="2" Margin="8 0 0 0" />
+                                    <PanelContainer Name="ArrangementPanel" StyleClasses="BackgroundDark">
+                                        <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="4">
+                                            <RichTextLabel Name="ArrangementLabel" HorizontalExpand="True" />
+                                            <BoxContainer Name="LeaveArrangementHolder" Orientation="Horizontal" HorizontalAlignment="Right" />
+                                        </BoxContainer>
+                                    </PanelContainer>
+                                    <PanelContainer Name="GroupRunningPanel" StyleClasses="BackgroundDark">
+                                        <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="4">
+                                            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                                <BoxContainer Name="GroupRunningTitle" Orientation="Horizontal" HorizontalExpand="True" />
+                                                <BoxContainer Name="GroupStopHolder" Orientation="Horizontal" />
+                                            </BoxContainer>
+                                            <RichTextLabel Name="GroupRunningLinks" />
+                                            <Label Name="GroupClimaxHint" />
+                                        </BoxContainer>
+                                    </PanelContainer>
+                                    <BoxContainer Name="GroupActivitiesTitle" Orientation="Horizontal" />
+                                    <GridContainer Name="GroupActivityGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
+                                    <BoxContainer Name="ArrangementsTitle" Orientation="Horizontal" />
+                                    <BoxContainer Name="ArrangementList" Orientation="Vertical" SeparationOverride="8" Margin="0 0 8 0" />
+                                </BoxContainer>
+                            </ScrollContainer>
+                        </TabContainer>
+                    </BoxContainer>
+                    <!-- 3: what the turn will be, and confirming it -->
+                    <BoxContainer Name="ConfirmStep" Orientation="Vertical" Margin="6" SeparationOverride="8">
+                        <BoxContainer Name="ConfirmTitle" Orientation="Horizontal" />
+                        <RichTextLabel Name="ConfirmLabel" HorizontalExpand="True" />
+                        <Control VerticalExpand="True" />
+                        <BoxContainer Name="ConfirmButtons" Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Right" />
+                    </BoxContainer>
+                    <!-- Someone else's turn: what still works meanwhile. -->
+                    <BoxContainer Name="WaitStep" Orientation="Vertical" Margin="6" SeparationOverride="6">
+                        <RichTextLabel Name="WaitLabel" HorizontalExpand="True" />
+                        <BoxContainer Name="WaitButtons" Orientation="Horizontal" SeparationOverride="4" />
+                    </BoxContainer>
                 </TabContainer>
-                <!-- Right now (what's going on at a glance) beside the narration, so nobody has to read back through it. -->
-                <BoxContainer Orientation="Horizontal" SeparationOverride="6" SetHeight="150">
-                    <PanelContainer StyleClasses="BackgroundDark" HorizontalExpand="True" SizeFlagsStretchRatio="1.8">
+                <!-- Happening now (the whole scene and everyone's last turn, in full) beside the narration log. Taller while
+                     it's someone else's turn: there's nothing to pick then, only to read. -->
+                <BoxContainer Name="NowRow" Orientation="Horizontal" SeparationOverride="6" MinHeight="210">
+                    <PanelContainer StyleClasses="BackgroundDark" HorizontalExpand="True" SizeFlagsStretchRatio="2.6">
                         <BoxContainer Orientation="Vertical" Margin="8 5" SeparationOverride="2">
                             <Label Name="NowTitle" />
                             <ScrollContainer VerticalExpand="True" HScrollEnabled="False">

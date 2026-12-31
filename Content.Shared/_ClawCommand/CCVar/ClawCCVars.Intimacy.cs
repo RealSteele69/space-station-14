@@ -45,12 +45,6 @@ public sealed partial class ClawCCVars
         CVarDef.Create("ic.intimacy_invites", true, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
 
     /// <summary>
-    /// Client setting: your character reacts by themselves (sounds and short lines) when touched.
-    /// </summary>
-    public static readonly CVarDef<bool> IntimacyAutoReact =
-        CVarDef.Create("ic.intimacy_auto_react", true, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
-
-    /// <summary>
     /// Client setting: how far the intimacy lines your character causes can be read. True: as far as an emote
     /// (10 tiles, line of sight). False: only right beside you, like a subtle message (2 tiles).
     /// </summary>
@@ -59,8 +53,15 @@ public sealed partial class ClawCCVars
 
     /// <summary>
     /// Per player: say yes to every suggestion partners make in the intimacy panel (positions, activities, coming
-    /// together, group arrangements and activities, depth). Off by default; the panels still need opening on each other.
+    /// together, group arrangements and activities, depth). On by default; the panels still need opening on each other,
+    /// and anyone can stop or ease out at any time.
     /// </summary>
     public static readonly CVarDef<bool> IntimacyAutoAccept =
-        CVarDef.Create("ic.intimacy_auto_accept", false, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
+        CVarDef.Create("ic.intimacy_auto_accept", true, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Seconds someone can take over their turn in the intimacy panel before the others may skip it. 0: never.
+    /// </summary>
+    public static readonly CVarDef<float> IntimacyTurnSkipSeconds =
+        CVarDef.Create("ic.intimacy_turn_skip_seconds", 60f, CVar.SERVERONLY);
 }

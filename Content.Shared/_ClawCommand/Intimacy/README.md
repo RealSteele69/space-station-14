@@ -2,8 +2,11 @@
 
 Claw Command's intimacy panel (the heart button when examining someone). Two players open it on each other, within
 one tile; nothing happens before that, and closing it on either side or stepping apart ends it. Positions and
-activities need the partner's yes. A player can have it open on up to three people at once (one window, a portrait
-per partner): everyone linked that way is one group of up to four, see "Groups" below.
+activities need the partner's yes (auto-accept, on by default, gives it in advance). A player can have it open on up
+to three people at once (one window, a portrait per partner): everyone linked that way is one group of up to four,
+see "Groups" below.
+
+It's turn based: nothing happens by itself, see "Turns" below.
 
 Almost everything is data. New content needs YAML and locale text; C# is only needed for new *kinds* of behaviour,
 and even then usually just a handler for one of the events below.
@@ -130,10 +133,10 @@ masks) blocks every touch but pressing close. The wardrobe tags `ShirtlessClothi
   with a posture (`Lying` lays them down in game), an optional fixed `view` of the partner, and `reach` (which zones
   each means reaches). `facing` turns them on entry; `requiresSeat` / `requiresWall` gate it; `activities` lists
   what can be done in it and who may lead.
-- **An activity:** add an `intimacyActivity` (paces, line intervals, rhythm `beatSound`, `climax: true` to allow
+- **An activity:** add an `intimacyActivity` (paces, rhythm `beatSound`, `lineSound`, `climax: true` to allow
   climaxing) and link it from positions.
-- **A mood:** add an `intimacyMood` (reaction chance, heat, the feelings reactions lean towards). It shows up in
-  the panel by itself.
+- **A mood:** add an `intimacyMood` (how often a sound comes with a line about how it feels, heat, the feelings those
+  lines lean towards). It shows up in the panel by itself.
 - **A voice:** add an `intimacyVoice`, either with `emote:` (uses the character's own emote sound, only offered if
   their voice set has it) or with its own sound sets.
 
@@ -206,23 +209,46 @@ Lines (`IntimacySystem.Depth.cs`): running `intimacy-activity-<id>-<anatomy>-<de
 `intimacy-depth-unknot-<role>-N`; asking `intimacy-depth-ask-...`; finishing `intimacy-finish-depth-<kind>-<depth>[-<amount>]-N`;
 climaxing `intimacy-climax-depth-<kind>-<depth>-<role>-N`. Text: `intimacy-depth.ftl`, `intimacy-depth-moments.ftl`.
 
+## Turns
+
+`IntimacySystem.Turns.cs`. Every group (a couple is a group of two) has one turn holder (`Group.Turn`); the turn goes
+round the members in order. Whoever opened the panel first goes first; someone joining waits for it to come round. A
+turn is one `IntimacyTurnMessage`: a voice (or none) and one action message (`IntimacyActMessage`,
+`IntimacyMoveMessage`, `IntimacyClimaxMessage`, `IntimacyProposePositionMessage`, `IntimacyProposeActivityMessage`,
+`IntimacyTurnPartnerMessage`, `IntimacyArrangeMessage`, `IntimacyGroupActivityMessage`) or none (taking a moment). Those
+action messages aren't subscribed on their own: they only run inside a turn, and each handler calls `TurnActed()` once
+it did something. While a turn runs `Narrate` collects the lines; the whole turn goes out as one chat line and is kept
+as the member's "last turn". A turn whose action fails (out of reach...) stays theirs. Stop, ease out, answering,
+stance/mood and linking work at any time. After `ic.intimacy_turn_skip_seconds` (60) the others may skip a stalled turn.
+
+Nothing runs by itself: no automatic activity lines, reactions or rhythm. Keeping an activity going (`IntimacyMoveMessage`:
+pace, depth, or holding still) gives one line (lead or partner side by who moves) and a short burst of its `beatSound`.
+Holding still (`RunningActivity.Held`, lines `intimacy-held-*` in `intimacy-turns.ftl`) also happens by itself after
+finishing inside or in a mouth: they stay inside until someone picks a pace again. A sound picked on one's turn plays and
+says its `intimacy-voice-*` line, sometimes with a reaction line (`intimacy-react-*`) whose feeling fits the sound.
+
+Sounds play louder for the people taking part (`PlayIntimate`, +6 dB) than for anyone else around. Touches without a
+sound of their own get one by what they're done with (kiss/lick, wet, rustle, press).
+
 ## The panel
 
 Text first, colour-coded: touch pink, together red, positions violet, climax hot pink, group teal, you gold. Your
 stance and mood are two dropdowns in a strip at the top (a mood also sets the feeling of your touches: `intent:` on
-the mood); what's happening now (pace and depth meters, climax menu, stop) is pinned above the tabs while it runs;
-two tabs below: Touch (firmness meter, the part picked on the body and what can be done to it) and Together (things to
-do, positions as tiles with category filters, a side picker for positions with two sides), plus Group with three or
-more. Parts are picked on the body only: names show near the mouse, the wheel switches between overlapping parts,
-parts out of view show as small buttons under it. Descriptions are tooltips. A few small obvious buttons carry a colour
-icon from `intimacy_icons.rsi` (Twemoji, CC-BY 4.0, only the icons used; `IntimacyStyle.Icon` looks them up by emoji).
+the mood). Under it, whose turn it is (and the order in a group; the holder's portrait is marked), what's running (with
+Stop), and the turn as three steps: 1 a sound or staying quiet, 2 one thing to do (Touch: "With" hands/mouth/body/tail/
+feet, firmness, the part and the action, each part saying what can reach it and why not; Keep going: hold still or a
+pace, depth; Climax; Together: activities and positions; Group; Take a moment), 3 confirm. Someone else's turn shows what
+still works meanwhile. Parts are picked on the body: names show near the mouse, the wheel switches between overlapping
+parts, parts out of view show as small buttons under it. Descriptions are tooltips. A few small obvious buttons carry a
+colour icon from `intimacy_icons.rsi` (Twemoji, CC-BY 4.0, only the icons used; `IntimacyStyle.Icon` looks them up by
+emoji).
 
-## Right now
+## Happening now
 
-The bottom of the panel has a "Right now" card beside the narration (`IntimacySystem.Now.cs`, lines in
-`IntimacyUiState.Now`): the position and your side, what's running (who leads, pace, depth), each person's latest touch
-for 12 seconds, a climax for 30 seconds, and in a group what the other pairs are doing. Stance and mood aren't repeated
-(they show by each name). Text: `intimacy-now-*` in `intimacy-ui.ftl`.
+The bottom of the panel has a "Happening now" card beside the narration (`IntimacySystem.Now.cs`, `IntimacyUiState.Now`),
+taller while it's someone else's turn: a heading and the full narration for where they are (`Session.PositionLine`),
+what's running and how (`Session.ActivityLine`), a climax for 90 seconds with everything said about it, everyone's last
+turn (theirs first, newest on top) and the other pairs of a group. Text: `intimacy-now-*` in `intimacy-ui.ftl`.
 
 ## Station AI holograms
 

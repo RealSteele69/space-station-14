@@ -12,12 +12,22 @@ namespace Content.Server._ClawCommand.Intimacy;
 
 /// <summary>
 ///     Positions and activities. Both need the partner's yes: one side proposes, the other accepts or declines.
-///     While an activity runs it narrates itself at its pace and plays its rhythm.
+///     A running activity never says or plays anything by itself: on their turn either of them keeps it going (a line
+///     and a short burst of its rhythm), holds still, or stops it.
 /// </summary>
 public sealed partial class IntimacySystem
 {
     private static readonly TimeSpan ProposalCooldown = TimeSpan.FromSeconds(2);
-    private static readonly TimeSpan FirstActivityLine = TimeSpan.FromSeconds(3.5);
+
+    /// <summary>
+    ///     How often a running activity checks it can still go on (clothes back on, a body changed).
+    /// </summary>
+    private static readonly TimeSpan ActivityCheckInterval = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    ///     Beats in the burst played when someone keeps it going, by pace (slow, steady, fast, frantic).
+    /// </summary>
+    private static readonly int[] BeatBursts = { 3, 4, 6, 8 };
 
     private void OnProposePosition(EntityUid target, IntimacyPanelComponent comp, IntimacyProposePositionMessage msg)
     {
@@ -49,6 +59,7 @@ public sealed partial class IntimacySystem
             FromRole = role,
             Expires = _timing.CurTime + ProposalLifetime,
         };
+        TurnActed();
 
         if (AutoAccepts(target))
         {
@@ -96,6 +107,7 @@ public sealed partial class IntimacySystem
             Variant = variant,
             Expires = _timing.CurTime + ProposalLifetime,
         };
+        TurnActed();
 
         if (AutoAccepts(target))
         {
@@ -111,8 +123,8 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
-    ///     One proposal at a time, and not too many in a row to the same partner. A click that can't do anything says
-    ///     why instead of doing nothing.
+    ///     One proposal at a time. (How often comes from the turns: one suggestion is a whole turn.) A click that
+    ///     can't do anything says why instead of doing nothing.
     /// </summary>
     private bool CanPropose(Session session, EntityUid actor)
     {
@@ -122,14 +134,6 @@ public sealed partial class IntimacySystem
             return false;
         }
 
-        var now = _timing.CurTime;
-        if (session.NextProposal.TryGetValue(actor, out var next) && now < next)
-        {
-            PopupTo(Loc.GetString("intimacy-proposal-too-soon"), actor, actor, PopupType.SmallCaution);
-            return false;
-        }
-
-        session.NextProposal[actor] = now + ProposalCooldown;
         return true;
     }
 
@@ -277,7 +281,9 @@ public sealed partial class IntimacySystem
             keys.AddRange(SizeKeys(posKey, sizeWords));
 
         keys.Add(posKey);
-        Narrate(session, roleA, PickLine(keys, PositionArgs(roleA, roleB)));
+        var line = PickLine(keys, PositionArgs(roleA, roleB));
+        session.PositionLine = line;
+        Narrate(session, roleA, line);
 
         // What they were doing carries on if it still works here (oral wherever a mouth still reaches); otherwise it
         // ends, and says so.
@@ -343,8 +349,8 @@ public sealed partial class IntimacySystem
             Id = activity.ID,
             Lead = lead,
             Pace = activity.Paces.Count > 0 ? activity.Paces[0] : IntimacyPace.Slow,
-            NextLine = now + FirstActivityLine,
-            NextBeat = now + TimeSpan.FromSeconds(0.8),
+            NextCheck = now + ActivityCheckInterval,
+            NextBeat = now + TimeSpan.FromSeconds(0.5),
             Variant = variant,
             Group = group,
         };
@@ -371,7 +377,12 @@ public sealed partial class IntimacySystem
                 keys.AddRange(SizeKeys(startKey, sizeWords));
 
             keys.Add(startKey);
-            Narrate(session, lead, PickLine(keys, ActivityArgs(lead, partner)));
+            var line = PickLine(keys, ActivityArgs(lead, partner));
+            session.ActivityLine = line;
+            Narrate(session, lead, line);
+
+            // It starts with a first few beats.
+            running.BeatsLeft = BeatBursts[0];
         }
 
         var startedLead = new IntimacyActivityStartedEvent(partner, activity.ID, true);
@@ -389,6 +400,7 @@ public sealed partial class IntimacySystem
             return;
 
         session.Activity = null;
+        session.ActivityLine = null;
 
         // One link of a group activity dropping out: the group decides whether the rest goes on.
         if (running.Group is { } group)
@@ -435,41 +447,150 @@ public sealed partial class IntimacySystem
         RefreshBoth(session);
     }
 
-    private void OnSetPace(EntityUid target, IntimacyPanelComponent comp, IntimacySetPaceMessage msg)
+    /// <summary>
+    ///     Keeping it going on one's turn: at a new pace or depth, or holding still. Either of the two can; the pace goes
+    ///     for both, the depth is the decider's (the other one asks for it).
+    /// </summary>
+    private void OnMove(EntityUid target, IntimacyPanelComponent comp, IntimacyMoveMessage msg)
     {
         var actor = msg.Actor;
         if (!TryGetSession(actor, target, out var session)
             || session.Activity is not { } running
-            || running.Pace == msg.Pace
             || !_proto.TryIndex(running.Id, out var activity)
-            || !activity.Paces.Contains(msg.Pace))
+            || msg.Pace is { } wanted && !activity.Paces.Contains(wanted)
+            || msg.Pace is { } defined && !Enum.IsDefined(defined)
+            || msg.Depth is { } depth && !Enum.IsDefined(depth))
         {
             return;
         }
 
-        if (running.Group != null)
+        TurnActed();
+        var lead = running.Lead;
+
+        // Part of something the whole group does: the group's pace, and now and then a line about all of them.
+        if (running.Group is { } groupRunning)
         {
-            SetGroupPace(actor, msg.Pace);
+            if (!msg.Hold && msg.Pace is { } groupPace && groupPace != running.Pace)
+                SetGroupPace(actor, groupPace);
+
+            if (msg.Depth is { } groupDepth)
+                ChangeDepth(session, running, actor, groupDepth);
+
+            if (msg.Hold)
+            {
+                Hold(session, running, actor);
+                return;
+            }
+
+            running.Held = false;
+            if (_groupOf.TryGetValue(actor, out var group)
+                && group.Arrangement is { } arrangement
+                && _proto.TryIndex(groupRunning.Id, out var groupProto)
+                && _random.Prob(groupProto.GroupLineChance))
+            {
+                NarrateGroup(group, actor,
+                    PickLine(GroupLineKeys(groupRunning, arrangement, Key(running.Pace)), CastArgs(arrangement.Cast, actor)));
+                Beat(session, running, activity);
+                return;
+            }
+
+            ActivityLine(session, running, activity, actor);
             return;
         }
 
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
-        var now = _timing.CurTime;
-        if (now < me.NextProposal)
+        if (msg.Depth is { } newDepth)
+            ChangeDepth(session, running, actor, newDepth);
+
+        if (msg.Hold)
+        {
+            Hold(session, running, actor);
             return;
+        }
 
-        me.NextProposal = now + TimeSpan.FromSeconds(1);
+        // Picking up again after holding still, or at a new pace.
+        var resumed = running.Held;
+        running.Held = false;
+        if (msg.Pace is { } pace && pace != running.Pace)
+        {
+            var faster = pace > running.Pace;
+            running.Pace = pace;
+            Narrate(session, actor, PickLine(new[] { $"intimacy-pace-{Key(pace)}", faster ? "intimacy-pace-faster" : "intimacy-pace-slower" },
+                PairArgs(actor, session.Other(actor))));
+        }
+        else if (resumed)
+        {
+            Narrate(session, actor, PickLine(new[] { "intimacy-held-resume" }, PairArgs(actor, session.Other(actor))));
+        }
 
-        var faster = msg.Pace > running.Pace;
-        running.Pace = msg.Pace;
-        running.NextLine = now + TimeSpan.FromSeconds(3);
-
-        Narrate(session, actor, PickLine(new[] { $"intimacy-pace-{Key(msg.Pace)}", faster ? "intimacy-pace-faster" : "intimacy-pace-slower" },
-            PairArgs(actor, target)));
-
+        ActivityLine(session, running, activity, actor);
         RefreshBoth(session);
     }
 
+    /// <summary>
+    ///     Sets or asks for a depth as part of keeping it going (see IntimacySystem.Depth).
+    /// </summary>
+    private void ChangeDepth(Session session, RunningActivity running, EntityUid actor, IntimacyDepth depth)
+    {
+        if (!TryGetDepthInfo(session, running, out var info) || !AvailableDepths(info).Contains(depth))
+            return;
+
+        var current = DepthOf(running, info);
+        if (depth == current)
+            return;
+
+        var decider = DepthDecider(session, running, out _, out _);
+        if (actor != decider)
+        {
+            AskDepth(session, info, actor, decider, current, depth);
+
+            // Asked of someone who says yes to everything: they give it.
+            if (AutoAccepts(decider))
+                SetDepth(session, running, info, decider, current, depth);
+
+            return;
+        }
+
+        SetDepth(session, running, info, actor, current, depth);
+    }
+
+    /// <summary>
+    ///     Holding still and staying inside: no rhythm, one line about being so close and so still.
+    /// </summary>
+    private void Hold(Session session, RunningActivity running, EntityUid actor)
+    {
+        running.Held = true;
+        running.BeatsLeft = 0;
+        var line = PickLine(HeldKeys(session, running, actor, after: false), PairArgs(actor, session.Other(actor)));
+        session.ActivityLine = line ?? session.ActivityLine;
+        Narrate(session, actor, line);
+        RefreshBoth(session);
+    }
+
+    /// <summary>
+    ///     Lines about holding still: while inside (by who's inside whom, body or mouth), else for the lead or partner.
+    ///     <paramref name="after"/>: right after finishing inside, staying there.
+    /// </summary>
+    private List<string> HeldKeys(Session session, RunningActivity running, EntityUid actor, bool after)
+    {
+        var keys = new List<string>(4);
+        var prefix = after ? "intimacy-held-after" : "intimacy-held";
+        if (TryGetDepthInfo(session, running, out var info))
+        {
+            if (DepthOf(running, info) == IntimacyDepth.Knot)
+                keys.Add($"{prefix}-knot-{DepthRole(info, actor)}");
+
+            keys.Add($"{prefix}-{KindKey(info.Into)}-{DepthRole(info, actor)}");
+        }
+
+        keys.Add($"{prefix}-{(actor == running.Lead ? "lead" : "partner")}");
+        keys.Add(prefix);
+        return keys;
+    }
+
+    /// <summary>
+    ///     Only checks it can still go on, every couple of seconds, and plays what's left of the last burst of rhythm.
+    ///     Lines come from turns.
+    /// </summary>
     private void TickActivity(Session session, RunningActivity running, TimeSpan now)
     {
         if (!_proto.TryIndex(running.Id, out var activity))
@@ -482,24 +603,21 @@ public sealed partial class IntimacySystem
         var partner = session.Other(lead);
 
         // Several beats at once in a group would drown each other out: they play a little quieter.
-        if (activity.BeatSound != null && now >= running.NextBeat)
+        if (running.BeatsLeft > 0 && !running.Held && activity.BeatSound != null && now >= running.NextBeat)
         {
+            running.BeatsLeft--;
             var volume = activity.Pick(activity.BeatVolumes, running.Pace, -8f) - (running.Group != null ? 3f : 0f);
-            _audio.PlayPvs(activity.BeatSound, partner,
+            PlayIntimate(activity.BeatSound, partner,
                 AudioParams.Default.WithVolume(volume).WithMaxDistance(9f).WithVariation(0.06f));
 
             var interval = activity.Pick(activity.BeatIntervals, running.Pace, 1f);
             running.NextBeat = now + TimeSpan.FromSeconds(interval * _random.NextFloat(0.9f, 1.1f));
         }
 
-        if (now < running.NextLine)
+        if (now < running.NextCheck)
             return;
 
-        // Several activities at once (a group, or someone with two partners) take turns talking, so the chat isn't
-        // flooded: each one speaks less often the more there are.
-        var concurrent = Math.Max(1, ConcurrentActivities(session));
-        var lineInterval = activity.Pick(activity.LineIntervals, running.Pace, 8f) * concurrent;
-        running.NextLine = now + TimeSpan.FromSeconds(lineInterval * _random.NextFloat(0.85f, 1.2f));
+        running.NextCheck = now + ActivityCheckInterval;
 
         // Clothes went back on, or a body changed: it can't go on like this.
         if (ActivityRequirementsBlocked(activity, lead, partner, lead) is { } gone)
@@ -508,21 +626,26 @@ public sealed partial class IntimacySystem
             PopupTo(ActivityRequirementsBlocked(activity, lead, partner, partner) ?? gone, partner, partner, PopupType.SmallCaution);
             StopActivity(session, null);
             RefreshBoth(session);
-            return;
         }
-
-        // In a group activity the group decides when each link speaks (TickGroupActivity).
-        if (running.Group != null)
-            return;
-
-        ActivityLine(session, running, activity);
     }
 
     /// <summary>
-    ///     One narrated beat of a running activity: a line from the lead or a reaction from the partner, reactions
-    ///     and tick effects.
+    ///     Starts a burst of rhythm for someone keeping it going.
     /// </summary>
-    private void ActivityLine(Session session, RunningActivity running, IntimacyActivityPrototype activity)
+    private void Beat(Session session, RunningActivity running, IntimacyActivityPrototype activity)
+    {
+        if (activity.BeatSound == null || running.Held)
+            return;
+
+        running.BeatsLeft = BeatBursts[Math.Clamp((int) running.Pace, 0, BeatBursts.Length - 1)];
+        running.NextBeat = _timing.CurTime;
+    }
+
+    /// <summary>
+    ///     <paramref name="speaker"/> keeps it going: a line from the lead's side or the partner's (how it feels at this
+    ///     depth, the bodies doing it, their stance), its sound and a burst of its rhythm, and its tick effects.
+    /// </summary>
+    private void ActivityLine(Session session, RunningActivity running, IntimacyActivityPrototype activity, EntityUid speaker)
     {
         var lead = running.Lead;
         var partner = session.Other(lead);
@@ -530,12 +653,19 @@ public sealed partial class IntimacySystem
         var anatomy = AnatomyFor(session, running);
         var anatomyId = anatomy != null ? $"{id}-{anatomy.Key}" : null;
         var keys = new List<string>(12);
-        var speaker = lead;
-        var other = partner;
-        var partnerLine = false;
+        var other = session.Other(speaker);
+
+        // The partner's side when it's their turn (and there are lines for it); the lead's otherwise.
+        var partnerLine = speaker != lead
+                          && (anatomyId != null && HasLines($"intimacy-activity-{anatomyId}-partner") || HasLines($"intimacy-activity-{id}-partner"));
+        if (!partnerLine)
+        {
+            speaker = lead;
+            other = partner;
+        }
 
         var roll = _random.NextFloat();
-        if (roll < 0.22f && StanceKey(lead) is { } stance
+        if (!partnerLine && roll < 0.22f && StanceKey(lead) is { } stance
             && (anatomyId != null && HasLines($"intimacy-activity-{anatomyId}-{stance}") || HasLines($"intimacy-activity-{id}-{stance}")))
         {
             if (anatomyId != null)
@@ -543,14 +673,7 @@ public sealed partial class IntimacySystem
 
             keys.Add($"intimacy-activity-{id}-{stance}");
         }
-        else if (roll < 0.47f
-                 && (anatomyId != null && HasLines($"intimacy-activity-{anatomyId}-partner") || HasLines($"intimacy-activity-{id}-partner")))
-        {
-            partnerLine = true;
-            speaker = partner;
-            other = lead;
-        }
-        else if (anatomy != null && _random.Prob(GenitalActivityLineChance))
+        else if (!partnerLine && anatomy != null && _random.Prob(GenitalActivityLineChance))
         {
             // The genitals it's all about: a knot, a sheath, how big.
             foreach (var featureKey in AnatomyFeatureKeys($"intimacy-activity-{anatomyId}", anatomy, lead, partner))
@@ -559,7 +682,7 @@ public sealed partial class IntimacySystem
                     keys.Add(featureKey);
             }
         }
-        else if (_random.Prob(SpeciesActivityChance))
+        else if (!partnerLine && _random.Prob(SpeciesActivityChance))
         {
             // The body it's all about: the partner's footpaws for a foot rub, the lead's own for footplay.
             var body = activity.AnatomyOf == IntimacyActivitySide.Lead ? lead : partner;
@@ -605,36 +728,19 @@ public sealed partial class IntimacySystem
             keys.Add($"intimacy-activity-{id}");
         }
 
-        Narrate(session, speaker, PickLine(keys, ActivityArgs(speaker, other)));
+        var line = PickLine(keys, ActivityArgs(speaker, other));
+        session.ActivityLine = line ?? session.ActivityLine;
+        Narrate(session, speaker, line);
 
-        if (activity.LineSound != null && _random.Prob(activity.LineSoundChance))
-            _audio.PlayPvs(activity.LineSound, partner, ActionSoundParams);
+        if (activity.LineSound != null)
+            PlayIntimate(activity.LineSound, partner, ActionSoundParams);
+
+        Beat(session, running, activity);
 
         ApplyEffects(activity.TickEffects, lead, partner);
         var tickLead = new IntimacyActivityTickEvent(partner, activity.ID, running.Pace, true);
         RaiseLocalEvent(lead, ref tickLead);
         var tickPartner = new IntimacyActivityTickEvent(lead, activity.ID, running.Pace, false);
         RaiseLocalEvent(partner, ref tickPartner);
-
-        // A hook may have ended the session or stopped the activity.
-        if (session.Ended || session.Activity != running)
-            return;
-
-        // Deeper runs hotter: reactions come a little more often, and stronger.
-        var depthHeat = DepthHeat(session, running);
-        var chance = activity.Pick(activity.ReactionChances, running.Pace, 0.4f) + depthHeat * 0.5f;
-        var heat = 0.3f + 0.15f * (int) running.Pace + depthHeat;
-
-        if (_random.Prob(chance))
-        {
-            React(session, partner, lead, PickFeeling(partner, null, IntimacyFirmness.Firm, activity.Feeling), heat,
-                null, _random.Prob(0.3f));
-        }
-
-        if (_random.Prob(chance * (activity.Mutual ? 1f : 0.55f)))
-        {
-            React(session, lead, partner, PickFeeling(lead, null, IntimacyFirmness.Firm, activity.Feeling), heat,
-                null, _random.Prob(0.2f));
-        }
     }
 }

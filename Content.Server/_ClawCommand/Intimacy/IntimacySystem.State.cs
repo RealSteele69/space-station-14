@@ -444,6 +444,11 @@ public sealed partial class IntimacySystem
                 Paces = runningProto.Paces,
                 ILead = running.Lead == actor,
                 Grouped = running.Group != null,
+                Held = running.Held,
+                CanPace = running.Group == null
+                          || _groupOf.TryGetValue(actor, out var paceGroup)
+                          && paceGroup.Arrangement is { } paceArrangement
+                          && paceArrangement.Cast.ContainsValue(actor),
                 VariantName = running.Variant is { } variantKey && ActivityVariants(runningProto, running.Lead, session.Other(running.Lead)).Count > 0
                     ? VariantName(runningProto, variantKey)
                     : null,
@@ -459,6 +464,7 @@ public sealed partial class IntimacySystem
             state.Voices.Add(new IntimacyVoiceOption { Voice = voice.ID });
 
         BuildNow(state, session, actor, partner);
+        state.Turn = BuildTurnState(actor);
 
         state.ClimaxBlocked = ClimaxBlocked(session, actor);
         state.CanClimax = state.ClimaxBlocked == null;

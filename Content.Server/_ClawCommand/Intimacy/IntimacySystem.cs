@@ -106,23 +106,15 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             subs.Event<BoundUIOpenedEvent>(OnPanelOpened);
             subs.Event<BoundUIClosedEvent>(OnPanelClosed);
             // Claw Command - a station AI acts through its character hologram: messages from its player act as the hologram.
-            subs.Event(AsBody<IntimacyActMessage>(OnAct));
-            subs.Event(AsBody<IntimacyProposePositionMessage>(OnProposePosition));
-            subs.Event(AsBody<IntimacyProposeActivityMessage>(OnProposeActivity));
+            // Everything that does something comes inside a turn (IntimacySystem.Turns); these work at any time.
+            subs.Event(AsBody<IntimacyTurnMessage>(OnTurn));
+            subs.Event(AsBody<IntimacySkipTurnMessage>(OnSkipTurn));
             subs.Event(AsBody<IntimacyRespondMessage>(OnRespond));
-            subs.Event(AsBody<IntimacySetPaceMessage>(OnSetPace));
-            subs.Event(AsBody<IntimacySetDepthMessage>(OnSetDepth));
             subs.Event(AsBody<IntimacyStopActivityMessage>(OnStopActivity));
             subs.Event(AsBody<IntimacyLeavePositionMessage>(OnLeavePosition));
             subs.Event(AsBody<IntimacySetStatusMessage>(OnSetStatus));
-            subs.Event(AsBody<IntimacyVoiceMessage>(OnVoice));
-            subs.Event(AsBody<IntimacyTurnPartnerMessage>(OnTurnPartner));
-            subs.Event(AsBody<IntimacyClimaxMessage>(OnClimax));
             subs.Event(AsBody<IntimacyLinkMessage>(OnLink));
-            subs.Event(AsBody<IntimacyArrangeMessage>(OnArrange));
-            subs.Event(AsBody<IntimacyGroupActivityMessage>(OnGroupActivity));
             subs.Event(AsBody<IntimacyGroupRespondMessage>(OnGroupRespond));
-            subs.Event(AsBody<IntimacyGroupPaceMessage>(OnGroupPace));
             subs.Event(AsBody<IntimacyGroupStopMessage>(OnGroupStop));
             subs.Event(AsBody<IntimacyGroupLeaveMessage>(OnGroupLeave));
         });
@@ -212,14 +204,18 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         /// </summary>
         public EntityUid RoleA;
 
-        public Proposal? Pending;
-        public RunningActivity? Activity;
+        /// <summary>
+        ///     Claw Command - how the narration put the position they're in, for the "happening now" card.
+        /// </summary>
+        public string? PositionLine;
 
         /// <summary>
-        ///     When each of them can suggest something to the other again. Per pair, so suggesting something to one
-        ///     partner never swallows a click meant for another.
+        ///     Claw Command - the latest line about what they're doing together, for the "happening now" card.
         /// </summary>
-        public readonly Dictionary<EntityUid, TimeSpan> NextProposal = new(2);
+        public string? ActivityLine;
+
+        public Proposal? Pending;
+        public RunningActivity? Activity;
 
         /// <summary>
         ///     Partners this session laid down, to stand back up when it ends.
@@ -259,7 +255,10 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         IntimacyFirmness Firmness,
         TimeSpan At);
 
-    private readonly record struct LastClimax(EntityUid Who, ProtoId<IntimacyFinishPrototype> Finish, TimeSpan At);
+    /// <summary>
+    ///     A climax, with everything said about it (how it felt, where it went), for the "happening now" card.
+    /// </summary>
+    private readonly record struct LastClimax(EntityUid Who, ProtoId<IntimacyFinishPrototype> Finish, TimeSpan At, string Text);
 
     private sealed class Proposal
     {
@@ -285,8 +284,23 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         public ProtoId<IntimacyActivityPrototype> Id;
         public EntityUid Lead;
         public IntimacyPace Pace;
-        public TimeSpan NextLine;
+
+        /// <summary>
+        ///     When to check again that it can still go on (clothes back on, a body changed).
+        /// </summary>
+        public TimeSpan NextCheck;
+
         public TimeSpan NextBeat;
+
+        /// <summary>
+        ///     Beats still to play from the last time someone kept it going: the rhythm only plays when someone moves.
+        /// </summary>
+        public int BeatsLeft;
+
+        /// <summary>
+        ///     Holding still, still inside: after finishing inside, or chosen. No rhythm until someone picks a pace.
+        /// </summary>
+        public bool Held;
 
         /// <summary>
         ///     The anatomy lines picked for it, when the bodies fit more than one.
@@ -412,6 +426,8 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             if (key.Actor == ent.Owner || key.Target == ent.Owner)
                 _lastSignature.Remove(key);
         }
+
+        _lastTurn.Remove(ent.Owner);
     }
 
     private List<EntityUid> OpenList(EntityUid actor)
@@ -457,8 +473,14 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
 
         // Anyone already with one of them hears that someone new joined.
         var before = GroupMembers(first).Concat(GroupMembers(second)).Where(u => u != first && u != second).Distinct().ToList();
+        var fresh = GroupMembers(first).Count == 0 && GroupMembers(second).Count == 0;
 
         RebuildGroups(first, second);
+
+        // A new couple: whoever opened the panel first goes first. Someone joining a group waits for the turn to come
+        // round to them.
+        if (fresh && _groupOf.TryGetValue(first, out var newGroup))
+            GiveTurn(newGroup, first);
 
         foreach (var uid in new[] { first, second })
         {
@@ -570,6 +592,13 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
                 RefreshPanel(uid, force: true);
         }
 
+        // Someone with nobody left doesn't carry their last turn into whatever comes next.
+        foreach (var uid in new[] { session.First, session.Second })
+        {
+            if (SessionsOf(uid).Count == 0)
+                _lastTurn.Remove(uid);
+        }
+
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
             $"Intimate session between {ToPrettyString(Player(session.First)):player} and {ToPrettyString(Player(session.Second)):player} ended");
     }
@@ -650,12 +679,6 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     private void TellAutoAccepted(EntityUid uid, string what)
     {
         PopupTo(Loc.GetString("intimacy-auto-accepted", ("what", what)), uid, uid, PopupType.Medium);
-    }
-
-    private bool AutoReacts(EntityUid uid)
-    {
-        return TryComp<ActorComponent>(Player(uid), out var actor)
-               && _netCfg.GetClientCVar(actor.PlayerSession.Channel, ClawCCVars.IntimacyAutoReact);
     }
 
     /// <summary>

@@ -39,10 +39,12 @@ public sealed partial class IntimacySystem
         public GroupRunning? Activity;
 
         /// <summary>
-        ///     When each member can suggest something to the whole group again (apart from what they suggest to one
-        ///     partner, so neither swallows the other's click).
+        ///     Claw Command - whose turn it is (see IntimacySystem.Turns), since when, and which turn it is.
         /// </summary>
-        public readonly Dictionary<EntityUid, TimeSpan> NextProposal = new();
+        public EntityUid? Turn;
+
+        public TimeSpan TurnSince;
+        public int TurnNumber;
     }
 
     private sealed class Arrangement
@@ -80,7 +82,6 @@ public sealed partial class IntimacySystem
         public ProtoId<IntimacyGroupActivityPrototype> Id;
         public Group Owner = default!;
         public IntimacyPace Pace;
-        public TimeSpan NextLine;
         public readonly List<Session> Links = new();
 
         /// <summary>
@@ -168,6 +169,20 @@ public sealed partial class IntimacySystem
 
             _groups.Add(group);
             newGroups.Add(group);
+
+            // Whoever's turn it was keeps it, if they're still in this group.
+            foreach (var old in oldGroups)
+            {
+                if (old.Turn is { } holder && members.Contains(holder))
+                {
+                    group.Turn = holder;
+                    group.TurnSince = old.TurnSince;
+                    group.TurnNumber = old.TurnNumber;
+                    break;
+                }
+            }
+
+            EnsureTurn(group);
         }
 
         foreach (var old in oldGroups)
@@ -420,6 +435,8 @@ public sealed partial class IntimacySystem
                 proposal.Waiting.Add(uid);
         }
 
+        TurnActed();
+
         // Everyone in it says yes to everything: nothing to wait for.
         if (proposal.Waiting.Count == 0)
         {
@@ -438,7 +455,7 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
-    ///     One group proposal at a time, and not too many in a row. A click that can't do anything says why.
+    ///     One group proposal at a time (how often comes from the turns). A click that can't do anything says why.
     /// </summary>
     private bool CanProposeToGroup(Group group, EntityUid actor)
     {
@@ -451,14 +468,6 @@ public sealed partial class IntimacySystem
             return false;
         }
 
-        var now = _timing.CurTime;
-        if (group.NextProposal.TryGetValue(actor, out var next) && now < next)
-        {
-            PopupTo(Loc.GetString("intimacy-proposal-too-soon"), actor, actor, PopupType.SmallCaution);
-            return false;
-        }
-
-        group.NextProposal[actor] = now + ProposalCooldown;
         return true;
     }
 
@@ -695,7 +704,18 @@ public sealed partial class IntimacySystem
             }
         }
 
-        NarrateGroup(group, by, PickLine(SlotKeys($"intimacy-arr-{Key(proto.ID)}", proto, cast, null), CastArgs(cast)));
+        var line = PickLine(SlotKeys($"intimacy-arr-{Key(proto.ID)}", proto, cast, null), CastArgs(cast));
+        NarrateGroup(group, by, line);
+
+        // Each pair in it sees the arrangement as it was put on their card.
+        foreach (var member in cast.Values)
+        {
+            foreach (var session in SessionsOf(member))
+            {
+                if (cast.ContainsValue(session.Other(member)))
+                    session.PositionLine = line;
+            }
+        }
         ClearCastingCache(group);
 
         _adminLog.Add(LogType.Intimacy, LogImpact.Low,
@@ -1063,6 +1083,8 @@ public sealed partial class IntimacySystem
                 proposal.Waiting.Add(uid);
         }
 
+        TurnActed();
+
         // Nobody else in it, or everyone in it says yes to everything: nothing to ask.
         if (proposal.Waiting.Count == 0)
         {
@@ -1179,7 +1201,6 @@ public sealed partial class IntimacySystem
             Id = proto.ID,
             Owner = group,
             Pace = proto.Paces.Count > 0 ? proto.Paces[0] : IntimacyPace.Slow,
-            NextLine = _timing.CurTime + TimeSpan.FromSeconds(4),
             AnatomyKey = GroupAnatomy(proto, arrangement.Cast)?.Key,
         };
 
@@ -1311,12 +1332,6 @@ public sealed partial class IntimacySystem
         RefreshGroup(running.Owner);
     }
 
-    private void OnGroupPace(EntityUid target, IntimacyPanelComponent comp, IntimacyGroupPaceMessage msg)
-    {
-        if (IsOpenOn(msg.Actor, target))
-            SetGroupPace(msg.Actor, msg.Pace);
-    }
-
     private void SetGroupPace(EntityUid actor, IntimacyPace pace)
     {
         if (!_groupOf.TryGetValue(actor, out var group)
@@ -1330,16 +1345,8 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
-        var now = _timing.CurTime;
-        if (now < me.NextProposal)
-            return;
-
-        me.NextProposal = now + TimeSpan.FromSeconds(1);
-
         var faster = pace > running.Pace;
         running.Pace = pace;
-        running.NextLine = now + TimeSpan.FromSeconds(3);
         foreach (var session in running.Links)
         {
             if (session.Activity is { } link && _proto.TryIndex(link.Id, out var linkProto))
@@ -1369,25 +1376,6 @@ public sealed partial class IntimacySystem
         return best;
     }
 
-    /// <summary>
-    ///     How many activities run around this session's people at once, for spacing out their lines.
-    /// </summary>
-    private int ConcurrentActivities(Session session)
-    {
-        var count = 0;
-        var seen = new HashSet<Session>();
-        foreach (var uid in new[] { session.First, session.Second })
-        {
-            foreach (var other in SessionsOf(uid))
-            {
-                if (other.Activity != null && seen.Add(other))
-                    count++;
-            }
-        }
-
-        return count;
-    }
-
     private void UpdateGroups(TimeSpan now)
     {
         if (_groups.Count == 0)
@@ -1407,30 +1395,7 @@ public sealed partial class IntimacySystem
                 RefreshGroup(group);
             }
 
-            if (group.Activity is { Ended: false } running)
-                TickGroupActivity(group, running, now);
         }
-    }
-
-    private void TickGroupActivity(Group group, GroupRunning running, TimeSpan now)
-    {
-        if (now < running.NextLine || !_proto.TryIndex(running.Id, out var proto) || group.Arrangement is not { } arrangement)
-            return;
-
-        var interval = proto.Pick(proto.LineIntervals, running.Pace, 7f);
-        running.NextLine = now + TimeSpan.FromSeconds(interval * _random.NextFloat(0.85f, 1.2f));
-
-        // A line about everyone, or one of the links speaks for itself.
-        if (running.Links.Count == 0 || _random.Prob(proto.GroupLineChance))
-        {
-            var speaker = _random.Pick(arrangement.Cast.Values.ToList());
-            NarrateGroup(group, speaker, PickLine(GroupLineKeys(running, arrangement, Key(running.Pace)), CastArgs(arrangement.Cast, speaker)));
-            return;
-        }
-
-        var session = _random.Pick(running.Links);
-        if (session.Activity is { } link && link.Group == running && _proto.TryIndex(link.Id, out var linkProto))
-            ActivityLine(session, link, linkProto);
     }
 
     /// <summary>

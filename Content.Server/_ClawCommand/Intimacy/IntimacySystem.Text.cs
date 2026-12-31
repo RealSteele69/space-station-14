@@ -304,12 +304,32 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
+    ///     Keeps a line for whatever wants it (the "happening now" card); inside a turn, holds it back to be said with
+    ///     the rest of the turn as one (true).
+    /// </summary>
+    private bool Collect(string text)
+    {
+        _capturedLines?.Add(text);
+        if (_turnLines == null)
+            return false;
+
+        _turnLines.Add(text);
+        return true;
+    }
+
+    /// <summary>
     ///     Says a line about the whole group: subtle chat from <paramref name="source"/>, every member's panel log.
     /// </summary>
     private void NarrateGroup(Group group, EntityUid source, string? text)
     {
         if (string.IsNullOrWhiteSpace(text))
             return;
+
+        if (Collect(text))
+        {
+            _adminLog.Add(LogType.Intimacy, LogImpact.Low, $"{ToPrettyString(Player(source)):player} (intimacy group): {text}");
+            return;
+        }
 
         _chat.SendIntimacyNarration(source, text, NarratesFar(source));
         foreach (var uid in group.Members)
@@ -328,6 +348,12 @@ public sealed partial class IntimacySystem
     {
         if (string.IsNullOrWhiteSpace(text))
             return;
+
+        if (Collect(text))
+        {
+            _adminLog.Add(LogType.Intimacy, LogImpact.Low, $"{ToPrettyString(Player(source)):player} (intimacy): {text}");
+            return;
+        }
 
         _chat.SendIntimacyNarration(source, text, NarratesFar(source));
 

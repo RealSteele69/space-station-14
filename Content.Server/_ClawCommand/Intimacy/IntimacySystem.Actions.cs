@@ -15,21 +15,28 @@ using Robust.Shared.Random;
 namespace Content.Server._ClawCommand.Intimacy;
 
 /// <summary>
-///     Touches, voices, reactions, stance and mood, turning the partner around and climaxing.
+///     Touches, voices, stance and mood, turning the partner around. Touches and sounds are made on one's turn
+///     (IntimacySystem.Turns); nobody reacts by themselves any more.
 /// </summary>
 public sealed partial class IntimacySystem
 {
-    private static readonly TimeSpan ActionCooldown = TimeSpan.FromSeconds(1.2);
-    private static readonly TimeSpan VoiceCooldown = TimeSpan.FromSeconds(2);
-    private static readonly TimeSpan ReactionVoiceCooldown = TimeSpan.FromSeconds(2.5);
     private static readonly TimeSpan StatusCooldown = TimeSpan.FromSeconds(1.5);
-    private static readonly TimeSpan TurnCooldown = TimeSpan.FromSeconds(1.5);
 
     private static readonly ProtoId<IntimacyVoicePrototype> MoanVoice = "Moan";
 
-    // Heard about as far as the narration is read (emote range): voices all the way, softer sounds a little less.
+    // Heard about as far as the narration is read (emote range): voices all the way, softer sounds a little less. The
+    // people taking part hear all of it louder (PlayIntimate).
     private static readonly AudioParams VoiceParams = AudioParams.Default.WithVolume(-3f).WithMaxDistance(10f).WithVariation(0.05f);
     private static readonly AudioParams ActionSoundParams = AudioParams.Default.WithVolume(-5f).WithMaxDistance(8f).WithVariation(0.08f);
+    private static readonly AudioParams SoftSoundParams = AudioParams.Default.WithVolume(-9f).WithMaxDistance(6f).WithVariation(0.1f);
+
+    // Touches without a sound of their own: lips sound like kisses (licks on the most intimate places), hands on bare
+    // genitals wet, anything else the rustle of skin and clothes, a body pressed close a soft thud.
+    private static readonly SoundSpecifier KissSound = new SoundCollectionSpecifier("IntimacyKiss");
+    private static readonly SoundSpecifier LickSound = new SoundCollectionSpecifier("IntimacyLick");
+    private static readonly SoundSpecifier WetSound = new SoundCollectionSpecifier("IntimacyWet");
+    private static readonly SoundSpecifier RustleSound = new SoundCollectionSpecifier("IntimacyRustle");
+    private static readonly SoundSpecifier PressSound = new SoundCollectionSpecifier("IntimacyPress");
 
     private void OnAct(EntityUid target, IntimacyPanelComponent comp, IntimacyActMessage msg)
     {
@@ -45,11 +52,7 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
         var now = _timing.CurTime;
-        if (now < me.NextAction)
-            return;
-
         var view = GetView(actor, target, session);
         var reach = GetReach(GetRole(session, actor), view);
         var cover = CoverLayers(zone, target);
@@ -60,20 +63,15 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        me.NextAction = now + ActionCooldown;
         session.Touches[actor] = new LastTouch(action.ID, zone.ID, msg.Firmness, now);
+        TurnActed();
 
         Narrate(session, actor, ComposeActionLine(session, actor, target, action, zone, msg.Firmness, msg.Intent, cover));
 
         if (action.Sound != null)
-            _audio.PlayPvs(action.Sound, target, ActionSoundParams);
-
-        var feeling = PickFeeling(target, action.Feeling, msg.Firmness, IntimacyFeeling.Pleasure);
-        if (_random.Prob(ReactionChance(target, zone, action, msg.Firmness)))
-        {
-            var heat = 0.25f + 0.2f * (int) msg.Firmness + zone.Sensitivity * 0.3f;
-            React(session, target, actor, feeling, heat, NarrationName(zone, target), _random.Prob(0.6f));
-        }
+            PlayIntimate(action.Sound, target, ActionSoundParams);
+        else
+            PlayTouchSound(action, zone, msg.Firmness, cover.Count == 0, target);
 
         ApplyEffects(action.Effects, actor, target);
         var performed = new IntimacyActionPerformedEvent(actor, target, action.ID, zone.ID, msg.Firmness, msg.Intent);
@@ -81,124 +79,39 @@ public sealed partial class IntimacySystem
         RaiseLocalEvent(target, ref performed);
     }
 
-    private float ReactionChance(EntityUid reactor, IntimacyZonePrototype zone, IntimacyActionPrototype action, IntimacyFirmness firmness)
-    {
-        var chance = 0.2f + zone.Sensitivity * 0.3f + action.Intensity * 0.2f + 0.08f * (int) firmness;
-        chance *= MoodOf(reactor).ReactionChance;
-
-        return Math.Clamp(chance, 0.05f, 0.9f);
-    }
-
     /// <summary>
-    ///     What a reaction expresses: the action's own feeling if it has one, else whatever the reactor's mood and
-    ///     stance say, else <paramref name="fallback"/>.
+    ///     The sound of a touch that has none of its own: by what it's done with and where.
     /// </summary>
-    private IntimacyFeeling PickFeeling(EntityUid reactor, IntimacyFeeling? actionFeeling, IntimacyFirmness firmness, IntimacyFeeling fallback)
+    private void PlayTouchSound(IntimacyActionPrototype action, IntimacyZonePrototype zone, IntimacyFirmness firmness, bool bare, EntityUid target)
     {
-        if (actionFeeling is { } forced && _random.Prob(0.75f))
-            return forced;
-
-        // The mood decides, if it leans towards any feelings.
-        if (PickWeighted(MoodOf(reactor).Feelings) is { } moodFeeling)
-            return moodFeeling;
-
-        if (TryComp<IntimacyParticipantComponent>(reactor, out var participant)
-            && participant.Stance == IntimacyStance.Dominant
-            && _random.Prob(0.35f))
+        var louder = (int) firmness * 2f;
+        switch (action.Means)
         {
-            return IntimacyFeeling.Assertive;
+            case IntimacyMeans.Mouth:
+                PlayIntimate(zone.Genital != null ? LickSound : KissSound, target, ActionSoundParams.WithVolume(ActionSoundParams.Volume - 2f + louder));
+                break;
+            case IntimacyMeans.Body:
+                PlayIntimate(PressSound, target, SoftSoundParams.WithVolume(SoftSoundParams.Volume + louder));
+                break;
+            default:
+                if (zone.Genital != null && bare)
+                    PlayIntimate(WetSound, target, ActionSoundParams.WithVolume(ActionSoundParams.Volume - 2f + louder));
+                else
+                    PlayIntimate(RustleSound, target, SoftSoundParams.WithVolume(SoftSoundParams.Volume + louder));
+                break;
         }
-
-        if (firmness == IntimacyFirmness.Rough)
-            return IntimacyFeeling.Pleasure;
-
-        return fallback;
     }
 
     /// <summary>
-    ///     <paramref name="reactor"/> reacts to <paramref name="toward"/>: a sound from their own voice and, when
-    ///     <paramref name="allowLine"/>, a short line. Nothing at all if their player turned reactions off.
+    ///     Plays one of <paramref name="uid"/>'s sounds: their own species sound when the voice is one, else the
+    ///     feminine or masculine set by their voice, heated when it runs hot. <paramref name="louder"/> in dB.
     /// </summary>
-    private void React(Session session, EntityUid reactor, EntityUid toward, IntimacyFeeling feeling, float heat, string? part, bool allowLine)
+    private void PlayVoice(EntityUid uid, IntimacyVoicePrototype voice, bool heated, float louder = 0f)
     {
-        if (!AutoReacts(reactor))
-            return;
-
-        var me = EnsureComp<IntimacyParticipantComponent>(reactor);
-        var now = _timing.CurTime;
-        var mood = MoodOf(reactor);
-        heat += mood.Heat;
-
-        IntimacyVoicePrototype? voice = null;
-        if (now >= me.NextReactionVoice)
-        {
-            voice = PickVoice(reactor, feeling);
-            if (voice != null)
-            {
-                PlayVoice(reactor, voice, heat >= 0.7f);
-                me.NextReactionVoice = now + ReactionVoiceCooldown;
-            }
-        }
-
-        if (!allowLine)
-            return;
-
-        var args = PairArgs(reactor, toward, ("part", part ?? string.Empty));
-
-        var keys = new List<string>(4);
-        if (voice != null && _random.Prob(0.5f))
-            keys.Add($"intimacy-voice-{Key(voice.ID)}");
-
-        if (StanceKey(toward) is { } theirStance && StanceKey(reactor) is { } myStance && _random.Prob(0.4f))
-            keys.Add($"intimacy-react-{theirStance}-{myStance}");
-
-        // Feeling small and treasured in someone's arms, or big and careful with them.
-        var sizeWords = SizeWords(reactor, toward, IntimacySizeAxis.Overall, standing: false);
-        if (RollSize(sizeWords, SizeReactionChance, cap: 0.6f))
-            keys.AddRange(SizeKeys("intimacy-react-size", sizeWords));
-
-        // A set mood colours every reaction; without one, the feeling of the touch does (giggles for tickles).
-        if (!mood.Default)
-            keys.Add($"intimacy-react-{mood.Key}");
-
-        keys.Add($"intimacy-react-{Key(feeling)}");
-        keys.Add("intimacy-react-neutral");
-
-        Narrate(session, reactor, PickLine(keys, args));
-    }
-
-    /// <summary>
-    ///     A voice of <paramref name="uid"/> that fits <paramref name="feeling"/>. Their own species sounds are
-    ///     preferred over the shared sets now and then, so a fox whines and a cat purrs.
-    /// </summary>
-    private IntimacyVoicePrototype? PickVoice(EntityUid uid, IntimacyFeeling feeling)
-    {
-        var available = AvailableVoices(uid).ToList();
-        var fitting = available.Where(v => v.Feelings.Contains(feeling)).ToList();
-        if (fitting.Count == 0)
-            fitting = available.Where(v => v.Feelings.Contains(IntimacyFeeling.Pleasure)).ToList();
-
-        if (fitting.Count == 0)
-            return null;
-
-        var own = fitting.Where(v => v.Emote != null).ToList();
-        if (own.Count > 0 && _random.Prob(0.55f))
-            return _random.Pick(own);
-
-        return _random.Pick(fitting);
-    }
-
-    private void PlayVoice(EntityUid uid, IntimacyVoicePrototype voice, bool heated)
-    {
+        var audioParams = VoiceParams.WithVolume(VoiceParams.Volume + louder + (heated ? 2f : 0f));
         if (voice.Emote is { } emote)
         {
-            if (TryComp<VocalComponent>(uid, out var vocal)
-                && vocal.EmoteSounds is { } soundsId
-                && _proto.TryIndex(soundsId, out var sounds))
-            {
-                _chat.TryPlayEmoteSound(uid, sounds, emote.Id, VoiceParams);
-            }
-
+            PlayEmoteVoice(uid, emote.Id, audioParams);
             return;
         }
 
@@ -208,8 +121,7 @@ public sealed partial class IntimacySystem
             : (heated ? voice.MasculineHeated ?? voice.Masculine : voice.Masculine);
 
         sound ??= voice.Feminine ?? voice.Masculine;
-        if (sound != null)
-            _audio.PlayPvs(sound, uid, VoiceParams);
+        PlayIntimate(sound, uid, audioParams);
     }
 
     /// <summary>
@@ -228,31 +140,6 @@ public sealed partial class IntimacySystem
             return false;
 
         return profile.Sex == Sex.Female || profile.Sex != Sex.Male && profile.Gender == Gender.Female;
-    }
-
-    private void OnVoice(EntityUid target, IntimacyPanelComponent comp, IntimacyVoiceMessage msg)
-    {
-        var actor = msg.Actor;
-        if (!TryGetSession(actor, target, out var session)
-            || !_proto.TryIndex(msg.Voice, out var voice)
-            || !AvailableVoices(actor).Contains(voice))
-        {
-            return;
-        }
-
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
-        var now = _timing.CurTime;
-        if (now < me.NextVoice)
-            return;
-
-        me.NextVoice = now + VoiceCooldown;
-        me.NextReactionVoice = now + ReactionVoiceCooldown;
-
-        var heated = MoodOf(actor).Heated
-                     || session.Activity is { Pace: >= IntimacyPace.Fast };
-
-        PlayVoice(actor, voice, heated);
-        Narrate(session, actor, PickLine(new[] { $"intimacy-voice-{Key(voice.ID)}" }, PairArgs(actor, target)));
     }
 
     private void OnSetStatus(EntityUid target, IntimacyPanelComponent comp, IntimacySetStatusMessage msg)
@@ -298,13 +185,6 @@ public sealed partial class IntimacySystem
         if (!TryGetSession(actor, target, out var session) || !_proto.Index(session.Position).CanTurnPartner)
             return;
 
-        var me = EnsureComp<IntimacyParticipantComponent>(actor);
-        var now = _timing.CurTime;
-        if (now < me.NextTurn)
-            return;
-
-        me.NextTurn = now + TurnCooldown;
-
         var view = GetLiveView(actor, target);
         var toActor = XformSystem.GetWorldPosition(actor) - XformSystem.GetWorldPosition(target);
         if (toActor.LengthSquared() < 0.0001f)
@@ -320,6 +200,8 @@ public sealed partial class IntimacySystem
             PopupTo(Loc.GetString("intimacy-turn-failed", ("target", Ident(target))), actor, actor, PopupType.SmallCaution);
             return;
         }
+
+        TurnActed();
 
         // Turning someone much lighter around takes nothing at all; someone much heavier has to let themselves be turned.
         var turnKey = facing ? "intimacy-turn-face" : "intimacy-turn-away";

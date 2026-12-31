@@ -19,11 +19,11 @@ namespace Content.Client._ClawCommand.Intimacy;
 /// <summary>
 ///     Claw Command - the intimacy panel. One window for everyone the player has it open on: their portraits along the
 ///     top, the one picked shown large on the left (their body is how a part is picked: names appear near the mouse),
-///     and on the right a strip with your own stance and mood, what's happening now (pace, depth, climax: always shown
-///     while it runs), and two tabs: Touch and Together (Group joins them with three or more). Colour icons and section
-///     colours carry the meaning; positions and activities are tiles; descriptions live in tooltips. Everything shown
-///     comes from the server's <see cref="IntimacyUiState"/> (one per partner); every button only asks the server,
-///     which checks it again.
+///     and on the right your own stance and mood, whose turn it is, and your turn as three steps: a sound (or none),
+///     one thing to do (Touch, Keep going, Climax, Together, Group, or just taking a moment) and confirming it, which
+///     sends it all as one turn. Under it, "happening now": the scene and everyone's last turn in full sentences.
+///     Section colours carry the meaning; descriptions live in tooltips. Everything shown comes from the server's
+///     <see cref="IntimacyUiState"/> (one per partner); every button only asks the server, which checks it again.
 /// </summary>
 [GenerateTypedNameReferences]
 public sealed partial class IntimacyWindow : FancyWindow
@@ -55,14 +55,19 @@ public sealed partial class IntimacyWindow : FancyWindow
     private readonly IntimacyMeter _firmnessMeter = new();
     private readonly IntimacyMeter _paceMeter = new();
     private readonly IntimacyMeter _depthMeter = new();
-    private readonly IntimacyMeter _groupPaceMeter = new();
     private readonly List<ProtoId<IntimacyMoodPrototype>> _moods = new();
     private readonly List<(Control Tab, IntimacyIconButton Button)> _tabButtons = new();
     private ProtoId<IntimacyMoodPrototype> _defaultMood;
 
     private readonly IntimacyIconButton _stopButton;
-    private readonly IntimacyIconButton _climaxToggle;
     private readonly IntimacyIconButton _leaveButton;
+    private readonly IntimacyIconButton _waitLeaveButton;
+    private readonly IntimacyIconButton _skipButton;
+    private readonly IntimacyIconButton _quietButton;
+    private readonly IntimacyIconButton _keepGoingButton;
+    private readonly IntimacyIconButton _confirmButton;
+    private readonly IntimacyIconButton _backButton;
+    private readonly IntimacyIconButton _savourButton;
     private readonly IntimacyIconButton _acceptButton;
     private readonly IntimacyIconButton _declineButton;
     private readonly IntimacyIconButton _alwaysAcceptButton;
@@ -94,7 +99,66 @@ public sealed partial class IntimacyWindow : FancyWindow
 
     private List<IntimacyPace> _paces = new();
     private List<IntimacyDepth> _depths = new();
-    private List<IntimacyPace> _groupPaces = new();
+
+    #region Turn draft
+
+    /// <summary>
+    ///     The step of the player's own turn on show.
+    /// </summary>
+    private TurnStep _step = TurnStep.Sound;
+
+    /// <summary>
+    ///     The turn the draft belongs to (<see cref="IntimacyTurnState.Number"/>): a new one starts over.
+    /// </summary>
+    private int _draftTurn = -1;
+
+    /// <summary>
+    ///     A sound (or staying quiet) was picked.
+    /// </summary>
+    private bool _voicePicked;
+
+    private ProtoId<IntimacyVoicePrototype>? _draftVoice;
+
+    /// <summary>
+    ///     Something to do was picked (null <see cref="_draftAction"/>: just taking a moment).
+    /// </summary>
+    private bool _actionPicked;
+
+    private BoundUserInterfaceMessage? _draftAction;
+
+    /// <summary>
+    ///     What the picked thing is, in words, for the confirm step.
+    /// </summary>
+    private string _draftText = string.Empty;
+
+    /// <summary>
+    ///     Whose panel the turn goes through: the partner it was picked for.
+    /// </summary>
+    private EntityUid? _draftPartner;
+
+    /// <summary>
+    ///     Sent, waiting to hear back: Confirm stays off until the next state.
+    /// </summary>
+    private bool _sent;
+
+    // Keep going: what's picked on the meters (null: as it is).
+    private IntimacyPace? _movePace;
+    private IntimacyDepth? _moveDepth;
+    private bool _moveHold;
+
+    /// <summary>
+    ///     Touch: only what's done with this (hands, mouth...). Null: everything.
+    /// </summary>
+    private IntimacyMeans? _means;
+
+    private enum TurnStep : byte
+    {
+        Sound,
+        Do,
+        Confirm,
+    }
+
+    #endregion
 
     /// <summary>
     ///     The position category shown in the tile grid; null for all of them.
@@ -124,6 +188,7 @@ public sealed partial class IntimacyWindow : FancyWindow
     private string _voiceSignature = string.Empty;
     private string _stripSignature = string.Empty;
     private string _groupSignature = string.Empty;
+    private string _nowSignature = string.Empty;
 
     public IntimacyWindow()
     {
@@ -140,36 +205,79 @@ public sealed partial class IntimacyWindow : FancyWindow
         _body.OnZoneClicked += SelectZone;
         _body.OnZoneHovered += _ => UpdateHoverLabel();
 
-        // Our own tab buttons, so they can carry an icon and their section's colour.
+        // The steps of a turn and the choices of the "do" step are pages without tab titles: the step bar and the
+        // choice buttons pick them.
+        Steps.TabsVisible = false;
         Tabs.TabsVisible = false;
         AddTab(TouchTab, "intimacy-ui-tab-touch", IntimacyStyle.Touch);
-        AddTab(TogetherTab, "intimacy-ui-tab-together", IntimacyStyle.Together);
+        AddTab(MoveTab, "intimacy-ui-tab-move", IntimacyStyle.Together);
+        AddTab(ClimaxTab, "intimacy-ui-tab-climax", IntimacyStyle.Climax);
+        AddTab(TogetherTab, "intimacy-ui-tab-together", IntimacyStyle.Positions);
         AddTab(GroupTab, "intimacy-ui-tab-group", IntimacyStyle.Group);
+        SetTabShown(MoveTab, false);
+        SetTabShown(ClimaxTab, false);
         SetTabShown(GroupTab, false);
         SelectTab(TouchTab);
+
+        // Doing nothing is a choice too: a moment to take it all in.
+        _savourButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-tab-savour"), Loc.GetString("intimacy-ui-savour-tooltip"),
+            IntimacyStyle.Me, fontSize: 13);
+        _savourButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
+        _savourButton.TextLabel.Align = Label.AlignMode.Center;
+        _savourButton.MinHeight = 30;
+        _savourButton.OnPressed += _ => Draft(null, Loc.GetString("intimacy-ui-draft-savour"));
+        TabBar.AddChild(_savourButton);
 
         StyleLabels();
 
         // Buttons that live for the whole window.
-        _stopButton = IntimacyStyle.Button("⏹", Loc.GetString("intimacy-ui-stop"), null, null, expand: false, iconSize: 16, fontSize: 11);
+        _stopButton = IntimacyStyle.Button("⏹", Loc.GetString("intimacy-ui-stop"), Loc.GetString("intimacy-ui-stop-tooltip"), null,
+            expand: false, iconSize: 16, fontSize: 11);
         _stopButton.OnPressed += _ => SendToSelected(new IntimacyStopActivityMessage());
         StopHolder.AddChild(_stopButton);
 
-        _climaxToggle = IntimacyStyle.Button("💦", Loc.GetString("intimacy-ui-climax-open"), null, IntimacyStyle.Climax, iconSize: 20, fontSize: 13);
-        _climaxToggle.ToggleMode = true;
-        _climaxToggle.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
-        _climaxToggle.OnToggled += args =>
-        {
-            ClimaxPanel.Visible = args.Pressed;
-            _climaxToggle.TextLabel.Text = Loc.GetString(args.Pressed ? "intimacy-ui-climax-close" : "intimacy-ui-climax-open");
-        };
-        ClimaxHolder.AddChild(_climaxToggle);
         TogetherBox.Text = Loc.GetString("intimacy-ui-together");
         TogetherBox.ToolTip = Loc.GetString("intimacy-ui-together-tooltip");
 
-        _leaveButton = IntimacyStyle.Button("↩", Loc.GetString("intimacy-ui-leave-position"), null, IntimacyStyle.Positions, expand: false, iconSize: 16, fontSize: 11);
+        _leaveButton = IntimacyStyle.Button("↩", Loc.GetString("intimacy-ui-leave-position"), Loc.GetString("intimacy-ui-anytime-tooltip"),
+            IntimacyStyle.Positions, expand: false, iconSize: 16, fontSize: 11);
         _leaveButton.OnPressed += _ => SendToSelected(new IntimacyLeavePositionMessage());
         LeaveHolder.AddChild(_leaveButton);
+
+        // While someone else takes their turn: easing out still works (stopping is on the running strip).
+        _waitLeaveButton = IntimacyStyle.Button("↩", Loc.GetString("intimacy-ui-leave-position"), Loc.GetString("intimacy-ui-anytime-tooltip"),
+            IntimacyStyle.Positions, expand: false, iconSize: 16, fontSize: 11);
+        _waitLeaveButton.OnPressed += _ => SendToSelected(new IntimacyLeavePositionMessage());
+        WaitButtons.AddChild(_waitLeaveButton);
+
+        _skipButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-skip-turn"), Loc.GetString("intimacy-ui-skip-turn-tooltip"),
+            IntimacyStyle.Ask, expand: false, fontSize: 11);
+        _skipButton.OnPressed += _ => SendToSelected(new IntimacySkipTurnMessage());
+        SkipHolder.AddChild(_skipButton);
+
+        // Step 1: no sound is a choice as well.
+        _quietButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-stay-quiet"), Loc.GetString("intimacy-ui-stay-quiet-tooltip"),
+            IntimacyStyle.Neutral, expand: false, fontSize: 12);
+        _quietButton.MinWidth = 140;
+        _quietButton.TextLabel.Align = Label.AlignMode.Center;
+        _quietButton.OnPressed += _ => PickVoice(null);
+        SoundButtons.AddChild(_quietButton);
+
+        // Keep going: the meters pick, this button takes it.
+        _keepGoingButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-keep-going"), null, IntimacyStyle.Together, expand: false, fontSize: 13);
+        _keepGoingButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
+        _keepGoingButton.MinWidth = 180;
+        _keepGoingButton.TextLabel.Align = Label.AlignMode.Center;
+        _keepGoingButton.OnPressed += _ => DraftMove();
+        MoveButtons.AddChild(_keepGoingButton);
+
+        // Step 3.
+        _backButton = AnswerButton("intimacy-ui-turn-back", IntimacyStyle.Neutral, 0.45f, () => GoStep(TurnStep.Do));
+        _confirmButton = AnswerButton("intimacy-ui-turn-confirm", AcceptTint, 0.6f, ConfirmTurn);
+        _confirmButton.MinWidth = 180;
+        _confirmButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
+        ConfirmButtons.AddChild(_backButton);
+        ConfirmButtons.AddChild(_confirmButton);
 
         // Questions: Accept and Decline side by side on the right; "always accept" apart on the left, quieter, so it
         // isn't hit by mistake on the way to either.
@@ -226,7 +334,8 @@ public sealed partial class IntimacyWindow : FancyWindow
         _autoAcceptToggle.OnPressed += _ => SetAutoAccept(!_cfg.GetCVar(ClawCCVars.IntimacyAutoAccept));
         AutoAcceptHolder.AddChild(_autoAcceptToggle);
 
-        _groupStopButton = IntimacyStyle.Button("⏹", Loc.GetString("intimacy-ui-stop"), null, null, expand: false, iconSize: 16, fontSize: 11);
+        _groupStopButton = IntimacyStyle.Button("⏹", Loc.GetString("intimacy-ui-stop"), Loc.GetString("intimacy-ui-stop-tooltip"), null,
+            expand: false, iconSize: 16, fontSize: 11);
         _groupStopButton.OnPressed += _ => OnSendGroup?.Invoke(new IntimacyGroupStopMessage());
         GroupStopHolder.AddChild(_groupStopButton);
 
@@ -237,8 +346,9 @@ public sealed partial class IntimacyWindow : FancyWindow
         // Turning them around is a small icon button (its name on hover), so the position line keeps its room.
         TurnButton.Label.Visible = false;
         TurnButton.AddChild(IntimacyStyle.IconControl("🔄", 18));
-        TurnButton.ToolTip = Loc.GetString("intimacy-ui-turn");
-        TurnButton.OnPressed += _ => SendToSelected(new IntimacyTurnPartnerMessage());
+        TurnButton.ToolTip = Loc.GetString("intimacy-ui-turn-tooltip");
+        TurnButton.OnPressed += _ => Draft(new IntimacyTurnPartnerMessage(), Loc.GetString("intimacy-ui-draft-turn",
+            ("name", _state?.PartnerName ?? string.Empty)));
 
         SettingsButton.Label.Visible = false;
         SettingsButton.AddChild(IntimacyStyle.IconControl("⚙", 18));
@@ -254,26 +364,25 @@ public sealed partial class IntimacyWindow : FancyWindow
         };
         UpdateFirmness();
 
+        // Keep going: the first segment holds still, the rest are the paces. Picking only picks; the button takes it.
         PaceHolder.AddChild(_paceMeter);
         _paceMeter.OnPicked += index =>
         {
-            if (index < _paces.Count)
-                SendToSelected(new IntimacySetPaceMessage(_paces[index]));
+            if (_state?.Running is { CanPace: false })
+                return;
+
+            _moveHold = index == 0;
+            _movePace = index > 0 && index - 1 < _paces.Count ? _paces[index - 1] : null;
+            RebuildMove();
         };
 
         DepthHolder.AddChild(_depthMeter);
         _depthMeter.OnPicked += index =>
         {
             if (index < _depths.Count)
-                SendToSelected(new IntimacySetDepthMessage(_depths[index]));
-        };
+                _moveDepth = _depths[index];
 
-        GroupPaceHolder.AddChild(_groupPaceMeter);
-        // Someone watching sees the group's pace but can't set it (the tooltips say so).
-        _groupPaceMeter.OnPicked += index =>
-        {
-            if (index < _groupPaces.Count && _group?.Running is { Mine: true })
-                OnSendGroup?.Invoke(new IntimacyGroupPaceMessage(_groupPaces[index]));
+            RebuildMove();
         };
 
         // You: stance and mood as two small dropdowns; what they do on hover.
@@ -306,14 +415,6 @@ public sealed partial class IntimacyWindow : FancyWindow
 
         UpdateYouStrip(IntimacyStance.None, _defaultMood);
 
-        AutoReactBox.Text = Loc.GetString("intimacy-ui-auto-react");
-        AutoReactBox.Pressed = _cfg.GetCVar(ClawCCVars.IntimacyAutoReact);
-        AutoReactBox.OnToggled += args =>
-        {
-            _cfg.SetCVar(ClawCCVars.IntimacyAutoReact, args.Pressed);
-            _cfg.SaveToFile();
-        };
-
         InvitesBox.Text = Loc.GetString("intimacy-ui-invites");
         InvitesBox.Pressed = _cfg.GetCVar(ClawCCVars.IntimacyInvites);
         InvitesBox.OnToggled += args =>
@@ -341,6 +442,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         ProposalPanel.Visible = false;
         GroupProposalPanel.Visible = false;
         RunningPanel.Visible = false;
+        TurnPanel.Visible = false;
         TurnButton.Visible = false;
         _leaveButton.Visible = false;
         OffViewRow.Visible = false;
@@ -365,7 +467,9 @@ public sealed partial class IntimacyWindow : FancyWindow
         Style(OffViewLabel, IntimacyStyle.SubText, 10);
         Style(FirmnessLabel, IntimacyStyle.SubText);
         Style(ZoneCoverLabel, IntimacyStyle.SubText, 10);
-        Style(VoiceLabel, IntimacyStyle.SubText, 10);
+        Style(MeansLabel, IntimacyStyle.SubText);
+        Style(MoveHint, IntimacyStyle.SubText, 10);
+        Style(TurnOrderLabel, IntimacyStyle.SubText, 11);
         Style(ActivitiesBlockedHint, IntimacyStyle.SubText, 10);
         Style(BlockedPositionsLabel, IntimacyStyle.SubText, 10);
         Style(PaceLabel, IntimacyStyle.SubText);
@@ -376,7 +480,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         Style(GroupClimaxHint, IntimacyStyle.SubText, 10);
 
         FirmnessLabel.Text = Loc.GetString("intimacy-ui-firmness");
-        VoiceLabel.Text = Loc.GetString("intimacy-ui-voice");
+        MeansLabel.Text = Loc.GetString("intimacy-ui-means");
         ActivitiesBlockedHint.Text = Loc.GetString("intimacy-ui-blocked-hint");
         BlockedPositionsLabel.Text = Loc.GetString("intimacy-ui-positions-blocked");
         PaceLabel.Text = Loc.GetString("intimacy-ui-pace");
@@ -395,6 +499,9 @@ public sealed partial class IntimacyWindow : FancyWindow
         PositionsTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-section-positions"), IntimacyStyle.Positions));
         GroupMembersTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-group-members"), IntimacyStyle.Group));
         GroupActivitiesTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-group-activities"), IntimacyStyle.Group));
+        SoundTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-sound-title"), IntimacyStyle.Touch));
+        MoveTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-move-title"), IntimacyStyle.Together));
+        ConfirmTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-confirm-title"), IntimacyStyle.Me));
     }
 
     /// <summary>
@@ -519,13 +626,14 @@ public sealed partial class IntimacyWindow : FancyWindow
 
     private void SelectPartner(EntityUid partner)
     {
-        // What was opened for the last one doesn't carry over: a climax meant for them can't land on someone else.
+        // What was set for the last one doesn't carry over: coming together with them isn't with someone else. A
+        // picked turn stays picked (the confirm step says who it's with).
         if (_selectedPartner != partner)
         {
-            _climaxToggle.Pressed = false;
-            ClimaxPanel.Visible = false;
-            _climaxToggle.TextLabel.Text = Loc.GetString("intimacy-ui-climax-open");
             TogetherBox.Pressed = false;
+            _movePace = null;
+            _moveDepth = null;
+            _moveHold = false;
         }
 
         _selectedPartner = partner;
@@ -533,7 +641,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         _sideChoice = null;
         _body.SetEntity(partner);
         _state = _states.GetValueOrDefault(partner);
-        _zoneSignature = _positionSignature = _activitySignature = _voiceSignature = string.Empty;
+        _zoneSignature = _positionSignature = _activitySignature = _voiceSignature = _nowSignature = string.Empty;
         if (_state != null)
             Render();
 
@@ -557,7 +665,8 @@ public sealed partial class IntimacyWindow : FancyWindow
         foreach (var partner in _partners)
         {
             var state = _states.GetValueOrDefault(partner);
-            sb.Append(partner).Append(state?.PartnerName).Append(state?.Connected).Append(AsksMe(state)).Append(state?.Drifting != null).Append(';');
+            sb.Append(partner).Append(state?.PartnerName).Append(state?.Connected).Append(AsksMe(state)).Append(state?.Drifting != null)
+                .Append(HasTurn(partner)).Append(';');
         }
 
         if (_group != null)
@@ -606,12 +715,14 @@ public sealed partial class IntimacyWindow : FancyWindow
             var name = state?.PartnerName ?? _entMan.GetComponentOrNull<MetaDataComponent>(partner)?.EntityName ?? "?";
             var asks = AsksMe(state);
             var drifting = state is { Connected: true, Drifting: not null };
+            var theirTurn = HasTurn(partner);
             content.AddChild(IntimacyStyle.IconControl(asks ? "❓" : state is { Connected: true } ? "💞" : "⏳", 16));
             var label = IntimacyStyle.Label(
                 asks ? Loc.GetString("intimacy-ui-chip-asks", ("name", name))
                 : drifting ? Loc.GetString("intimacy-ui-chip-drifting", ("name", name))
+                : theirTurn ? Loc.GetString("intimacy-ui-chip-turn", ("name", name))
                 : name,
-                asks || drifting ? IntimacyStyle.Ask : state is { Connected: false } ? IntimacyStyle.Dim : IntimacyStyle.Text);
+                asks || drifting ? IntimacyStyle.Ask : theirTurn ? IntimacyStyle.Me : state is { Connected: false } ? IntimacyStyle.Dim : IntimacyStyle.Text);
             label.VerticalAlignment = VAlignment.Center;
             content.AddChild(label);
             button.AddChild(content);
@@ -668,6 +779,15 @@ public sealed partial class IntimacyWindow : FancyWindow
     }
 
     /// <summary>
+    ///     It's <paramref name="partner"/>'s turn (marked on their portrait, so a group sees who's up).
+    /// </summary>
+    private bool HasTurn(EntityUid partner)
+    {
+        var turn = _states.Values.Select(s => s.Turn).FirstOrDefault(t => t != null);
+        return turn is { Mine: false } && _entMan.GetEntity(turn.HolderEntity) == partner;
+    }
+
+    /// <summary>
     ///     The partner suggested something and waits for the player's answer.
     /// </summary>
     private static bool AsksMe(IntimacyUiState? state)
@@ -690,6 +810,7 @@ public sealed partial class IntimacyWindow : FancyWindow
     {
         _states[partner] = state;
         _group = state.Group;
+        _sent = false;
         if (!_partners.Contains(partner))
             _partners.Add(partner);
 
@@ -703,6 +824,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         {
             RebuildGroup();
             UpdateProposal();
+            UpdateTurn();
         }
 
         RebuildStrip();
@@ -734,7 +856,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         if (_selectedZone != null && state.Zones.All(z => z.Zone != _selectedZone))
             _selectedZone = null;
 
-        _body.Update(state.View, state.Connected, state.Zones, _selectedZone);
+        UpdateBody();
 
         PositionBox.RemoveAllChildren();
         PositionBox.AddChild(IntimacyStyle.IconLabel(null, PositionText(state), IntimacyStyle.Positions, 11, clip: true));
@@ -749,18 +871,30 @@ public sealed partial class IntimacyWindow : FancyWindow
         RebuildGroup();
         RebuildNow(state);
         UpdateHoverLabel();
+        UpdateTurn();
     }
 
     /// <summary>
-    ///     Claw Command - the "right now" card: one line per thing going on, a small coloured label for what it's about
-    ///     (the same colours as the rest of the panel) and the line itself. Touches and climaxes drop off on their own.
+    ///     Claw Command - the "happening now" card: each part a coloured heading (the same colours as the rest of the
+    ///     panel) with the scene in full sentences under it: where you are, what you're doing and how, a climax just now,
+    ///     and everyone's last turn, theirs first.
     /// </summary>
     private void RebuildNow(IntimacyUiState state)
     {
         NowTitle.Text = Loc.GetString("intimacy-now-title");
-        NowTitle.FontOverride = IntimacyStyle.Font(12, bold: true);
+        NowTitle.FontOverride = IntimacyStyle.Font(13, bold: true);
         NowTitle.FontColorOverride = IntimacyStyle.Text;
 
+        var sb = new StringBuilder();
+        sb.Append(_selectedPartner).Append(state.Connected).Append(state.Waiting).Append('|');
+        foreach (var line in state.Now)
+            sb.Append(line.Kind).Append(line.Title).Append(line.Text).Append(';');
+
+        var signature = sb.ToString();
+        if (signature == _nowSignature)
+            return;
+
+        _nowSignature = signature;
         NowList.RemoveAllChildren();
         if (!state.Connected)
         {
@@ -770,31 +904,32 @@ public sealed partial class IntimacyWindow : FancyWindow
 
         foreach (var line in state.Now)
         {
-            var (label, color) = line.Kind switch
+            var color = line.Kind switch
             {
-                IntimacyNowKind.Position => ("intimacy-now-kind-position", IntimacyStyle.Positions),
-                IntimacyNowKind.Doing => ("intimacy-now-kind-doing", IntimacyStyle.Together),
-                IntimacyNowKind.Touch => ("intimacy-now-kind-touch", IntimacyStyle.Touch),
-                IntimacyNowKind.Climax => ("intimacy-now-kind-climax", IntimacyStyle.Climax),
-                _ => ("intimacy-now-kind-group", IntimacyStyle.Group),
+                IntimacyNowKind.Position => IntimacyStyle.Positions,
+                IntimacyNowKind.Doing => IntimacyStyle.Together,
+                IntimacyNowKind.TheirTurn => IntimacyStyle.Touch,
+                IntimacyNowKind.MyTurn => IntimacyStyle.Me,
+                IntimacyNowKind.Climax => IntimacyStyle.Climax,
+                _ => IntimacyStyle.Group,
             };
 
-            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
-            var kind = IntimacyStyle.Label(Loc.GetString(label), color, 10, bold: true);
-            kind.MinWidth = 58;
-            kind.VerticalAlignment = VAlignment.Top;
-            row.AddChild(kind);
-
-            // Wrapped, not cut: with a group the lines name who they're about and run long.
-            var text = new RichTextLabel { HorizontalExpand = true, VerticalAlignment = VAlignment.Top };
+            // Wrapped, never cut: the heading, then the scene as the narration put it.
+            var text = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(0, 2, 0, 4) };
             var message = new FormattedMessage();
-            message.PushColor(IntimacyStyle.Text);
-            message.AddText(line.Text);
+            message.PushColor(color);
+            message.AddMarkupOrThrow(string.Concat("[bold]", FormattedMessage.EscapeText(line.Title), "[/bold]"));
             message.Pop();
-            text.SetMessage(message);
-            row.AddChild(text);
+            if (!string.IsNullOrWhiteSpace(line.Text))
+            {
+                message.PushNewline();
+                message.PushColor(IntimacyStyle.Text);
+                message.AddText(line.Text);
+                message.Pop();
+            }
 
-            NowList.AddChild(row);
+            text.SetMessage(message);
+            NowList.AddChild(text);
         }
     }
 
@@ -949,6 +1084,333 @@ public sealed partial class IntimacyWindow : FancyWindow
                 ("role", Loc.GetString(position.GetRole(state.MyRole).Name)));
     }
 
+    #region Turn
+
+    /// <summary>
+    ///     Whose turn it is (the same in every panel of the group), while connected to the partner shown.
+    /// </summary>
+    private IntimacyTurnState? CurrentTurn => _state is { Connected: true } ? _state.Turn : null;
+
+    /// <summary>
+    ///     Shows whose turn it is and, on the player's own, the step they're at; a new turn starts over at the sound.
+    ///     Someone else's turn shows what still works meanwhile, and the "happening now" card gets the room.
+    /// </summary>
+    private void UpdateTurn()
+    {
+        var turn = CurrentTurn;
+        TurnPanel.Visible = turn != null;
+        if (turn == null)
+        {
+            ShowStep(WaitStep);
+            SetWaitText(_state is { Connected: false } ? _state.Waiting ?? string.Empty : string.Empty, null);
+            _waitLeaveButton.Visible = false;
+            SetNowTall(true);
+            return;
+        }
+
+        if (turn.Mine && turn.Number != _draftTurn)
+        {
+            _draftTurn = turn.Number;
+            ResetDraft();
+
+            // Something going on between you: carrying on is the likeliest thing to do.
+            SelectTab(_state?.Running != null ? MoveTab : TouchTab);
+        }
+
+        TurnTitle.FontOverride = IntimacyStyle.Font(15, bold: true);
+        TurnTitle.FontColorOverride = turn.Mine ? IntimacyStyle.Me : IntimacyStyle.Text;
+        TurnTitle.Text = turn.Mine
+            ? Loc.GetString("intimacy-ui-turn-yours")
+            : Loc.GetString("intimacy-ui-turn-theirs", ("name", turn.Holder));
+        TurnOrderLabel.Text = turn.Order.Count > 2
+            ? Loc.GetString("intimacy-ui-turn-order", ("order", string.Join("  →  ", turn.Order)))
+            : string.Empty;
+        TurnOrderLabel.ToolTip = TurnOrderLabel.Text;
+        _skipButton.Visible = turn.CanSkip;
+        _skipButton.TextLabel.Text = Loc.GetString("intimacy-ui-skip-turn-name", ("name", turn.Holder));
+        StepBar.Visible = turn.Mine;
+
+        if (!turn.Mine)
+        {
+            ShowStep(WaitStep);
+            SetWaitText(Loc.GetString("intimacy-ui-wait", ("name", turn.Holder)), Loc.GetString("intimacy-ui-wait-meanwhile"));
+            _waitLeaveButton.Visible = _leaveButton.Visible;
+            _waitLeaveButton.TextLabel.Text = _leaveButton.TextLabel.Text;
+            SetNowTall(true);
+            return;
+        }
+
+        SetNowTall(false);
+        RebuildStepBar();
+        switch (_step)
+        {
+            case TurnStep.Sound:
+                ShowStep(SoundStep);
+                break;
+            case TurnStep.Do:
+                ShowStep(DoStep);
+                break;
+            default:
+                ShowStep(ConfirmStep);
+                RebuildConfirm();
+                break;
+        }
+    }
+
+    private void SetWaitText(string text, string? meanwhile)
+    {
+        var message = new FormattedMessage();
+        message.PushColor(IntimacyStyle.Text);
+        message.AddMarkupOrThrow(string.Concat("[bold]", FormattedMessage.EscapeText(text), "[/bold]"));
+        message.Pop();
+        if (meanwhile != null)
+        {
+            message.PushNewline();
+            message.PushColor(IntimacyStyle.SubText);
+            message.AddText(meanwhile);
+            message.Pop();
+        }
+
+        WaitLabel.SetMessage(message);
+    }
+
+    private void ShowStep(Control step)
+    {
+        Steps.CurrentTab = step.GetPositionInParent();
+    }
+
+    /// <summary>
+    ///     Waiting, the card below takes the room; on one's own turn, the steps do.
+    /// </summary>
+    private void SetNowTall(bool tall)
+    {
+        NowRow.VerticalExpand = tall;
+        Steps.VerticalExpand = !tall;
+    }
+
+    private void ResetDraft()
+    {
+        _step = TurnStep.Sound;
+        _voicePicked = false;
+        _draftVoice = null;
+        _actionPicked = false;
+        _draftAction = null;
+        _draftText = string.Empty;
+        _draftPartner = null;
+        _movePace = null;
+        _moveDepth = null;
+        _moveHold = false;
+        _sent = false;
+        RebuildVoices(force: true);
+        RebuildMove();
+    }
+
+    private void GoStep(TurnStep step)
+    {
+        // Confirming needs something to confirm.
+        if (step == TurnStep.Confirm && !_actionPicked)
+            step = TurnStep.Do;
+
+        _step = step;
+        UpdateTurn();
+    }
+
+    /// <summary>
+    ///     The three steps, each showing what was picked in it; any of them can be gone back to.
+    /// </summary>
+    private void RebuildStepBar()
+    {
+        StepBar.RemoveAllChildren();
+        var voiceName = !_voicePicked
+            ? Loc.GetString("intimacy-ui-step-unpicked")
+            : _draftVoice is { } voiceId && _proto.TryIndex(voiceId, out var voice)
+                ? Loc.GetString(voice.Name)
+                : Loc.GetString("intimacy-ui-stay-quiet");
+
+        StepBar.AddChild(StepChip(TurnStep.Sound, Loc.GetString("intimacy-ui-step-sound", ("picked", voiceName)), IntimacyStyle.Touch));
+        StepBar.AddChild(StepChip(TurnStep.Do, Loc.GetString("intimacy-ui-step-do",
+            ("picked", _actionPicked ? _draftText : Loc.GetString("intimacy-ui-step-unpicked"))), IntimacyStyle.Together));
+        var confirm = StepChip(TurnStep.Confirm, Loc.GetString("intimacy-ui-step-confirm"), IntimacyStyle.Me);
+        confirm.Disabled = !_actionPicked;
+        StepBar.AddChild(confirm);
+    }
+
+    private IntimacyIconButton StepChip(TurnStep step, string text, Color color)
+    {
+        var chip = IntimacyStyle.Button(null, text, text, color, fontSize: 12);
+        chip.MinHeight = 28;
+        chip.Selected = _step == step;
+        chip.OnPressed += _ => GoStep(step);
+        return chip;
+    }
+
+    /// <summary>
+    ///     Step 1: a sound, or staying quiet (null). On to what to do, or straight back to confirming if that's picked.
+    /// </summary>
+    private void PickVoice(ProtoId<IntimacyVoicePrototype>? voice)
+    {
+        _voicePicked = true;
+        _draftVoice = voice;
+        RebuildVoices(force: true);
+        GoStep(_actionPicked ? TurnStep.Confirm : TurnStep.Do);
+    }
+
+    /// <summary>
+    ///     Step 2: what the turn does (null: nothing, just taking a moment), in words for the confirm step. Only on the
+    ///     player's own turn; a sound not picked yet means staying quiet.
+    /// </summary>
+    private void Draft(BoundUserInterfaceMessage? action, string text)
+    {
+        if (CurrentTurn is not { Mine: true })
+            return;
+
+        _voicePicked = true;
+        _draftAction = action;
+        _draftText = text;
+        _actionPicked = true;
+        _draftPartner = _selectedPartner;
+        GoStep(TurnStep.Confirm);
+    }
+
+    /// <summary>
+    ///     Keep going as picked on the meters: the first one holds still, the others are paces; depth if there is one.
+    /// </summary>
+    private void DraftMove()
+    {
+        if (_state?.Running is not { } running)
+            return;
+
+        var picked = _moveHold || _movePace != null;
+        var hold = _moveHold || !picked && running.Held;
+        var pace = hold ? null : _movePace;
+        var depth = _moveDepth != null && _moveDepth != running.Depth ? _moveDepth : null;
+
+        string text;
+        if (hold)
+        {
+            text = Loc.GetString("intimacy-ui-draft-hold");
+        }
+        else
+        {
+            var paceName = Loc.GetString($"intimacy-pace-name-{(pace ?? running.Pace).ToString().ToLowerInvariant()}");
+            text = depth is { } newDepth
+                ? Loc.GetString("intimacy-ui-draft-move-depth", ("pace", paceName), ("depth", DepthName(newDepth, running.DepthMouth)))
+                : Loc.GetString("intimacy-ui-draft-move", ("pace", paceName));
+        }
+
+        if (depth != null && !running.IDecideDepth)
+            text = Loc.GetString("intimacy-ui-draft-depth-ask", ("text", text));
+
+        Draft(new IntimacyMoveMessage(pace, depth, hold), text);
+    }
+
+    /// <summary>
+    ///     The "Keep going" page: holding still or a pace, the depth while a cock is inside one of them, and the button
+    ///     that takes it. What's shown picked is what's going on until something else is picked.
+    /// </summary>
+    private void RebuildMove()
+    {
+        var running = _state is { Connected: true } ? _state.Running : null;
+        SetTabShown(MoveTab, running != null);
+        if (running == null)
+            return;
+
+        _paces = running.Paces;
+        var picked = _moveHold || _movePace != null;
+        var hold = picked ? _moveHold : running.Held;
+        var pace = _movePace ?? running.Pace;
+        var segments = new List<(string, string, string)>
+        {
+            (string.Empty, Loc.GetString("intimacy-ui-hold-still"),
+                running.CanPace ? Loc.GetString("intimacy-ui-hold-still-tooltip") : Loc.GetString("intimacy-ui-group-watcher-locked")),
+        };
+
+        foreach (var option in running.Paces)
+        {
+            var name = Loc.GetString($"intimacy-pace-name-{option.ToString().ToLowerInvariant()}");
+            segments.Add((string.Empty, name, running.CanPace ? name : Loc.GetString("intimacy-ui-group-watcher-locked")));
+        }
+
+        _paceMeter.Set(segments, hold ? 0 : Math.Max(0, running.Paces.IndexOf(pace)) + 1, locked: !running.CanPace);
+        PaceLabel.Text = Loc.GetString("intimacy-ui-pace");
+        DepthLabel.Text = Loc.GetString("intimacy-ui-depth");
+
+        // Depth: only while a cock is inside one of them. Whoever doesn't decide asks for it.
+        DepthRow.Visible = running.Depth != null;
+        if (running.Depth is { } depth)
+        {
+            _depths = running.Depths;
+            var shown = _moveDepth ?? depth;
+            _depthMeter.Set(running.Depths.Select(d =>
+            {
+                var name = DepthName(d, running.DepthMouth);
+                return (string.Empty, name,
+                    running.IDecideDepth ? name : Loc.GetString("intimacy-ui-depth-ask-tooltip", ("depth", name)));
+            }).ToList(), Math.Max(0, running.Depths.IndexOf(shown)));
+            DepthHint.Text = running.DepthText ?? string.Empty;
+            DepthHint.FontColorOverride = running.IDecideDepth ? IntimacyStyle.Text : IntimacyStyle.Ask;
+        }
+
+        MoveHint.Text = Loc.GetString(running.Held ? "intimacy-ui-move-hint-held" : "intimacy-ui-move-hint");
+        _keepGoingButton.TextLabel.Text = Loc.GetString(hold ? "intimacy-ui-hold-still" : "intimacy-ui-keep-going");
+    }
+
+    /// <summary>
+    ///     Step 3: the turn in words (the sound, then what it does, and with whom in a group) and Confirm.
+    /// </summary>
+    private void RebuildConfirm()
+    {
+        var message = new FormattedMessage();
+        var voiceName = _draftVoice is { } voiceId && _proto.TryIndex(voiceId, out var voice)
+            ? Loc.GetString(voice.Name)
+            : Loc.GetString("intimacy-ui-stay-quiet");
+
+        message.PushColor(IntimacyStyle.Touch);
+        message.AddText(Loc.GetString("intimacy-ui-confirm-sound", ("sound", voiceName)));
+        message.Pop();
+        message.PushNewline();
+        message.PushColor(IntimacyStyle.Text);
+        message.AddMarkupOrThrow(string.Concat("[bold]", FormattedMessage.EscapeText(Loc.GetString("intimacy-ui-confirm-do", ("text", _draftText))), "[/bold]"));
+        message.Pop();
+
+        if (_draftPartner is { } partner && _partners.Count > 1 && _states.TryGetValue(partner, out var with))
+        {
+            message.PushNewline();
+            message.PushColor(IntimacyStyle.SubText);
+            message.AddText(Loc.GetString("intimacy-ui-confirm-with", ("name", with.PartnerName)));
+            message.Pop();
+        }
+
+        message.PushNewline();
+        message.PushNewline();
+        message.PushColor(IntimacyStyle.SubText);
+        message.AddText(Loc.GetString("intimacy-ui-confirm-hint"));
+        message.Pop();
+        ConfirmLabel.SetMessage(message);
+
+        _confirmButton.Disabled = _sent || !_actionPicked;
+    }
+
+    /// <summary>
+    ///     Sends the whole turn through the panel of the partner it was picked for. Confirm stays off until the server
+    ///     answers: the turn moves on, or (if it couldn't be done, a popup says why) it stays and can be changed.
+    /// </summary>
+    private void ConfirmTurn()
+    {
+        if (!_actionPicked || _sent || CurrentTurn is not { Mine: true })
+            return;
+
+        var partner = _draftPartner is { } picked && _partners.Contains(picked) ? picked : _selectedPartner;
+        if (partner == null)
+            return;
+
+        _sent = true;
+        _confirmButton.Disabled = true;
+        OnSend?.Invoke(partner.Value, new IntimacyTurnMessage(_draftVoice, _draftAction));
+    }
+
+    #endregion
+
     #region Touch
 
     private void SelectZone(ProtoId<IntimacyZonePrototype> zone)
@@ -956,6 +1418,10 @@ public sealed partial class IntimacyWindow : FancyWindow
         _selectedZone = zone;
         _body.SetSelected(zone);
         SelectTab(TouchTab);
+
+        // Picking a part on their body on one's turn means touching them: straight to that step.
+        if (CurrentTurn is { Mine: true } && _step != TurnStep.Do)
+            GoStep(TurnStep.Do);
         RebuildZoneSection(force: true);
         UpdateHoverLabel();
     }
@@ -1002,8 +1468,12 @@ public sealed partial class IntimacyWindow : FancyWindow
         string text;
         if (!_state.Connected)
             text = name;
-        else if (!zone.Reachable)
-            text = Loc.GetString("intimacy-ui-hover-unreachable", ("part", name));
+        else if (!ReachableWith(zone))
+        {
+            text = _means is { } means
+                ? Loc.GetString("intimacy-ui-hover-unreachable-with", ("part", name), ("means", MeansName(means)))
+                : Loc.GetString("intimacy-ui-hover-unreachable", ("part", name));
+        }
         else if (zone.Covered != null)
             text = Loc.GetString("intimacy-ui-hover-covered", ("part", name), ("clothing", zone.Covered));
         else
@@ -1015,11 +1485,142 @@ public sealed partial class IntimacyWindow : FancyWindow
         HoverLabel.Text = text;
     }
 
+    /// <summary>
+    ///     Whether something can be done to <paramref name="zone"/> with what's picked under "With" (anything, when
+    ///     nothing is).
+    /// </summary>
+    private bool ReachableWith(IntimacyZoneState zone)
+    {
+        if (_means is not { } means)
+            return zone.Reachable;
+
+        foreach (var option in zone.Actions)
+        {
+            if (option.Blocked == null && _proto.TryIndex(option.Action, out var action) && action.Means == means)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Why <paramref name="means"/> can't do anything to <paramref name="zone"/> (the first reason its actions
+    ///     give), or null when it can, or when it has no actions there at all (<paramref name="has"/> false).
+    /// </summary>
+    private string? MeansBlockedOn(IntimacyZoneState zone, IntimacyMeans means, out bool has)
+    {
+        has = false;
+        string? reason = null;
+        foreach (var option in zone.Actions)
+        {
+            if (!_proto.TryIndex(option.Action, out var action) || action.Means != means)
+                continue;
+
+            has = true;
+            if (option.Blocked == null)
+                return null;
+
+            reason ??= option.Blocked;
+        }
+
+        return reason;
+    }
+
+    private static string MeansName(IntimacyMeans means)
+    {
+        return Loc.GetString($"intimacy-means-short-{means.ToString().ToLowerInvariant()}");
+    }
+
+    /// <summary>
+    ///     The partner's body, with the parts reachable by what's picked under "With" lit.
+    /// </summary>
+    private void UpdateBody()
+    {
+        if (_state is not { } state)
+            return;
+
+        var zones = state.Zones;
+        if (_means != null)
+        {
+            zones = state.Zones.Select(z => new IntimacyZoneState
+                {
+                    Zone = z.Zone,
+                    Name = z.Name,
+                    Visible = z.Visible,
+                    Reachable = ReachableWith(z),
+                    Covered = z.Covered,
+                    Actions = z.Actions,
+                })
+                .ToList();
+        }
+
+        _body.Update(state.View, state.Connected, zones, _selectedZone);
+    }
+
+    /// <summary>
+    ///     "With": all, or only what's done with hands, mouth, body, tail or feet. Each says on hover why it can't do
+    ///     anything right now, if it can't.
+    /// </summary>
+    private void RebuildMeans(IntimacyUiState? state)
+    {
+        MeansRow.RemoveAllChildren();
+        var any = IntimacyStyle.Button(null, Loc.GetString("intimacy-means-short-any"), Loc.GetString("intimacy-ui-means-any-tooltip"),
+            IntimacyStyle.Touch, expand: false, fontSize: 11);
+        any.Selected = _means == null;
+        any.OnPressed += _ => SetMeans(null);
+        MeansRow.AddChild(any);
+
+        if (state is not { Connected: true })
+            return;
+
+        foreach (var means in Enum.GetValues<IntimacyMeans>())
+        {
+            var has = false;
+            var usable = false;
+            string? reason = null;
+            foreach (var zone in state.Zones)
+            {
+                var why = MeansBlockedOn(zone, means, out var zoneHas);
+                if (!zoneHas)
+                    continue;
+
+                has = true;
+                if (why == null)
+                {
+                    usable = true;
+                    break;
+                }
+
+                reason ??= why;
+            }
+
+            if (!has)
+                continue;
+
+            var chosen = means;
+            var chip = IntimacyStyle.Button(null, MeansName(means),
+                usable ? Loc.GetString($"intimacy-means-{means.ToString().ToLowerInvariant()}") : reason,
+                IntimacyStyle.MeansColor(means), expand: false, fontSize: 11);
+            chip.Selected = _means == means;
+            chip.Strength = usable ? 1f : 0.35f;
+            chip.OnPressed += _ => SetMeans(chosen);
+            MeansRow.AddChild(chip);
+        }
+    }
+
+    private void SetMeans(IntimacyMeans? means)
+    {
+        _means = means;
+        UpdateBody();
+        RebuildZoneSection(force: true);
+        UpdateHoverLabel();
+    }
+
     private void RebuildZoneSection(bool force = false)
     {
         var state = _state;
         var sb = new StringBuilder();
-        sb.Append(_selectedPartner).Append(_selectedZone?.Id).Append(state?.Connected).Append('|');
+        sb.Append(_selectedPartner).Append(_selectedZone?.Id).Append(state?.Connected).Append(_means).Append('|');
         if (state != null)
         {
             foreach (var zone in state.Zones)
@@ -1039,12 +1640,14 @@ public sealed partial class IntimacyWindow : FancyWindow
         ActionGrid.RemoveAllChildren();
         ZoneHeader.RemoveAllChildren();
         RebuildOffView();
+        RebuildMeans(state);
 
         var selected = state?.Zones.FirstOrDefault(z => z.Zone == _selectedZone);
         if (selected == null)
         {
             ZoneHeader.AddChild(IntimacyStyle.Label(Loc.GetString("intimacy-ui-pick-zone"), IntimacyStyle.Touch, 14, bold: true));
             ZoneCoverLabel.Visible = false;
+            ZoneMeansLabel.Visible = false;
             TouchHint.Visible = true;
             var hint = new FormattedMessage();
             hint.PushColor(IntimacyStyle.SubText);
@@ -1053,21 +1656,24 @@ public sealed partial class IntimacyWindow : FancyWindow
             TouchHint.SetMessage(hint);
 
             // Every part by name too, the ones within reach first: picking on the body is quicker, but this way
-            // nothing has to be hunted for.
+            // nothing has to be hunted for. With something picked under "With", within reach of that.
             if (state is { Connected: true })
             {
-                foreach (var zone in state.Zones.Where(z => z.Reachable).Concat(state.Zones.Where(z => !z.Reachable)))
+                foreach (var zone in state.Zones.Where(ReachableWith).Concat(state.Zones.Where(z => !ReachableWith(z))))
                 {
                     var id = zone.Zone;
                     var name = Capitalize(zone.Name);
-                    var tooltip = !zone.Reachable
-                        ? Loc.GetString("intimacy-ui-hover-unreachable", ("part", name))
+                    var reachable = ReachableWith(zone);
+                    var tooltip = !reachable
+                        ? _means is { } means
+                            ? MeansBlockedOn(zone, means, out _) ?? Loc.GetString("intimacy-ui-means-nothing-here", ("means", MeansName(means)))
+                            : Loc.GetString("intimacy-ui-hover-unreachable", ("part", name))
                         : zone.Covered != null
                             ? Loc.GetString("intimacy-ui-hover-covered", ("part", name), ("clothing", zone.Covered))
                             : null;
                     var chip = IntimacyStyle.Button(null, name, tooltip, IntimacyStyle.Touch, fontSize: 11);
                     chip.MinHeight = 26;
-                    chip.Disabled = !zone.Reachable;
+                    chip.Disabled = !reachable;
                     chip.OnPressed += _ => SelectZone(id);
                     ActionGrid.AddChild(chip);
                 }
@@ -1078,27 +1684,73 @@ public sealed partial class IntimacyWindow : FancyWindow
 
         TouchHint.Visible = false;
         ZoneHeader.AddChild(IntimacyStyle.Label(Capitalize(selected.Name), IntimacyStyle.Touch, 15, bold: true));
+        var back = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-pick-other-zone"), null, IntimacyStyle.Neutral, expand: false, fontSize: 10);
+        back.OnPressed += _ =>
+        {
+            _selectedZone = null;
+            _body.SetSelected(null);
+            RebuildZoneSection(force: true);
+            UpdateHoverLabel();
+        };
+        ZoneHeader.AddChild(back);
         ZoneCoverLabel.Visible = selected.Covered != null;
         ZoneCoverLabel.Text = Loc.GetString("intimacy-ui-covered", ("clothing", selected.Covered ?? string.Empty));
+
+        // What can reach it and what can't, and why: hands when the mouth can't, and the other way round.
+        var reach = new FormattedMessage();
+        var first = true;
+        foreach (var option in Enum.GetValues<IntimacyMeans>())
+        {
+            var why = MeansBlockedOn(selected, option, out var has);
+            if (!has)
+                continue;
+
+            if (!first)
+                reach.AddText("  ·  ");
+
+            first = false;
+            reach.PushColor(why == null ? IntimacyStyle.MeansColor(option) : IntimacyStyle.Dim);
+            reach.AddText(why == null
+                ? Loc.GetString("intimacy-ui-means-ok", ("means", MeansName(option)))
+                : Loc.GetString("intimacy-ui-means-blocked", ("means", MeansName(option)), ("reason", why)));
+            reach.Pop();
+        }
+
+        ZoneMeansLabel.Visible = !first;
+        ZoneMeansLabel.SetMessage(reach);
 
         if (state is { Connected: false })
             ActionGrid.AddChild(IntimacyStyle.Label(Loc.GetString("intimacy-ui-waiting-short"), IntimacyStyle.SubText, 10));
 
-        foreach (var option in selected.Actions)
+        // What can be done first, with what's picked under "With" only.
+        var options = selected.Actions
+            .Where(o => _means == null || _proto.TryIndex(o.Action, out var a) && a.Means == _means)
+            .OrderBy(o => o.Blocked != null)
+            .ToList();
+        foreach (var option in options)
         {
             if (!_proto.TryIndex(option.Action, out var action))
                 continue;
 
             var zoneId = selected.Zone;
             var actionId = option.Action;
+            var actionName = Loc.GetString(action.Name);
+            var zoneName = selected.Name;
 
             // Coloured by what it's done with (hands, mouth, body, tail, feet), so the grid sorts itself for the eye.
-            var button = IntimacyStyle.Button(null, Loc.GetString(action.Name),
+            var button = IntimacyStyle.Button(null, actionName,
                 option.Blocked ?? Loc.GetString($"intimacy-means-{action.Means.ToString().ToLowerInvariant()}"),
                 IntimacyStyle.MeansColor(action.Means), fontSize: 12);
             button.MinHeight = 30;
             button.Disabled = option.Blocked != null;
-            button.OnPressed += _ => SendToSelected(new IntimacyActMessage(zoneId, actionId, _firmness, CurrentIntent()));
+            button.OnPressed += _ =>
+            {
+                var firmness = _firmness;
+                Draft(new IntimacyActMessage(zoneId, actionId, firmness, CurrentIntent()),
+                    Loc.GetString(action.UsesFirmness ? "intimacy-ui-draft-touch" : "intimacy-ui-draft-touch-plain",
+                        ("action", actionName), ("part", zoneName), ("name", _state?.PartnerName ?? string.Empty),
+                        ("firmness", Loc.GetString($"intimacy-firmness-name-{firmness.ToString().ToLowerInvariant()}"))));
+            };
             ActionGrid.AddChild(button);
         }
     }
@@ -1248,7 +1900,10 @@ public sealed partial class IntimacyWindow : FancyWindow
         if (position.Symmetric)
         {
             if (_state.Position != id)
-                SendToSelected(new IntimacyProposePositionMessage(id, IntimacyRoleSlot.A));
+            {
+                Draft(new IntimacyProposePositionMessage(id, IntimacyRoleSlot.A),
+                    Loc.GetString("intimacy-ui-draft-position", ("position", Loc.GetString(position.Name)), ("name", _state.PartnerName)));
+            }
 
             _sideChoice = null;
             RebuildPositions(force: true);
@@ -1287,9 +1942,11 @@ public sealed partial class IntimacyWindow : FancyWindow
             button.Disabled = blocked != null;
             var chosen = slot;
             var id = option.Position;
+            var roleName = mine;
             button.OnPressed += _ =>
             {
-                SendToSelected(new IntimacyProposePositionMessage(id, chosen));
+                Draft(new IntimacyProposePositionMessage(id, chosen), Loc.GetString("intimacy-ui-draft-position-role",
+                    ("position", positionName), ("role", roleName), ("name", _state?.PartnerName ?? string.Empty)));
                 _sideChoice = null;
                 RebuildPositions(force: true);
             };
@@ -1357,58 +2014,42 @@ public sealed partial class IntimacyWindow : FancyWindow
             if (running.Grouped)
                 text = Loc.GetString("intimacy-ui-running-grouped", ("text", text));
 
-            RunningTitle.AddChild(IntimacyStyle.IconLabel(null, text, IntimacyStyle.Together, 13, bold: true, clip: true));
-            _stopButton.TextLabel.Text = Loc.GetString(running.Grouped ? "intimacy-ui-stop-everyone" : "intimacy-ui-stop");
-
-            // Pace: from a slow tease to frantic, filled up to where it is.
-            _paces = running.Paces;
-            _paceMeter.Set(running.Paces.Select(p =>
-                {
-                    var name = Loc.GetString($"intimacy-pace-name-{p.ToString().ToLowerInvariant()}");
-                    return (string.Empty, name, name);
-                }).ToList(),
-                Math.Max(0, running.Paces.IndexOf(running.Pace)));
-
-            // Depth: only while a cock is inside one of them. Whoever doesn't decide asks by clicking.
-            DepthRow.Visible = running.Depth != null;
+            // How it's going, at a glance: the pace (or holding still) and the depth.
+            var how = running.Held
+                ? Loc.GetString("intimacy-ui-held")
+                : Loc.GetString($"intimacy-pace-name-{running.Pace.ToString().ToLowerInvariant()}");
             if (running.Depth is { } depth)
-            {
-                _depths = running.Depths;
-                _depthMeter.Set(running.Depths.Select(d =>
-                {
-                    var name = DepthName(d, running.DepthMouth);
-                    return (string.Empty, name,
-                        running.IDecideDepth ? name : Loc.GetString("intimacy-ui-depth-ask-tooltip", ("depth", name)));
-                }).ToList(), Math.Max(0, running.Depths.IndexOf(depth)), locked: !running.IDecideDepth);
-                DepthHint.Text = running.DepthText ?? string.Empty;
-                DepthHint.FontColorOverride = running.IDecideDepth ? IntimacyStyle.Text : IntimacyStyle.Ask;
-            }
+                how = Loc.GetString("intimacy-ui-running-how-depth", ("how", how), ("depth", DepthName(depth, running.DepthMouth)));
 
-            // Every way to finish that fits what's happening, by name: inside them, over their face... Behind the
-            // Climax button, so they aren't a wall of buttons and can't be clicked by mistake.
-            _climaxToggle.Disabled = !state.CanClimax;
-            _climaxToggle.ToolTip = state.CanClimax ? Loc.GetString("intimacy-ui-climax-open-tooltip") : state.ClimaxBlocked;
-            if (!state.CanClimax && _climaxToggle.Pressed)
-            {
-                _climaxToggle.Pressed = false;
-                ClimaxPanel.Visible = false;
-                _climaxToggle.TextLabel.Text = Loc.GetString("intimacy-ui-climax-open");
-            }
-
-            TogetherBox.Visible = state.CanClimaxTogether;
-            if (!state.CanClimaxTogether)
-                TogetherBox.Pressed = false;
-
-            foreach (var finish in state.Finishes)
-            {
-                var id = finish.Finish;
-                var button = IntimacyStyle.Button(null, finish.Name,
-                    Loc.GetString("intimacy-ui-finish-button-tooltip", ("finish", finish.Name), ("description", finish.Description ?? string.Empty)),
-                    IntimacyStyle.Climax, fontSize: 11);
-                button.OnPressed += _ => SendToSelected(new IntimacyClimaxMessage(id, TogetherBox.Pressed));
-                FinishGrid.AddChild(button);
-            }
+            RunningTitle.AddChild(IntimacyStyle.IconLabel(null, Loc.GetString("intimacy-ui-running-line", ("text", text), ("how", how)),
+                IntimacyStyle.Together, 13, bold: true, clip: true));
+            _stopButton.TextLabel.Text = Loc.GetString(running.Grouped ? "intimacy-ui-stop-everyone" : "intimacy-ui-stop");
         }
+
+        // Every way to finish that fits what's happening, by name: inside them, over their face...
+        SetTabShown(ClimaxTab, state.Connected && state.CanClimax);
+        TogetherBox.Visible = state.CanClimaxTogether;
+        if (!state.CanClimaxTogether)
+            TogetherBox.Pressed = false;
+
+        foreach (var finish in state.Finishes)
+        {
+            var id = finish.Finish;
+            var finishName = finish.Name;
+            var button = IntimacyStyle.Button(null, finish.Name,
+                Loc.GetString("intimacy-ui-finish-button-tooltip", ("finish", finish.Name), ("description", finish.Description ?? string.Empty)),
+                IntimacyStyle.Climax, fontSize: 11);
+            button.MinHeight = 30;
+            button.OnPressed += _ =>
+            {
+                var together = TogetherBox.Pressed;
+                Draft(new IntimacyClimaxMessage(id, together), Loc.GetString(together ? "intimacy-ui-draft-climax-together" : "intimacy-ui-draft-climax",
+                    ("finish", finishName), ("name", _state?.PartnerName ?? string.Empty)));
+            };
+            FinishGrid.AddChild(button);
+        }
+
+        RebuildMove();
 
         NoActivitiesLabel.Visible = state.Activities.Count == 0;
         NoActivitiesLabel.Text = Loc.GetString(state.Connected ? "intimacy-ui-no-activities" : "intimacy-ui-waiting-short");
@@ -1434,21 +2075,27 @@ public sealed partial class IntimacyWindow : FancyWindow
 
             var id = option.Activity;
             var variant = option.Variant;
-            button.OnPressed += _ => SendToSelected(new IntimacyProposeActivityMessage(id, variant));
+            var activityName = name;
+            button.OnPressed += _ => Draft(new IntimacyProposeActivityMessage(id, variant),
+                Loc.GetString("intimacy-ui-draft-activity", ("activity", activityName), ("name", _state?.PartnerName ?? string.Empty)));
             ActivityGrid.AddChild(button);
         }
     }
 
     #endregion
 
-    private void RebuildVoices()
+    /// <summary>
+    ///     Step 1: the sounds the player's character can make, one button each, the picked one lit.
+    /// </summary>
+    private void RebuildVoices(bool force = false)
     {
         var state = _state;
         if (state == null)
             return;
 
-        var signature = state.Connected + "|" + string.Join(',', state.Voices.Select(v => v.Voice.Id));
-        if (signature == _voiceSignature)
+        var signature = string.Concat(state.Connected + "|" + string.Join(',', state.Voices.Select(v => v.Voice.Id)),
+            "|" + _voicePicked + _draftVoice?.Id);
+        if (!force && signature == _voiceSignature)
             return;
 
         _voiceSignature = signature;
@@ -1459,12 +2106,21 @@ public sealed partial class IntimacyWindow : FancyWindow
                 continue;
 
             var id = option.Voice;
-            var button = IntimacyStyle.Button(null, Loc.GetString(voice.Name),
-                state.Connected ? null : Loc.GetString("intimacy-ui-waiting-short"), IntimacyStyle.Touch, fontSize: 11);
+            var button = IntimacyStyle.Button(null, Loc.GetString(voice.Name), null, IntimacyStyle.Touch, fontSize: 12);
+            button.MinHeight = 32;
+            button.Selected = _voicePicked && _draftVoice == id;
             button.Disabled = !state.Connected;
-            button.OnPressed += _ => SendToSelected(new IntimacyVoiceMessage(id));
+            button.OnPressed += _ => PickVoice(id);
             VoiceGrid.AddChild(button);
         }
+
+        _quietButton.Selected = _voicePicked && _draftVoice == null;
+
+        var hint = new FormattedMessage();
+        hint.PushColor(IntimacyStyle.SubText);
+        hint.AddText(Loc.GetString("intimacy-ui-sound-hint", ("name", state.PartnerName)));
+        hint.Pop();
+        SoundHint.SetMessage(hint);
     }
 
     #region Group tab
@@ -1502,15 +2158,8 @@ public sealed partial class IntimacyWindow : FancyWindow
             GroupRunningTitle.AddChild(IntimacyStyle.IconLabel(null, Loc.GetString(runningProto.Name), IntimacyStyle.Group, 13, bold: true, clip: true));
             GroupRunningLinks.SetMessage(FormattedMessage.FromUnformatted(running.Text));
 
-            // Only people with a place in it can set its pace or stop it; someone watching sees it, locked.
+            // Only people with a place in it can stop it (its pace is set on their turns, under Keep going).
             _groupStopButton.Visible = running.Mine;
-            _groupPaces = running.Paces;
-            _groupPaceMeter.Set(running.Paces.Select(p =>
-                {
-                    var name = Loc.GetString($"intimacy-pace-name-{p.ToString().ToLowerInvariant()}");
-                    return (string.Empty, name, running.Mine ? name : Loc.GetString("intimacy-ui-group-watcher-locked"));
-                }).ToList(),
-                Math.Max(0, running.Paces.IndexOf(running.Pace)), locked: !running.Mine);
         }
 
         // Something someone else suggested is waiting for answers: one question at a time.
@@ -1541,7 +2190,8 @@ public sealed partial class IntimacyWindow : FancyWindow
             button.Disabled = why != null;
 
             var id = option.Activity;
-            button.OnPressed += _ => OnSendGroup?.Invoke(new IntimacyGroupActivityMessage(id));
+            button.OnPressed += _ => Draft(new IntimacyGroupActivityMessage(id),
+                Loc.GetString("intimacy-ui-draft-group-activity", ("activity", name)));
             GroupActivityGrid.AddChild(button);
         }
 
@@ -1653,7 +2303,10 @@ public sealed partial class IntimacyWindow : FancyWindow
         {
             var id = option.Arrangement;
             var cast = casting.Cast;
-            suggest.OnPressed += _ => OnSendGroup?.Invoke(new IntimacyArrangeMessage(id, cast));
+            var arrangementName = Loc.GetString(arrangement.Name);
+            var castingText = casting.Text;
+            suggest.OnPressed += _ => Draft(new IntimacyArrangeMessage(id, cast),
+                Loc.GetString("intimacy-ui-draft-arrangement", ("arrangement", arrangementName), ("casting", castingText)));
         }
 
         if (matching.Count > 1)

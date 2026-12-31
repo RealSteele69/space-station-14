@@ -442,13 +442,7 @@ public sealed partial class IntimacyActivityPrototype : IPrototype
     };
 
     /// <summary>
-    ///     Seconds between narration lines at each pace (slow, steady, fast, frantic).
-    /// </summary>
-    [DataField]
-    public List<float> LineIntervals = new() { 10f, 8.5f, 7f, 6f };
-
-    /// <summary>
-    ///     Rhythm sound, played on every beat.
+    ///     Rhythm sound: a short burst of beats each time someone keeps it going on their turn.
     /// </summary>
     [DataField]
     public SoundSpecifier? BeatSound;
@@ -473,12 +467,6 @@ public sealed partial class IntimacyActivityPrototype : IPrototype
 
     [DataField]
     public float LineSoundChance = 0.6f;
-
-    /// <summary>
-    ///     Chance per line that the partner reacts, at each pace. The leader reacts less often.
-    /// </summary>
-    [DataField]
-    public List<float> ReactionChances = new() { 0.3f, 0.4f, 0.55f, 0.7f };
 
     /// <summary>
     ///     Both partners can climax during it.
@@ -650,13 +638,13 @@ public sealed partial class IntimacyMoodPrototype : IPrototype
     public bool AfterClimax;
 
     /// <summary>
-    ///     Multiplies the chance to react at all.
+    ///     Multiplies how often a sound made on one's turn comes with a line about how it feels.
     /// </summary>
     [DataField]
     public float ReactionChance = 1f;
 
     /// <summary>
-    ///     Added to how heated reactions are (above 0.7, moans use their heated sounds).
+    ///     Makes their sounds louder (times five, in dB).
     /// </summary>
     [DataField]
     public float Heat;
@@ -668,7 +656,8 @@ public sealed partial class IntimacyMoodPrototype : IPrototype
     public bool Heated;
 
     /// <summary>
-    ///     The feelings reactions express in this mood, weighted. Empty: the touch decides.
+    ///     The feelings their sounds' lines express in this mood, weighted, among those of the sound picked. Empty:
+    ///     the touch and the sound decide.
     /// </summary>
     [DataField]
     public Dictionary<IntimacyFeeling, float> Feelings = new();

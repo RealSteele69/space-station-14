@@ -86,6 +86,12 @@ public sealed class IntimacyUiState
     public IntimacyGroupState? Group;
 
     /// <summary>
+    ///     Claw Command - whose turn it is. Nothing happens by itself: everyone takes turns, and only the one whose
+    ///     turn it is can touch, move, suggest or finish (stopping and easing out always work).
+    /// </summary>
+    public IntimacyTurnState? Turn;
+
+    /// <summary>
     ///     Claw Command - what's going on right now, at a glance: position, what they're doing, the latest touches, a
     ///     climax just now, the rest of the group. Already worded by the server; touches and climaxes drop off
     ///     after a few seconds.
@@ -108,9 +114,13 @@ public sealed class IntimacyUiState
 
         sb.Append('|').Append(Group?.Signature());
         sb.Append('|');
+        if (Turn is { } turn)
+            sb.Append(turn.Mine).Append(turn.Holder).Append(turn.HolderEntity).Append(turn.CanSkip).Append(turn.Number).Append(string.Join(',', turn.Order));
+
+        sb.Append('|');
 
         foreach (var line in Now)
-            sb.Append(line.Kind).Append(line.Text).Append(';');
+            sb.Append(line.Kind).Append(line.Title).Append(line.Text).Append(';');
 
         sb.Append('|');
 
@@ -138,7 +148,7 @@ public sealed class IntimacyUiState
         sb.Append('|');
         if (Running is { } run)
             sb.Append(run.Activity.Id).Append(run.Pace).Append(run.ILead).Append(run.Paces.Count).Append(run.VariantName).Append(run.Grouped)
-                .Append(run.Depth).Append(run.Depths.Count).Append(run.IDecideDepth).Append(run.DepthText);
+                .Append(run.Depth).Append(run.Depths.Count).Append(run.IDecideDepth).Append(run.DepthText).Append(run.Held).Append(run.CanPace);
 
         sb.Append('|');
         if (Proposal is { } prop)
@@ -149,26 +159,91 @@ public sealed class IntimacyUiState
 }
 
 /// <summary>
-///     Claw Command - one line of the panel's "right now" summary.
+///     Claw Command - one part of the panel's "happening now" card: a short coloured heading ("Missionary - you're on
+///     top", "Sam's turn") and the scene in full sentences under it.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class IntimacyNowLine
 {
     public IntimacyNowKind Kind;
+
+    /// <summary>
+    ///     The heading.
+    /// </summary>
+    public string Title = string.Empty;
+
+    /// <summary>
+    ///     What's going on, as the narration put it. Empty when the heading says it all.
+    /// </summary>
     public string Text = string.Empty;
 }
 
 /// <summary>
-///     What a "right now" line is about, which picks its label and colour.
+///     What a "happening now" part is about, which picks its colour.
 /// </summary>
 [Serializable, NetSerializable]
 public enum IntimacyNowKind : byte
 {
+    /// <summary>
+    ///     Where they are and how they're arranged.
+    /// </summary>
     Position,
+
+    /// <summary>
+    ///     What they're doing together, at what pace and depth.
+    /// </summary>
     Doing,
-    Touch,
+
+    /// <summary>
+    ///     Someone else's last turn.
+    /// </summary>
+    TheirTurn,
+
+    /// <summary>
+    ///     The viewer's own last turn.
+    /// </summary>
+    MyTurn,
+
     Climax,
     Group,
+}
+
+/// <summary>
+///     Claw Command - whose turn it is in the viewer's group.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class IntimacyTurnState
+{
+    /// <summary>
+    ///     It's the viewer's turn.
+    /// </summary>
+    public bool Mine;
+
+    /// <summary>
+    ///     Whose turn it is, by name ("Sam"); the viewer's own name when <see cref="Mine"/>.
+    /// </summary>
+    public string Holder = string.Empty;
+
+    /// <summary>
+    ///     Whose turn it is, so the panel can mark them among the portraits.
+    /// </summary>
+    public NetEntity HolderEntity;
+
+    /// <summary>
+    ///     Everyone in turn order, starting with whoever's turn it is ("Sam", "you", "Alex").
+    /// </summary>
+    public List<string> Order = new();
+
+    /// <summary>
+    ///     They've taken long enough that the viewer may skip their turn.
+    /// </summary>
+    public bool CanSkip;
+
+    /// <summary>
+    ///     Counts up with every turn taken, so the panel knows a new turn began even when it comes back to the same
+    ///     person (a pair: every second turn is theirs).
+    /// </summary>
+    public int Number;
 }
 
 [Serializable, NetSerializable]
@@ -301,6 +376,16 @@ public sealed class IntimacyRunningActivity
     ///     Who decides and why ("Alex decides: they're riding you"), for the panel.
     /// </summary>
     public string? DepthText;
+
+    /// <summary>
+    ///     Claw Command - holding still: not moving at all, but still inside (after finishing inside, or chosen).
+    /// </summary>
+    public bool Held;
+
+    /// <summary>
+    ///     The viewer can set the pace (it's not a group activity they only watch).
+    /// </summary>
+    public bool CanPace = true;
 }
 
 [Serializable, NetSerializable]
@@ -570,19 +655,40 @@ public sealed class IntimacyRespondMessage(bool accept, ProtoId<IntimacyFinishPr
     public readonly ProtoId<IntimacyFinishPrototype>? Finish = finish;
 }
 
+/// <summary>
+///     Claw Command - one whole turn: a sound first (or none), then one thing to do (or none, just taking it in). The
+///     server says it all as one line and passes the turn on. <see cref="Action"/> is one of the other client
+///     messages that do something: <see cref="IntimacyActMessage"/>, <see cref="IntimacyMoveMessage"/>,
+///     <see cref="IntimacyClimaxMessage"/>, <see cref="IntimacyProposePositionMessage"/>,
+///     <see cref="IntimacyProposeActivityMessage"/>, <see cref="IntimacyTurnPartnerMessage"/>,
+///     <see cref="IntimacyArrangeMessage"/> or <see cref="IntimacyGroupActivityMessage"/>. They only work inside a turn.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class IntimacySetPaceMessage(IntimacyPace pace) : BoundUserInterfaceMessage
+public sealed class IntimacyTurnMessage(ProtoId<IntimacyVoicePrototype>? voice, BoundUserInterfaceMessage? action)
+    : BoundUserInterfaceMessage
 {
-    public readonly IntimacyPace Pace = pace;
+    public readonly ProtoId<IntimacyVoicePrototype>? Voice = voice;
+    public readonly BoundUserInterfaceMessage? Action = action;
 }
 
 /// <summary>
-///     Sets how deep it goes, from whoever decides; from the other one it asks them for it instead.
+///     Claw Command - skip the turn of someone who's taken too long.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class IntimacySetDepthMessage(IntimacyDepth depth) : BoundUserInterfaceMessage
+public sealed class IntimacySkipTurnMessage : BoundUserInterfaceMessage
 {
-    public readonly IntimacyDepth Depth = depth;
+}
+
+/// <summary>
+///     Claw Command - keep going with what's running, as one turn: at this pace (null: as it is) and depth (null: as it
+///     is; from whoever doesn't decide it, asking for it), or holding still and staying inside.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class IntimacyMoveMessage(IntimacyPace? pace, IntimacyDepth? depth, bool hold) : BoundUserInterfaceMessage
+{
+    public readonly IntimacyPace? Pace = pace;
+    public readonly IntimacyDepth? Depth = depth;
+    public readonly bool Hold = hold;
 }
 
 [Serializable, NetSerializable]
@@ -603,12 +709,6 @@ public sealed class IntimacySetStatusMessage(IntimacyStance stance, ProtoId<Inti
 {
     public readonly IntimacyStance Stance = stance;
     public readonly ProtoId<IntimacyMoodPrototype> Mood = mood;
-}
-
-[Serializable, NetSerializable]
-public sealed class IntimacyVoiceMessage(ProtoId<IntimacyVoicePrototype> voice) : BoundUserInterfaceMessage
-{
-    public readonly ProtoId<IntimacyVoicePrototype> Voice = voice;
 }
 
 [Serializable, NetSerializable]
@@ -653,12 +753,6 @@ public sealed class IntimacyGroupActivityMessage(ProtoId<IntimacyGroupActivityPr
 public sealed class IntimacyGroupRespondMessage(bool accept) : BoundUserInterfaceMessage
 {
     public readonly bool Accept = accept;
-}
-
-[Serializable, NetSerializable]
-public sealed class IntimacyGroupPaceMessage(IntimacyPace pace) : BoundUserInterfaceMessage
-{
-    public readonly IntimacyPace Pace = pace;
 }
 
 [Serializable, NetSerializable]

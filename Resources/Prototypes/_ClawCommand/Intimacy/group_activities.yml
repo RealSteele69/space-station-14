@@ -37,7 +37,6 @@
   description: intimacy-gact-desc-bothendsbymouth
   order: 2
   paces: [ Slow, Steady, Fast ]
-  lineIntervals: [ 9.5, 8, 7 ]
   links:
   - lead: behind
     partner: middle
@@ -129,7 +128,6 @@
   description: intimacy-gact-desc-worshipped
   order: 6
   paces: [ Slow, Steady, Fast ]
-  lineIntervals: [ 10, 8.5, 7 ]
   links:
   - lead: left
     partner: standing
@@ -170,7 +168,6 @@
   description: intimacy-gact-desc-lavished
   order: 8
   paces: [ Slow, Steady, Fast ]
-  lineIntervals: [ 10, 8.5, 7 ]
   links:
   - lead: between
     partner: centre
@@ -280,7 +277,6 @@
   description: intimacy-gact-desc-sidebysidekiss
   order: 14
   paces: [ Slow, Steady, Fast ]
-  lineIntervals: [ 10, 8.5, 7 ]
   links:
   - lead: lefttop
     partner: leftbottom
@@ -302,7 +298,6 @@
   description: intimacy-gact-desc-pile
   order: 15
   paces: [ Slow ]
-  lineIntervals: [ 13 ]
   groupLineChance: 0.65
   links:
   - lead: first
@@ -322,7 +317,6 @@
   description: intimacy-gact-desc-pilemakeout
   order: 16
   paces: [ Slow, Steady, Fast ]
-  lineIntervals: [ 10, 8.5, 7 ]
   links:
   - lead: first
     partner: second
@@ -345,7 +339,6 @@
   description: intimacy-gact-desc-sharedkiss
   order: 17
   paces: [ Slow, Steady, Fast ]
-  lineIntervals: [ 10, 8.5, 7 ]
   groupLineChance: 0.55
   links:
   - lead: first

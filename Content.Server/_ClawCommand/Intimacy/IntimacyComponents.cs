@@ -14,7 +14,7 @@ public sealed partial class IntimacyPanelComponent : Component;
 
 /// <summary>
 ///     Claw Command - a character who has used the intimacy panel: the stance and mood their player set, which
-///     last for the round, and the spam limits on what they do.
+///     last for the round, and the spam limits on what they can do outside their turn.
 /// </summary>
 [RegisterComponent, Access(typeof(IntimacySystem))]
 public sealed partial class IntimacyParticipantComponent : Component
@@ -28,12 +28,7 @@ public sealed partial class IntimacyParticipantComponent : Component
     [DataField]
     public ProtoId<IntimacyMoodPrototype>? Mood;
 
-    public TimeSpan NextAction;
-    public TimeSpan NextVoice;
-    public TimeSpan NextReactionVoice;
     public TimeSpan NextStatus;
     public TimeSpan NextProposal;
-    public TimeSpan NextTurn;
-    public TimeSpan NextDepth;
     public TimeSpan NextClimax;
 }

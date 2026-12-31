@@ -67,3 +67,28 @@
   id: IntimacyLick
   files:
   - /Audio/_ClawCommand/Cute/lick.ogg
+
+# Claw Command - touches without a sound of their own, from sounds already in the game.
+- type: soundCollection
+  id: IntimacyWet
+  files:
+  - /Audio/Voice/Slime/slime_squish.ogg
+
+- type: soundCollection
+  id: IntimacyRustle
+  files:
+  - /Audio/Effects/rustle1.ogg
+  - /Audio/Effects/rustle2.ogg
+  - /Audio/Effects/rustle3.ogg
+  - /Audio/Effects/rustle4.ogg
+  - /Audio/Effects/rustle5.ogg
+
+- type: soundCollection
+  id: IntimacyPress
+  files:
+  - /Audio/Effects/thudswoosh.ogg
+
+- type: soundCollection
+  id: IntimacySplash
+  files:
+  - /Audio/Effects/Fluids/splat.ogg

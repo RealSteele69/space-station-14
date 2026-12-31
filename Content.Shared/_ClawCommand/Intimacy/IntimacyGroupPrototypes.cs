@@ -157,13 +157,7 @@ public sealed partial class IntimacyGroupActivityPrototype : IPrototype
     };
 
     /// <summary>
-    ///     Seconds between narration lines (group lines and the links' own) at each pace.
-    /// </summary>
-    [DataField]
-    public List<float> LineIntervals = new() { 9f, 7.5f, 6.5f, 5.5f };
-
-    /// <summary>
-    ///     How often a line is about the whole group rather than one link.
+    ///     How often keeping it going on a turn gives a line about the whole group rather than the one taking the turn.
     /// </summary>
     [DataField]
     public float GroupLineChance = 0.45f;

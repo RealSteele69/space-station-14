@@ -8,6 +8,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -50,6 +51,8 @@ public sealed partial class IntimacySystem
     /// </summary>
     private const float DrenchAmount = 12f;
 
+    private static readonly SoundSpecifier SplashSound = new SoundCollectionSpecifier("IntimacySplash");
+
     private List<IntimacyFinishPrototype>? _finishes;
 
     private List<IntimacyFinishPrototype> Finishes =>
@@ -67,15 +70,13 @@ public sealed partial class IntimacySystem
             return;
         }
 
-        if (TryComp<IntimacyParticipantComponent>(actor, out var participant) && participant.NextClimax > _timing.CurTime)
-            return;
-
         var finish = msg.Finish is { } id && _proto.TryIndex(id, out var chosen) ? chosen : DefaultFinish(session, actor);
         if (finish == null || !AvailableFinishes(session, actor).Contains(finish))
             return;
 
         if (!msg.Together)
         {
+            TurnActed();
             DoClimax(session, actor, finish);
             RefreshBoth(session);
             return;
@@ -90,13 +91,15 @@ public sealed partial class IntimacySystem
             return;
         }
 
+        // Long enough to answer when the turn comes round.
         session.Pending = new Proposal
         {
             Kind = IntimacyProposalKind.ClimaxTogether,
             Id = finish.ID,
             From = actor,
-            Expires = _timing.CurTime + TimeSpan.FromSeconds(20),
+            Expires = _timing.CurTime + ProposalLifetime,
         };
+        TurnActed();
 
         if (AutoAccepts(target))
         {
@@ -239,17 +242,34 @@ public sealed partial class IntimacySystem
 
     private void DoClimax(Session session, EntityUid actor, IntimacyFinishPrototype finish, bool together = false)
     {
+        // Everything said about it is kept for the "happening now" card.
+        var said = new List<string>(4);
+        var outer = _capturedLines;
+        _capturedLines = said;
+        try
+        {
+            Climax(session, actor, finish, together);
+        }
+        finally
+        {
+            _capturedLines = outer;
+            outer?.AddRange(said);
+        }
+
+        session.Climax = new LastClimax(actor, finish.ID, _timing.CurTime, string.Join(" ", said));
+    }
+
+    private void Climax(Session session, EntityUid actor, IntimacyFinishPrototype finish, bool together)
+    {
         var target = session.Other(actor);
         var me = EnsureComp<IntimacyParticipantComponent>(actor);
         var now = _timing.CurTime;
-        session.Climax = new LastClimax(actor, finish.ID, now);
 
         // Holding back: right at the edge and no further. Nothing comes out, and they're ready again soon.
         if (finish.Release == IntimacyRelease.None)
         {
             me.NextClimax = now + ClimaxClickGuard;
             Narrate(session, actor, PickLine(FinishKeys(finish, session, actor, null), FinishArgs(actor, target, finish, null)));
-            React(session, target, actor, IntimacyFeeling.Needy, 0.6f, null, _random.Prob(0.4f));
             _adminLog.Add(LogType.Intimacy, LogImpact.Low,
                 $"{ToPrettyString(actor):player} held back at the edge with {ToPrettyString(target):player}");
             return;
@@ -292,7 +312,23 @@ public sealed partial class IntimacySystem
             Release(session, actor, target, finish, released);
         }
 
-        React(session, target, actor, IntimacyFeeling.Pleasure, 0.8f, null, _random.Prob(0.5f));
+        // Finished inside them (or in their mouth): it stops there, and they stay inside, holding still, until someone
+        // picks a pace again on their turn.
+        if (finish.Release is IntimacyRelease.Inside or IntimacyRelease.Mouth
+            && session.Activity is { } running
+            && TryGetDepthInfo(session, running, out var info)
+            && info.Penetrator == actor)
+        {
+            var wasHeld = running.Held;
+            running.Held = true;
+            running.BeatsLeft = 0;
+            if (!wasHeld)
+            {
+                var line = PickLine(HeldKeys(session, running, actor, after: true), PairArgs(actor, target));
+                session.ActivityLine = line ?? session.ActivityLine;
+                Narrate(session, actor, line);
+            }
+        }
 
         ProtoId<IntimacyActivityPrototype>? activityId = session.Activity?.Id;
         if (activityId is { } runningId && _proto.TryIndex(runningId, out var runningActivity))
@@ -366,6 +402,12 @@ public sealed partial class IntimacySystem
 
         var args = FinishArgs(actor, target, finish, clothing);
         Narrate(session, actor, PickLine(FinishKeys(finish, session, actor, AmountKey(amount), clothing != null), args));
+
+        // How it sounds: a wet squelch inside or in a mouth, a splash over skin.
+        var splashVolume = Math.Clamp(-9f + amount * 0.4f, -9f, -2f);
+        PlayIntimate(finish.Release is IntimacyRelease.On or IntimacyRelease.Self ? SplashSound : WetSound,
+            finish.Release == IntimacyRelease.Self ? actor : target,
+            AudioParams.Default.WithVolume(splashVolume).WithMaxDistance(6f).WithVariation(0.08f));
 
         // Claw Command - nothing to put anywhere.
         if (!physical)

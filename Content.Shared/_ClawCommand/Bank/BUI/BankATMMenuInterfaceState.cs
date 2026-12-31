@@ -32,12 +32,19 @@ public sealed class BankATMMenuInterfaceState : BoundUserInterfaceState
     /// </summary>
     public bool RequestPending;
 
-    public BankATMMenuInterfaceState(int balance, bool enabled, int deposit, int depositAllowance, bool requestPending)
+    /// <summary>
+    /// Part of <see cref="DepositAllowance"/> that staff approved earlier and the user hasn't used yet. It stays
+    /// with them from round to round.
+    /// </summary>
+    public int ApprovedCredit;
+
+    public BankATMMenuInterfaceState(int balance, bool enabled, int deposit, int depositAllowance, bool requestPending, int approvedCredit)
     {
         Balance = balance;
         Enabled = enabled;
         Deposit = deposit;
         DepositAllowance = depositAllowance;
         RequestPending = requestPending;
+        ApprovedCredit = approvedCredit;
     }
 }

@@ -159,6 +159,11 @@ cmd-saveship-done = Saved {$name} as {$id}.
 
 ## Ship restrictions
 
-ship-restriction-construction-denied = Player ships are civilian: no ship weapons, shields or walls stronger than reinforced walls.
-ship-restriction-anchor-denied = Player ships are civilian: armament can't be fitted here.
+ship-restriction-construction-denied = Player ships are civilian: this can't be built aboard (no weapons, armour, tools, fabricators, chemistry, botany or science gear, and no walls stronger than reinforced).
+ship-restriction-anchor-denied = Player ships are civilian: this can't be fitted here.
 shipyard-pinpointer-name = ship pinpointer ({$ship})
+
+## Ship operation limits
+shipyard-console-cooldown = Buying, loading, storing and selling ships is limited so the server isn't flooded. You can do another in {$seconds} seconds.
+shipyard-console-busy = The shipyard is busy with another ship. Try again in {$seconds} seconds.
+

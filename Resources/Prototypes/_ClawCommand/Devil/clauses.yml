@@ -85,7 +85,8 @@
   id: greed
   clauseWeight: -10
   spawnedItems:
-  - SpaceCash30000
+  - SpaceCash5000
+  - SpaceCash2500
 
 - type: clause
   id: pain

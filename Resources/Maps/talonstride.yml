@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/27/2026 02:19:19
-  entityCount: 28417
+  entityCount: 28411
 maps:
 - 1
 grids:
@@ -116079,8 +116079,7 @@ entities:
         entity_storage: !type:Container
           showEnts: False
           occludes: True
-          ents:
-          - 19229
+          ents: []
   - uid: 19197
     components:
     - type: Transform
@@ -116130,7 +116129,6 @@ entities:
           occludes: True
           ents:
           - 19234
-          - 19235
   - uid: 19206
     components:
     - type: Transform
@@ -137337,46 +137335,6 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: SpaceCash1000
-  entities:
-  - uid: 6393
-    components:
-    - type: Transform
-      parent: 2
-      pos: 12.286301,56.618313
-  - uid: 19229
-    components:
-    - type: Transform
-      parent: 19196
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-  - uid: 19235
-    components:
-    - type: Transform
-      parent: 19205
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-- proto: SpaceCash10000
-  entities:
-  - uid: 5680
-    components:
-    - type: Transform
-      parent: 2
-      pos: 77.12585,17.554165
-  - uid: 6305
-    components:
-    - type: Transform
-      parent: 2
-      pos: 5.414346,47.467854
-- proto: SpaceCash30000
-  entities:
-  - uid: 4550
-    components:
-    - type: Transform
-      parent: 2
-      pos: 31.174572,6.1047044
 - proto: SpaceCash500
   entities:
   - uid: 19232

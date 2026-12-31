@@ -4,18 +4,18 @@ meta:
   engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/30/2026 19:41:21
-  entityCount: 91
+  time: 12/30/2026 22:51:24
+  entityCount: 90
 maps: []
 grids:
 - 1
 orphans:
 - 1
 nullspace:
+- 87
 - 88
 - 89
 - 90
-- 91
 tilemap:
   0: Space
   124: Lattice
@@ -96,10 +96,10 @@ entities:
     - type: GridSplitNode
     - type: ChunkContainer
       chunkEntities:
+      - 87
       - 88
       - 89
       - 90
-      - 91
     - type: ImplicitRoof
     - type: TileHistory
       chunkHistory: {}
@@ -114,8 +114,8 @@ entities:
       pos: 1.5,1.5
     - type: DeviceList
       devices:
-      - 46
       - 45
+      - 44
 - proto: AirlockGlassShuttle
   entities:
   - uid: 3
@@ -295,7 +295,7 @@ entities:
       pos: 0.5,1.5
 - proto: ChunkEntity
   entities:
-  - uid: 88
+  - uid: 87
     components:
     - type: ChunkEntity
       root: 1
@@ -334,7 +334,7 @@ entities:
             angle: 1.5707963267948966 rad
           decals:
             1: -1,2
-  - uid: 89
+  - uid: 88
     components:
     - type: ChunkEntity
       root: 1
@@ -379,7 +379,7 @@ entities:
             cleanable: True
           decals:
             0: 0,2
-  - uid: 90
+  - uid: 89
     components:
     - type: ChunkEntity
       root: 1
@@ -402,7 +402,7 @@ entities:
             angle: 3.141592653589793 rad
           decals:
             6: -1,-1
-  - uid: 91
+  - uid: 90
     components:
     - type: ChunkEntity
       root: 1
@@ -447,7 +447,6 @@ entities:
         entity_storage: !type:Container
           ents:
           - 35
-          - 36
           showEnts: False
           occludes: True
 - proto: ClothingOuterCoatJensen
@@ -461,7 +460,7 @@ entities:
     - type: InsideEntityStorage
 - proto: Cobweb1
   entities:
-  - uid: 37
+  - uid: 36
     components:
     - type: Transform
       parent: 1
@@ -469,14 +468,14 @@ entities:
       pos: -0.5,-0.5
 - proto: ComputerTabletopShuttle
   entities:
-  - uid: 38
+  - uid: 37
     components:
     - type: Transform
       parent: 1
       pos: 0.5,2.5
 - proto: EmergencyLight
   entities:
-  - uid: 39
+  - uid: 38
     components:
     - type: Transform
       parent: 1
@@ -484,7 +483,7 @@ entities:
       pos: 0.5,1.5
 - proto: GasPassiveVent
   entities:
-  - uid: 40
+  - uid: 39
     components:
     - type: Transform
       parent: 1
@@ -494,7 +493,7 @@ entities:
       color: '#990000FF'
 - proto: GasPipeBend
   entities:
-  - uid: 41
+  - uid: 40
     components:
     - type: Transform
       parent: 1
@@ -502,7 +501,7 @@ entities:
       pos: -0.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 42
+  - uid: 41
     components:
     - type: Transform
       parent: 1
@@ -512,7 +511,7 @@ entities:
       color: '#0055CCFF'
 - proto: GasPipeStraight
   entities:
-  - uid: 43
+  - uid: 42
     components:
     - type: Transform
       parent: 1
@@ -522,7 +521,7 @@ entities:
       color: '#990000FF'
 - proto: GasPort
   entities:
-  - uid: 44
+  - uid: 43
     components:
     - type: Transform
       parent: 1
@@ -532,7 +531,7 @@ entities:
       color: '#0055CCFF'
 - proto: GasVentPump
   entities:
-  - uid: 45
+  - uid: 44
     components:
     - type: Transform
       parent: 1
@@ -541,7 +540,7 @@ entities:
       color: '#0055CCFF'
 - proto: GasVentScrubber
   entities:
-  - uid: 46
+  - uid: 45
     components:
     - type: Transform
       parent: 1
@@ -550,76 +549,76 @@ entities:
       color: '#990000FF'
 - proto: GravityGeneratorMini
   entities:
-  - uid: 47
+  - uid: 46
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-0.5
 - proto: Grille
   entities:
-  - uid: 48
+  - uid: 47
     components:
     - type: Transform
       parent: 1
       pos: 0.5,3.5
-  - uid: 49
+  - uid: 48
     components:
     - type: Transform
       parent: 1
       pos: -1.5,2.5
-  - uid: 50
+  - uid: 49
     components:
     - type: Transform
       parent: 1
       pos: 1.5,2.5
-  - uid: 51
+  - uid: 50
     components:
     - type: Transform
       parent: 1
       pos: -0.5,3.5
 - proto: GrilleDiagonal
   entities:
-  - uid: 52
+  - uid: 51
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,3.5
-  - uid: 53
+  - uid: 52
     components:
     - type: Transform
       parent: 1
       pos: -1.5,3.5
 - proto: HolopadShip
   entities:
-  - uid: 54
+  - uid: 53
     components:
     - type: Transform
       parent: 1
       pos: -0.5,0.5
 - proto: PortableGeneratorPacmanShuttle
   entities:
-  - uid: 55
+  - uid: 54
     components:
     - type: Transform
       parent: 1
       pos: -1.5,0.5
 - proto: Poweredlight
   entities:
-  - uid: 56
+  - uid: 55
     components:
     - type: Transform
       parent: 1
       pos: 1.5,0.5
 - proto: PoweredSmallLight
   entities:
-  - uid: 57
+  - uid: 56
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -2.5,2.5
-  - uid: 58
+  - uid: 57
     components:
     - type: Transform
       parent: 1
@@ -627,14 +626,14 @@ entities:
       pos: 2.5,2.5
 - proto: SmallGyroscope
   entities:
-  - uid: 59
+  - uid: 58
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-0.5
 - proto: SubstationWallBasic
   entities:
-  - uid: 60
+  - uid: 59
     components:
     - type: Transform
       parent: 1
@@ -642,37 +641,37 @@ entities:
       pos: -1.5,-0.5
 - proto: Table
   entities:
-  - uid: 61
+  - uid: 60
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,2.5
-  - uid: 62
+  - uid: 61
     components:
     - type: Transform
       parent: 1
       pos: -0.5,2.5
 - proto: Thruster
   entities:
-  - uid: 63
+  - uid: 62
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-2.5
-  - uid: 64
+  - uid: 63
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -1.5,-2.5
-  - uid: 65
+  - uid: 64
     components:
     - type: Transform
       parent: 1
       pos: 2.5,2.5
-  - uid: 66
+  - uid: 65
     components:
     - type: Transform
       parent: 1
@@ -680,42 +679,42 @@ entities:
       pos: -2.5,2.5
 - proto: ToyFigurineAtmosTech
   entities:
-  - uid: 67
+  - uid: 66
     components:
     - type: Transform
       parent: 1
       pos: -0.061842978,2.0317187
 - proto: WallSolid
   entities:
-  - uid: 68
+  - uid: 67
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-1.5
-  - uid: 69
+  - uid: 68
     components:
     - type: Transform
       parent: 1
       pos: -2.5,1.5
-  - uid: 70
+  - uid: 69
     components:
     - type: Transform
       parent: 1
       pos: 1.5,1.5
-  - uid: 71
+  - uid: 70
     components:
     - type: Transform
       parent: 1
       pos: 2.5,-0.5
 - proto: WallSolidDiagonal
   entities:
-  - uid: 72
+  - uid: 71
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-1.5
-  - uid: 73
+  - uid: 72
     components:
     - type: Transform
       parent: 1
@@ -723,32 +722,32 @@ entities:
       pos: 1.5,-1.5
 - proto: WallSolidRust
   entities:
-  - uid: 74
+  - uid: 73
     components:
     - type: Transform
       parent: 1
       pos: 1.5,-0.5
-  - uid: 75
+  - uid: 74
     components:
     - type: Transform
       parent: 1
       pos: 2.5,1.5
-  - uid: 76
+  - uid: 75
     components:
     - type: Transform
       parent: 1
       pos: -1.5,1.5
-  - uid: 77
+  - uid: 76
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-1.5
-  - uid: 78
+  - uid: 77
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-0.5
-  - uid: 79
+  - uid: 78
     components:
     - type: Transform
       parent: 1
@@ -756,41 +755,41 @@ entities:
       pos: -2.5,-0.5
 - proto: WarpPoint
   entities:
-  - uid: 80
+  - uid: 79
     components:
     - type: Transform
       parent: 1
       pos: 0.5,0.5
 - proto: Window
   entities:
-  - uid: 81
+  - uid: 80
     components:
     - type: Transform
       parent: 1
       pos: 0.5,3.5
-  - uid: 82
+  - uid: 81
     components:
     - type: Transform
       parent: 1
       pos: -1.5,2.5
-  - uid: 83
+  - uid: 82
     components:
     - type: Transform
       parent: 1
       pos: -0.5,3.5
-  - uid: 84
+  - uid: 83
     components:
     - type: Transform
       parent: 1
       pos: 1.5,2.5
 - proto: WindowDiagonal
   entities:
-  - uid: 85
+  - uid: 84
     components:
     - type: Transform
       parent: 1
       pos: -1.5,3.5
-  - uid: 86
+  - uid: 85
     components:
     - type: Transform
       parent: 1
@@ -798,19 +797,10 @@ entities:
       pos: 1.5,3.5
 - proto: WindowDirectional
   entities:
-  - uid: 87
+  - uid: 86
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -2.5,0.5
-- proto: Wrench
-  entities:
-  - uid: 36
-    components:
-    - type: Transform
-      parent: 34
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
 ...

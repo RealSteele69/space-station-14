@@ -66,9 +66,7 @@ public sealed class ShipRestrictionTest : GameTest
         ("JugBicaridine", ShipRestriction.Chemical),
         ("DrinkColaCan", ShipRestriction.None),
         ("FireExtinguisher", ShipRestriction.None),
-        ("Welder", ShipRestriction.None),
         ("AnomalyPyroclastic", ShipRestriction.Science),
-        ("TomatoSeeds", ShipRestriction.None),
         ("IngotGold", ShipRestriction.Valuable),
         ("SheetPlasma", ShipRestriction.Valuable),
         ("GoldOre", ShipRestriction.Valuable),
@@ -87,10 +85,87 @@ public sealed class ShipRestrictionTest : GameTest
         ("GravityGeneratorMini", ShipRestriction.None),
         ("CableApcStack", ShipRestriction.None),
         ("CommsComputerCircuitboard", ShipRestriction.Contraband),
-        // Allowed: tools, aids and ordinary walls.
-        ("Crowbar", ShipRestriction.None),
+        // Armour, tools and working gear.
+        ("ClothingHeadHelmetBasic", ShipRestriction.Armor),
+        ("ClothingOuterArmorBasic", ShipRestriction.Armor),
+        ("ClothingOuterHardsuitEngineering", ShipRestriction.Science),
+        ("Crowbar", ShipRestriction.Tool),
+        ("Welder", ShipRestriction.Tool),
+        ("Screwdriver", ShipRestriction.Tool),
+        ("Wrench", ShipRestriction.Tool),
+        ("Multitool", ShipRestriction.Tool),
+        ("Wirecutter", ShipRestriction.Tool),
+        ("Pickaxe", ShipRestriction.Tool),
+        ("ClothingHeadHatWelding", ShipRestriction.Tool),
+        ("FlashlightSeclite", ShipRestriction.Gear),
+        ("FlashlightLantern", ShipRestriction.Gear),
+        ("ClothingShoesBootsMag", ShipRestriction.Gear),
+        ("ClothingShoesBootsSpeed", ShipRestriction.Science),
+        ("JetpackBlue", ShipRestriction.Gear),
+        ("ClothingHandsGlovesColorYellow", ShipRestriction.Gear),
+        ("ClothingEyesHudMedical", ShipRestriction.Gear),
+        ("RCD", ShipRestriction.Gear),
+        ("AccessConfigurator", ShipRestriction.Gear),
+        ("ClothingEyesGlassesMeson", ShipRestriction.Listed),
+        // Fabricators, chemistry, mechs, science and botany.
+        ("Autolathe", ShipRestriction.BannedFixture),
+        ("AutolatheHyperConvection", ShipRestriction.BannedFixture),
+        ("Protolathe", ShipRestriction.BannedFixture),
+        ("CircuitImprinter", ShipRestriction.BannedFixture),
+        ("SecurityTechFab", ShipRestriction.BannedFixture),
+        ("MedicalTechFab", ShipRestriction.BannedFixture),
+        ("ChemDispenser", ShipRestriction.BannedFixture),
+        ("ChemMaster", ShipRestriction.BannedFixture),
+        ("MechRipley", ShipRestriction.BannedFixture),
+        ("VehicleTank", ShipRestriction.BannedFixture),
+        ("ComputerResearchAndDevelopment", ShipRestriction.BannedFixture),
+        ("ResearchAndDevelopmentServer", ShipRestriction.BannedFixture),
+        ("HydroponicsTray", ShipRestriction.BannedFixture),
+        ("SeedExtractor", ShipRestriction.BannedFixture),
+        ("MechEquipmentGrabber", ShipRestriction.Mech),
+        ("AnomalyScanner", ShipRestriction.Science),
+        ("NodeScanner", ShipRestriction.Science),
+        ("TomatoSeeds", ShipRestriction.Botany),
+        ("PlantAnalyzer", ShipRestriction.Botany),
+        ("HydroponicsToolClippers", ShipRestriction.Botany),
+        // Allowed: aids, toys, drinks, everyday clothes, ordinary walls and the stations' entertainment.
         ("ToolboxMechanical", ShipRestriction.None),
-        ("Pickaxe", ShipRestriction.None),
+        ("BikeHorn", ShipRestriction.None),
+        ("RubberStampClown", ShipRestriction.None),
+        ("ClothingHeadHatTophat", ShipRestriction.None),
+        ("ClothingHeadHatCowboyBrown", ShipRestriction.None),
+        ("ClothingUniformJumpsuitColorGrey", ShipRestriction.None),
+        ("ClothingEyesGlassesSunglasses", ShipRestriction.None),
+        ("ClothingNeckScarfStripedRed", ShipRestriction.None),
+        ("ClothingHandsGlovesLeather", ShipRestriction.None),
+        ("ClothingBackpack", ShipRestriction.None),
+        ("ShipPinpointer", ShipRestriction.None),
+        // Power: generators, storage and wiring are fine; the supermatter, singularity and their emitters are not.
+        ("PortableGeneratorPacman", ShipRestriction.None),
+        ("PortableGeneratorSuperPacman", ShipRestriction.None),
+        ("PortableGeneratorJrPacman", ShipRestriction.None),
+        ("PortableGeneratorPacmanMachineCircuitboard", ShipRestriction.None),
+        ("GeneratorBasic", ShipRestriction.None),
+        ("GeneratorWallmountBasic", ShipRestriction.None),
+        ("SolarPanel", ShipRestriction.None),
+        ("SolarAssembly", ShipRestriction.None),
+        ("SMESBasic", ShipRestriction.None),
+        ("SMESMachineCircuitboard", ShipRestriction.None),
+        ("SubstationBasic", ShipRestriction.None),
+        ("SubstationMachineCircuitboard", ShipRestriction.None),
+        ("APCBasic", ShipRestriction.None),
+        ("APCHighCapacity", ShipRestriction.None),
+        ("CableApcStack", ShipRestriction.None),
+        ("CableMVStack", ShipRestriction.None),
+        ("CableHVStack", ShipRestriction.None),
+        ("TegCenter", ShipRestriction.None),
+        ("TegCirculator", ShipRestriction.None),
+        ("AmeController", ShipRestriction.None),
+        ("AmePartFlatpack", ShipRestriction.None),
+        ("AmeJar", ShipRestriction.None),
+        ("PowerCageSmall", ShipRestriction.None),
+        ("RadiationCollector", ShipRestriction.None),
+        ("Emitter", ShipRestriction.BannedFixture),
         ("KitchenKnife", ShipRestriction.None),
         ("Cane", ShipRestriction.None),
         ("WallReinforced", ShipRestriction.None),
@@ -166,6 +241,7 @@ public sealed class ShipRestrictionTest : GameTest
             var locker = entMan.SpawnEntity("LockerSteel", coords);
             var pistol = entMan.SpawnEntity("WeaponPistolMk58", coords);
             var crowbar = entMan.SpawnEntity("Crowbar", coords);
+            var horn = entMan.SpawnEntity("BikeHorn", coords);
             Assert.That(storage.Insert(pistol, locker), Is.True);
             Assert.That(storage.Insert(crowbar, locker), Is.True);
 
@@ -174,7 +250,8 @@ public sealed class ShipRestrictionTest : GameTest
             Assert.That(entMan.Deleted(wall), Is.True, "the plastitanium wall should be replaced");
             Assert.That(entMan.Deleted(turret), Is.True, "the turret should be removed");
             Assert.That(entMan.Deleted(pistol), Is.True, "the pistol should be removed, even from a locker");
-            Assert.That(entMan.Deleted(crowbar), Is.False, "tools stay");
+            Assert.That(entMan.Deleted(crowbar), Is.True, "tools are removed, even from a locker");
+            Assert.That(entMan.Deleted(horn), Is.False, "toys stay");
             Assert.That(entMan.Deleted(locker), Is.False);
 
             var reinforced = 0;

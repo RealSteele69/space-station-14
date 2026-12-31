@@ -3,7 +3,7 @@
 - type: vessel
   id: Gadfly
   name: TSF Gadfly
-  description: A colony triage and patrol ship. It comes with a chemistry lab, a small botany setup, and a cell for keeping injured prisoners. Not suitable for long-term prisoner holding.
+  description: "A colony patrol ship with a small cell and a crew lounge. Not suitable for long-term prisoner holding."
   price: 21150
   category: Medium
   group: Security

@@ -11,6 +11,7 @@ using Content.Shared.Materials;
 using Content.Server.Administration.Logs;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._ClawCommand.Economy;
@@ -38,6 +39,7 @@ public sealed partial class CargoSaleValueSystem : EntitySystem
     [Dependency] private MaterialProvenanceSystem _provenance = default!;
     [Dependency] private BankSystem _bank = default!;
     [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     /// <summary>
     /// Base value of each material each station has sold this round.
@@ -157,16 +159,79 @@ public sealed partial class CargoSaleValueSystem : EntitySystem
         if (commission <= 0)
             return;
 
-        if (!_bank.TryBankDeposit(seller, commission))
-        {
-            _popup.PopupEntity(Loc.GetString("cargo-sale-commission-no-account"), seller, seller);
-            return;
-        }
+        // Paid in cash, in neat bills, right where the sale was made.
+        var bills = CountBills(commission);
+        SpawnBills(seller, console, bills);
+
+        // Their own earnings: it may go straight into their account without using up the per-round limit.
+        _bank.GrantDepositAllowance(seller, commission);
 
         _popup.PopupEntity(Loc.GetString("cargo-sale-commission-paid",
             ("amount", Shared._ClawCommand.Bank.SharedBankSystem.ToSpesoString(commission))), seller, seller);
         _adminLog.Add(LogType.Bank, LogImpact.Low,
-            $"{ToPrettyString(seller):actor} was paid a {commission} commission for a {saleValue:0} sale at {ToPrettyString(console)}");
+            $"{ToPrettyString(seller):actor} was paid a {commission} cash commission for a {saleValue:0} sale at {ToPrettyString(console)}");
+    }
+
+    /// <summary>
+    /// The bills a commission is paid in, biggest first: 2,350 is two 1,000s, three 100s and five 10s.
+    /// </summary>
+    private static readonly (string Proto, int Value)[] BillTypes =
+    {
+        ("SpaceCash10000", 10000),
+        ("SpaceCash1000", 1000),
+        ("SpaceCash100", 100),
+        ("SpaceCash10", 10),
+        ("SpaceCash", 1),
+    };
+
+    public static List<(string Proto, int Count)> CountBills(int amount)
+    {
+        var bills = new List<(string Proto, int Count)>();
+        foreach (var (proto, value) in BillTypes)
+        {
+            var count = amount / value;
+            if (count <= 0)
+                continue;
+
+            bills.Add((proto, count));
+            amount -= count * value;
+        }
+
+        return bills;
+    }
+
+    /// <summary>
+    /// Lays the bills out in tidy rows, one row per kind of bill, on the floor in front of the console on the
+    /// seller's side.
+    /// </summary>
+    private void SpawnBills(EntityUid seller, EntityUid console, List<(string Proto, int Count)> bills)
+    {
+        const float spacing = 0.22f;
+        const int perRow = 6;
+
+        var consolePos = _transform.GetWorldPosition(console);
+        var toSeller = _transform.GetWorldPosition(seller) - consolePos;
+        var origin = toSeller.LengthSquared() < 0.01f
+            ? consolePos + new System.Numerics.Vector2(0f, -0.9f)
+            : consolePos + System.Numerics.Vector2.Normalize(toSeller) * MathF.Min(toSeller.Length(), 0.9f);
+
+        var mapId = Transform(console).MapID;
+        var row = 0;
+        foreach (var (proto, count) in bills)
+        {
+            for (var i = 0; i < count; i++)
+            {
+                var column = i % perRow;
+                var rowsHere = i / perRow;
+                var inRow = Math.Min(perRow, count - rowsHere * perRow);
+                var x = (column - (inRow - 1) / 2f) * spacing;
+                var y = -(row + rowsHere) * spacing;
+                var coordinates = _transform.ToCoordinates(new MapCoordinates(origin + new System.Numerics.Vector2(x, y), mapId));
+                Spawn(proto, coordinates);
+            }
+
+            row += (count + perRow - 1) / perRow;
+        }
     }
 
     private void OnSold(ref EntitySoldEvent args)

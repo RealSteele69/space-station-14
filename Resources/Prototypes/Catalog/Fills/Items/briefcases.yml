@@ -37,7 +37,8 @@
         - id: ClothingOuterCoatJensenSyndie
         - id: ClothingUniformJumpsuitTacticool
         - id: ClothingEyesGlassesSunglasses
-        - id: SpaceCash30000
+        - id: SpaceCash5000
+        - id: SpaceCash2500
         - id: EncryptionKeySyndie
         - id: RubberStampTrader
         - id: PhoneInstrumentSyndicate
@@ -55,7 +56,8 @@
         children:
         - id: ClothingOuterCoatJensen
         - id: ClothingEyesGlassesSunglasses
-        - id: SpaceCash20000
+        - id: SpaceCash5000
+        - id: SpaceCash2500
         - id: ClothingHandsGlovesColorBlack
 
 - type: entity

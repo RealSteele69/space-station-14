@@ -20,7 +20,7 @@ public sealed class BankATMBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
         _menu.SetCanDeposit(EntMan.TryGetComponent<BankATMComponent>(Owner, out var atm) && atm.CanDeposit);
         _menu.WithdrawRequest += amount => SendMessage(new BankWithdrawMessage(amount));
         _menu.DepositRequest += () => SendMessage(new BankDepositMessage());
-        _menu.ApprovalRequest += () => SendMessage(new BankDepositApprovalRequestMessage());
+        _menu.ApprovalRequest += reason => SendMessage(new BankDepositApprovalRequestMessage(reason));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -31,7 +31,7 @@ public sealed class BankATMBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
             return;
 
         _menu.SetBalance(bank.Balance, bank.Enabled);
-        _menu.SetAllowance(bank.DepositAllowance, bank.RequestPending);
+        _menu.SetAllowance(bank.DepositAllowance, bank.RequestPending, bank.ApprovedCredit);
         _menu.SetDeposit(bank.Deposit);
     }
 }

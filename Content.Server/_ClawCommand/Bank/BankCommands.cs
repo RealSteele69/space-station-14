@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Server.Administration;
 using Content.Shared._ClawCommand.Bank;
 using Content.Shared.Administration;
@@ -43,7 +44,8 @@ public sealed partial class BankBalanceCommand : LocalizedEntityCommands
             ("name", located.Username),
             ("balance", SharedBankSystem.ToSpesoString(balance)),
             ("deposited", SharedBankSystem.ToSpesoString(_bank.GetDepositedThisRound(located.UserId))),
-            ("allowance", SharedBankSystem.ToSpesoString(_bank.GetDepositAllowance(located.UserId)))));
+            ("allowance", SharedBankSystem.ToSpesoString(_bank.GetDepositAllowance(located.UserId))),
+            ("credit", SharedBankSystem.ToSpesoString(_bank.GetApprovedCredit(located.UserId)))));
     }
 }
 
@@ -80,6 +82,7 @@ public sealed partial class BankAdjustCommand : LocalizedEntityCommands
         }
 
         _bank.TryGetBalance(located.UserId, out var balance);
+        _bank.ReportAdminBalanceAdjustment(shell.Player?.Name ?? "server console", located.Username, delta, balance);
         shell.WriteLine(Loc.GetString("cmd-bankadjust-done",
             ("name", located.Username),
             ("balance", SharedBankSystem.ToSpesoString(balance))));
@@ -99,7 +102,7 @@ public sealed partial class BankRequestsCommand : LocalizedEntityCommands
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         var any = false;
-        foreach (var request in _bank.PendingDepositRequests)
+        foreach (var request in _bank.PendingDepositRequests.OrderBy(r => r.Id))
         {
             any = true;
             shell.WriteLine(Loc.GetString("cmd-bankrequests-line",
@@ -108,16 +111,29 @@ public sealed partial class BankRequestsCommand : LocalizedEntityCommands
                 ("character", request.CharacterName),
                 ("amount", SharedBankSystem.ToSpesoString(request.Amount)),
                 ("deposited", SharedBankSystem.ToSpesoString(request.DepositedSoFar)),
-                ("where", request.Where)));
+                ("where", request.Where),
+                ("round", request.RoundId?.ToString() ?? "?"),
+                ("reason", request.Reason)));
         }
 
         if (!any)
             shell.WriteLine(Loc.GetString("cmd-bankrequests-none"));
+
+        // Approved earlier and not used up yet: these stay with the player until they deposit them.
+        foreach (var approval in _bank.UnspentDepositApprovals.OrderBy(r => r.Id))
+        {
+            shell.WriteLine(Loc.GetString("cmd-bankrequests-unspent",
+                ("id", approval.Id),
+                ("player", approval.UserName),
+                ("left", SharedBankSystem.ToSpesoString(approval.Remaining)),
+                ("amount", SharedBankSystem.ToSpesoString(approval.Amount)),
+                ("reason", approval.Reason)));
+        }
     }
 }
 
 /// <summary>
-/// Approves an ATM deposit request: its amount is added to the player's deposit allowance for this round.
+/// Approves an ATM deposit request: the player may deposit that much more, whenever they get to it.
 /// </summary>
 [AdminCommand(AdminFlags.Admin)]
 public sealed partial class BankApproveCommand : LocalizedEntityCommands

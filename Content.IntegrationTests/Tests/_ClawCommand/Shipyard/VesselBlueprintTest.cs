@@ -75,6 +75,64 @@ public sealed class VesselBlueprintTest : GameTest
     }
 
     /// <summary>
+    /// Every tile of every shop ship is drawn: its variant exists in its definition and it has a texture. Anything
+    /// else shows up in game as the magenta and black error square.
+    /// </summary>
+    [Test]
+    public async Task ShipTilesAreDrawable()
+    {
+        var server = Pair.Server;
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var tileMan = server.ResolveDependency<Robust.Shared.Map.ITileDefinitionManager>();
+        var mapLoader = entMan.System<MapLoaderSystem>();
+        var mapSystem = entMan.System<SharedMapSystem>();
+
+        var problems = new List<string>();
+        await server.WaitPost(() =>
+        {
+            foreach (var vessel in protoMan.EnumeratePrototypes<VesselPrototype>())
+            {
+                if (vessel.Abstract)
+                    continue;
+
+                mapSystem.CreateMap(out var mapId, runMapInit: false);
+                if (!mapLoader.TryLoadGrid(mapId, vessel.ShuttlePath, out var grid))
+                {
+                    problems.Add($"{vessel.ID}: {vessel.ShuttlePath} did not load");
+                    mapSystem.DeleteMap(mapId);
+                    continue;
+                }
+
+                var bad = new SortedSet<string>();
+                foreach (var tileRef in mapSystem.GetAllTiles(grid.Value.Owner, grid.Value.Comp))
+                {
+                    if (tileRef.Tile.IsEmpty)
+                        continue;
+
+                    var def = (Content.Shared.Maps.ContentTileDefinition) tileMan[tileRef.Tile.TypeId];
+                    if (tileRef.Tile.Variant >= def.Variants)
+                        bad.Add($"{def.ID} variant {tileRef.Tile.Variant} of {def.Variants}");
+                    else if (def.Sprite == null)
+                        bad.Add($"{def.ID} has no sprite");
+                }
+
+                if (bad.Count > 0)
+                    problems.Add($"{vessel.ID} ({vessel.ShuttlePath}): {string.Join("; ", bad)}");
+
+                mapSystem.DeleteMap(mapId);
+            }
+        });
+
+        foreach (var problem in problems)
+        {
+            TestContext.Out.WriteLine($"TILEPROBLEM {problem}");
+        }
+
+        Assert.That(problems, Is.Empty, $"{problems.Count} ships have tiles that would draw as error squares; see TILEPROBLEM lines");
+    }
+
+    /// <summary>
     /// Not a check: rewrites the blueprints so <see cref="BlueprintsAreCivilian"/> passes. Restricted things are
     /// removed, stronger walls become reinforced walls, and lockers or crates that could fill with restricted
     /// things become their plain parent. Run by hand with CLAW_BLUEPRINT_OUT set to the folder to write into

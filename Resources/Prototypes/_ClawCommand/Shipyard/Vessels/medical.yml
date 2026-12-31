@@ -16,7 +16,7 @@
 - type: vessel
   id: Akupara
   name: UW Akupara
-  description: A medium full-feature botanical research biodome equipped to help a botanist fully interact with their plants in almost any way conceivable.
+  description: "A medium greenhouse-style vessel with a bright garden lounge, benches and room to relax among the greenery."
   price: 21360
   category: Medium
   group: Medical
@@ -29,7 +29,7 @@
 - type: vessel
   id: Apothecary
   name: FSB Apothecary
-  description: A small medical and chemistry support vessel. Deployed by the Far Star Biotech company to provide aid and medical services to the colonies.
+  description: "A small colony support vessel with rest rooms and a lounge. Deployed by the Far Star Biotech company to support the colonies."
   price: 15930
   category: Small
   group: Medical
@@ -43,7 +43,7 @@
 - type: vessel
   id: Beaker
   name: SBI Beaker
-  description: A fully functional Chemistry Lab. Perfect for the prospecting chemist or high school chemistry teachers. Yeah, Science!
+  description: "A compact lounge vessel with a bar-style counter and seating. Perfect for the prospecting traveller."
   price: 19500
   category: Small
   group: Medical
@@ -83,7 +83,7 @@
 - type: vessel
   id: Druid
   name: FSB Druid
-  description: A medium service vessel providing botanical and chemical services to support the needs of the colonies. Designed, developed and deployed by the Far Star Biotech company to render aid wherever it is needed.
+  description: "A medium service vessel providing lodging and a leafy lounge for the needs of the colonies. Designed, developed and deployed by the Far Star Biotech company."
   price: 19590
   category: Medium
   group: Medical
@@ -96,7 +96,7 @@
 - type: vessel
   id: Eagle
   name: NM Eagle
-  description: A modern, medium-sized engineering and medical vessel. Focused on responding to shuttle distress, the Eagle has the room and workshops to get crews and shuttles back on their feet.
+  description: "A modern, medium-sized utility vessel focused on responding to shuttle distress, with the room and cargo space to get crews and shuttles back on their feet."
   price: 31470
   category: Medium
   group: Medical

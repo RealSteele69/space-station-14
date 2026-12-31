@@ -48,6 +48,7 @@ public sealed partial class BankSystem : SharedBankSystem
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
 
         InitializeATM();
+        InitializeAdminMenu();
         InitializeDeposits();
         InitializePay();
     }
@@ -104,6 +105,9 @@ public sealed partial class BankSystem : SharedBankSystem
 
         // Read it fresh anyway, after anything still queued for this player.
         QueueLoad(ev.Player.UserId);
+
+        // What staff decided about their ATM deposit requests, even while they were away.
+        TellPlayerAboutRequests(ev.Player.UserId);
     }
 
     private void OnAccountShutdown(Entity<BankAccountComponent> ent, ref ComponentShutdown args)

@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/30/2026 19:41:25
+  time: 12/30/2026 22:51:28
   entityCount: 762
 maps: []
 grids:
@@ -414,134 +414,134 @@ entities:
       pos: 4.5,-11.5
 - proto: AtmosFixAirMarker
   entities:
-  - uid: 54
+  - uid: 37
     components:
     - type: Transform
       parent: 1
       pos: -2.5,-5.5
-  - uid: 55
+  - uid: 38
     components:
     - type: Transform
       parent: 1
       pos: -2.5,-6.5
-  - uid: 56
+  - uid: 39
     components:
     - type: Transform
       parent: 1
       pos: -2.5,-7.5
-  - uid: 57
+  - uid: 40
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-5.5
-  - uid: 58
+  - uid: 41
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-6.5
-  - uid: 59
+  - uid: 42
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-7.5
-  - uid: 60
+  - uid: 43
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-5.5
-  - uid: 61
+  - uid: 44
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-6.5
-  - uid: 62
+  - uid: 45
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-7.5
 - proto: AtmosFixBlockerMarker
   entities:
-  - uid: 37
-    components:
-    - type: Transform
-      parent: 1
-      pos: 4.5,8.5
-  - uid: 38
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,9.5
-  - uid: 39
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,10.5
-  - uid: 40
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,11.5
-  - uid: 41
-    components:
-    - type: Transform
-      parent: 1
-      pos: -0.5,11.5
-  - uid: 42
-    components:
-    - type: Transform
-      parent: 1
-      pos: -3.5,8.5
-  - uid: 43
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,9.5
-  - uid: 44
-    components:
-    - type: Transform
-      parent: 1
-      pos: 4.5,-17.5
-  - uid: 45
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,-18.5
   - uid: 46
     components:
     - type: Transform
       parent: 1
-      pos: 2.5,-19.5
+      pos: 4.5,8.5
   - uid: 47
     components:
     - type: Transform
       parent: 1
-      pos: 1.5,-20.5
+      pos: 3.5,9.5
   - uid: 48
     components:
     - type: Transform
       parent: 1
-      pos: 0.5,-21.5
+      pos: 2.5,10.5
   - uid: 49
     components:
     - type: Transform
       parent: 1
-      pos: -0.5,-20.5
+      pos: 1.5,11.5
   - uid: 50
     components:
     - type: Transform
       parent: 1
-      pos: -1.5,-19.5
+      pos: -0.5,11.5
   - uid: 51
     components:
     - type: Transform
       parent: 1
-      pos: -2.5,-18.5
+      pos: -3.5,8.5
   - uid: 52
     components:
     - type: Transform
       parent: 1
-      pos: -3.5,-17.5
+      pos: -2.5,9.5
   - uid: 53
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,-17.5
+  - uid: 54
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.5,-18.5
+  - uid: 55
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-19.5
+  - uid: 56
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,-20.5
+  - uid: 57
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,-21.5
+  - uid: 58
+    components:
+    - type: Transform
+      parent: 1
+      pos: -0.5,-20.5
+  - uid: 59
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-19.5
+  - uid: 60
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,-18.5
+  - uid: 61
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,-17.5
+  - uid: 62
     components:
     - type: Transform
       parent: 1
@@ -2042,16 +2042,16 @@ entities:
             color: '#FFFFFFFF'
           decals:
             12: -3,-6
-- proto: ClosetFireFilled
+- proto: ClosetFire
   entities:
-  - uid: 252
+  - uid: 756
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-16.5
 - proto: ComputerPowerMonitoring
   entities:
-  - uid: 254
+  - uid: 253
     components:
     - type: Transform
       parent: 1
@@ -2059,7 +2059,7 @@ entities:
       pos: -1.5,-14.5
 - proto: ComputerRadar
   entities:
-  - uid: 255
+  - uid: 254
     components:
     - type: Transform
       parent: 1
@@ -2067,14 +2067,14 @@ entities:
       pos: -2.5,6.5
 - proto: ComputerShuttle
   entities:
-  - uid: 256
+  - uid: 255
     components:
     - type: Transform
       parent: 1
       pos: 0.5,10.5
 - proto: CrateFreezer
   entities:
-  - uid: 258
+  - uid: 256
     components:
     - type: Transform
       parent: 1
@@ -2088,7 +2088,7 @@ entities:
       pos: 1.5,-16.5
 - proto: CrateToyBox
   entities:
-  - uid: 756
+  - uid: 258
     components:
     - type: Transform
       parent: 1
@@ -2321,7 +2321,7 @@ entities:
       pos: 0.5,-6.5
 - proto: DefibrillatorCabinet
   entities:
-  - uid: 672
+  - uid: 297
     components:
     - type: Transform
       parent: 1
@@ -2568,19 +2568,19 @@ entities:
       pos: 3.5,-6.5
 - proto: DrinkGlass
   entities:
-  - uid: 340
+  - uid: 339
     components:
     - type: Transform
       parent: 1
       pos: -0.65103817,-0.9131386
-  - uid: 341
+  - uid: 340
     components:
     - type: Transform
       parent: 1
       pos: -0.5346743,-1.43476
 - proto: DrinkNNNCan
   entities:
-  - uid: 339
+  - uid: 341
     components:
     - type: Transform
       parent: 1
@@ -4039,14 +4039,14 @@ entities:
       pos: 0.5,-19.5
 - proto: HolopadShip
   entities:
-  - uid: 555
+  - uid: 550
     components:
     - type: Transform
       parent: 1
       pos: -0.5,7.5
 - proto: JanitorialTrolley
   entities:
-  - uid: 550
+  - uid: 551
     components:
     - type: Transform
       parent: 1
@@ -4054,37 +4054,35 @@ entities:
       pos: 1.5,-17.5
 - proto: LockerCaptain
   entities:
-  - uid: 297
+  - uid: 552
     components:
     - type: Transform
       parent: 1
       pos: 3.5,6.5
 - proto: LockerEngineer
   entities:
-  - uid: 551
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-16.5
-- proto: LockerJanitorFilled
-  entities:
   - uid: 553
     components:
     - type: Transform
       parent: 1
+      pos: 2.5,-16.5
+- proto: LockerJanitor
+  entities:
+  - uid: 252
+    components:
+    - type: Transform
+      parent: 1
       pos: 0.5,-18.5
-    - type: AccessReader
-      access: []
 - proto: LockerWallColorFuelPlasma
   entities:
-  - uid: 552
+  - uid: 554
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-12.5
 - proto: NitrogenCanister
   entities:
-  - uid: 556
+  - uid: 555
     components:
     - type: Transform
       parent: 1
@@ -4094,7 +4092,7 @@ entities:
       bodyType: Static
 - proto: OxygenCanister
   entities:
-  - uid: 557
+  - uid: 556
     components:
     - type: Transform
       parent: 1
@@ -4104,14 +4102,14 @@ entities:
       bodyType: Static
 - proto: PlushieSharkPink
   entities:
-  - uid: 558
+  - uid: 557
     components:
     - type: Transform
       parent: 1
       pos: 3.4049435,-2.5024486
 - proto: PortableGeneratorPacmanShuttle
   entities:
-  - uid: 559
+  - uid: 558
     components:
     - type: Transform
       parent: 1
@@ -4121,7 +4119,7 @@ entities:
         Plasma: 2000
     - type: WiresPanel
       open: True
-  - uid: 560
+  - uid: 559
     components:
     - type: Transform
       parent: 1
@@ -4131,32 +4129,32 @@ entities:
         Plasma: 3000
 - proto: Poweredlight
   entities:
-  - uid: 561
+  - uid: 560
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 3.5,-15.5
-  - uid: 562
+  - uid: 561
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -2.5,-15.5
-  - uid: 563
+  - uid: 562
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-9.5
 - proto: PoweredlightLED
   entities:
-  - uid: 564
+  - uid: 563
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -1.5,6.5
-  - uid: 565
+  - uid: 564
     components:
     - type: Transform
       parent: 1
@@ -4164,12 +4162,12 @@ entities:
       pos: 2.5,6.5
 - proto: PoweredlightOrange
   entities:
-  - uid: 566
+  - uid: 565
     components:
     - type: Transform
       parent: 1
       pos: -1.5,4.5
-  - uid: 567
+  - uid: 566
     components:
     - type: Transform
       parent: 1
@@ -4177,13 +4175,13 @@ entities:
       pos: -2.5,-7.5
 - proto: PoweredlightPink
   entities:
-  - uid: 568
+  - uid: 567
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 3.5,-7.5
-  - uid: 569
+  - uid: 568
     components:
     - type: Transform
       parent: 1
@@ -4191,68 +4189,68 @@ entities:
       pos: 0.5,-3.5
 - proto: Railing
   entities:
-  - uid: 570
+  - uid: 569
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,4.5
-  - uid: 571
+  - uid: 570
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-3.5
-  - uid: 572
+  - uid: 571
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-2.5
-  - uid: 573
+  - uid: 572
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-1.5
-  - uid: 574
+  - uid: 573
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-0.5
-  - uid: 575
+  - uid: 574
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,0.5
-  - uid: 576
+  - uid: 575
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-5.5
 - proto: RailingCorner
   entities:
-  - uid: 577
+  - uid: 576
     components:
     - type: Transform
       parent: 1
       pos: -1.5,3.5
-  - uid: 578
+  - uid: 577
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,1.5
-  - uid: 579
+  - uid: 578
     components:
     - type: Transform
       parent: 1
       pos: -2.5,-6.5
 - proto: RailingCornerSmall
   entities:
-  - uid: 580
+  - uid: 579
     components:
     - type: Transform
       parent: 1
@@ -4260,14 +4258,14 @@ entities:
       pos: -2.5,-5.5
 - proto: RandomFoodMeal
   entities:
-  - uid: 581
+  - uid: 580
     components:
     - type: Transform
       parent: 1
       pos: -0.5,0.5
 - proto: Recycler
   entities:
-  - uid: 554
+  - uid: 581
     components:
     - type: Transform
       parent: 1
@@ -4915,7 +4913,7 @@ entities:
       pos: -2.5,-13.5
 - proto: SodaDispenserEmpty
   entities:
-  - uid: 253
+  - uid: 672
     components:
     - type: Transform
       parent: 1

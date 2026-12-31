@@ -210,10 +210,12 @@ public sealed partial class CriticalPlayerAlertSystem
                     compName = compName[..^"Component".Length];
 
                 description = $"{ToPrettyString(GetEntity(comp.Entity))} {compName}";
+                _vvEntities[_sessionIdBeforeRequest] = GetEntity(comp.Entity);
                 CheckSensitiveView(session, GetEntity(comp.Entity), compName);
                 break;
             case ViewVariablesEntitySelector ent:
                 description = ToPrettyString(GetEntity(ent.Entity)).ToString();
+                _vvEntities[_sessionIdBeforeRequest] = GetEntity(ent.Entity);
                 CheckSensitiveView(session, GetEntity(ent.Entity), null);
                 break;
             case ViewVariablesSessionRelativeSelector relative:
@@ -240,6 +242,10 @@ public sealed partial class CriticalPlayerAlertSystem
 
         var target = _vvSessions.GetValueOrDefault(modify.SessionId) ?? $"VV session {modify.SessionId}";
         ReportCriticalVV(session, "edit", $"{target} = {modify.Value}");
+
+        // Claw Command - editing a stack of spesos is reported to staff's Discord.
+        if (_vvEntities.TryGetValue(modify.SessionId, out var edited))
+            TrackCashEdit(session, edited, target, modify.Value?.ToString() ?? string.Empty);
     }
 
     #endregion
@@ -262,6 +268,7 @@ public sealed partial class CriticalPlayerAlertSystem
 
         CheckSensitivePath(session, path);
         ReportCriticalVV(session, "edit", $"{path} = {GetValue(msg)}");
+        TrackCashPath(session, path, GetValue(msg) ?? string.Empty); // Claw Command
     }
 
     private void OnInvokePath(ICommonSession session, NetMessage msg)
@@ -303,6 +310,7 @@ public sealed partial class CriticalPlayerAlertSystem
             case "vvwrite":
                 CheckSensitivePath(session, args[0]);
                 ReportCriticalVV(session, "edit", string.Join(' ', args));
+                TrackCashPath(session, args[0], string.Join(' ', args[1..])); // Claw Command
                 break;
             case "vvinvoke":
                 ReportCriticalVV(session, "invoke", string.Join(' ', args));

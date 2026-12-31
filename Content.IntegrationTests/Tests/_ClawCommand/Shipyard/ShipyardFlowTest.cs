@@ -161,6 +161,17 @@ public sealed class ShipyardFlowTest : GameTest
             Assert.That(damaged, Is.LessThan(250), "a stripped ship must sell for less");
         });
 
+        // A tile saved with a variant its definition no longer has would draw as an error square; plant one.
+        await server.WaitPost(() =>
+        {
+            var maps = entMan.System<SharedMapSystem>();
+            var tileDefs = server.ResolveDependency<Robust.Shared.Map.ITileDefinitionManager>();
+            var shipGrid = entMan.GetComponent<MapGridComponent>(ship);
+            var target = maps.GetAllTiles(ship, shipGrid).First(t => !t.Tile.IsEmpty && tileDefs[t.Tile.TypeId] is Content.Shared.Maps.ContentTileDefinition);
+            var def = (Content.Shared.Maps.ContentTileDefinition) tileDefs[target.Tile.TypeId];
+            maps.SetTile(ship, shipGrid, target.GridIndices, new Robust.Shared.Map.Tile(target.Tile.TypeId, target.Tile.Flags, (byte) (def.Variants + 2), target.Tile.RotationMirroring));
+        });
+
         SavedShipRecord? record = null;
         await server.WaitPost(() =>
         {
@@ -182,6 +193,79 @@ public sealed class ShipyardFlowTest : GameTest
             var loadedTiles = entMan.System<SharedMapSystem>().GetAllTiles(loaded!.Value, entMan.GetComponent<MapGridComponent>(loaded.Value)).Count();
             TestContext.Out.WriteLine($"loaded tiles {loadedTiles}");
             Assert.That(loadedTiles, Is.EqualTo(tiles));
+
+            // The bad tile comes back from the save; loading the ship through the console repairs it.
+            var tileDefs = server.ResolveDependency<Robust.Shared.Map.ITileDefinitionManager>();
+            var loadedGrid = entMan.GetComponent<MapGridComponent>(loaded.Value);
+            int Broken() => entMan.System<SharedMapSystem>().GetAllTiles(loaded.Value, loadedGrid)
+                .Count(t => !t.Tile.IsEmpty && tileDefs[t.Tile.TypeId] is Content.Shared.Maps.ContentTileDefinition d && t.Tile.Variant >= d.Variants);
+            Assert.That(Broken(), Is.GreaterThan(0), "the planted tile should have been saved as it was");
+            shipyard.RepairTileVariants(loaded.Value);
+            Assert.That(Broken(), Is.EqualTo(0), "no tile may keep a variant its definition lacks");
+        });
+    }
+
+    /// <summary>
+    /// Buying, loading, storing and selling ships is limited per account and across the server, because
+    /// spawning and deleting ships is what costs the server.
+    /// </summary>
+    [Test]
+    public async Task ShipOperationsAreRateLimited()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var cfg = server.ResolveDependency<Robust.Shared.Configuration.IConfigurationManager>();
+        var playerMan = server.ResolveDependency<IPlayerManager>();
+        var session = playerMan.Sessions.Single();
+        var shipyard = entMan.System<ShipyardSystem>();
+        var mindSys = entMan.System<SharedMindSystem>();
+
+        EntityUid mob = default, console = default;
+        await server.WaitPost(() =>
+        {
+            mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var mind = mindSys.CreateMind(session.UserId, "Probe");
+            mindSys.SetUserId(mind, session.UserId);
+            mindSys.TransferTo(mind, mob);
+            console = entMan.SpawnEntity("ComputerShipyard", map.GridCoords);
+
+            // One account: 3 seconds between its own operations, no server-wide gap.
+            cfg.SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ShipyardOperationCooldown, 3f);
+            cfg.SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ShipyardGlobalOperationGap, 0f);
+        });
+
+        await server.WaitPost(() =>
+        {
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.True, "the first operation goes ahead");
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.False, "the same account has to wait");
+        });
+
+        await pair.RunSeconds(4);
+        await server.WaitPost(() =>
+        {
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.True, "the wait is over");
+
+            // Now only the server-wide gap: nobody can start another one straight away.
+            cfg.SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ShipyardOperationCooldown, 0f);
+            cfg.SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ShipyardGlobalOperationGap, 2f);
+        });
+
+        await pair.RunSeconds(3);
+        await server.WaitPost(() =>
+        {
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.True);
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.False, "the shipyard is busy with the last one");
+        });
+
+        // Both limits can be turned off.
+        await server.WaitPost(() =>
+        {
+            cfg.SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.ShipyardGlobalOperationGap, 0f);
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.True);
+            Assert.That(shipyard.TryStartShipOperation(console, mob), Is.True);
         });
     }
 

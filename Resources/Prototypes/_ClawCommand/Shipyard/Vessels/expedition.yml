@@ -56,7 +56,7 @@
 - type: vessel
   id: Gasbender
   name: LVHI Gasbender
-  description: The Gasbender is a medium-sized engineering vessel outfitted for deep space construction projects. Features atmospherics setup with mixing/ignition chamber. Designed to work in pair with smaller salvage ship. Manufactured by Langstad-Voigt Heavy Industries.
+  description: The Gasbender is a medium-sized utility vessel outfitted for deep space hauling projects. Features atmospherics setup with mixing/ignition chamber. Designed to work in pair with smaller salvage ship. Manufactured by Langstad-Voigt Heavy Industries.
   price: 31950
   category: Medium
   group: Expedition
@@ -136,7 +136,7 @@
 - type: vessel
   id: Gourd
   name: SLI Gourd
-  description: The Gourd is a Science/Expedition vessel with a dedicated blast chamber.
+  description: "The Gourd is an expedition vessel with a dedicated blast chamber."
   price: 63480
   category: Large
   group: Expedition

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 05/28/2026 23:08:29
-  entityCount: 31204
+  entityCount: 31201
 maps:
 - 1
 grids:
@@ -174771,26 +174771,6 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -54.11712,-38.509308
-      parent: 2
-- proto: SpaceCash1000
-  entities:
-  - uid: 11462
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.72253,-7.418768
-      parent: 2
-  - uid: 11463
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.417843,-7.418768
-      parent: 2
-  - uid: 11464
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.605343,-7.653143
       parent: 2
 - proto: SpaceHeater
   entities:

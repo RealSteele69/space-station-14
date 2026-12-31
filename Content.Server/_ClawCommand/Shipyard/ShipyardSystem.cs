@@ -41,6 +41,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private PricingSystem _pricing = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private Robust.Shared.Map.ITileDefinitionManager _tileDefs = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShipRepair.ShipRepairSystem _repair = default!;
@@ -64,6 +65,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     private static readonly TimeSpan ActionDelay = TimeSpan.FromSeconds(1);
     private readonly Dictionary<EntityUid, TimeSpan> _actionDelayUntil = new();
 
+    /// <summary>
+    /// When each account may next buy, load, store or sell a ship, and when anyone may.
+    /// </summary>
+    private readonly Dictionary<NetUserId, TimeSpan> _shipOperationUntil = new();
+    private TimeSpan _shipOperationGlobalUntil;
+
     private bool _enabled;
 
     public override void Initialize()
@@ -85,6 +92,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         AutoSaveOwnedShips();
 
         _actionDelayUntil.Clear();
+        _shipOperationUntil.Clear();
+        _shipOperationGlobalUntil = TimeSpan.Zero;
         ShipyardMap = null;
         _shuttleIndex = 0f;
     }
@@ -96,6 +105,41 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return false;
 
         _actionDelayUntil[actor] = now + ActionDelay;
+        return true;
+    }
+
+    /// <summary>
+    /// Starts a ship operation that spawns or despawns a ship, or tells the player why not yet. The account waits
+    /// <see cref="ClawCCVars.ShipyardOperationCooldown"/> before its next one, and the server
+    /// <see cref="ClawCCVars.ShipyardGlobalOperationGap"/> before anyone's. Asked for right before the heavy work,
+    /// so a request that was refused for another reason costs nothing.
+    /// </summary>
+    public bool TryStartShipOperation(EntityUid console, EntityUid player)
+    {
+        var now = _timing.CurTime;
+        var account = _cfg.GetCVar(ClawCCVars.ShipyardOperationCooldown);
+        var global = _cfg.GetCVar(ClawCCVars.ShipyardGlobalOperationGap);
+
+        NetUserId? user = _players.TryGetSessionByEntity(player, out var session) ? session.UserId : null;
+
+        if (user is { } id && account > 0f && _shipOperationUntil.TryGetValue(id, out var accountNext) && now < accountNext)
+        {
+            Deny(console, player, "shipyard-console-cooldown", ("seconds", (int) Math.Ceiling((accountNext - now).TotalSeconds)));
+            return false;
+        }
+
+        if (global > 0f && now < _shipOperationGlobalUntil)
+        {
+            Deny(console, player, "shipyard-console-busy", ("seconds", (int) Math.Ceiling((_shipOperationGlobalUntil - now).TotalSeconds)));
+            return false;
+        }
+
+        if (user is { } started && account > 0f)
+            _shipOperationUntil[started] = now + TimeSpan.FromSeconds(account);
+
+        if (global > 0f)
+            _shipOperationGlobalUntil = now + TimeSpan.FromSeconds(global);
+
         return true;
     }
 
@@ -152,6 +196,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     private Vector2 NextStagingOffset() => new(500f + _shuttleIndex, 1f);
 
     /// <summary>
+    /// The station dock the last delivered ship was sent to, or null if it was parked in open space instead.
+    /// Kept so the choice can be checked.
+    /// </summary>
+    public EntityUid? LastDeliveryDock { get; private set; }
+
+    /// <summary>
     /// How close a plain dock may be to an arrivals, evac, cargo or other special dock and still be used.
     /// </summary>
     private const float SpecialDockClearance = 8f;
@@ -162,6 +212,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     private const float ParkingMargin = 4f;
 
     /// <summary>
+    /// A parked ship keeps this far (metres) from the docks of arrivals, evac and cargo, so it can't block the
+    /// shuttles that use them.
+    /// </summary>
+    private const float ParkingDockClearance = 14f;
+
+    /// <summary>
     /// Brings a ship from the staging map to the console's grid. In order of preference: a free dock with the
     /// console's dock tag; any free plain dock nearest the console (never arrivals, evac, cargo or any other
     /// special dock, nor a plain dock right next to one). With no free dock, it parks in open space just outside
@@ -169,6 +225,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     /// </summary>
     public bool TryDeliverShip(EntityUid ship, EntityUid targetGrid, string dockTag, EntityCoordinates? near = null)
     {
+        LastDeliveryDock = null;
         if (!TryComp(ship, out TransformComponent? shipXform))
             return false;
 
@@ -178,6 +235,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         var tagged = new List<Entity<DockingComponent>>();
         var plain = new List<Entity<DockingComponent>>();
         var special = new List<Vector2>();
+
+        // Cargo bays aren't always marked as such on a map: docks beside cargo equipment count as cargo docks too.
+        var cargoGear = FindCargoEquipment(targetGrid);
+        var cargoClearance = Math.Max(0f, _cfg.GetCVar(ClawCCVars.ShipyardCargoDockClearance));
+        var avoid = new List<Vector2>();
         foreach (var gridDock in _docking.GetDocks(targetGrid))
         {
             if (TryComp<PriorityDockComponent>(gridDock, out var priority))
@@ -197,10 +259,16 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
+        avoid.AddRange(special);
         plain.RemoveAll(dock =>
         {
             var pos = _transform.GetWorldPosition(dock);
-            return special.Any(s => (s - pos).Length() < SpecialDockClearance);
+            var excluded = special.Any(s => (s - pos).Length() < SpecialDockClearance)
+                           || cargoGear.Any(g => (g - pos).Length() < cargoClearance);
+            if (excluded)
+                avoid.Add(pos);
+
+            return excluded;
         });
 
         if (nearPos is { } sortFrom)
@@ -227,6 +295,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                             continue;
 
                         _shuttle.FTLDock((ship, shipXform), config);
+                        LastDeliveryDock = gridDock.Owner;
                         return true;
                     }
                 }
@@ -238,17 +307,44 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             : plain.Count > 0 ? _transform.GetWorldPosition(plain[0])
             : nearPos;
 
-        if (anchor is { } anchorPos && TryParkNear(ship, shipXform, targetGrid, anchorPos))
+        if (anchor is { } anchorPos && TryParkNear(ship, shipXform, targetGrid, anchorPos, avoid))
             return true;
 
         return _shuttle.TryFTLProximity(ship, targetGrid);
     }
 
     /// <summary>
+    /// Where the cargo equipment on a grid stands: pallets and their console, the order consoles, the telepad, the
+    /// cargo shuttle console and the salvage console.
+    /// </summary>
+    private List<Vector2> FindCargoEquipment(EntityUid grid)
+    {
+        var found = new List<Vector2>();
+
+        void Collect<T>() where T : IComponent
+        {
+            var query = EntityQueryEnumerator<T, TransformComponent>();
+            while (query.MoveNext(out var uid, out _, out var xform))
+            {
+                if (xform.GridUid == grid)
+                    found.Add(_transform.GetWorldPosition(uid));
+            }
+        }
+
+        Collect<Content.Server.Cargo.Components.CargoPalletComponent>();
+        Collect<Content.Server.Cargo.Components.CargoPalletConsoleComponent>();
+        Collect<Content.Shared.Cargo.Components.CargoOrderConsoleComponent>();
+        Collect<Content.Shared.Cargo.Components.CargoTelepadComponent>();
+        Collect<Content.Server.Shuttles.DroneConsoleComponent>();
+        Collect<Content.Shared.Salvage.Expeditions.SalvageExpeditionConsoleComponent>();
+        return found;
+    }
+
+    /// <summary>
     /// Puts a ship in open space outside <paramref name="targetGrid"/>, as close as it can to
     /// <paramref name="anchor"/>, with its whole footprint (plus a margin) clear of every other grid.
     /// </summary>
-    private bool TryParkNear(EntityUid ship, TransformComponent shipXform, EntityUid targetGrid, Vector2 anchor)
+    private bool TryParkNear(EntityUid ship, TransformComponent shipXform, EntityUid targetGrid, Vector2 anchor, List<Vector2> avoid)
     {
         if (!TryComp<MapGridComponent>(ship, out var shipGrid)
             || !TryComp<MapGridComponent>(targetGrid, out var stationGrid)
@@ -277,6 +373,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             {
                 var center = anchor + direction * distance;
                 var box = new Box2(center - halfSize, center + halfSize);
+
+                // Not in front of the docks other shuttles use.
+                var wide = box.Enlarged(ParkingDockClearance);
+                if (avoid.Any(point => wide.Contains(point)))
+                    continue;
 
                 grids.Clear();
                 _map.FindGridsIntersecting(mapId, box, ref grids, approx: false, includeMap: false);

@@ -115,6 +115,9 @@ public sealed partial class ShipyardSystem
             return;
         }
 
+        if (!TryStartShipOperation(console, player))
+            return;
+
         var fullName = GetFullName(deed);
         if (!TrySaveShip(ship, owner, fullName, out var record))
         {
@@ -250,6 +253,9 @@ public sealed partial class ShipyardSystem
         if (Transform(console).GridUid is not { } consoleGrid)
             return;
 
+        if (!TryStartShipOperation(console, player))
+            return;
+
         if (!_shipSave.TryPrepareForLoad(yaml, out var node) || !TryAddShuttle(node, $"saved ship {record.Id}", out var shipUid))
         {
             Log.Error($"Saved ship {record.Id} ({record.Name}) of {owner} failed to load.");
@@ -351,6 +357,33 @@ public sealed partial class ShipyardSystem
     }
 
     /// <summary>
+    /// Saved ships keep the tile variants they were saved with. A tile that has fewer variants today than it had then
+    /// would draw as an error square, so those variants are brought back into range.
+    /// </summary>
+    public void RepairTileVariants(EntityUid ship)
+    {
+        if (!TryComp<MapGridComponent>(ship, out var grid))
+            return;
+
+        var fixes = new List<(Vector2i, Robust.Shared.Map.Tile)>();
+        foreach (var tileRef in _map.GetAllTiles(ship, grid))
+        {
+            var tile = tileRef.Tile;
+            if (tile.IsEmpty || _tileDefs[tile.TypeId] is not Content.Shared.Maps.ContentTileDefinition def)
+                continue;
+
+            var variants = Math.Max((int) def.Variants, 1);
+            if (tile.Variant < variants)
+                continue;
+
+            fixes.Add((tileRef.GridIndices, new Robust.Shared.Map.Tile(tile.TypeId, tile.Flags, (byte) (tile.Variant % variants), tile.RotationMirroring)));
+        }
+
+        if (fixes.Count > 0)
+            _map.SetTiles(ship, grid, fixes);
+    }
+
+    /// <summary>
     /// Clears state a saved ship can't sensibly carry: old joints and dock links, and use-delay cooldowns.
     /// </summary>
     private void FinishLoadedShip(EntityUid ship)
@@ -360,6 +393,7 @@ public sealed partial class ShipyardSystem
         // Saves made under older rules may still hold things a player ship can't have.
         _restrictions.EnforceAll(ship);
         _provenance.ClearEarned(ship);
+        RepairTileVariants(ship);
 
         var stack = new Stack<EntityUid>();
         stack.Push(ship);

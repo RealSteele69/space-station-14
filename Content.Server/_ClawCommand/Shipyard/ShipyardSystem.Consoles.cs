@@ -114,6 +114,9 @@ public sealed partial class ShipyardSystem
             return;
         }
 
+        if (!TryStartShipOperation(console, player))
+            return;
+
         // Build the ship before taking the money, so a failed load costs nothing.
         if (!TryAddShuttle(vessel.ShuttlePath, out var shipUid))
         {
@@ -234,6 +237,9 @@ public sealed partial class ShipyardSystem
             Deny(console, player, reason);
             return;
         }
+
+        if (!TryStartShipOperation(console, player))
+            return;
 
         var fullName = GetFullName(deed);
         var ownerName = deed.ShuttleOwner ?? string.Empty;

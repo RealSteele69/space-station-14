@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/30/2026 19:41:11
+  time: 12/30/2026 22:51:16
   entityCount: 271
 maps: []
 grids:
@@ -138,14 +138,14 @@ entities:
       pos: -4.5,0.5
     - type: DeviceList
       devices:
-      - 150
-      - 153
-      - 149
-      - 152
-      - 112
-      - 111
-      - 110
-      - 109
+      - 131
+      - 134
+      - 130
+      - 133
+      - 93
+      - 92
+      - 91
+      - 90
   - uid: 3
     components:
     - type: Transform
@@ -153,9 +153,9 @@ entities:
       pos: 0.5,-3.5
     - type: DeviceList
       devices:
-      - 147
-      - 151
-      - 109
+      - 128
+      - 132
+      - 90
   - uid: 4
     components:
     - type: Transform
@@ -164,9 +164,9 @@ entities:
       pos: -1.5,1.5
     - type: DeviceList
       devices:
-      - 154
-      - 148
-      - 110
+      - 135
+      - 129
+      - 91
 - proto: AirlockExternalGlass
   entities:
   - uid: 5
@@ -1056,14 +1056,14 @@ entities:
             279: -6,0
 - proto: ClothingNeckCloakPirateCap
   entities:
-  - uid: 102
+  - uid: 83
     components:
     - type: Transform
       parent: 1
       pos: -0.741664,3.717516
 - proto: ComputerTabletopIFF
   entities:
-  - uid: 103
+  - uid: 84
     components:
     - type: Transform
       parent: 1
@@ -1071,28 +1071,28 @@ entities:
       pos: 1.5,1.5
 - proto: ComputerTabletopShuttleSyndie
   entities:
-  - uid: 104
+  - uid: 85
     components:
     - type: Transform
       parent: 1
       pos: 0.5,3.5
 - proto: CratePirate
   entities:
-  - uid: 107
+  - uid: 86
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-0.5
 - proto: CurtainsBlackOpen
   entities:
-  - uid: 106
+  - uid: 87
     components:
     - type: Transform
       parent: 1
       pos: -2.5,3.5
 - proto: DefibrillatorCabinet
   entities:
-  - uid: 268
+  - uid: 88
     components:
     - type: Transform
       parent: 1
@@ -1100,20 +1100,20 @@ entities:
       pos: -3.5,2.5
 - proto: FaxMachineSyndie
   entities:
-  - uid: 108
+  - uid: 89
     components:
     - type: Transform
       parent: 1
       pos: 1.5,3.5
 - proto: Firelock
   entities:
-  - uid: 109
+  - uid: 90
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -2.5,-3.5
-  - uid: 110
+  - uid: 91
     components:
     - type: Transform
       parent: 1
@@ -1121,13 +1121,13 @@ entities:
       pos: -2.5,1.5
 - proto: FirelockGlass
   entities:
-  - uid: 111
+  - uid: 92
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -4.5,-1.5
-  - uid: 112
+  - uid: 93
     components:
     - type: Transform
       parent: 1
@@ -1135,7 +1135,7 @@ entities:
       pos: -4.5,-0.5
 - proto: GasMixerFlipped
   entities:
-  - uid: 113
+  - uid: 94
     components:
     - type: Transform
       parent: 1
@@ -1148,7 +1148,7 @@ entities:
       color: '#0055CCFF'
 - proto: GasPassiveVent
   entities:
-  - uid: 114
+  - uid: 95
     components:
     - type: Transform
       parent: 1
@@ -1158,7 +1158,7 @@ entities:
       color: '#990000FF'
 - proto: GasPipeBend
   entities:
-  - uid: 115
+  - uid: 96
     components:
     - type: Transform
       parent: 1
@@ -1166,13 +1166,13 @@ entities:
       pos: -5.5,-1.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 116
+  - uid: 97
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,-5.5
-  - uid: 117
+  - uid: 98
     components:
     - type: Transform
       parent: 1
@@ -1180,7 +1180,7 @@ entities:
       pos: -1.5,2.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 118
+  - uid: 99
     components:
     - type: Transform
       parent: 1
@@ -1188,7 +1188,7 @@ entities:
       pos: -5.5,-0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 119
+  - uid: 100
     components:
     - type: Transform
       parent: 1
@@ -1196,7 +1196,7 @@ entities:
       pos: -2.5,2.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 120
+  - uid: 101
     components:
     - type: Transform
       parent: 1
@@ -1205,7 +1205,7 @@ entities:
       color: '#990000FF'
 - proto: GasPipeStraight
   entities:
-  - uid: 121
+  - uid: 102
     components:
     - type: Transform
       parent: 1
@@ -1213,7 +1213,7 @@ entities:
       pos: -1.5,-1.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 122
+  - uid: 103
     components:
     - type: Transform
       parent: 1
@@ -1221,28 +1221,28 @@ entities:
       pos: -2.5,-1.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 123
+  - uid: 104
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-3.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 124
+  - uid: 105
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-1.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 125
+  - uid: 106
     components:
     - type: Transform
       parent: 1
       pos: -2.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 126
+  - uid: 107
     components:
     - type: Transform
       parent: 1
@@ -1250,14 +1250,14 @@ entities:
       pos: -3.5,-4.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 127
+  - uid: 108
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-2.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 128
+  - uid: 109
     components:
     - type: Transform
       parent: 1
@@ -1265,7 +1265,7 @@ entities:
       pos: -4.5,-0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 129
+  - uid: 110
     components:
     - type: Transform
       parent: 1
@@ -1273,7 +1273,7 @@ entities:
       pos: -0.5,2.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 130
+  - uid: 111
     components:
     - type: Transform
       parent: 1
@@ -1281,7 +1281,7 @@ entities:
       pos: -0.5,-0.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 131
+  - uid: 112
     components:
     - type: Transform
       parent: 1
@@ -1289,7 +1289,7 @@ entities:
       pos: -0.5,-3.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 132
+  - uid: 113
     components:
     - type: Transform
       parent: 1
@@ -1297,14 +1297,14 @@ entities:
       pos: -0.5,1.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 133
+  - uid: 114
     components:
     - type: Transform
       parent: 1
       pos: -2.5,1.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 134
+  - uid: 115
     components:
     - type: Transform
       parent: 1
@@ -1312,7 +1312,7 @@ entities:
       pos: -0.5,0.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 135
+  - uid: 116
     components:
     - type: Transform
       parent: 1
@@ -1320,7 +1320,7 @@ entities:
       pos: -0.5,-2.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 136
+  - uid: 117
     components:
     - type: Transform
       parent: 1
@@ -1328,7 +1328,7 @@ entities:
       pos: -4.5,-4.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 137
+  - uid: 118
     components:
     - type: Transform
       parent: 1
@@ -1338,14 +1338,14 @@ entities:
       color: '#0055CCFF'
 - proto: GasPipeTJunction
   entities:
-  - uid: 138
+  - uid: 119
     components:
     - type: Transform
       parent: 1
       pos: -3.5,-1.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 139
+  - uid: 120
     components:
     - type: Transform
       parent: 1
@@ -1353,7 +1353,7 @@ entities:
       pos: -0.5,-4.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 140
+  - uid: 121
     components:
     - type: Transform
       parent: 1
@@ -1361,7 +1361,7 @@ entities:
       pos: -1.5,-4.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 141
+  - uid: 122
     components:
     - type: Transform
       parent: 1
@@ -1369,7 +1369,7 @@ entities:
       pos: -3.5,-0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 142
+  - uid: 123
     components:
     - type: Transform
       parent: 1
@@ -1377,7 +1377,7 @@ entities:
       pos: -2.5,-0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 143
+  - uid: 124
     components:
     - type: Transform
       parent: 1
@@ -1387,13 +1387,13 @@ entities:
       color: '#0055CCFF'
 - proto: GasPort
   entities:
-  - uid: 144
+  - uid: 125
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-4.5
-  - uid: 145
+  - uid: 126
     components:
     - type: Transform
       parent: 1
@@ -1401,7 +1401,7 @@ entities:
       pos: 1.5,-5.5
 - proto: GasValve
   entities:
-  - uid: 146
+  - uid: 127
     components:
     - type: Transform
       parent: 1
@@ -1411,7 +1411,7 @@ entities:
       color: '#990000FF'
 - proto: GasVentPump
   entities:
-  - uid: 147
+  - uid: 128
     components:
     - type: Transform
       parent: 1
@@ -1419,14 +1419,14 @@ entities:
       pos: -0.5,-5.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 148
+  - uid: 129
     components:
     - type: Transform
       parent: 1
       pos: -0.5,3.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 149
+  - uid: 130
     components:
     - type: Transform
       parent: 1
@@ -1434,7 +1434,7 @@ entities:
       pos: -3.5,-2.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 150
+  - uid: 131
     components:
     - type: Transform
       parent: 1
@@ -1444,7 +1444,7 @@ entities:
       color: '#0055CCFF'
 - proto: GasVentScrubber
   entities:
-  - uid: 151
+  - uid: 132
     components:
     - type: Transform
       parent: 1
@@ -1452,21 +1452,21 @@ entities:
       pos: -1.5,-5.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 152
+  - uid: 133
     components:
     - type: Transform
       parent: 1
       pos: -3.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 153
+  - uid: 134
     components:
     - type: Transform
       parent: 1
       pos: -5.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 154
+  - uid: 135
     components:
     - type: Transform
       parent: 1
@@ -1475,106 +1475,106 @@ entities:
       color: '#990000FF'
 - proto: GravityGeneratorMini
   entities:
-  - uid: 155
+  - uid: 136
     components:
     - type: Transform
       parent: 1
       pos: -3.5,-4.5
 - proto: Grille
   entities:
-  - uid: 83
+  - uid: 137
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,0.5
-  - uid: 84
+  - uid: 138
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,-2.5
-  - uid: 85
+  - uid: 139
     components:
     - type: Transform
       parent: 1
       pos: -2.5,4.5
-  - uid: 86
+  - uid: 140
     components:
     - type: Transform
       parent: 1
       pos: 0.5,4.5
-  - uid: 87
+  - uid: 141
     components:
     - type: Transform
       parent: 1
       pos: -5.5,1.5
-  - uid: 88
+  - uid: 142
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-7.5
-  - uid: 89
+  - uid: 143
     components:
     - type: Transform
       parent: 1
       pos: 1.5,0.5
-  - uid: 90
+  - uid: 144
     components:
     - type: Transform
       parent: 1
       pos: -0.5,0.5
-  - uid: 91
+  - uid: 145
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-3.5
-  - uid: 92
+  - uid: 146
     components:
     - type: Transform
       parent: 1
       pos: 1.5,-3.5
-  - uid: 93
+  - uid: 147
     components:
     - type: Transform
       parent: 1
       pos: -5.5,-3.5
-  - uid: 94
+  - uid: 148
     components:
     - type: Transform
       parent: 1
       pos: -3.5,3.5
-  - uid: 95
+  - uid: 149
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-7.5
-  - uid: 96
+  - uid: 150
     components:
     - type: Transform
       parent: 1
       pos: 2.5,3.5
-  - uid: 97
+  - uid: 151
     components:
     - type: Transform
       parent: 1
       pos: 1.5,4.5
-  - uid: 98
+  - uid: 152
     components:
     - type: Transform
       parent: 1
       pos: 2.5,2.5
-  - uid: 99
+  - uid: 153
     components:
     - type: Transform
       parent: 1
       pos: 2.5,1.5
-  - uid: 100
+  - uid: 154
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-7.5
-  - uid: 101
+  - uid: 155
     components:
     - type: Transform
       parent: 1
@@ -1595,14 +1595,14 @@ entities:
       pos: -0.47083062,3.3008494
 - proto: HolopadShipSyndicate
   entities:
-  - uid: 183
+  - uid: 158
     components:
     - type: Transform
       parent: 1
       pos: -0.5,1.5
 - proto: LockableButton
   entities:
-  - uid: 158
+  - uid: 159
     components:
     - type: Transform
       parent: 1
@@ -1618,7 +1618,7 @@ entities:
         32:
         - source: Pressed
           sink: Toggle
-  - uid: 159
+  - uid: 160
     components:
     - type: Transform
       parent: 1
@@ -1677,13 +1677,13 @@ entities:
         223:
         - source: Pressed
           sink: Toggle
-  - uid: 160
+  - uid: 161
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,0.5
-  - uid: 161
+  - uid: 162
     components:
     - type: Transform
       parent: 1
@@ -1699,15 +1699,15 @@ entities:
           sink: DoorBolt
 - proto: LockerWallColorFuelPlasma
   entities:
-  - uid: 105
+  - uid: 163
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-6.5
-- proto: LockerWallColorL1FireFilled
+- proto: LockerWallColorL1Fire
   entities:
-  - uid: 162
+  - uid: 268
     components:
     - type: Transform
       parent: 1
@@ -1715,14 +1715,14 @@ entities:
       pos: -3.5,-5.5
 - proto: NetworkConfigurator
   entities:
-  - uid: 182
+  - uid: 164
     components:
     - type: Transform
       parent: 1
       pos: 1.3511541,-2.3849335
 - proto: NitrogenCanister
   entities:
-  - uid: 184
+  - uid: 165
     components:
     - type: Transform
       parent: 1
@@ -1732,7 +1732,7 @@ entities:
       bodyType: Static
 - proto: OxygenCanister
   entities:
-  - uid: 185
+  - uid: 166
     components:
     - type: Transform
       parent: 1
@@ -1742,59 +1742,59 @@ entities:
       bodyType: Static
 - proto: PirateFlag
   entities:
-  - uid: 186
+  - uid: 167
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -3.5,-6.5
-  - uid: 187
+  - uid: 168
     components:
     - type: Transform
       parent: 1
       pos: -3.5,4.5
-  - uid: 188
+  - uid: 169
     components:
     - type: Transform
       parent: 1
       pos: 2.5,0.5
-  - uid: 189
+  - uid: 170
     components:
     - type: Transform
       parent: 1
       pos: 2.5,-6.5
-  - uid: 190
+  - uid: 171
     components:
     - type: Transform
       parent: 1
       pos: -6.5,-3.5
-  - uid: 191
+  - uid: 172
     components:
     - type: Transform
       parent: 1
       pos: -6.5,1.5
 - proto: PirateHandyFlag
   entities:
-  - uid: 192
+  - uid: 173
     components:
     - type: Transform
       parent: 1
       pos: -0.33194178,3.6064048
 - proto: PortableGeneratorPacmanShuttle
   entities:
-  - uid: 193
+  - uid: 174
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-6.5
 - proto: Poweredlight
   entities:
-  - uid: 194
+  - uid: 175
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-4.5
-  - uid: 195
+  - uid: 176
     components:
     - type: Transform
       parent: 1
@@ -1802,7 +1802,7 @@ entities:
       pos: -1.5,2.5
     - type: ApcPowerReceiver
       powerLoad: 0
-  - uid: 196
+  - uid: 177
     components:
     - type: Transform
       parent: 1
@@ -1812,7 +1812,7 @@ entities:
       powerLoad: 0
 - proto: PoweredLightPostSmallRed
   entities:
-  - uid: 197
+  - uid: 178
     components:
     - type: Transform
       parent: 1
@@ -1820,13 +1820,13 @@ entities:
       pos: -4.5,2.5
 - proto: PoweredlightRed
   entities:
-  - uid: 198
+  - uid: 179
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -5.5,-2.5
-  - uid: 199
+  - uid: 180
     components:
     - type: Transform
       parent: 1
@@ -1834,20 +1834,20 @@ entities:
       pos: 2.5,-2.5
 - proto: Rack
   entities:
-  - uid: 200
+  - uid: 181
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 1.5,-2.5
-  - uid: 201
+  - uid: 182
     components:
     - type: Transform
       parent: 1
       pos: -0.5,3.5
 - proto: RailingCorner
   entities:
-  - uid: 202
+  - uid: 183
     components:
     - type: Transform
       parent: 1
@@ -1855,117 +1855,117 @@ entities:
       pos: -4.5,2.5
 - proto: RandomPosterContraband
   entities:
-  - uid: 203
+  - uid: 184
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -3.5,1.5
-  - uid: 204
+  - uid: 185
     components:
     - type: Transform
       parent: 1
       pos: -0.5,4.5
-  - uid: 205
+  - uid: 186
     components:
     - type: Transform
       parent: 1
       pos: -3.5,-3.5
 - proto: ReinforcedWindow
   entities:
-  - uid: 163
+  - uid: 187
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,0.5
-  - uid: 164
+  - uid: 188
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,-2.5
-  - uid: 165
+  - uid: 189
     components:
     - type: Transform
       parent: 1
       pos: -5.5,-3.5
-  - uid: 166
+  - uid: 190
     components:
     - type: Transform
       parent: 1
       pos: -5.5,1.5
-  - uid: 167
+  - uid: 191
     components:
     - type: Transform
       parent: 1
       pos: -2.5,4.5
-  - uid: 168
+  - uid: 192
     components:
     - type: Transform
       parent: 1
       pos: 1.5,4.5
-  - uid: 169
+  - uid: 193
     components:
     - type: Transform
       parent: 1
       pos: 1.5,-3.5
-  - uid: 170
+  - uid: 194
     components:
     - type: Transform
       parent: 1
       pos: 2.5,3.5
-  - uid: 171
+  - uid: 195
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-7.5
-  - uid: 172
+  - uid: 196
     components:
     - type: Transform
       parent: 1
       pos: -1.5,-7.5
-  - uid: 173
+  - uid: 197
     components:
     - type: Transform
       parent: 1
       pos: 1.5,0.5
-  - uid: 174
+  - uid: 198
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-3.5
-  - uid: 175
+  - uid: 199
     components:
     - type: Transform
       parent: 1
       pos: -1.5,4.5
-  - uid: 176
+  - uid: 200
     components:
     - type: Transform
       parent: 1
       pos: 0.5,4.5
-  - uid: 177
+  - uid: 201
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-7.5
-  - uid: 178
+  - uid: 202
     components:
     - type: Transform
       parent: 1
       pos: -0.5,0.5
-  - uid: 179
+  - uid: 203
     components:
     - type: Transform
       parent: 1
       pos: 2.5,1.5
-  - uid: 180
+  - uid: 204
     components:
     - type: Transform
       parent: 1
       pos: 2.5,2.5
-  - uid: 181
+  - uid: 205
     components:
     - type: Transform
       parent: 1

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/27/2026 21:20:53
-  entityCount: 25485
+  entityCount: 25475
 maps:
 - 5
 grids:
@@ -137709,58 +137709,6 @@ entities:
     components:
     - type: Transform
       pos: 36.750294,47.731213
-      parent: 2
-- proto: SpaceCash1000
-  entities:
-  - uid: 21550
-    components:
-    - type: Transform
-      pos: 51.802956,-9.498113
-      parent: 2
-  - uid: 22048
-    components:
-    - type: Transform
-      pos: -34.40169,51.032387
-      parent: 2
-  - uid: 22049
-    components:
-    - type: Transform
-      pos: -33.354816,51.594887
-      parent: 2
-  - uid: 22050
-    components:
-    - type: Transform
-      pos: -34.698566,52.407387
-      parent: 2
-  - uid: 22051
-    components:
-    - type: Transform
-      pos: -34.667316,52.26676
-      parent: 2
-  - uid: 22746
-    components:
-    - type: Transform
-      pos: 35.42217,47.074963
-      parent: 2
-  - uid: 22747
-    components:
-    - type: Transform
-      pos: 35.48467,47.168713
-      parent: 2
-  - uid: 22748
-    components:
-    - type: Transform
-      pos: 36.750294,47.324963
-      parent: 2
-  - uid: 22749
-    components:
-    - type: Transform
-      pos: 36.656544,46.637463
-      parent: 2
-  - uid: 22750
-    components:
-    - type: Transform
-      pos: 36.156544,47.481213
       parent: 2
 - proto: SpareIdCabinetFilled
   entities:

@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/30/2026 19:41:13
-  entityCount: 93
+  time: 12/30/2026 22:51:17
+  entityCount: 92
 maps: []
 grids:
 - 1
@@ -426,96 +426,96 @@ entities:
       pos: 0.5,4.5
 - proto: DefibrillatorCabinet
   entities:
-  - uid: 93
+  - uid: 62
     components:
     - type: Transform
       parent: 1
       pos: 0.5,2.5
 - proto: EmergencyLight
   entities:
-  - uid: 62
+  - uid: 63
     components:
     - type: Transform
       parent: 1
       pos: 0.5,1.5
 - proto: ExtinguisherCabinetFilled
   entities:
-  - uid: 63
+  - uid: 64
     components:
     - type: Transform
       parent: 1
       pos: 2.5,0.5
 - proto: FaxMachineShip
   entities:
-  - uid: 64
+  - uid: 65
     components:
     - type: Transform
       parent: 1
       pos: 0.5,0.5
 - proto: GravityGeneratorMini
   entities:
-  - uid: 65
+  - uid: 66
     components:
     - type: Transform
       parent: 1
       pos: 3.5,1.5
 - proto: Grille
   entities:
-  - uid: 66
+  - uid: 67
     components:
     - type: Transform
       parent: 1
       pos: 2.5,1.5
-  - uid: 67
+  - uid: 68
     components:
     - type: Transform
       parent: 1
       pos: -1.5,1.5
 - proto: Gyroscope
   entities:
-  - uid: 68
+  - uid: 69
     components:
     - type: Transform
       parent: 1
       pos: -2.5,1.5
 - proto: NitrogenCanister
   entities:
-  - uid: 69
+  - uid: 70
     components:
     - type: Transform
       parent: 1
       pos: 3.5,2.5
 - proto: OxygenCanister
   entities:
-  - uid: 70
+  - uid: 71
     components:
     - type: Transform
       parent: 1
       pos: -2.5,2.5
 - proto: Paper
   entities:
-  - uid: 71
+  - uid: 72
     components:
     - type: Transform
       parent: 1
       pos: 0.8416414,0.26101756
 - proto: PartRodMetal
   entities:
-  - uid: 72
+  - uid: 73
     components:
     - type: Transform
       parent: 1
       pos: 0.5,3.5
 - proto: PortableGeneratorPacmanShuttle
   entities:
-  - uid: 73
+  - uid: 74
     components:
     - type: Transform
       parent: 1
       pos: -1.5,3.5
 - proto: Poweredlight
   entities:
-  - uid: 74
+  - uid: 75
     components:
     - type: Transform
       parent: 1
@@ -523,7 +523,7 @@ entities:
       pos: 0.5,3.5
 - proto: PoweredSmallLight
   entities:
-  - uid: 75
+  - uid: 76
     components:
     - type: Transform
       parent: 1
@@ -531,26 +531,26 @@ entities:
       pos: 0.5,0.5
 - proto: ReinforcedWindow
   entities:
-  - uid: 76
+  - uid: 77
     components:
     - type: Transform
       parent: 1
       pos: -1.5,1.5
-  - uid: 77
+  - uid: 78
     components:
     - type: Transform
       parent: 1
       pos: 2.5,1.5
 - proto: SubstationBasic
   entities:
-  - uid: 78
+  - uid: 79
     components:
     - type: Transform
       parent: 1
       pos: 2.5,3.5
-- proto: SuitStorageWallmountEVA
+- proto: SuitStorageWallmount
   entities:
-  - uid: 79
+  - uid: 92
     components:
     - type: Transform
       parent: 1
@@ -625,11 +625,4 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,1.5
-- proto: Wrench
-  entities:
-  - uid: 92
-    components:
-    - type: Transform
-      parent: 1
-      pos: -0.5,3.5
 ...

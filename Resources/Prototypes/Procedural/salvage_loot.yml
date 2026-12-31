@@ -92,8 +92,6 @@
           cost: 3
           prob: 0.5
         - proto: SpaceCash1000
-        - proto: SpaceCash10000
-          cost: 10
         - proto: SpaceCash2500
           cost: 3
         - proto: SpaceCash5000

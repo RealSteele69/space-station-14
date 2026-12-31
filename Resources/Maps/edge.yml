@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/05/2026 03:18:36
-  entityCount: 18671
+  entityCount: 18666
 maps:
 - 1
 grids:
@@ -84896,7 +84896,6 @@ entities:
           - 769
           - 755
           - 764
-          - 773
           - 770
           - 775
           - 766
@@ -98159,36 +98158,6 @@ entities:
     - type: Transform
       pos: -30.5,32.5
       parent: 2
-- proto: SpaceCash1000
-  entities:
-  - uid: 773
-    components:
-    - type: Transform
-      parent: 754
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 754
-  - uid: 13970
-    components:
-    - type: Transform
-      parent: 2
-      pos: -0.39021492,18.901426
-  - uid: 13971
-    components:
-    - type: Transform
-      parent: 2
-      pos: -0.5777149,18.713926
-  - uid: 13972
-    components:
-    - type: Transform
-      parent: 2
-      pos: -0.45271492,18.495176
-  - uid: 13973
-    components:
-    - type: Transform
-      parent: 2
-      pos: -0.49958992,18.823301
 - proto: SpaceVillainArcadeFilled
   entities:
   - uid: 13974

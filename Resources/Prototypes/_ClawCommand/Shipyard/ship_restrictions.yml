@@ -9,6 +9,14 @@
   - DiseaseSwab
   - BodyBag
   - BoxBodyBag
+  # Power: generators, storage and wiring are welcome. Only supermatter and singularity equipment is banned.
+  - AmePartFlatpack
+  - PowerCageSmall
+  - PowerCageSmallEmpty
+  - PowerCageMedium
+  - PowerCageMediumEmpty
+  - PowerCageHigh
+  - PowerCageHighEmpty
   # A structure's own parts stay with it.
   builtInContainers:
   - machine_board
@@ -60,6 +68,12 @@
   # Small bots: medibots, cleanbots, security bots and the like.
   - MobSiliconBase
   - MobSecurityBot
+  # Engineering and mining eyewear.
+  - ClothingEyesGlassesMeson
+  - SonaEyesGlassesMeson
+  - ClothingEyesEyepatchEngineering
+  - Shovel
+  - HydroponicsToolSpade
   forbiddenComponents:
   - BorgModule
   armamentComponents:
@@ -131,6 +145,11 @@
   - XenoArtifact
   scienceFolders:
   - /Psionics/
+  # Anomaly and artifact scanners, containers and cores, disks, part exchangers.
+  - /Specific/Research/
+  - /Specific/Xenoarchaeology/
+  - /Structures/Specific/Anomaly/
+  - /XenoArch/
   researchTierLimit: 2
   # Medicine and medical gear, and chemicals: food and drink are fine.
   medicalFolders:
@@ -177,6 +196,159 @@
   - SurveillanceCameraMonitor
   - GeneralStationRecordConsole
   - CriminalRecordsConsole
+  # Mechs, nuclear bombs, turrets and self-firing machines.
+  - Mech
+  - Nuke
+  - DeployableTurret
+  - DeployableTurretController
+  - AutoShootGun
+  # Bluespace storage, identity and station gateways.
+  - BluespaceLocker
+  - IdCardConsole
+  - StationTeleporter
+  - StationTeleporterConsole
+  # Science: research servers and consoles, anomaly and artifact machines.
+  - ResearchServer
+  - ResearchConsole
+  - AnomalyGenerator
+  - AnomalySynchronizer
+  - AnomalyVessel
+  - ArtifactAnalyzer
+  - ArtifactCrusher
+  - RoboticsConsole
+  # Medical machines and chemistry.
+  - CloningConsole
+  - MedicalScanner
+  - BiomassReclaimer
+  - ChemMaster
+  # Botany: hydroponics trays, seed extractors, sample takers.
+  - PlantHolder
+  - PlantTray
+  - SeedExtractor
+  # Mech suits, their parts and equipment.
+  mechFolders:
+  - /Specific/Mech/
+  # Seeds, plants, trays and botany tools.
+  botanyFolders:
+  - /Hydroponics/
+  # Armour that cuts damage by at least this much can't be kept (helmets, vests, suits, shields).
+  armorMaxCoefficient: 0.9
+  armorCombatTypes:
+  - Blunt
+  - Slash
+  - Piercing
+  armorSpecialMaxCoefficient: 0.5
+  # Hand tools of every trade: prying, welding, screwing, cutting, anchoring, pulsing, sawing, brushing, digging.
+  toolQualities:
+  - Prying
+  - Welding
+  - Cutting
+  - Screwing
+  - Anchoring
+  - Pulsing
+  - Sawing
+  - Brushing
+  - Digging
+  toolTags:
+  - Pickaxe
+  - WeldingMask
+  # Working gear: space and fire protection, jetpacks, gripping boots, insulation, night and thermal sight,
+  # status HUDs, disguises, implants, access and construction devices, lights, shields, mech equipment.
+  gearComponents:
+  - PressureProtection
+  - FireProtection
+  - Jetpack
+  - Magboots
+  - Insulated
+  - NightVisionOverlay
+  - ThermalVision
+  - ThermalSight
+  - ShowJobIcons
+  - ShowMindShieldIcons
+  - ShowCriminalRecordIcons
+  - ShowHealthIcons
+  - ShowHealthBars
+  - ShowSyndicateIcons
+  - ChameleonClothing
+  - ChameleonProjector
+  - VoiceMask
+  - RadioJammer
+  - Implanter
+  - AccessOverrider
+  - AccessStealer
+  - DoorRemote
+  - Emag
+  - RCD
+  - RCDAmmo
+  - LightReplacer
+  - HolosignProjector
+  - HandTeleporter
+  - TeleporterChip
+  - SwapTeleporter
+  - Fulton
+  - FultonBeacon
+  - PowerSink
+  - WarDeclarator
+  - NinjaSuit
+  - NinjaGloves
+  - RevolutionaryConverter
+  - GangConverter
+  - MechEquipment
+  - Blocking
+  - HandheldLight
+  - MiningScanner
+  - TRayScanner
+  - GasAnalyzer
+  - HealthAnalyzer
+  - Defibrillator
+  - Stamp
+  # Gear-like things that are only decoration.
+  allowedGear:
+  - RubberStampClown
+  - RubberStampMime
+  - RubberStampApproved
+  - RubberStampDenied
+  - RubberStampGreytide
+  - RubberStampPsychologist
+  - RubberStampTrader
+  # Desk lamps and toy balloons light up but aren't lights.
+  - Lamp
+  - LampBanana
+  - LampGold
+  - Floodlight
+  - BalloonOperative
+  - BalloonAgent
+  - BalloonElite
+  - BalloonJuggernaut
+  - BalloonCommander
+  # Pride pins that look like chameleon clothing, and a gag cow tool.
+  - ClothingGenderPinBase
+  - ClothingNeckChameleonPride
+  - Milkalyzer
+  # Clothing that makes the wearer faster than normal.
+  banSpeedClothing: true
+  # Fabricators and printers, chemistry dispensers and chemistry machines, and combat vehicles: never aboard.
+  bannedFixtures:
+  - Autolathe
+  - Protolathe
+  - CircuitImprinter
+  - ExosuitFabricator
+  - SecurityTechFab
+  - AmmoTechFab
+  - MedicalTechFab
+  - Biofabricator
+  - Biogenerator
+  - ChemDispenser
+  - ChemDispenserEmpty
+  - VehicleAPC
+  - VehicleAPCMedical
+  - VehicleAPCCommand
+  - VehicleSPPAPC
+  - VehicleTank
+  - VehicleSPPTank
+  - VehicleSPPTankCommand
+  - VehicleHumveeArmed
+  - VehicleSPPVanArmed
   # Thieves' collections of everyday things don't make those things objective items.
   ignoredObjectiveParents:
   - BaseThiefStealCollectionObjective

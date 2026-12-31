@@ -17,6 +17,29 @@ public sealed partial class ClawCCVars
         CVarDef.Create("shipyard.max_saved_ships", 5, CVar.SERVERONLY);
 
     /// <summary>
+    /// Seconds an account must wait between two ship operations that spawn or despawn a ship (buying, loading a
+    /// stored ship, storing one, selling one). Loading and deleting ships is what costs the server, so this stops
+    /// it being spammed. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> ShipyardOperationCooldown =
+        CVarDef.Create("shipyard.operation_cooldown_seconds", 60f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Seconds between any two ship operations on the whole server, whoever asks, so a few accounts can't pile
+    /// their ships into the same moment. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> ShipyardGlobalOperationGap =
+        CVarDef.Create("shipyard.global_operation_gap_seconds", 20f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// A plain dock this close (metres) to cargo equipment (pallets, order and shuttle consoles, the telepad, the
+    /// salvage console) counts as a cargo dock, whatever it is called on the map, and delivered ships stay away
+    /// from it.
+    /// </summary>
+    public static readonly CVarDef<float> ShipyardCargoDockClearance =
+        CVarDef.Create("shipyard.cargo_dock_clearance", 25f, CVar.SERVERONLY);
+
+    /// <summary>
     /// Bringing a saved ship back costs this fraction of what it was worth when saved.
     /// </summary>
     public static readonly CVarDef<float> ShipyardLoadCostFraction =

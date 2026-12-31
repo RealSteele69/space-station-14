@@ -18,7 +18,9 @@
   - [bold]Withdraw[/bold] cash ([color=cyan]spesos[/color]) from your balance at any time.
   - [bold]Deposit[/bold] cash by putting it in the ATM's slot.
   - Each round you can deposit up to [color=gold]$5,000[/color] of cash you found or were given. Cash you withdrew yourself this round can always go back in.
-  - Need to deposit more? Press [italic]Request staff approval[/italic] at the ATM. Staff will look at it and you'll be told their answer.
+  - Need to deposit more? Type [bold]how you got the cash[/bold] (what, where, from whom) and press [italic]Request staff approval[/italic] at the ATM. Staff read your explanation before deciding, so be specific.
+  - Requests wait for staff for as long as it takes, even if the round ends or the server restarts. You're told their answer, even if you were away when they decided.
+  - An approval doesn't expire: the amount stays with you, from round to round, until you deposit it.
 
   ## Good to know
   - Cash never stays aboard a stored ship. Deposit it before you store your ship.

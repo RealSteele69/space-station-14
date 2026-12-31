@@ -49,7 +49,6 @@
     - id: PlushieNuke
       prob: 0.1
     - id: RubberStampCaptain
-    - id: SpaceCash1000
     - id: WeaponDisabler
     - id: ClothingEyesGlassesCommand
     - id: OrganSkeletonPersonHead # A skull to accompany your skeleton crew
@@ -402,7 +401,6 @@
     children:
     - id: WeaponRevolverDeckard
     - id: JetpackBlue
-    - id: SpaceCash1000
     - id: BeachBall
     - id: BikeHorn
 

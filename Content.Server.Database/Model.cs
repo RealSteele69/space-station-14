@@ -21,6 +21,7 @@ namespace Content.Server.Database
         public DbSet<Preference> Preference { get; set; } = null!;
         public DbSet<Profile> Profile { get; set; } = null!;
         public DbSet<ProfileReferenceImage> ProfileReferenceImage { get; set; } = null!; // Claw Command
+        public DbSet<BankDepositRequest> BankDepositRequest { get; set; } = null!; // Claw Command
         public DbSet<AssignedUserId> AssignedUserId { get; set; } = null!;
         public DbSet<Player> Player { get; set; } = default!;
         public DbSet<Admin> Admin { get; set; } = null!;
@@ -58,6 +59,13 @@ namespace Content.Server.Database
             modelBuilder.Entity<Preference>()
                 .HasIndex(p => p.UserId)
                 .IsUnique();
+
+            // Claw Command - ATM deposit approval requests, looked up by player and by what is still open.
+            modelBuilder.Entity<BankDepositRequest>()
+                .HasIndex(r => r.UserId);
+
+            modelBuilder.Entity<BankDepositRequest>()
+                .HasIndex(r => r.Status);
 
             modelBuilder.Entity<Profile>()
                 .HasIndex(p => new {p.Slot, PrefsId = p.PreferenceId})
@@ -389,6 +397,74 @@ namespace Content.Server.Database
 
         public int PreferenceId { get; set; }
         public Preference Preference { get; set; } = null!;
+    }
+
+    /// <summary>
+    /// Claw Command - a request to bank more cash at an ATM than the per-round allowance, and its outcome. These
+    /// outlast rounds and restarts: a pending request waits for staff however long that takes, and an approval's
+    /// unspent <see cref="Remaining"/> amount stays with the player until they deposit it.
+    /// </summary>
+    public class BankDepositRequest
+    {
+        public int Id { get; set; }
+
+        public Guid UserId { get; set; }
+
+        [MaxLength(64)]
+        public string UserName { get; set; } = null!;
+
+        [MaxLength(64)]
+        public string CharacterName { get; set; } = null!;
+
+        /// <summary>
+        /// The cash asked for on top of the allowance.
+        /// </summary>
+        public int Amount { get; set; }
+
+        /// <summary>
+        /// Approved and not yet used. Zero for requests that are pending, denied or fully used.
+        /// </summary>
+        public int Remaining { get; set; }
+
+        /// <summary>
+        /// How the player says they came by the cash.
+        /// </summary>
+        [MaxLength(500)]
+        public string Reason { get; set; } = null!;
+
+        /// <summary>
+        /// The ATM and ship it was asked at.
+        /// </summary>
+        [MaxLength(200)]
+        public string Location { get; set; } = null!;
+
+        /// <summary>
+        /// What they had already banked that round.
+        /// </summary>
+        public int DepositedSoFar { get; set; }
+
+        /// <summary>
+        /// Whether the player has been told how staff decided. Decisions made while they are away are delivered
+        /// the next time they spawn in.
+        /// </summary>
+        public bool Notified { get; set; }
+
+        /// <summary>
+        /// 0 pending, 1 approved, 2 denied.
+        /// </summary>
+        public int Status { get; set; }
+
+        public int? RoundId { get; set; }
+
+        public DateTime RequestedAt { get; set; }
+
+        public DateTime? ResolvedAt { get; set; }
+
+        [MaxLength(64)]
+        public string? ResolvedBy { get; set; }
+
+        [MaxLength(500)]
+        public string? ResolutionNote { get; set; }
     }
 
     /// <summary>

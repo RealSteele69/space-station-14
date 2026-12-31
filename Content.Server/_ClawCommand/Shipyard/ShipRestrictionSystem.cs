@@ -6,6 +6,8 @@ using Content.Server.Destructible;
 using Content.Shared._ClawCommand.Shipyard;
 using Content.Shared._ClawCommand.Shipyard.Components;
 using Content.Shared.Access.Components;
+using Content.Shared.Armor;
+using Content.Shared.Clothing;
 using Content.Shared.Construction.Components;
 using Content.Shared.Contraband;
 using Content.Shared.Damage.Components;
@@ -17,6 +19,7 @@ using Content.Shared.PDA;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
 using Content.Shared.Tag;
+using Content.Shared.Tools.Components;
 using Content.Shared.Wall;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.ContentPack;
@@ -63,6 +66,8 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     private readonly HashSet<string> _adminFolderIds = new();
     private readonly HashSet<string> _scienceFolderIds = new();
     private readonly HashSet<string> _medicalFolderIds = new();
+    private readonly HashSet<string> _botanyFolderIds = new();
+    private readonly HashSet<string> _mechFolderIds = new();
 
     /// <summary>
     /// What lathes can only make after high-tier research.
@@ -100,6 +105,8 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         _adminFolderIds.Clear();
         _scienceFolderIds.Clear();
         _medicalFolderIds.Clear();
+        _botanyFolderIds.Clear();
+        _mechFolderIds.Clear();
         _researchedIds.Clear();
         _objectiveGroups.Clear();
 
@@ -114,6 +121,8 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
             (rules.AdminFolders, _adminFolderIds),
             (rules.ScienceFolders, _scienceFolderIds),
             (rules.MedicalFolders, _medicalFolderIds),
+            (rules.BotanyFolders, _botanyFolderIds),
+            (rules.MechFolders, _mechFolderIds),
         };
 
         foreach (var path in _res.ContentFindFiles(new ResPath("/Prototypes")))
@@ -470,7 +479,7 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         }
 
         // Banned structures; a handheld version of one (a crew monitor) just may not be kept.
-        if (rules.BannedFixtureComponents.Any(name => proto.Components.ContainsKey(name)))
+        if (rules.BannedFixtureComponents.Any(name => proto.Components.ContainsKey(name)) || InheritsAny(proto, rules.BannedFixtures))
             return proto.HasComp<ItemComponent>(_factory) ? ShipRestriction.Listed : ShipRestriction.BannedFixture;
 
         if (IsAdminOnly(proto, rules))
@@ -513,6 +522,11 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
             return ShipRestriction.Medical;
         }
 
+        if (FromFolder(proto, _botanyFolderIds))
+            return ShipRestriction.Botany;
+
+        if (FromFolder(proto, _mechFolderIds))
+            return ShipRestriction.Mech;
 
         if (InheritsAny(proto, rules.ForbiddenItems)
             || rules.ForbiddenComponents.Any(name => proto.Components.ContainsKey(name)))
@@ -531,6 +545,10 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
 
         if (!isItem)
             return IsStrongWall(proto) ? ShipRestriction.StrongWall : ShipRestriction.None;
+
+        var utility = ClassifyUtility(proto, rules);
+        if (utility != ShipRestriction.None)
+            return utility;
 
         var allowedWeapon = InheritsAny(proto, rules.AllowedWeapons);
         if (!allowedWeapon && proto.HasComp<GunComponent>(_factory))
@@ -593,6 +611,45 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
             && GetRestriction(packedProto) is not ShipRestriction.None and var packedRestriction)
         {
             return packedRestriction == ShipRestriction.StrongWall ? ShipRestriction.None : packedRestriction;
+        }
+
+        return ShipRestriction.None;
+    }
+
+    /// <summary>
+    /// Items that do a job: armour, hand tools, and working gear. Decoration and everyday clothes pass.
+    /// </summary>
+    private ShipRestriction ClassifyUtility(EntityPrototype proto, ShipRestrictionsPrototype rules)
+    {
+        if (InheritsAny(proto, rules.AllowedGear))
+            return ShipRestriction.None;
+
+        if (proto.TryGetComponent<ArmorComponent>(out var armor, _factory) && armor.Modifiers is { } modifiers
+            && (modifiers.Coefficients.Any(c => c.Value <= (rules.ArmorCombatTypes.Contains(c.Key.Id)
+                    ? rules.ArmorMaxCoefficient
+                    : rules.ArmorSpecialMaxCoefficient))
+                || modifiers.FlatReductions.Values.Any(f => f > 0)))
+        {
+            return ShipRestriction.Armor;
+        }
+
+        if (proto.TryGetComponent<ToolComponent>(out var tool, _factory)
+            && tool.Qualities.Any(q => rules.ToolQualities.Contains(q.Id)))
+        {
+            return ShipRestriction.Tool;
+        }
+
+        if (proto.TryGetComponent<TagComponent>(out var tags, _factory) && _tag.HasAnyTag(tags, rules.ToolTags))
+            return ShipRestriction.Tool;
+
+        if (rules.GearComponents.Any(name => proto.Components.ContainsKey(name)))
+            return ShipRestriction.Gear;
+
+        if (rules.BanSpeedClothing
+            && proto.TryGetComponent<ClothingSpeedModifierComponent>(out var speed, _factory)
+            && (speed.WalkModifier > 1f || speed.SprintModifier > 1f))
+        {
+            return ShipRestriction.Gear;
         }
 
         return ShipRestriction.None;
@@ -986,7 +1043,7 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         if (newPrototype == null || !_proto.TryIndex<EntityPrototype>(newPrototype, out var proto))
             return false;
 
-        if (!IsStructural(GetRestriction(proto)) || !IsPlayerShip(Transform(uid).GridUid))
+        if (GetRestriction(proto) == ShipRestriction.None || !IsPlayerShip(Transform(uid).GridUid))
             return false;
 
         DenyPopup(uid, "ship-restriction-construction-denied");
@@ -995,7 +1052,7 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
 
     private void OnAnchorAttempt(Entity<AnchorableComponent> ent, ref AnchorAttemptEvent args)
     {
-        if (args.Cancelled || !IsStructural(GetRestriction(ent.Owner)) || !IsPlayerShip(Transform(ent).GridUid))
+        if (args.Cancelled || GetRestriction(ent.Owner) == ShipRestriction.None || !IsPlayerShip(Transform(ent).GridUid))
             return;
 
         _popup.PopupEntity(Loc.GetString("ship-restriction-anchor-denied"), ent, args.User);
@@ -1103,6 +1160,32 @@ public enum ShipRestriction : byte
     /// Gold, silver, diamond, plasma, uranium and bananium materials and ores, and plasma, tritium or frezon gas.
     /// </summary>
     Valuable,
+
+    /// <summary>
+    /// Armour that really protects: helmets, vests, suits, shields.
+    /// </summary>
+    Armor,
+
+    /// <summary>
+    /// Hand and power tools: engineering, mining and the like.
+    /// </summary>
+    Tool,
+
+    /// <summary>
+    /// Working gear: space and fire protection, jetpacks, special boots, vision and status HUDs, disguises, implants,
+    /// access and construction devices, lights.
+    /// </summary>
+    Gear,
+
+    /// <summary>
+    /// Seeds, plants, hydroponics trays and botany tools.
+    /// </summary>
+    Botany,
+
+    /// <summary>
+    /// Mech suits, their parts and equipment.
+    /// </summary>
+    Mech,
 
     /// <summary>
     /// Structures not allowed on a player ship at all: gas miners and station terminals (communications, crew

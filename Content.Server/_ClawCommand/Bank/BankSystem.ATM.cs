@@ -190,14 +190,14 @@ public sealed partial class BankSystem
             return;
         }
 
-        if (!TryRequestDepositApproval(player, atm, deposit - allowance, out var reason))
+        if (!TryRequestDepositApproval(player, atm, deposit - allowance, args.Reason, out var reason))
         {
             Deny(atm, player, reason ?? "bank-atm-menu-transaction-denied");
             SetATMState(atm, args.UiKey, balance, true, deposit, player);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("bank-atm-request-sent"), player, player);
+        // The request is written to the database first; the confirmation follows from there.
         _audio.PlayPvs(atm.Comp.ConfirmSound, atm);
         SetATMState(atm, args.UiKey, balance, true, deposit, player);
     }
@@ -242,13 +242,15 @@ public sealed partial class BankSystem
     {
         var allowance = 0;
         var pending = false;
+        var credit = 0;
         if (viewer is { } who && TryGetKey(who, out var user))
         {
             allowance = GetDepositAllowance(user.Value);
             pending = HasPendingDepositRequest(user.Value);
+            credit = GetApprovedCredit(user.Value);
         }
 
-        _ui.SetUiState(atm.Owner, key, new BankATMMenuInterfaceState(balance, enabled, deposit, allowance, pending));
+        _ui.SetUiState(atm.Owner, key, new BankATMMenuInterfaceState(balance, enabled, deposit, allowance, pending, credit));
     }
 
     private void Deny(Entity<BankATMComponent> atm, EntityUid player, string message)

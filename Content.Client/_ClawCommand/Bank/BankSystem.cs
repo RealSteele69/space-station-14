@@ -24,6 +24,7 @@ public sealed partial class BankSystem : SharedBankSystem
     public int? Balance { get; private set; }
 
     private Label? _lobbyLabel;
+    private const string LobbyLabelName = "ClawBankBalance";
 
     public override void Initialize()
     {
@@ -64,14 +65,29 @@ public sealed partial class BankSystem : SharedBankSystem
             if (lobby.StationTime.Parent is not { } parent)
                 return;
 
-            _lobbyLabel = new Label
+            // The lobby screen is kept between visits: reuse the line added last time instead of adding another.
+            _lobbyLabel = null;
+            foreach (var child in parent.Children)
             {
-                FontColorOverride = Color.Gold,
-                Margin = new Thickness(3),
-                HorizontalAlignment = Control.HAlignment.Left,
-            };
-            parent.AddChild(_lobbyLabel);
-            _lobbyLabel.SetPositionInParent(lobby.StationTime.GetPositionInParent() + 1);
+                if (child is Label { Name: LobbyLabelName } existing)
+                {
+                    _lobbyLabel = existing;
+                    break;
+                }
+            }
+
+            if (_lobbyLabel == null)
+            {
+                _lobbyLabel = new Label
+                {
+                    Name = LobbyLabelName,
+                    FontColorOverride = Color.Gold,
+                    Margin = new Thickness(3),
+                    HorizontalAlignment = Control.HAlignment.Left,
+                };
+                parent.AddChild(_lobbyLabel);
+                _lobbyLabel.SetPositionInParent(lobby.StationTime.GetPositionInParent() + 1);
+            }
         }
 
         _lobbyLabel.Text = Balance is { } balance

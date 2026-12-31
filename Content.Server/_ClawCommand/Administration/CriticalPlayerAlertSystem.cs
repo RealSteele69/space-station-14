@@ -122,6 +122,9 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
             return;
         }
 
+        // Claw Command - spesos an admin spawns always go to staff's Discord, whoever the admin is.
+        TrackCashSpawn(session, ev.EditedEntity);
+
         if (!_pendingSpawns.TryGetValue(session.UserId, out var pending))
         {
             if (!TryDescribe(session, out var who))
@@ -142,6 +145,7 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
 
         UpdateThrottled();
         UpdatePendingVv();
+        UpdateCashReports();
 
         if (_pendingSpawns.Count == 0)
             return;
@@ -261,6 +265,7 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
     {
         FlushAllPendingVv();
+        FlushAllCash();
 
         _critical.Clear();
         _pendingSpawns.Clear();

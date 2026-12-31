@@ -1,7 +1,7 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
             xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-            SetSize="340 260"
-            MinSize="340 200">
+            SetSize="360 330"
+            MinSize="360 200">
     <BoxContainer Margin="10 4 10 4" Orientation="Vertical" SeparationOverride="4">
         <BoxContainer Orientation="Horizontal">
             <Label Text="{Loc 'bank-atm-menu-balance-label'}" StyleClasses="LabelKeyText" />
@@ -20,9 +20,17 @@
                 <Label Text="{Loc 'bank-atm-menu-allowance-label'}" StyleClasses="LabelKeyText" />
                 <Label Name="AllowanceLabel" Text="-" Margin="6 0 0 0" />
             </BoxContainer>
+            <BoxContainer Name="CreditBox" Orientation="Horizontal" Visible="False">
+                <Label Text="{Loc 'bank-atm-menu-credit-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="CreditLabel" Text="-" Margin="6 0 0 0" />
+            </BoxContainer>
             <Button Name="DepositButton" Text="{Loc 'bank-atm-menu-deposit-button'}" />
-            <Button Name="RequestButton" Text="{Loc 'bank-atm-menu-request-button'}" Visible="False" />
             <Label Name="RequestLabel" Visible="False" FontColorOverride="#C8A040" />
+            <BoxContainer Name="ReasonBox" Orientation="Vertical" SeparationOverride="4" Visible="False">
+                <LineEdit Name="ReasonEdit" HorizontalExpand="True" PlaceHolder="{Loc 'bank-atm-menu-reason-placeholder'}" />
+                <Label Text="{Loc 'bank-atm-menu-reason-hint'}" FontColorOverride="#9AA0A8" />
+                <Button Name="RequestButton" Text="{Loc 'bank-atm-menu-request-button'}" Disabled="True" />
+            </BoxContainer>
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

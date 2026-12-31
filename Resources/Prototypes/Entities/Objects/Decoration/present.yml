@@ -109,12 +109,6 @@
       - id: SpaceCash5000
         prob: .002
         orGroup: GiftPool
-      - id: SpaceCash10000
-        prob: .001
-        orGroup: GiftPool
-      - id: SpaceCash1000000
-        prob: .000001
-        orGroup: GiftPool
     sound:
       path: /Audio/Effects/unwrap.ogg
 

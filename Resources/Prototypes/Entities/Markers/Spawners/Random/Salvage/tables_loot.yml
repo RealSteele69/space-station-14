@@ -151,16 +151,12 @@
       - id: BriefcaseBrown
       - !type:GroupSelector
         rolls: !type:RangeNumberSelector
-          range: 3, 5
+          range: 2, 3
         children:
         - id: SpaceCash1000
-          weight: 60
+          weight: 75
         - id: SpaceCash2500
           weight: 25
-        - id: SpaceCash5000
-          weight: 14
-        - id: SpaceCash10000
-          weight: 1
     - !type:NestedSelector
       tableId: RingTableRare
 

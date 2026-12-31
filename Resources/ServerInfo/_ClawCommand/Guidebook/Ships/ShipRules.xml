@@ -1,72 +1,111 @@
 <Document>
   # What Ships Can't Keep
 
-  Player ships are [bold]civilian[/bold]. Nothing on this page stays aboard between rounds: it is removed when a ship is [bold]stored[/bold], [bold]loaded[/bold] or [bold]bought[/bold], wherever it's kept on the ship, even in stashes and ship lockers. You can still bring these things aboard during a round.
+  Player ships are [bold]civilian[/bold]: homes, shops, lounges and haulers, not warships or workshops. Anything on this page is [bold]removed[/bold] when a ship is [bold]bought[/bold], [bold]stored[/bold] or [bold]loaded[/bold], wherever it's kept on the ship, even in stashes and ship lockers. Ships in the shipyard catalogue never come with any of it.
 
-  Ships in the shipyard catalogue never come with any of it.
+  You can still carry these things around during a round. They just never stay with your ship.
 
   Tap a heading to open it.
 
+  ## What is fine to keep
+  Ordinary clothes, hats, scarves, gloves and uniforms, furniture and decorations, potted plants, lamps and toy balloons, food and drinks (alcohol, soda and juice too), instruments, toys, books and paper, plain materials (steel, glass, plastic, wood), oxygen and air tanks, and the machines that run the ship itself: thrusters, gyroscopes, gravity generators, power and atmospherics pipes.
+
   ## Never on a player ship
-  <Expandable Title="Armament and armour">
-    - Ship guns and cannons, turrets and sentry turrets, gunnery consoles and fire-control servers, and their circuit boards.
-    - Shield generators.
-    - Walls stronger than [bold]reinforced walls[/bold] (plastitanium, xenoborg, indestructible walls). They are swapped for reinforced walls.
-    - You can't build these or bolt them down on your ship.
+  You can't buy, build or bolt these down aboard.
+  <Expandable Title="Weapons platforms and armour plating">
+    - Ship guns, cannons, turrets and sentry turrets, gunnery consoles and fire-control servers.
+    - Shield generators and nuclear bombs.
+    - Walls stronger than [bold]reinforced walls[/bold]. They are swapped for reinforced walls.
+    - Armed or armoured combat vehicles. Ordinary cars, bikes and carts are fine.
+  </Expandable>
+  <Expandable Title="Fabricators, chemistry and science machines">
+    - Autolathes, protolathes, circuit imprinters and every kind of tech fab.
+    - Chemical dispensers and chem masters. Booze and soda dispensers are fine.
+    - Research servers and consoles, anomaly machines, artifact analyzers, robotics consoles.
+    - Cloning and medical scanners, biomass reclaimers.
+  </Expandable>
+  <Expandable Title="Mechs">
+    - Mech suits, their parts, harnesses, chassis and equipment.
+  </Expandable>
+  <Expandable Title="Botany">
+    - Hydroponics trays and soil patches, seed extractors, and the plants growing in them.
   </Expandable>
   <Expandable Title="Station equipment">
-    - Communications consoles.
-    - Crew monitoring (medical sensors) consoles and handheld crew monitors.
-    - Camera consoles and telescreens. Televisions are fine.
-    - Station records and criminal records consoles.
+    - Communications, crew monitoring (medical sensors), camera, station records and criminal records consoles. Televisions are fine.
+    - ID computers, station gateways and bluespace lockers.
     - Gas miners.
-    - The circuit boards for all of these.
   </Expandable>
 
   ## Not kept between rounds
   <Expandable Title="Weapons">
-    - Guns of every kind, including tasers and disablers, and all ammunition, magazines and speed loaders.
-    - Melee weapons: swords, knives, spears, batons, axes (fire axes too), knuckle dusters and the like.
-    - Grenades (flashbangs and smoke grenades too), bombs, explosives and landmines.
-    - Throwing weapons: throwing knives and stars, bolas and the like.
-    - [bold]Allowed:[/bold] tools that happen to hurt (crowbars, wrenches, toolboxes), pickaxes and mining drills, kitchen knives, cleavers, utility knives, canes, the grappling gun and toy cap guns.
+    - Guns of every kind, including tasers and disablers, and all ammunition and magazines.
+    - Melee weapons: swords, knives, spears, batons, axes, knuckle dusters and the like.
+    - Grenades, bombs, explosives and landmines. Throwing knives, stars and bolas.
+    - [bold]Allowed:[/bold] kitchen knives, cleavers, utility knives, canes, the grappling gun and toy cap guns.
+  </Expandable>
+  <Expandable Title="Armour and protective gear">
+    - Anything that really protects in a fight: helmets, armour vests and plates, riot and bulletproof gear, protective coats and shields.
+    - Spacesuits, hardsuits and fire suits.
+    - Jackets with only a token resistance are fine.
+  </Expandable>
+  <Expandable Title="Tools">
+    - Crowbars, wrenches, screwdrivers, wirecutters, multitools, welders, saws, drills, pickaxes, shovels, wire brushes and power tools.
+    - Welding masks, rapid construction and piping devices, light replacers, holographic sign projectors, gas analysers and handheld scanners.
+    - [bold]Allowed:[/bold] toolboxes, fire extinguishers and bike horns.
+  </Expandable>
+  <Expandable Title="Working gear">
+    - Jetpacks, magnetic boots, insulated gloves and anything that makes you faster.
+    - Flashlights, seclites and head lamps. Desk lamps are fine.
+    - Night vision, thermal and mesons, and every kind of status HUD.
+    - Disguise and chameleon gear, implants, voice changers and jammers.
+    - Access tools: door remotes, access configurators, emags.
+    - Teleporters, fultons, mech equipment, power sinks.
+    - Stamps of the station's departments. Clown, mime, approved and denied stamps are fine.
   </Expandable>
   <Expandable Title="Security and command gear">
-    - Anything marked as [color=#ff6666]contraband[/color] when examined: syndicate gear, security and command clothing and equipment, department-restricted gear and grand-theft items.
+    - Anything marked as [color=#ff6666]contraband[/color] when examined: syndicate gear, security and command clothing and equipment.
     - Handcuffs, zip ties, straitjackets and flashes.
     - ID cards and PDAs.
-    - Headsets and encryption keys. Keys built into intercoms and telecom servers stay with them.
+    - Headsets and encryption keys. Keys built into intercoms stay with them.
   </Expandable>
   <Expandable Title="Objectives and antagonists">
-    - Items that antagonist objectives target (the hypospray, crew monitors, the nuke disk, head cloaks and the like). Everyday thief collectibles such as lamps and stamps are fine.
-    - Cult, heretic, devil, vampire, blob, changeling, ninja and wizard gear, including runes, runed metal, ectoplasm and other things they leave behind.
+    - Items that antagonist objectives target (the hypospray, crew monitors, the nuke disk and the like).
+    - Cult, heretic, devil, vampire, blob, changeling, ninja and wizard gear, including runes and what antagonists leave behind.
     - Uplinks and telecrystals, spellbooks and other magic items.
     - Altars and coffins.
   </Expandable>
   <Expandable Title="Medical and chemicals">
-    - Medicine and medical gear: medipens, hyposprays, medkits, brute packs and ointment, gauze, pills, defibrillators, health analysers, surgical tools.
+    - Medicine and medical gear: medipens, hyposprays, medkits, brute packs and ointment, gauze, pills, defibrillators, surgical tools.
     - Cryo pods and cloning pods.
-    - Beakers, bottles, jugs, syringes and other chemical containers holding anything that isn't food or drink.
-    - [bold]Allowed:[/bold] food, drinks (alcohol, soda and juice too), empty containers, body bags and mouth swabs.
+    - Beakers, bottles, jugs, syringes and other containers holding anything that isn't food or drink.
+    - [bold]Allowed:[/bold] food, drinks, empty containers, body bags and mouth swabs.
   </Expandable>
-  <Expandable Title="Science">
-    - Research disks and technology disks.
-    - Anomalies, anomaly cores and xenoartifacts.
-    - Glimmer equipment.
-    - Items that are only unlocked by research of tier 2 or higher, including their circuit boards. Machines already built into your ship (thrusters, gyroscopes and the like) are fine.
+  <Expandable Title="Science and botany">
+    - Research and technology disks, anomaly scanners and cores, xenoartifacts and their tools, glimmer equipment, part exchangers.
+    - Items only unlocked by research of tier 2 or higher, including circuit boards. Machines already built into your ship are fine.
     - Cyborg modules.
+    - Seeds of every kind, plants, plant analysers, sprays, clippers, hoes, hatchets and other botany tools.
   </Expandable>
   <Expandable Title="Valuable and dangerous resources">
     - Gold, silver, diamond, plasma, uranium and bananium, as ore, sheets or ingots.
     - Gas tanks and canisters holding plasma, tritium or frezon.
-    - Supermatter, singularity and tesla equipment: generators, particle accelerator parts, containment field generators, tesla coils and grounding rods.
-    - [bold]Allowed:[/bold] steel, glass, plastic, wood and other common materials; oxygen, nitrogen and air tanks.
+    - Supermatter, singularity and tesla equipment, particle accelerator parts and containment fields.
   </Expandable>
   <Expandable Title="Everything else">
     - Cash. Deposit it at an ATM first; you can't store a ship with cash aboard.
     - Presents and gifts.
-    - Mutated or custom-grown seeds, produce and plants. Ordinary seed packets are fine.
     - Small bots: medibots, cleanbots, security bots and the like.
     - Admin and debug items.
+  </Expandable>
+
+  ## What happens to banned things
+  <Expandable Title="If I store my ship with them aboard">
+    The ship is still stored. The banned items are simply left out of the saved copy. Only cash or a person left aboard stops the save, so bank your cash first.
+  </Expandable>
+  <Expandable Title="If I leave my ship out and the round ends">
+    It is stored for you automatically, with the banned items left out, exactly the same way. Next round you pick it up from the shipyard console.
+  </Expandable>
+  <Expandable Title="If I load a ship saved before a rule changed">
+    Loaded ships are checked again, so anything newly banned is removed as the ship arrives.
   </Expandable>
 </Document>

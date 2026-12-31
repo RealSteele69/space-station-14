@@ -31,4 +31,8 @@
   - Only the owner can sell, while the ship is docked at a shipyard console.
   - You get back [color=gold]half[/color] of what you paid, straight into your bank account. If part of the ship is gone (wrecked or stripped), you get that much less. Storing and loading it again doesn't change this.
   - Ships that were free or registered sell for nothing.
+
+  ## Slow down a little
+  - Buying, loading, storing and selling a ship each take the server real effort, so you can do [bold]one a minute[/bold]. If you try sooner, the console tells you how many seconds are left.
+  - The shipyard also handles one ship at a time, so if someone else just bought, loaded, stored or sold one, wait up to 20 seconds.
 </Document>

@@ -187,6 +187,79 @@ public sealed partial class ShipRestrictionsPrototype : IPrototype
     public List<string> BannedFixtureComponents = new();
 
     /// <summary>
+    /// Worn gear that protects in a fight: an item that cuts any of <see cref="ArmorCombatTypes"/> to this fraction
+    /// or less (0.9 is a 10% cut), or takes a flat amount off any damage type, can't be kept. Jackets with a token
+    /// 5% don't count.
+    /// </summary>
+    [DataField]
+    public float ArmorMaxCoefficient = 0.9f;
+
+    /// <summary>
+    /// The damage types that count for <see cref="ArmorMaxCoefficient"/>.
+    /// </summary>
+    [DataField]
+    public List<string> ArmorCombatTypes = new();
+
+    /// <summary>
+    /// Specialist protection (acid, radiation, cold, shock): clothing that cuts any other damage type to this fraction
+    /// or less can't be kept either. Lab coats and aprons with a token resistance pass.
+    /// </summary>
+    [DataField]
+    public float ArmorSpecialMaxCoefficient = 0.5f;
+
+    /// <summary>
+    /// Tools with any of these qualities (prying, welding, screwing, cutting, anchoring, pulsing, sawing...) can't
+    /// be kept: hand tools of every trade.
+    /// </summary>
+    [DataField]
+    public List<string> ToolQualities = new();
+
+    /// <summary>
+    /// Tools without a tool component that still count (pickaxes, shovels), by tag.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<TagPrototype>> ToolTags = new();
+
+    /// <summary>
+    /// Components that make an item working gear and not decoration: space and fire protection, jetpacks and boots
+    /// that grip or speed, insulation, night and thermal sight, status HUDs, disguises, implants, access and
+    /// construction devices, lights, shields and the like.
+    /// </summary>
+    [DataField]
+    public List<string> GearComponents = new();
+
+    /// <summary>
+    /// Items that carry a gear component but are harmless: toy stamps, novelty lights.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> AllowedGear = new();
+
+    /// <summary>
+    /// Clothing that makes a wearer faster than normal can't be kept.
+    /// </summary>
+    [DataField]
+    public bool BanSpeedClothing = true;
+
+    /// <summary>
+    /// Structures that may not be on a player ship at all, by prototype: fabricators, circuit printers, chemistry
+    /// dispensers and armoured combat vehicles. Boards and flatpacks for them count too.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> BannedFixtures = new();
+
+    /// <summary>
+    /// Entities defined in prototype folders matching one of these are botany: seeds, trays, tools, plants.
+    /// </summary>
+    [DataField]
+    public List<string> BotanyFolders = new();
+
+    /// <summary>
+    /// Entities defined in prototype folders matching one of these are mech suits, their parts and gear.
+    /// </summary>
+    [DataField]
+    public List<string> MechFolders = new();
+
+    /// <summary>
     /// Steal objectives inheriting from these don't make their targets objective items: thieves' collections of
     /// everyday things (lamps, stamps, figurines).
     /// </summary>

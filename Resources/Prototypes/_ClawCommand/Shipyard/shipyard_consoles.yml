@@ -282,6 +282,14 @@
 # Docking
 
 - type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconShipyardDocks
+  suffix: Shipyard Docks
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-shipyard-docks
+
+- type: entity
   parent: AirlockGlassShuttle
   id: AirlockExternalGlassShuttleShipyard
   name: shipyard docking glass airlock

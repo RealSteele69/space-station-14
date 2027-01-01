@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/25/2026 17:28:12
-  entityCount: 6372
+  entityCount: 6408
 maps:
 - 1
 grids:
@@ -2401,6 +2401,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 24.5,20.5
+  - uid: 6396
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,-2.5
+  - uid: 6410
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,-6.5
 - proto: BookSpaceLaw
   entities:
   - uid: 5662
@@ -10980,6 +10990,46 @@ entities:
     - type: Transform
       parent: 2
       pos: 47.5,-1.5
+  - uid: 6401
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,-6.5
+  - uid: 6402
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,-7.5
+  - uid: 6403
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,-6.5
+  - uid: 6404
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,-7.5
+  - uid: 6405
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-6.5
+  - uid: 6406
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-7.5
+  - uid: 6407
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,-6.5
+  - uid: 6408
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,-7.5
 - proto: CarpetBlack
   entities:
   - uid: 4480
@@ -11056,6 +11106,56 @@ entities:
     - type: Transform
       parent: 2
       pos: 64.5,-4.5
+  - uid: 6384
+    components:
+    - type: Transform
+      parent: 2
+      pos: 59.5,-3.5
+  - uid: 6385
+    components:
+    - type: Transform
+      parent: 2
+      pos: 59.5,-4.5
+  - uid: 6386
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,-3.5
+  - uid: 6387
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,-4.5
+  - uid: 6388
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,-3.5
+  - uid: 6389
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,-4.5
+  - uid: 6390
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-3.5
+  - uid: 6391
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-4.5
+  - uid: 6392
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,-3.5
+  - uid: 6393
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,-4.5
 - proto: CarpetGreen
   entities:
   - uid: 851
@@ -12945,6 +13045,21 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 40.008408,12.70759
+  - uid: 6380
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,0.5
+  - uid: 6381
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,0.5
+  - uid: 6400
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-3.5
 - proto: ChairOfficeLight
   entities:
   - uid: 985
@@ -14941,14 +15056,14 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
+      rot: 1.5707963267948966 rad
       pos: 64.5,-6.5
   - uid: 2646
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
-      pos: 64.5,-6.5
+      pos: 59.5,-6.5
   - uid: 3602
     components:
     - type: Transform
@@ -15051,6 +15166,12 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 3.5,-3.5
+  - uid: 6397
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 63.5,-2.5
 - proto: ComputerAlert
   entities:
   - uid: 1056
@@ -15065,6 +15186,12 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -20.5,-5.5
+  - uid: 6379
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 63.5,-0.5
 - proto: ComputerAnalysisConsole
   entities:
   - uid: 3296
@@ -15324,6 +15451,14 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -13.5,21.5
+- proto: ComputerStationRecords
+  entities:
+  - uid: 6378
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 61.5,-0.5
 - proto: ComputerSurveillanceCameraMonitor
   entities:
   - uid: 1082
@@ -16283,6 +16418,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -3.5,-16.5
+  - uid: 6411
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,-7.5
 - proto: DrinkCreamCarton
   entities:
   - uid: 5307
@@ -28464,6 +28604,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 20.5,-4.5
+  - uid: 6382
+    components:
+    - type: Transform
+      parent: 2
+      pos: 59.5,1.5
+  - uid: 6395
+    components:
+    - type: Transform
+      parent: 2
+      pos: 59.5,-2.5
 - proto: PottedPlantRandomPlastic
   entities:
   - uid: 5999
@@ -29010,6 +29160,23 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 40.5,-9.5
+  - uid: 6376
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 59.5,-0.5
+  - uid: 6377
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 62.5,-0.5
+  - uid: 6383
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.5,6.5
 - proto: PoweredlightLED
   entities:
   - uid: 2047
@@ -29238,6 +29405,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 41.5,-6.5
+  - uid: 6394
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-2.5
+  - uid: 6409
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-6.5
 - proto: PoweredWarmSmallLight
   entities:
   - uid: 146
@@ -33531,6 +33708,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 22.5,19.5
+  - uid: 6398
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,-4.5
+  - uid: 6399
+    components:
+    - type: Transform
+      parent: 2
+      pos: 63.5,-4.5
 - proto: TableWoodReinforced
   entities:
   - uid: 21

@@ -167,3 +167,6 @@ shipyard-pinpointer-name = ship pinpointer ({$ship})
 shipyard-console-cooldown = Buying, loading, storing and selling ships is limited so the server isn't flooded. You can do another in {$seconds} seconds.
 shipyard-console-busy = The shipyard is busy with another ship. Try again in {$seconds} seconds.
 
+
+# The nav map beacon on the shipyard docking piers.
+station-beacon-shipyard-docks = Shipyard Docks

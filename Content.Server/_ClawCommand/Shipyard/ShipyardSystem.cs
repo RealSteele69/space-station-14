@@ -212,15 +212,18 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     private const float ParkingMargin = 4f;
 
     /// <summary>
-    /// A parked ship keeps this far (metres) from the docks of arrivals, evac and cargo, so it can't block the
-    /// shuttles that use them.
+    /// A parked ship, or one at a plain dock, keeps its hull this far (metres) from the docks of arrivals, evac and
+    /// cargo, so it can't block the shuttles that use them.
     /// </summary>
     private const float ParkingDockClearance = 14f;
+
+    private static float DistanceTo(Box2 box, Vector2 point)
+        => (point - Vector2.Clamp(point, box.BottomLeft, box.TopRight)).Length();
 
     /// <summary>
     /// Brings a ship from the staging map to the console's grid. In order of preference: a free dock with the
     /// console's dock tag; any free plain dock nearest the console (never arrivals, evac, cargo or any other
-    /// special dock, nor a plain dock right next to one). With no free dock, it parks in open space just outside
+    /// special dock, nor a plain dock right next to one or whose docked ship would lie near one). With no free dock, it parks in open space just outside
     /// the station next to the dock it would have liked, clear of every other grid.
     /// </summary>
     public bool TryDeliverShip(EntityUid ship, EntityUid targetGrid, string dockTag, EntityCoordinates? near = null)
@@ -271,12 +274,21 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return excluded;
         });
 
+        // Nearest the console first, the shipyard piers' docks as well as the plain ones: the ship arrives where its
+        // owner is standing, and the far end of a pier fills up last.
         if (nearPos is { } sortFrom)
         {
-            plain.Sort((a, b) =>
-                (_transform.GetWorldPosition(a) - sortFrom).LengthSquared()
-                .CompareTo((_transform.GetWorldPosition(b) - sortFrom).LengthSquared()));
+            int Nearest(Entity<DockingComponent> a, Entity<DockingComponent> b)
+                => (_transform.GetWorldPosition(a) - sortFrom).LengthSquared()
+                    .CompareTo((_transform.GetWorldPosition(b) - sortFrom).LengthSquared());
+
+            tagged.Sort(Nearest);
+            plain.Sort(Nearest);
         }
+
+        // The special docks in the station's own frame, where a docking config's area is given.
+        var toStation = _transform.GetInvWorldMatrix(targetGrid);
+        var specialLocal = special.Select(s => Vector2.Transform(s, toStation)).ToList();
 
         if (HasComp<ShuttleComponent>(ship))
         {
@@ -292,6 +304,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                     {
                         var config = _docking.GetDockingConfig(ship, targetGrid, shipDock, shipDock.Comp, gridDock, gridDock.Comp);
                         if (config == null)
+                            continue;
+
+                        // A plain dock far enough from evac can still leave a big hull lying across evac's berth.
+                        if (candidates == plain && specialLocal.Any(s => DistanceTo(config.Area, s) < ParkingDockClearance))
                             continue;
 
                         _shuttle.FTLDock((ship, shipXform), config);

@@ -63,10 +63,23 @@ public sealed partial class CriticalPlayerAlertSystem
         if (total <= 0 && bills.Count == 0)
             return;
 
+        // What it was spawned as, when the cash isn't the thing itself: "1x BriefcaseSyndieLobbyingBundleFilled".
+        var holders = new Dictionary<string, int>();
+        if (!HasComp<CashComponent>(spawned))
+            holders[MetaData(spawned).EntityPrototype?.ID ?? Name(spawned)] = 1;
+
+        AddCashReport(session, spawned, total, bills, holders);
+    }
+
+    /// <summary>
+    /// Adds spesos a staff member brought into the world to their batched report (admin chat, admin log, Discord).
+    /// </summary>
+    private void AddCashReport(ICommonSession session, EntityUid near, int total, Dictionary<string, int> bills, Dictionary<string, int> holders)
+    {
         if (!_pendingCash.TryGetValue(session.UserId, out var pending))
         {
-            var where = _transform.GetMapCoordinates(spawned);
-            var place = Transform(spawned).GridUid is { } grid ? $"{Name(grid)} ({where.Position.X:0}, {where.Position.Y:0})" : $"({where.Position.X:0}, {where.Position.Y:0})";
+            var where = _transform.GetMapCoordinates(near);
+            var place = Transform(near).GridUid is { } grid ? $"{Name(grid)} ({where.Position.X:0}, {where.Position.Y:0})" : $"({where.Position.X:0}, {where.Position.Y:0})";
             pending = new PendingCashSpawn(session.Name, CharacterOf(session), place, _timing.CurTime + CashBatchDelay);
             _pendingCash.Add(session.UserId, pending);
         }
@@ -77,11 +90,9 @@ public sealed partial class CriticalPlayerAlertSystem
             pending.Bills[proto] = pending.Bills.GetValueOrDefault(proto) + count;
         }
 
-        // What it was spawned as, when the cash isn't the thing itself: "1x BriefcaseSyndieLobbyingBundleFilled".
-        if (!HasComp<CashComponent>(spawned))
+        foreach (var (holder, count) in holders)
         {
-            var holder = MetaData(spawned).EntityPrototype?.ID ?? Name(spawned);
-            pending.Holders[holder] = pending.Holders.GetValueOrDefault(holder) + 1;
+            pending.Holders[holder] = pending.Holders.GetValueOrDefault(holder) + count;
         }
     }
 

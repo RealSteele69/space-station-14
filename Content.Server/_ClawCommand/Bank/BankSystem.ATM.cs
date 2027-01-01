@@ -190,16 +190,37 @@ public sealed partial class BankSystem
             return;
         }
 
-        if (!TryRequestDepositApproval(player, atm, deposit - allowance, args.Reason, out var reason))
+        var held = deposit - allowance;
+        if (!TryRequestDepositApproval(player, atm, held, args.Reason, out var reason))
         {
             Deny(atm, player, reason ?? "bank-atm-menu-transaction-denied");
             SetATMState(atm, args.UiKey, balance, true, deposit, player);
             return;
         }
 
+        // The bank keeps the cash while staff decide. What fits in the allowance is deposited now; the rest is held
+        // with the request and paid in on approval. Nothing goes back to the player's hands to be lost.
+        if (allowance > 0)
+        {
+            if (TryBankDeposit(player, allowance))
+            {
+                RecordDeposit(key.Value, allowance);
+                LogMoney(player, $"deposited {allowance} cash into {ToPrettyString(atm)} while asking approval for {held} more");
+            }
+            else
+            {
+                _stack.SpawnMultipleAtPosition(atm.Comp.CashType, allowance, Transform(atm).Coordinates);
+            }
+        }
+
+        LogMoney(player, $"handed {held} cash to {ToPrettyString(atm)} to hold until staff decide on their deposit request");
+        if (atm.Comp.CashSlot.ContainerSlot is { } cashSlot)
+            _container.CleanContainer(cashSlot);
+
         // The request is written to the database first; the confirmation follows from there.
         _audio.PlayPvs(atm.Comp.ConfirmSound, atm);
-        SetATMState(atm, args.UiKey, balance, true, deposit, player);
+        TryGetBalance(player, out balance);
+        SetATMState(atm, args.UiKey, balance, true, 0, player);
     }
 
     private void OnCashSlotChanged(Entity<BankATMComponent> atm, ContainerModifiedMessage args)

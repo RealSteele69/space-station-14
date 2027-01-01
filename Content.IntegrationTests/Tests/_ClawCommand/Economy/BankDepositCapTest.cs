@@ -112,45 +112,39 @@ public sealed class BankDepositCapTest : GameTest
             Assert.That(request, Is.Not.Null, "no approval request was filed");
             Assert.That(request!.Amount, Is.EqualTo(200), "the request should be for the part over the limit");
             Assert.That(request.Reason, Is.EqualTo("Found it in the derelict safe on the asteroid, about three crates of it."), "the reason is kept, tidied to one line");
+
+            // The bank keeps the cash: what fit in the limit is deposited, the rest is held with the request.
+            Assert.That(request.Held, Is.EqualTo(200), "the cash over the limit is held by the bank");
+            Assert.That(entMan.GetComponent<BankATMComponent>(atm).CashSlot.Item, Is.Null, "the cash stays in the ATM, not in the player's hands");
+            Assert.That(bank.TryGetBalance(mob, out var banked), Is.True);
+            Assert.That(banked, Is.EqualTo(start + 100), "the part inside the limit goes in at once");
         });
 
-        // It is in the database, reason and all.
+        // It is in the database, reason, held cash and all.
         var open = await db.GetOpenBankDepositRequestsAsync();
         var stored = open.Single(r => r.Id == request!.Id);
         Assert.That(stored.Status, Is.EqualTo(0));
         Assert.That(stored.Reason, Is.EqualTo(request!.Reason));
+        Assert.That(stored.Remaining, Is.EqualTo(200), "while pending, the column keeps the held cash");
 
         // A new round starts: the request is still waiting for staff.
         await server.WaitPost(() => entMan.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent()));
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() =>
         {
-            Assert.That(bank.PendingDepositRequests.Select(r => r.Id), Is.EqualTo(new[] { request!.Id }), "a waiting request must outlast the round");
+            var waiting = bank.PendingDepositRequests.Single();
+            Assert.That(waiting.Id, Is.EqualTo(request!.Id), "a waiting request must outlast the round");
+            Assert.That(waiting.Held, Is.EqualTo(200), "and so does the cash the bank holds for it");
             Assert.That(bank.TryResolveDepositRequest(request.Id, true, "test", null, out _), Is.True);
             Assert.That(bank.PendingDepositRequests, Is.Empty);
-            Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(200));
+            Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(0), "held cash is paid in, not left as credit");
         });
         await pair.RunTicksSync(20);
 
-        // The approval is in the database too, unspent, and survives yet another round.
-        open = await db.GetOpenBankDepositRequestsAsync();
-        stored = open.Single(r => r.Id == request.Id);
-        Assert.That(stored.Status, Is.EqualTo(1));
-        Assert.That(stored.Remaining, Is.EqualTo(200));
-        Assert.That(stored.ResolvedBy, Is.EqualTo("test"));
-
-        await server.WaitPost(() => entMan.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent()));
-        await pair.RunTicksSync(40);
-
         await server.WaitAssertion(() =>
         {
-            Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(200), "an approval must outlast rounds");
-            Assert.That(bank.GetDepositAllowance(session.UserId), Is.EqualTo(300), "the limit of the new round plus the unspent approval");
-
-            entMan.EventBus.RaiseLocalEvent(atm, new BankDepositMessage { Actor = mob, UiKey = BankATMMenuUiKey.ATM });
             Assert.That(bank.TryGetBalance(mob, out var after), Is.True);
-            Assert.That(after, Is.EqualTo(start + 300), "the approved deposit should go through");
-            Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(0), "the approval is used up");
+            Assert.That(after, Is.EqualTo(start + 300), "approval pays the held cash into the account");
 
             // The seller's commission is paid in cash, in neat bills right by the console: 20% of 1175 is 235,
             // which is two 100s, three 10s and five 1s.

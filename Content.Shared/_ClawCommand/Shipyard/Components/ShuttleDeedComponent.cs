@@ -59,4 +59,16 @@ public sealed partial class ShuttleDeedComponent : Component
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public int PurchaseHullValue;
+
+    /// <summary>
+    /// The shipyard model the ship was bought as (a vessel prototype id), <see cref="CustomBuildVessel"/> for a
+    /// registered player-built ship, null for ships from before models were recorded.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    public string? VesselId;
+
+    /// <summary>
+    /// <see cref="VesselId"/> of a ship that was registered, not bought.
+    /// </summary>
+    public const string CustomBuildVessel = "custom";
 }

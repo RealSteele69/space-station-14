@@ -96,9 +96,10 @@ public abstract partial class ServerDbBase
 
     /// <summary>
     /// Approves or denies a request that is still pending. Returns false if it isn't (anymore).
-    /// An approval makes the whole requested amount available to deposit.
+    /// An approval makes the whole requested amount available to deposit, unless <paramref name="remaining"/> says
+    /// otherwise (0 when the bank held the cash and has already paid it in or handed it back).
     /// </summary>
-    public async Task<bool> ResolveBankDepositRequestAsync(int id, bool approve, string resolvedBy, string? note, DateTime when, bool notified)
+    public async Task<bool> ResolveBankDepositRequestAsync(int id, bool approve, string resolvedBy, string? note, DateTime when, bool notified, int? remaining = null)
     {
         await using var db = await GetDb();
 
@@ -107,7 +108,7 @@ public abstract partial class ServerDbBase
             return false;
 
         request.Status = approve ? 1 : 2;
-        request.Remaining = approve ? request.Amount : 0;
+        request.Remaining = remaining ?? (approve ? request.Amount : 0);
         request.ResolvedAt = when;
         request.ResolvedBy = resolvedBy.Length > 64 ? resolvedBy[..64] : resolvedBy;
         request.ResolutionNote = note;

@@ -479,7 +479,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         int ownerSlot,
         bool noResale,
         int purchasePrice = 0,
-        int purchaseHullValue = 0)
+        int purchaseHullValue = 0,
+        string? vesselId = null)
     {
         var deed = EnsureComp<ShuttleDeedComponent>(holder);
         deed.ShuttleUid = GetNetEntity(ship);
@@ -493,6 +494,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         deed.PurchasedWithVoucher = noResale;
         deed.PurchasePrice = purchasePrice;
         deed.PurchaseHullValue = purchaseHullValue;
+        deed.VesselId = vesselId;
         Dirty(holder, deed);
     }
 

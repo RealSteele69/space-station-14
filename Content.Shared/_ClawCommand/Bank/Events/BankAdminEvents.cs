@@ -106,9 +106,51 @@ public sealed class EconomyPlayerInfo
     public int Resale;
 
     /// <summary>
-    /// The ships by name, the ones out in the round marked.
+    /// Each ship, highest resale first.
     /// </summary>
-    public string ShipNames = string.Empty;
+    public List<EconomyShipInfo> ShipList = new();
 
     public DateTime LastSeen;
+}
+
+/// <summary>
+/// One ship of a player, saved in storage or out in the round.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class EconomyShipInfo
+{
+    /// <summary>
+    /// Its registered name, e.g. "Pioneer KD-428".
+    /// </summary>
+    public string Name = string.Empty;
+
+    /// <summary>
+    /// The shipyard model it was bought as, ready to show ("Pioneer", "custom build", "unknown model").
+    /// </summary>
+    public string Model = string.Empty;
+
+    /// <summary>
+    /// The model was worked out from the ship's name, for ships from before models were recorded.
+    /// </summary>
+    public bool ModelGuessed;
+
+    /// <summary>
+    /// Out in the round right now, rather than saved in storage.
+    /// </summary>
+    public bool Live;
+
+    /// <summary>
+    /// What it is appraised at.
+    /// </summary>
+    public int Value;
+
+    /// <summary>
+    /// The most the shipyard would pay for it (half of what was paid, undamaged); 0 for free or registered ships.
+    /// </summary>
+    public int Resale;
+
+    /// <summary>
+    /// When it went into storage. Null for ships out in the round.
+    /// </summary>
+    public DateTime? SavedAt;
 }

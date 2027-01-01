@@ -182,8 +182,8 @@ public sealed partial class ShipyardSystem
         _restrictions.EnforceStructures(grid);
 
         // Registered ships were never bought: selling one pays nothing.
-        AssignDeed(targetId, grid, name, suffix, ownerName, owner, ownerSlot, noResale: true);
-        AssignDeed(grid, grid, name, suffix, ownerName, owner, ownerSlot, noResale: true);
+        AssignDeed(targetId, grid, name, suffix, ownerName, owner, ownerSlot, noResale: true, vesselId: ShuttleDeedComponent.CustomBuildVessel);
+        AssignDeed(grid, grid, name, suffix, ownerName, owner, ownerSlot, noResale: true, vesselId: ShuttleDeedComponent.CustomBuildVessel);
         SnapshotForRepair(grid);
 
         _popup.PopupEntity(Loc.GetString("shipyard-console-register-success", ("ship", fullName)), player, player);

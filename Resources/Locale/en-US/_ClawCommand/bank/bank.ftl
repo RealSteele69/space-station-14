@@ -18,13 +18,13 @@ bank-atm-menu-insert-cash = Put cash in the slot first.
 bank-atm-menu-withdraw-only = This ATM only pays out.
 bank-atm-menu-allowance-label = Deposit limit left this round:
 bank-atm-menu-request-button = Request staff approval
-bank-atm-menu-over-cap-hint = This is over your deposit limit. Say how you got the cash and staff can approve it.
+bank-atm-menu-over-cap-hint = This is over your deposit limit. Say how you got the cash and staff can approve it. The bank keeps the cash until they decide.
 bank-atm-menu-credit-label = Staff-approved, kept until used:
 bank-atm-menu-reason-placeholder = How did you get this cash? (required)
 bank-atm-menu-reason-hint = Staff read this before deciding. Be specific: what, where, from whom. At least 10 characters.
 bank-atm-menu-request-pending = Your request is waiting for staff.
 bank-atm-over-cap = That is over your deposit limit ({$allowance} left). You can ask staff to approve the rest, with a reason.
-bank-atm-request-sent = Request sent. Staff will look at it; you'll be told when they decide.
+bank-atm-request-sent = Request sent. What fit in your limit is deposited; the bank holds the rest until staff decide, and you'll be told when they do.
 bank-atm-request-already-pending = You already have a request waiting for staff.
 bank-atm-request-reason-short = Explain how you got the cash first, in at least 10 characters.
 bank-atm-request-failed = Your request could not be saved. Try again in a moment.
@@ -33,12 +33,17 @@ bank-atm-request-not-needed = That fits in your deposit limit: just deposit it.
 
 ## Deposit approval requests
 
-bank-deposit-request-admin-alert = ATM deposit request #{$id}: {$player} ({$character}) wants to deposit {$amount} over the limit at {$where}. Deposited this round: {$deposited}. Reason given: "{$reason}". Use bankapprove {$id} or bankdeny {$id}.
+bank-deposit-request-admin-alert = ATM deposit request #{$id}: {$player} ({$character}) wants to deposit {$amount} over the limit at {$where}. Deposited this round: {$deposited}. Reason given: "{$reason}". The bank is holding the cash. Use bankapprove {$id} (paid into their account) or bankdeny {$id} (handed back if they're still in that round).
 bank-deposit-request-approved = Staff approved your request to deposit {$amount} more. It stays with you until you use it. {$note}
 bank-deposit-request-denied = Staff denied your request to deposit {$amount} more. {$note}
 bank-deposit-request-late-approved = While you were away, {$staff} approved your ATM deposit request #{$id}: you may deposit {$amount} more. It stays with you until you use it. {$note}
-bank-deposit-request-late-denied = While you were away, {$staff} denied your ATM deposit request #{$id} ({$amount}). {$note}
+bank-deposit-request-late-denied = While you were away, {$staff} denied your ATM deposit request #{$id} ({$amount}). Cash the bank was holding for it is gone, like any cash after its round. {$note}
 bank-deposit-request-still-waiting = Your ATM deposit request #{$id} ({$amount}) is still waiting for staff.
+bank-deposit-request-still-waiting-held = Your ATM deposit request #{$id} is still waiting for staff. The bank is holding the {$amount} for it.
+bank-deposit-request-approved-paid = Staff approved your deposit request: the {$amount} the bank was holding is now in your account. {$note}
+bank-deposit-request-denied-returned = Staff denied your deposit request. The {$amount} the bank was holding has been handed back to you. {$note}
+bank-deposit-request-denied-lost = Staff denied your deposit request for {$amount}. The cash the bank was holding is gone: cash doesn't outlast the round it was found in. {$note}
+bank-deposit-request-late-approved-paid = While you were away, {$staff} approved your ATM deposit request #{$id}: the {$amount} the bank was holding is now in your account. {$note}
 bank-deposit-request-credit = Staff have approved {$amount} of ATM deposits for you that you haven't used yet. It doesn't expire.
 bank-deposit-request-waiting = {$count} ATM deposit request(s) are still waiting for staff, oldest #{$id} from {$player}. Use bankrequests to see them.
 bank-deposit-request-discord-title = ATM deposit request #{$id}
@@ -48,6 +53,7 @@ bank-deposit-request-discord-body = Player: **{$player}**
     Deposited this round: {$deposited}
     Where: {$where}
     How they got it: **{$reason}**
+    The bank is holding the cash until you decide.
     Approve in game with `bankapprove {$id}`, or deny with `bankdeny {$id}`.
 bank-deposit-request-discord-approved = ATM deposit request #{$id} approved
 bank-deposit-request-discord-denied = ATM deposit request #{$id} denied
@@ -81,7 +87,9 @@ bank-admin-cash-vv-body = Admin: **{$admin}** ({$character})
 
 ## Staff actions that touch money: refused when they'd change what money is worth, reported otherwise.
 
-bank-admin-money-refused-self = That's locked: nobody can change money values (shipyard prices, deeds, ATMs, what sells at cargo) through view variables or components. Staff have been told.
+bank-admin-money-refused-self = That's locked: nobody can change money values (cash, prices, job pay, bank accounts, ATMs, cargo consoles, bounties, the trade station, shipyard prices and deeds, the bank/cargo/shipyard settings) in game. Staff have been told.
+bank-admin-money-upload = prototype upload touching money: {$what}
+bank-admin-money-cash-source = spawned {$count}x {$what}, which can produce spesos later (a present, fill or spawner)
 bank-admin-money-refused = BLOCKED attempt: {$what}
 bank-admin-money-vv = view variables edit: {$what}
 bank-admin-money-command = command: {$what}
@@ -160,18 +168,16 @@ economy-tab-view-approvals = Deposit approvals
 economy-tab-view-approvals-count = Deposit approvals ({$count} waiting)
 economy-tab-view-players = Players & ships
 
-economy-panel-search = Search player, character, ship or account id...
+economy-panel-search = Search player, character, ship, model or account id...
 economy-panel-online-only = Online only
 economy-panel-loading = Reading accounts and ships...
-economy-panel-hint = Click a column to rank by it (again to flip). Worth is the bank balance plus what their ships are appraised at. Resale is the most the shipyard would pay for their ships (half of what was paid, undamaged). Green names are online; hover ships for their names.
-economy-panel-summary = {$players} players · {$balance} in banks · {$ships} ships worth {$value} · total {$worth}
+economy-panel-hint = Click a column to rank by it (again to flip). Click a player to open their ships. Ship resale is what the shipyard would pay for them (half of what was paid, less damage; free and registered ships sell for nothing). Worth is the bank balance plus ship resale.
+economy-panel-summary = {$players} players · {$balance} in banks · {$ships} ships, resale {$value} · worth {$worth}
 economy-panel-col-rank = #
 economy-panel-col-player = Player
 economy-panel-col-character = Playing
 economy-panel-col-balance = Bank
-economy-panel-col-ships = Ships
-economy-panel-col-ship-value = Ship value
-economy-panel-col-resale = Resale
+economy-panel-col-resale = Ship resale
 economy-panel-col-worth = Worth
 economy-panel-col-seen = Last seen
 economy-panel-sort-down = {$text} ▼
@@ -180,4 +186,27 @@ economy-panel-sort-tooltip = Rank by this column; click again to flip.
 economy-panel-no-account = no account
 economy-panel-no-character = (no body)
 economy-panel-online = online now
-economy-panel-ship-live = {$name} (in the round)
+economy-panel-ships-only = With ships only
+economy-panel-collapse-all = Close all
+economy-panel-top-models = Most owned models: {$models}
+economy-panel-col-fleet = Fleet
+economy-panel-show-more = Showing {$shown} of {$total}. Show {$page} more
+economy-panel-no-ships = no ships
+economy-panel-fleet = {$count} · {$models}
+economy-panel-fleet-tooltip = {$models}
+economy-panel-row-expand = Click to see each ship
+economy-panel-row-collapse = Click to close
+economy-panel-ship-col-name = Ship
+economy-panel-ship-col-model = Model
+economy-panel-ship-col-where = Where
+economy-panel-ship-col-resale = Resale
+economy-panel-ship-no-resale = nothing (free or registered)
+economy-panel-appraised-tooltip = Appraised at {$value} at list prices (what bringing it out costs is based on this). Not what it sells for.
+economy-panel-ship-in-round = in the round
+economy-panel-ship-saved = saved {$date}
+economy-panel-model-count = {$model} ×{$count}
+economy-panel-model-more = +{$count} more
+economy-panel-model-custom = custom build
+economy-panel-model-unknown = unknown model
+economy-panel-model-guessed = {$model} (by name)
+economy-panel-model-guessed-tooltip = Bought before models were recorded: worked out from the ship name.

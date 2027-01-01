@@ -106,11 +106,13 @@
     Telecrystal: 4
   categories:
     - UplinkDeception
-  # Claw Command - one per uplink, so no antag (traitor or operative, before or after war) gets more than its 7,500
-  # spesos in a round.
+  # Claw Command - one per player account per round, from any uplink: no second uplink, character or borrowed
+  # uplink gets another 5,000 spesos. The stock of 1 keeps it to one per uplink as well.
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
+  - !type:OncePerAccountCondition
+    group: spesos
 
 # - type: listing
 #   id: UplinkGigacancerScanner

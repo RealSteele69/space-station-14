@@ -12,6 +12,10 @@ using Content.Shared._ClawCommand.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Events;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Stacks;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Network;
 using Robust.Shared.Utility;
 
@@ -24,12 +28,19 @@ namespace Content.Server._ClawCommand.Bank;
 /// </summary>
 /// <remarks>
 /// Requests and approvals are kept in the database and outlast rounds and restarts: a request waits for staff for
-/// as long as it takes, and an approval's unspent amount stays with the player until they deposit it.
+/// as long as it takes.
+/// The bank keeps the cash while a request waits: the part inside the allowance goes into the account at once, the
+/// rest is held with the request. Approval pays the held cash into the account, even if the player is offline or
+/// the round has ended. Denial hands it back, but only in the round it was found in and only to a player who is
+/// still in it; after that it is gone, like any cash at the end of a round.
+/// Requests filed before the bank held cash became approved credit the player had to bring back themselves; those
+/// still work that way.
 /// What a player withdrew themselves this round can always go back in.
 /// </remarks>
 public sealed partial class BankSystem
 {
     [Dependency] private DiscordWebhook _discord = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     private readonly Dictionary<NetUserId, int> _depositedThisRound = new();
 
@@ -81,9 +92,15 @@ public sealed partial class BankSystem
         public DateTime RequestedAt;
 
         /// <summary>
-        /// Approved and not yet deposited.
+        /// Approved and not yet deposited. Only for older requests, whose cash the bank did not hold.
         /// </summary>
         public int Remaining;
+
+        /// <summary>
+        /// Cash the bank took from the ATM and holds while the request waits for staff.
+        /// Stored in the database's Remaining column while the request is pending.
+        /// </summary>
+        public int Held;
     }
 
     private void InitializeDeposits()
@@ -154,7 +171,9 @@ public sealed partial class BankSystem
             DepositedSoFar = row.DepositedSoFar,
             RoundId = row.RoundId,
             RequestedAt = row.RequestedAt,
-            Remaining = row.Remaining,
+            // While pending, the Remaining column is the cash the bank holds for the request.
+            Remaining = row.Status == 0 ? 0 : row.Remaining,
+            Held = row.Status == 0 ? row.Remaining : 0,
         };
     }
 
@@ -325,6 +344,7 @@ public sealed partial class BankSystem
 
     /// <summary>
     /// Files a request to deposit <paramref name="amount"/> above the allowance and tells staff about it.
+    /// The caller takes that cash out of the ATM when this returns true: the request holds it from then on.
     /// </summary>
     private bool TryRequestDepositApproval(EntityUid player, EntityUid atm, int amount, string? rawReason, out string? denyReason)
     {
@@ -373,6 +393,7 @@ public sealed partial class BankSystem
             DepositedSoFar = GetDepositedThisRound(user),
             RoundId = _ticker.RoundId > 0 ? _ticker.RoundId : null,
             RequestedAt = DateTime.UtcNow,
+            Held = amount,
         };
 
         _filing.Add(user);
@@ -396,6 +417,7 @@ public sealed partial class BankSystem
                 DepositedSoFar = request.DepositedSoFar,
                 RoundId = request.RoundId,
                 RequestedAt = request.RequestedAt,
+                Remaining = request.Held,
             });
         }
         catch (Exception e)
@@ -404,6 +426,16 @@ public sealed partial class BankSystem
             _filing.Remove(request.User);
             if (_players.TryGetSessionById(request.User, out var failed))
                 _chat.DispatchServerMessage(failed, Loc.GetString("bank-atm-request-failed"));
+
+            // The cash was taken out of the ATM for the request: give it back where it came from.
+            if (request.Held > 0)
+            {
+                var back = Exists(atm) ? Transform(atm).Coordinates : Exists(player) ? Transform(player).Coordinates : default;
+                if (back.IsValid(EntityManager))
+                    _stack.SpawnMultipleAtPosition(HeldCashType, request.Held, back);
+                else
+                    Log.Error($"Could not give back {request.Held} held cash of {request.UserName}: the ATM and the player are gone.");
+            }
 
             return;
         }
@@ -414,7 +446,7 @@ public sealed partial class BankSystem
         SendRequestsToWatchers();
 
         _adminLog.Add(LogType.Bank, LogImpact.Medium,
-            $"{request.UserName} ({request.CharacterName}) requested approval to deposit {request.Amount} cash at {request.Where} (request {id}, deposited {request.DepositedSoFar} this round). Reason: {request.Reason}");
+            $"{request.UserName} ({request.CharacterName}) requested approval to deposit {request.Amount} cash at {request.Where} (request {id}, deposited {request.DepositedSoFar} this round, {request.Held} held by the bank). Reason: {request.Reason}");
 
         _chat.SendAdminAlert(Loc.GetString("bank-deposit-request-admin-alert",
             ("id", id),
@@ -462,28 +494,54 @@ public sealed partial class BankSystem
         var noteText = string.IsNullOrWhiteSpace(note) ? string.Empty : Truncate(note.Trim(), 450);
         var online = _players.TryGetSessionById(request.User, out var session);
 
-        if (approve)
+        // What happens to the cash: held cash goes into the account or back to the player; older requests become
+        // credit the player still has to deposit.
+        var held = request.Held;
+        var outcome = "credit";
+        if (approve && held > 0)
+        {
+            CreditAccount(request.User, held);
+            outcome = "paid";
+        }
+        else if (approve)
         {
             request.Remaining = request.Amount;
             AddCredit(request);
         }
+        else if (held > 0)
+        {
+            outcome = TryHandBackHeldCash(request, session) ? "returned" : "lost";
+        }
+        else
+        {
+            outcome = "denied";
+        }
 
+        request.Held = 0;
         SendRequestsToWatchers();
 
         var when = DateTime.UtcNow;
         var decided = request;
+        int? remainingAfter = held > 0 ? 0 : null;
         EnqueueRequestDb(async () =>
         {
-            if (!await _db.ResolveBankDepositRequestAsync(id, approve, staffName, string.IsNullOrEmpty(noteText) ? null : noteText, when, online))
+            if (!await _db.ResolveBankDepositRequestAsync(id, approve, staffName, string.IsNullOrEmpty(noteText) ? null : noteText, when, online, remainingAfter))
                 Log.Warning($"Bank deposit request {id} was no longer waiting in the database when it was {(approve ? "approved" : "denied")}.");
         });
 
         _adminLog.Add(LogType.Bank, LogImpact.Medium,
-            $"{staffName} {(approve ? "approved" : "denied")} deposit request {id}: {decided.UserName} ({decided.CharacterName}), {decided.Amount}, reason: {decided.Reason}{(noteText.Length == 0 ? "" : $", note: {noteText}")}");
+            $"{staffName} {(approve ? "approved" : "denied")} deposit request {id}: {decided.UserName} ({decided.CharacterName}), {decided.Amount}, held cash {held} {outcome}, reason: {decided.Reason}{(noteText.Length == 0 ? "" : $", note: {noteText}")}");
 
         if (online && session != null)
         {
-            var message = Loc.GetString(approve ? "bank-deposit-request-approved" : "bank-deposit-request-denied",
+            var messageId = outcome switch
+            {
+                "paid" => "bank-deposit-request-approved-paid",
+                "returned" => "bank-deposit-request-denied-returned",
+                "lost" => "bank-deposit-request-denied-lost",
+                _ => approve ? "bank-deposit-request-approved" : "bank-deposit-request-denied",
+            };
+            var message = Loc.GetString(messageId,
                 ("amount", ToSpesoString(request.Amount)),
                 ("note", noteText));
             _chat.DispatchServerMessage(session, message);
@@ -501,6 +559,65 @@ public sealed partial class BankSystem
                 ("staff", staffName),
                 ("note", noteText)),
             approve ? 0x2ECC71 : 0xE74C3C);
+
+        return true;
+    }
+
+    /// <summary>
+    /// The stack type held cash is paid back in, when it has to go back to the player as cash.
+    /// </summary>
+    private static readonly ProtoId<StackPrototype> HeldCashType = "Credit";
+
+    /// <summary>
+    /// Pays money into a player's account whether or not they are online. Runs in the player's database queue,
+    /// so it lands before or after their next load, never in between.
+    /// </summary>
+    private void CreditAccount(NetUserId user, int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        Enqueue(user, async () =>
+        {
+            if (_balances.TryGetValue(user, out var balance))
+            {
+                SetBalance(user, SaturatingAdd(balance, amount));
+                return;
+            }
+
+            var (found, stored) = await _db.GetBankBalanceAsync(user);
+            if (!found)
+            {
+                Log.Error($"Could not pay {amount} of approved deposits to {user}: they have no player record.");
+                return;
+            }
+
+            // An account that was never opened still gets its one starting grant, as on first load.
+            var start = stored ?? _cfg.GetCVar(ClawCCVars.BankStartingBalance);
+            if (!await _db.SetBankBalanceAsync(user, SaturatingAdd(start, amount)))
+                Log.Error($"Could not pay {amount} of approved deposits to {user}: the balance was not saved.");
+        });
+    }
+
+    /// <summary>
+    /// A denied request's held cash goes back to the player as cash, but only in the round it was found in and
+    /// only if they are still in that round with a body. Otherwise it is gone, like any cash at the end of a round.
+    /// </summary>
+    private bool TryHandBackHeldCash(DepositRequest request, ICommonSession? session)
+    {
+        // Same round, counted the way the request stored it (no round number yet counts as none).
+        int? currentRound = _ticker.RoundId > 0 ? _ticker.RoundId : null;
+        if (request.Held <= 0 || request.RoundId != currentRound)
+            return false;
+
+        if (session?.AttachedEntity is not { } body || !TryGetKey(body, out var key) || key.Value != request.User)
+            return false;
+
+        var cash = _stack.SpawnMultipleAtPosition(HeldCashType, request.Held, Transform(body).Coordinates);
+        foreach (var stack in cash)
+        {
+            _hands.PickupOrDrop(body, stack, dropNear: true);
+        }
 
         return true;
     }
@@ -536,8 +653,11 @@ public sealed partial class BankSystem
                     foreach (var row in rows)
                     {
                         var approved = row.Status == 1;
-                        _chat.DispatchServerMessage(session, Loc.GetString(
-                            approved ? "bank-deposit-request-late-approved" : "bank-deposit-request-late-denied",
+                        // An approval that left nothing to deposit was held cash, paid straight into the account.
+                        var lateId = approved
+                            ? row.Remaining > 0 ? "bank-deposit-request-late-approved" : "bank-deposit-request-late-approved-paid"
+                            : "bank-deposit-request-late-denied";
+                        _chat.DispatchServerMessage(session, Loc.GetString(lateId,
                             ("id", row.Id),
                             ("amount", ToSpesoString(row.Amount)),
                             ("staff", row.ResolvedBy ?? "staff"),
@@ -560,7 +680,8 @@ public sealed partial class BankSystem
         {
             if (request.User == user)
             {
-                _chat.DispatchServerMessage(again, Loc.GetString("bank-deposit-request-still-waiting",
+                _chat.DispatchServerMessage(again, Loc.GetString(
+                    request.Held > 0 ? "bank-deposit-request-still-waiting-held" : "bank-deposit-request-still-waiting",
                     ("id", request.Id),
                     ("amount", ToSpesoString(request.Amount))));
             }

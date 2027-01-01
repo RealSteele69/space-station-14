@@ -39,7 +39,7 @@ public partial interface IServerDbManager
     /// <summary>
     /// Approves or denies a pending request. False if it is no longer pending.
     /// </summary>
-    Task<bool> ResolveBankDepositRequestAsync(int id, bool approve, string resolvedBy, string? note, DateTime when, bool notified);
+    Task<bool> ResolveBankDepositRequestAsync(int id, bool approve, string resolvedBy, string? note, DateTime when, bool notified, int? remaining = null);
 
     /// <summary>
     /// Decisions on this player's requests that they haven't been told about yet.
@@ -89,10 +89,10 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.GetOpenBankDepositRequestsAsync());
     }
 
-    public Task<bool> ResolveBankDepositRequestAsync(int id, bool approve, string resolvedBy, string? note, DateTime when, bool notified)
+    public Task<bool> ResolveBankDepositRequestAsync(int id, bool approve, string resolvedBy, string? note, DateTime when, bool notified, int? remaining = null)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.ResolveBankDepositRequestAsync(id, approve, resolvedBy, note, when, notified));
+        return RunDbCommand(() => _db.ResolveBankDepositRequestAsync(id, approve, resolvedBy, note, when, notified, remaining));
     }
 
     public Task<List<BankDepositRequest>> GetUnnotifiedBankDepositRequestsAsync(NetUserId userId)

@@ -171,8 +171,8 @@ public sealed partial class ShipyardSystem
 
         var paid = usedVoucher ? 0 : vessel.Price;
         var hull = AppraiseHull(ship);
-        AssignDeed(targetId, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid, hull);
-        AssignDeed(ship, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid, hull);
+        AssignDeed(targetId, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid, hull, vessel.ID);
+        AssignDeed(ship, ship, vessel.Name, suffix, ownerName, owner, ownerSlot, usedVoucher, paid, hull, vessel.ID);
         SnapshotForRepair(ship);
         GiveShipPinpointer(player, ship, fullName);
 

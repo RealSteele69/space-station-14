@@ -146,10 +146,15 @@ public sealed partial class ShipyardSystem
         // What was paid goes with the save (the deed itself isn't saved), so the ship can still be sold later.
         var price = 0;
         var hull = 0;
-        if (TryComp<ShuttleDeedComponent>(ship, out var deed) && !deed.PurchasedWithVoucher)
+        string? vesselId = null;
+        if (TryComp<ShuttleDeedComponent>(ship, out var deed))
         {
-            price = Math.Max(0, deed.PurchasePrice);
-            hull = Math.Max(0, deed.PurchaseHullValue);
+            vesselId = deed.VesselId;
+            if (!deed.PurchasedWithVoucher)
+            {
+                price = Math.Max(0, deed.PurchasePrice);
+                hull = Math.Max(0, deed.PurchaseHullValue);
+            }
         }
 
         if (!_shipSave.TrySerializeShip(ship, out var yaml))
@@ -164,7 +169,7 @@ public sealed partial class ShipyardSystem
         // Appraised after the purge, so loose loot that was deleted doesn't count.
         var value = AppraiseShip(ship, forSale: false);
         var loadCost = (int) (value * Math.Clamp(_cfg.GetCVar(ClawCCVars.ShipyardLoadCostFraction), 0f, 10f));
-        return _storage.TryStore(owner, name, value, loadCost, yaml, out record, price, hull);
+        return _storage.TryStore(owner, name, value, loadCost, yaml, out record, price, hull, vesselId);
     }
 
     /// <summary>
@@ -296,8 +301,8 @@ public sealed partial class ShipyardSystem
         var ownerName = Name(player).Trim();
         var (_, ownerSlot) = GetOwner(player);
         var noResale = price <= 0;
-        AssignDeed(targetId, ship, name, suffix, ownerName, owner, ownerSlot, noResale, price, hull);
-        AssignDeed(ship, ship, name, suffix, ownerName, owner, ownerSlot, noResale, price, hull);
+        AssignDeed(targetId, ship, name, suffix, ownerName, owner, ownerSlot, noResale, price, hull, record.VesselId);
+        AssignDeed(ship, ship, name, suffix, ownerName, owner, ownerSlot, noResale, price, hull, record.VesselId);
         SnapshotForRepair(ship);
         GiveShipPinpointer(player, ship, record.Name);
 
@@ -423,7 +428,7 @@ public sealed partial class ShipyardSystem
     /// <summary>
     /// "Pioneer KD-428" -> ("Pioneer", "KD-428"); names without a registration suffix stay whole.
     /// </summary>
-    private static (string Name, string? Suffix) SplitName(string fullName)
+    public static (string Name, string? Suffix) SplitName(string fullName)
     {
         var parts = fullName.Split(' ');
         if (parts.Length > 1

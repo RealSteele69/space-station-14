@@ -27,6 +27,7 @@ public sealed partial class StoreSystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private MindShieldSystem _mindShield = default!;
+    [Dependency] private Content.Server._ClawCommand.Store.StoreAccountLimitSystem _accountLimit = default!; // Claw Command
 
     private void InitializeUi()
     {
@@ -99,6 +100,11 @@ public sealed partial class StoreSystem
                 return;
         }
 
+        // Claw Command: once-per-account-per-round listings also check whoever presses the button, not only the
+        // store's owner, so another uplink or another person's uplink gives no second purchase.
+        if (!_accountLimit.CanBuy(buyer, component.AccountOwner, listing))
+            return;
+
         //check that we have enough money
         var cost = listing.Cost;
         foreach (var (currency, amount) in cost)
@@ -121,6 +127,9 @@ public sealed partial class StoreSystem
 
             component.BalanceSpent[currency] += amount;
         }
+
+        // Claw Command: the purchase counts for the rest of the round from the moment it is paid for.
+        _accountLimit.RecordPurchase(buyer, component.AccountOwner, listing);
 
         // _ClawCommand: grant heretic knowledge before listings refresh so path/stage
         // updates flow into the next condition-evaluation pass.

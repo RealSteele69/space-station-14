@@ -122,9 +122,11 @@ public sealed partial class CriticalPlayerAlertSystem
         WrapNetMessage(net, nameof(MsgViewVariablesReqSession), BeforeReqSession, AfterReqSession);
         WrapNetMessage(net, nameof(MsgViewVariablesModifyRemote), OnModifyRemote, veto: VetoModifyRemote);
         WrapNetMessage(net, "MsgViewVariablesReadPathReq", OnReadPath);
-        WrapNetMessage(net, "MsgViewVariablesWritePathReq", OnWritePath, veto: VetoPath);
-        WrapNetMessage(net, "MsgViewVariablesInvokePathReq", OnInvokePath, veto: VetoPath);
-        WrapNetMessage(net, nameof(MsgConCmd), OnConCmd, veto: VetoConCmd);
+        WrapNetMessage(net, "MsgViewVariablesWritePathReq", OnWritePath, veto: VetoPath, capture: IsStaffAction);
+        WrapNetMessage(net, "MsgViewVariablesInvokePathReq", OnInvokePath, veto: VetoPath, capture: IsStaffAction);
+        WrapNetMessage(net, nameof(MsgConCmd), OnConCmd, veto: VetoConCmd, capture: IsStaffSpawningCommand);
+        // Claw Command - runtime prototype uploads can't redefine money (job pay, prices, ships, bounties...).
+        WrapNetMessage(net, nameof(Robust.Shared.Upload.GamePrototypeLoadMessage), (_, _) => { }, veto: VetoPrototypeUpload);
     }
 
     private void ShutdownViewVariables()
@@ -143,7 +145,8 @@ public sealed partial class CriticalPlayerAlertSystem
         string name,
         Action<ICommonSession, NetMessage> before,
         Action<ICommonSession, NetMessage>? after = null,
-        Func<ICommonSession, NetMessage, bool>? veto = null)
+        Func<ICommonSession, NetMessage, bool>? veto = null,
+        Func<ICommonSession, NetMessage, bool>? capture = null)
     {
         var dataField = typeof(NetManager).GetField("_messages", BindingFlags.Instance | BindingFlags.NonPublic);
         if (dataField?.GetValue(net) is not IDictionary messages
@@ -167,7 +170,25 @@ public sealed partial class CriticalPlayerAlertSystem
             if (session != null)
                 RunHook(before, session, msg);
 
-            original(msg);
+            // Claw Command - everything a staff command brings into the world is staff-made: worth nothing, and
+            // any spesos in it reported.
+            var capturing = session != null && capture != null && RunVeto(capture, session, msg);
+            if (capturing)
+                BeginStaffCapture();
+
+            List<EntityUid>? created = null;
+            try
+            {
+                original(msg);
+            }
+            finally
+            {
+                if (capturing)
+                    created = EndStaffCapture();
+            }
+
+            if (session != null && created is { Count: > 0 } made)
+                RunHook((s, _) => OnStaffCreated(s, made), session, msg);
 
             if (session != null && after != null)
                 RunHook(after, session, msg);

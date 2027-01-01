@@ -36,10 +36,15 @@ public sealed partial class MiningSystem : EntitySystem
 
         var coords = Transform(uid).Coordinates;
         var toSpawn = _random.Next(proto.MinOreYield, proto.MaxOreYield+1);
+        var staffMade = _clawProvenance.IsAdminSpawned(uid); // Claw Command - rock a staff member spawned
         for (var i = 0; i < toSpawn; i++)
         {
             var ore = Spawn(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
-            _clawProvenance.MarkMined(ore); // Claw Command - mined ore is the only earned material
+            // Claw Command - mined ore is the only earned material, unless the rock itself was spawned by staff
+            if (staffMade)
+                _clawProvenance.MarkAdminSpawned(ore);
+            else
+                _clawProvenance.MarkMined(ore);
         }
     }
 

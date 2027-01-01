@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.IO;
 using System.Linq;
 using Content.Shared._ClawCommand.Bank;
 using Content.Shared.Cargo.Components;
@@ -7,18 +8,29 @@ using Content.Shared.Database;
 using Robust.Shared.Network;
 using Robust.Shared.Network.Messages;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Upload;
+using YamlDotNet.RepresentationModel;
 
 namespace Content.Server._ClawCommand.Administration;
 
 /// <summary>
-/// Staff can't make money appear. What decides how much money there is (what the shipyard pays for a ship, what a
-/// deed says was paid and who owns it, what an ATM takes as cash, which material counts as earned, what is marked
-/// worth nothing) is locked: view variables edits, path writes and adding or removing those components are refused,
-/// and the attempt is reported. Everything else staff do that can touch money goes to admin chat, the admin log and
-/// staff's Discord (the ATM deposit channel): view variables edits of anything money-related (cash, the cargo bank,
-/// bounties, prices, stores), edits of money prototypes (material prices, ship listings, bounties, cargo
-/// products), adding or removing money components, changing the bank, cargo and shipyard settings, and toolshed
-/// bank commands.
+/// Staff can't make money appear. Everything that decides how much money there is, is locked, and every attempt to
+/// change it is refused and reported (admin chat, admin log, staff's Discord):
+/// <list type="bullet">
+/// <item>Components: cash and its stack count, prices (static, stack, mob, random), the ATM, bank accounts and their
+/// payday, the station bank account, cargo order/bounty/sale consoles, pallets, bounty labels and databases, the
+/// trade station, sell blacklists, the shipyard console, deeds, listings and vouchers, earned-material marks. View
+/// variables edits, path writes and invokes, and adding or removing them by command are refused.</item>
+/// <item>Prototypes: job pay, ships, material and stack prices, bounties, cargo products, accounts and markets,
+/// lathe recipes, reagents, store listings and currencies, and any entity prototype carrying one of the components
+/// above. View variables edits are refused, and so is a runtime prototype upload (loadprototype) that defines or
+/// overrides any of them.</item>
+/// <item>Settings: changing a bank., cargo. or shipyard. setting by command is refused (reading is fine).</item>
+/// <item>Systems: view variables writes and invokes into the bank, cargo, pricing, shipyard and store systems and
+/// the configuration manager are refused.</item>
+/// </list>
+/// Uplink stores (telecrystals) stay editable, but edits are reported. Toolshed bank commands are reported.
 /// </summary>
 public sealed partial class CriticalPlayerAlertSystem
 {
@@ -36,30 +48,65 @@ public sealed partial class CriticalPlayerAlertSystem
         "AdminSpawned",
         "BankATM",
         "BankAccount",
-        "EarnedMaterial",
-        "MaterialCredit",
-        "ShipyardConsole",
-        "ShuttleDeed",
-        "StationProperty",
-    ];
-
-    /// <summary>
-    /// Components that have to do with money: changing them is allowed but always reported.
-    /// </summary>
-    private static readonly HashSet<string> MoneyComponents =
-    [
-        "Cash",
+        "CargoBountyConsole",
         "CargoBountyLabel",
         "CargoOrderConsole",
+        "CargoPallet",
         "CargoPalletConsole",
+        "CargoSellBlacklist",
+        "CargoShuttle",
+        "CargoTelepad",
+        "Cash",
         "Currency",
+        "EarnedMaterial",
+        "FundingAllocationConsole",
+        "MaterialCredit",
+        "MobPrice",
+        "OverrideSell",
+        "RandomPrice",
+        "ShipyardConsole",
         "ShipyardListing",
+        "ShipyardSellCondition",
         "ShipyardVoucher",
+        "ShuttleDeed",
         "StackPrice",
         "StaticPrice",
         "StationBankAccount",
         "StationCargoBountyDatabase",
+        "StationCargoOrderDatabase",
+        "StationProperty",
+        "TradeStation",
+    ];
+
+    /// <summary>
+    /// Components that have to do with money but stay editable: changing them is always reported.
+    /// Uplink stores are here so staff can still hand out telecrystals.
+    /// </summary>
+    private static readonly HashSet<string> MoneyComponents =
+    [
         "Store",
+    ];
+
+    /// <summary>
+    /// Things that make other things. Filled with or turned into spesos they would print money later, so adding,
+    /// removing or editing them is reported (not refused: staff use them for events). They don't make a prototype
+    /// count as money, or nearly every entity would.
+    /// </summary>
+    private static readonly HashSet<string> SpawnerComponents =
+    [
+        "ContainerFill",
+        "EntityTableContainerFill",
+        "StorageFill",
+        "SpawnItemsOnUse",
+        "EntityTableSpawner",
+        "RandomSpawner",
+        "ConditionalSpawner",
+        "TimedSpawner",
+        "SpawnOnDespawn",
+        "Destructible",
+        "Butcherable",
+        "Gatherable",
+        "OreVein",
     ];
 
     /// <summary>
@@ -68,11 +115,17 @@ public sealed partial class CriticalPlayerAlertSystem
     /// </summary>
     private static readonly HashSet<string> MoneyPrototypeKinds = new(StringComparer.OrdinalIgnoreCase)
     {
+        "cargoAccount",
         "cargoBounty",
+        "cargoBountyGroup",
+        "cargoMarket",
         "cargoProduct",
         "currency",
+        "jobPay",
+        "latheRecipe",
         "listing",
         "material",
+        "reagent",
         "stack",
         "vessel",
     };
@@ -83,6 +136,12 @@ public sealed partial class CriticalPlayerAlertSystem
     /// </summary>
     private static readonly string[] MoneySystems =
     [
+        // Every setting, the money ones included, can be changed through the configuration manager.
+        "ConfigurationManager",
+        "IConfigurationManager",
+        "INetConfigurationManager",
+        "IServerNetConfigurationManager",
+        "ServerNetConfigurationManager",
         "BankSystem",
         "CargoSaleValueSystem",
         "CargoSystem",
@@ -127,6 +186,14 @@ public sealed partial class CriticalPlayerAlertSystem
         return LockedMoneyComponents.Contains(comp) || MoneyComponents.Contains(comp);
     }
 
+    /// <summary>
+    /// Money components and spawners: edits to them are reported.
+    /// </summary>
+    private static bool IsReportedComponent(string name)
+    {
+        return IsMoneyComponent(name) || SpawnerComponents.Contains(ComponentName(name));
+    }
+
     private static bool IsMoneySystem(string name)
     {
         var last = name[(name.LastIndexOf('.') + 1)..];
@@ -149,16 +216,17 @@ public sealed partial class CriticalPlayerAlertSystem
         switch (parts[0])
         {
             case "entity" when parts.Length >= 3:
-                locked = IsLockedComponent(parts[2]);
-                money = locked || IsMoneyComponent(parts[2])
-                        // A stack of spesos: its count is money.
-                        || ComponentName(parts[2]) == "Stack"
-                        && NetEntity.TryParse(parts[1], out var net)
-                        && TryGetEntity(net, out var uid)
-                        && HasComp<CashComponent>(uid);
+                locked = IsLockedComponent(parts[2])
+                         // A stack of spesos: its count is money.
+                         || ComponentName(parts[2]) == "Stack"
+                         && NetEntity.TryParse(parts[1], out var net)
+                         && TryGetEntity(net, out var uid)
+                         && HasComp<CashComponent>(uid);
+                money = locked || IsReportedComponent(parts[2]);
                 break;
             case "prototype":
-                locked = MoneyPrototypeKinds.Contains(parts[1]);
+                locked = MoneyPrototypeKinds.Contains(parts[1])
+                         || parts[1] == "entity" && parts.Length >= 3 && EntityPrototypeHasMoney(parts[2]);
                 money = locked;
                 break;
             case "system":
@@ -205,10 +273,10 @@ public sealed partial class CriticalPlayerAlertSystem
         if (entity is not { } uid || component == null)
             return;
 
-        if (IsLockedComponent(component))
+        if (IsLockedComponent(component) || ComponentName(component) == "Stack" && HasComp<CashComponent>(uid))
             _lockedVvSessions.Add(session);
 
-        if (IsMoneyComponent(component))
+        if (IsReportedComponent(component))
             _moneyVvSessions[session] = $"{ToPrettyString(uid)} {ComponentName(component)}";
     }
 
@@ -258,6 +326,8 @@ public sealed partial class CriticalPlayerAlertSystem
         {
             "vvwrite" or "vvinvoke" => ClassifyPath(args[1], out var locked, out _) && locked,
             "addcomp" or "rmcomp" => args.Length >= 3 && IsLockedComponent(args[2]),
+            // Reading a money setting is fine; giving it a value is not.
+            "cvar" => args.Length >= 3 && IsMoneyCVar(args[1]),
             _ => false,
         };
 
@@ -266,6 +336,141 @@ public sealed partial class CriticalPlayerAlertSystem
 
         Refuse(session, text);
         return true;
+    }
+
+    private static bool IsMoneyCVar(string name)
+    {
+        return MoneyCVarPrefixes.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// Price tags. A new entity may carry one: whatever staff spawn is worth nothing anyway (see AdminSpawned).
+    /// </summary>
+    private static readonly HashSet<string> PriceComponents = ["StaticPrice", "StackPrice", "MobPrice", "RandomPrice"];
+
+    /// <summary>
+    /// Whether an entity prototype has a money component, itself or through its parents. With
+    /// <paramref name="ignorePrices"/>, plain price tags don't count.
+    /// </summary>
+    private bool EntityPrototypeHasMoney(string id, bool ignorePrices = false)
+    {
+        if (!_proto.TryIndex<EntityPrototype>(id, out var proto))
+            return false;
+
+        foreach (var name in proto.Components.Keys)
+        {
+            if (IsMoneyComponent(name) && !(ignorePrices && PriceComponents.Contains(ComponentName(name))))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// A runtime prototype upload (loadprototype) that would define or change anything money-related: refused
+    /// before the engine loads it, for everyone.
+    /// </summary>
+    private bool VetoPrototypeUpload(ICommonSession session, NetMessage msg)
+    {
+        if (msg is not GamePrototypeLoadMessage upload || !UploadTouchesMoney(upload.PrototypeData, out var what))
+            return false;
+
+        Refuse(session, Loc.GetString("bank-admin-money-upload", ("what", what)));
+        return true;
+    }
+
+    /// <summary>
+    /// Looks through uploaded prototype YAML for money prototypes and money entities. Overriding an existing entity
+    /// is refused if it has, or would get, any money component (its price would change for every copy in the round).
+    /// A new entity is refused if it is money or a money machine (cash, currency, cargo consoles, the ATM, the trade
+    /// station...) itself or through a parent; a plain price tag on a new entity is fine, since staff-spawned things
+    /// are worth nothing. YAML that can't be read is refused too, so nothing slips past by being odd.
+    /// </summary>
+    private bool UploadTouchesMoney(string data, out string what)
+    {
+        what = string.Empty;
+        var stream = new YamlStream();
+        try
+        {
+            stream.Load(new StringReader(data));
+        }
+        catch (Exception)
+        {
+            what = "unreadable prototype YAML";
+            return true;
+        }
+
+        foreach (var document in stream.Documents)
+        {
+            if (document.RootNode is not YamlSequenceNode sequence)
+                continue;
+
+            foreach (var node in sequence.Children.OfType<YamlMappingNode>())
+            {
+                var kind = ScalarOf(node, "type");
+                var id = ScalarOf(node, "id") ?? "?";
+                if (kind == null)
+                    continue;
+
+                if (MoneyPrototypeKinds.Contains(kind))
+                {
+                    what = $"{kind} {id}";
+                    return true;
+                }
+
+                if (kind != "entity")
+                    continue;
+
+                var overrides = _proto.HasIndex<EntityPrototype>(id);
+                if (overrides && EntityPrototypeHasMoney(id))
+                {
+                    what = $"entity {id} (overrides one with a money component)";
+                    return true;
+                }
+
+                if (node.Children.TryGetValue(new YamlScalarNode("parent"), out var parents))
+                {
+                    var parentIds = parents switch
+                    {
+                        YamlScalarNode one => new[] { one.Value ?? string.Empty },
+                        YamlSequenceNode many => many.Children.OfType<YamlScalarNode>().Select(p => p.Value ?? string.Empty).ToArray(),
+                        _ => Array.Empty<string>(),
+                    };
+
+                    foreach (var parent in parentIds)
+                    {
+                        if (EntityPrototypeHasMoney(parent, ignorePrices: !overrides))
+                        {
+                            what = $"entity {id} (inherits money from {parent})";
+                            return true;
+                        }
+                    }
+                }
+
+                if (node.Children.TryGetValue(new YamlScalarNode("components"), out var comps) && comps is YamlSequenceNode compList)
+                {
+                    foreach (var comp in compList.Children.OfType<YamlMappingNode>())
+                    {
+                        if (ScalarOf(comp, "type") is { } compType
+                            && IsMoneyComponent(compType)
+                            && (overrides || !PriceComponents.Contains(ComponentName(compType))))
+                        {
+                            what = $"entity {id} ({compType})";
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static string? ScalarOf(YamlMappingNode node, string key)
+    {
+        return node.Children.TryGetValue(new YamlScalarNode(key), out var value) && value is YamlScalarNode scalar
+            ? scalar.Value
+            : null;
     }
 
     private void Refuse(ICommonSession session, string what)
@@ -334,7 +539,7 @@ public sealed partial class CriticalPlayerAlertSystem
     {
         switch (command)
         {
-            case "addcomp" or "rmcomp" when args.Length >= 2 && IsMoneyComponent(args[1]):
+            case "addcomp" or "rmcomp" when args.Length >= 2 && IsReportedComponent(args[1]):
                 ReportMoney(session, Loc.GetString("bank-admin-money-command", ("what", $"{command} {string.Join(' ', args)}")));
                 break;
             case "cvar" when args.Length >= 2 && MoneyCVarPrefixes.Any(p => args[0].StartsWith(p, StringComparison.OrdinalIgnoreCase)):

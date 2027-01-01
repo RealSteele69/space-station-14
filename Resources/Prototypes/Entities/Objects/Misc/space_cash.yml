@@ -131,6 +131,7 @@
   parent: SpaceCash
   id: SpaceCash10000
   suffix: 10000
+  categories: [ HideSpawnMenu ] # Claw Command - staff spawn at most 5,000 spesos a stack from the spawn menu
   components:
   - type: Icon
     sprite: Objects/Economy/cash.rsi
@@ -142,6 +143,7 @@
   parent: SpaceCash
   id: SpaceCash20000
   suffix: 20000
+  categories: [ HideSpawnMenu ] # Claw Command - staff spawn at most 5,000 spesos a stack from the spawn menu
   components:
   - type: Icon
     sprite: Objects/Economy/cash.rsi
@@ -153,6 +155,7 @@
   parent: SpaceCash
   id: SpaceCash30000
   suffix: 30000
+  categories: [ HideSpawnMenu ] # Claw Command - staff spawn at most 5,000 spesos a stack from the spawn menu
   components:
   - type: Icon
     sprite: Objects/Economy/cash.rsi
@@ -164,6 +167,7 @@
   parent: SpaceCash
   id: SpaceCash1000000
   suffix: 1000000
+  categories: [ HideSpawnMenu ] # Claw Command - staff spawn at most 5,000 spesos a stack from the spawn menu
   components:
   - type: Icon
     sprite: Objects/Economy/cash.rsi

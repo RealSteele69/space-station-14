@@ -37,14 +37,12 @@
         - id: ClothingOuterCoatJensenSyndie
         - id: ClothingUniformJumpsuitTacticool
         - id: ClothingEyesGlassesSunglasses
-        - id: SpaceCash5000
-        - id: SpaceCash2500
+        - id: SpaceCash5000 # Claw Command - 5,000 spesos in total (was 7,500 with a second 2,500 bill)
         - id: EncryptionKeySyndie
         - id: RubberStampTrader
         - id: PhoneInstrumentSyndicate
         - id: ClothingHandsGlovesCombat
-        # Claw Command - the neck gaiter went when the one big stack of spesos became two (7,500 total): the
-        # briefcase is exactly full without it.
+        - id: ClothingMaskNeckGaiter # Claw Command - back in: with a single bill the briefcase has room for it again
 
 - type: entity
   id: BriefcaseThiefBribingBundleFilled

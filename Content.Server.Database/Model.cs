@@ -422,7 +422,8 @@ namespace Content.Server.Database
         public int Amount { get; set; }
 
         /// <summary>
-        /// Approved and not yet used. Zero for requests that are pending, denied or fully used.
+        /// Approved and not yet used. Zero for requests that are denied or fully used.
+        /// Claw Command: while a request is pending, the cash the bank holds for it (0 for older requests).
         /// </summary>
         public int Remaining { get; set; }
 

@@ -13,6 +13,7 @@ using Content.Shared.Administration;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
+using Content.Shared.Stacks;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
@@ -109,13 +110,32 @@ public sealed class BankAdminTabTest : GameTest
         Assert.That(shown.Amount, Is.EqualTo(200));
         Assert.That(shown.Reason, Does.Contain("derelict vault"));
 
-        // Reject it from the tab: it disappears for them and nothing is approved.
+        // Reject it from the tab: it disappears for them, nothing is approved, and the cash the bank held goes back
+        // to the player in the same round.
         await pair.Client.WaitPost(() => tab.Decide(id, false, "not believable"));
         await pair.RunTicksSync(20);
         Assert.That(tab.Latest!.Pending, Is.Empty, "the tab updates by itself");
-        await server.WaitAssertion(() => Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(0)));
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(0));
+            var cashLeft = entMan.AllEntities<Content.Shared.Cargo.Components.CashComponent>()
+                .Sum(c => entMan.GetComponent<StackComponent>(c.Owner).Count);
+            Assert.That(cashLeft, Is.EqualTo(200), "a denied request hands the held cash back");
+            Assert.That(entMan.GetComponent<BankATMComponent>(atm).CashSlot.Item, Is.Null, "the cash went to the player, not back into the ATM");
+        });
 
-        // Ask again and approve it: it moves to the unspent list.
+        // Ask again with the handed-back cash and approve it: the bank pays it into the account.
+        var balanceBeforeApproval = 0;
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(bank.TryGetBalance(mob, out balanceBeforeApproval), Is.True);
+            foreach (var bill in entMan.AllEntities<Content.Shared.Cargo.Components.CashComponent>().Select(c => c.Owner).ToList())
+                entMan.DeleteEntity(bill);
+
+            var cash = entMan.SpawnEntity("SpaceCash", entMan.GetComponent<TransformComponent>(atm).Coordinates);
+            stacks.SetCount((cash, null), 200);
+            Assert.That(slots.TryInsert(atm, BankATMComponent.CashSlotId, cash, null), Is.True);
+        });
         await Request("Second try: it is the bounty money from the salvage crew.");
         await pair.RunTicksSync(10);
         Assert.That(tab.Latest!.Pending, Has.Count.EqualTo(1));
@@ -123,8 +143,13 @@ public sealed class BankAdminTabTest : GameTest
         await pair.Client.WaitPost(() => tab.Decide(second, true, "ok"));
         await pair.RunTicksSync(20);
         Assert.That(tab.Latest!.Pending, Is.Empty);
-        Assert.That(tab.Latest.Unspent.Single().Left, Is.EqualTo(200), "an approval waits to be used");
-        await server.WaitAssertion(() => Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(200)));
+        Assert.That(tab.Latest.Unspent, Is.Empty, "held cash is paid in, nothing is left to use later");
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(bank.GetApprovedCredit(session.UserId), Is.EqualTo(0));
+            Assert.That(bank.TryGetBalance(mob, out var paid), Is.True);
+            Assert.That(paid, Is.EqualTo(balanceBeforeApproval + 200), "approval pays the held cash into the account");
+        });
 
         // An admin adjusting a balance goes through the same announcement path (admin chat, log, Discord).
         var console = server.ResolveDependency<Robust.Server.Console.IServerConsoleHost>();

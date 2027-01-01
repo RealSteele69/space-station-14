@@ -7,6 +7,8 @@ using Content.Server.Administration.Managers;
 using Content.Shared._ClawCommand.Bank;
 using Content.Shared._ClawCommand.Bank.Events;
 using Content.Shared._ClawCommand.Shipyard.Components;
+using Content.Shared._ClawCommand.Shipyard.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Shared.Administration;
 using Robust.Shared.Enums;
 using Robust.Shared.Map.Components;
@@ -118,17 +120,24 @@ public sealed partial class BankSystem
             return row;
         }
 
-        var names = new Dictionary<Guid, List<string>>();
-        void AddShip(Guid owner, string name, int value, int resale)
+        var models = new ModelNames(ProtoMan);
+        void AddShip(Guid owner, string name, string? vesselId, int value, int resale, DateTime? savedAt)
         {
             var row = Row(owner);
             row.Ships++;
             row.ShipValue += Math.Max(0, value);
             row.Resale += Math.Max(0, resale);
-            if (!names.TryGetValue(owner, out var list))
-                names[owner] = list = new List<string>();
-
-            list.Add(name);
+            var model = models.Resolve(vesselId, name, out var guessed);
+            row.ShipList.Add(new EconomyShipInfo
+            {
+                Name = name,
+                Model = model,
+                ModelGuessed = guessed,
+                Live = savedAt == null,
+                Value = Math.Max(0, value),
+                Resale = Math.Max(0, resale),
+                SavedAt = savedAt,
+            });
         }
 
         // Saved ships, for everyone who has any.
@@ -137,7 +146,8 @@ public sealed partial class BankSystem
         {
             foreach (var record in storage.List(user))
             {
-                AddShip(user.UserId, record.Name, record.Value, (int) (record.PurchasePrice * OverviewResaleRate));
+                AddShip(user.UserId, record.Name, record.VesselId, record.Value,
+                    (int) (record.PurchasePrice * OverviewResaleRate), record.SavedAt);
             }
         }
 
@@ -149,9 +159,18 @@ public sealed partial class BankSystem
             if (deed.OwnerUserId is not { } owner)
                 continue;
 
-            var resale = deed.PurchasedWithVoucher ? 0 : (int) (deed.PurchasePrice * OverviewResaleRate);
-            AddShip(owner, Loc.GetString("economy-panel-ship-live", ("name", ShipyardSystem.GetFullName(deed))),
-                shipyard.AppraiseShip(ship, forSale: false), resale);
+            // What the Sell button would pay right now: half of what was paid, less any structure lost since.
+            var resale = 0;
+            if (!deed.PurchasedWithVoucher && deed.PurchasePrice > 0)
+            {
+                var intact = deed.PurchaseHullValue > 0
+                    ? Math.Clamp(shipyard.AppraiseHull(ship) / (double) deed.PurchaseHullValue, 0, 1)
+                    : 1;
+                resale = (int) Math.Round(deed.PurchasePrice * OverviewResaleRate * intact);
+            }
+
+            AddShip(owner, ShipyardSystem.GetFullName(deed), deed.VesselId,
+                shipyard.AppraiseShip(ship, forSale: false), resale, null);
         }
 
         // Balances and names from the database, then the live balances of whoever is online.
@@ -179,13 +198,53 @@ public sealed partial class BankSystem
                 row.Balance = live;
         }
 
-        foreach (var (owner, list) in names)
+        foreach (var row in rows.Values)
         {
-            rows[owner].ShipNames = string.Join(", ", list);
+            row.ShipList.Sort((a, b) => a.Resale != b.Resale ? b.Resale.CompareTo(a.Resale) : b.Value.CompareTo(a.Value));
         }
 
         if (session.Status != SessionStatus.Disconnected)
             RaiseNetworkEvent(new EconomyOverviewEvent(rows.Values.ToList()), session.Channel);
+    }
+
+    /// <summary>
+    /// Turns a ship's recorded model into a name for the panel. Ships from before models were recorded are matched
+    /// by name: a bought ship starts out named after its model ("Pioneer KD-428").
+    /// </summary>
+    private sealed class ModelNames
+    {
+        private readonly Dictionary<string, string> _byId = new();
+        private readonly Dictionary<string, string> _byName = new(StringComparer.OrdinalIgnoreCase);
+
+        public ModelNames(IPrototypeManager protos)
+        {
+            foreach (var vessel in protos.EnumeratePrototypes<VesselPrototype>())
+            {
+                if (vessel.Abstract || string.IsNullOrWhiteSpace(vessel.Name))
+                    continue;
+
+                _byId[vessel.ID] = vessel.Name;
+                _byName.TryAdd(vessel.Name, vessel.Name);
+            }
+        }
+
+        public string Resolve(string? vesselId, string shipName, out bool guessed)
+        {
+            guessed = false;
+            if (vesselId == ShuttleDeedComponent.CustomBuildVessel)
+                return Loc.GetString("economy-panel-model-custom");
+
+            if (vesselId != null && _byId.TryGetValue(vesselId, out var known))
+                return known;
+
+            if (_byName.TryGetValue(ShipyardSystem.SplitName(shipName).Name, out var matched))
+            {
+                guessed = true;
+                return matched;
+            }
+
+            return Loc.GetString("economy-panel-model-unknown");
+        }
     }
 
     #endregion

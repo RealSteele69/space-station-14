@@ -14,7 +14,7 @@ namespace Content.Server._ClawCommand.ShipSaves;
 /// </summary>
 /// <param name="PurchasePrice">What the owner paid for the ship; 0 if it was free or registered (it can't be sold).</param>
 /// <param name="PurchaseHullValue">What its bolted-down structure was worth when bought, for the sale price.</param>
-public sealed record SavedShipRecord(string Id, string Name, DateTime SavedAt, int Value, int LoadCost, long Bytes, int PurchasePrice = 0, int PurchaseHullValue = 0);
+public sealed record SavedShipRecord(string Id, string Name, DateTime SavedAt, int Value, int LoadCost, long Bytes, int PurchasePrice = 0, int PurchaseHullValue = 0, string? VesselId = null);
 
 /// <summary>
 /// Players' saved ships, kept by the server in its user data folder: <c>ship_saves/&lt;player id&gt;/</c>,
@@ -71,7 +71,7 @@ public sealed partial class ShipStorageSystem : EntitySystem
     /// <summary>
     /// Stores a ship. The id is made here, never taken from a client.
     /// </summary>
-    public bool TryStore(NetUserId user, string name, int value, int loadCost, string yaml, [NotNullWhen(true)] out SavedShipRecord? record, int purchasePrice = 0, int purchaseHullValue = 0)
+    public bool TryStore(NetUserId user, string name, int value, int loadCost, string yaml, [NotNullWhen(true)] out SavedShipRecord? record, int purchasePrice = 0, int purchaseHullValue = 0, string? vesselId = null)
     {
         record = null;
         try
@@ -80,7 +80,7 @@ public sealed partial class ShipStorageSystem : EntitySystem
             var id = Guid.NewGuid().ToString("N");
             Data.WriteAllText(ShipPath(user, id), yaml);
 
-            record = new SavedShipRecord(id, name, DateTime.UtcNow, value, loadCost, yaml.Length, purchasePrice, purchaseHullValue);
+            record = new SavedShipRecord(id, name, DateTime.UtcNow, value, loadCost, yaml.Length, purchasePrice, purchaseHullValue, vesselId);
             var index = new List<SavedShipRecord>(LoadIndex(user));
             index.Insert(0, record);
             SaveIndex(user, index);

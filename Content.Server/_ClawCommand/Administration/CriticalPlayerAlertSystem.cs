@@ -83,6 +83,7 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
 
         InitializeViewVariables();
+        InitializeStaffCreated(); // Claw Command
     }
 
     public override void Shutdown()
@@ -122,8 +123,13 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
             return;
         }
 
-        // Claw Command - spesos an admin spawns always go to staff's Discord, whoever the admin is.
-        TrackCashSpawn(session, ev.EditedEntity);
+        // Claw Command - spesos an admin spawns always go to staff's Discord, whoever the admin is. A spawn made by a
+        // console command is reported with the rest of what that command made (see StaffCreated).
+        if (!IsCapturing)
+        {
+            TrackCashSpawn(session, ev.EditedEntity);
+            ReportCashSource(session, ev.EditedEntity);
+        }
 
         if (!_pendingSpawns.TryGetValue(session.UserId, out var pending))
         {

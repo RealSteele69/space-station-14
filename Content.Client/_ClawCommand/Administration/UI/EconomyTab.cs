@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Client._ClawCommand.Bank;
 using Content.Shared._ClawCommand.Bank;
 using Content.Shared._ClawCommand.Bank.Events;
+using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
@@ -18,7 +19,9 @@ namespace Content.Client._ClawCommand.Administration.UI;
 /// buttons to approve or reject it (with an optional note for the player), then what was approved earlier and
 /// hasn't been deposited yet.</item>
 /// <item>Players &amp; ships: every player account with its bank balance and ships, ranked by whichever column was
-/// clicked (again to flip it), searchable by player, character, ship or account id.</item>
+/// clicked (again to flip it), searchable by player, character, ship, model or account id. Each row shows the fleet
+/// in one line; clicking it opens the ships one by one (model, in the round or saved, resale). Rows come in
+/// pages of <see cref="PageSize"/> so a long list stays quick.</item>
 /// </list>
 /// It opens on the approvals when any are waiting, otherwise on the players.
 /// </summary>
@@ -51,8 +54,24 @@ public sealed class EconomyTab : BoxContainer
 
     private readonly LineEdit _search;
     private readonly CheckBox _onlineOnly;
+    private readonly CheckBox _shipsOnly;
     private readonly Label _summary;
-    private readonly GridContainer _grid;
+    private readonly Label _topModels;
+    private readonly BoxContainer _header;
+    private readonly BoxContainer _rows;
+
+    /// <summary>
+    /// Players whose ships are opened out, kept across refreshes.
+    /// </summary>
+    private readonly HashSet<Guid> _expanded = new();
+
+    private const int PageSize = 100;
+    private int _limit = PageSize;
+
+    private static readonly Color RowColor = Color.FromHex("#1E2127");
+    private static readonly Color RowAltColor = Color.FromHex("#252932");
+    private static readonly Color DetailColor = Color.FromHex("#15171C");
+    private static readonly Color LiveColor = Color.FromHex("#7BE39A");
     private List<EconomyPlayerInfo> _players = new();
     private bool _playersLoaded;
     private SortBy _sort = SortBy.Worth;
@@ -63,7 +82,6 @@ public sealed class EconomyTab : BoxContainer
         Player,
         Balance,
         Ships,
-        ShipValue,
         Resale,
         Worth,
         LastSeen,
@@ -129,24 +147,38 @@ public sealed class EconomyTab : BoxContainer
         _playersView = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 4, VerticalExpand = true };
         var filters = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 6 };
         _search = new LineEdit { PlaceHolder = Loc.GetString("economy-panel-search"), HorizontalExpand = true };
-        _search.OnTextChanged += _ => RebuildPlayers();
+        _search.OnTextChanged += _ => ResetAndRebuild();
         filters.AddChild(_search);
         _onlineOnly = new CheckBox { Text = Loc.GetString("economy-panel-online-only") };
-        _onlineOnly.OnToggled += _ => RebuildPlayers();
+        _onlineOnly.OnToggled += _ => ResetAndRebuild();
         filters.AddChild(_onlineOnly);
+        _shipsOnly = new CheckBox { Text = Loc.GetString("economy-panel-ships-only") };
+        _shipsOnly.OnToggled += _ => ResetAndRebuild();
+        filters.AddChild(_shipsOnly);
+        var collapse = new Button { Text = Loc.GetString("economy-panel-collapse-all") };
+        collapse.OnPressed += _ =>
+        {
+            _expanded.Clear();
+            RebuildPlayers();
+        };
+        filters.AddChild(collapse);
         _playersView.AddChild(filters);
 
         _summary = new Label { FontColorOverride = TotalColor };
         _playersView.AddChild(_summary);
+        _topModels = new Label { FontColorOverride = ShipColor, ClipText = true };
+        _playersView.AddChild(_topModels);
         _playersView.AddChild(new Label { Text = Loc.GetString("economy-panel-hint"), FontColorOverride = DimColor });
 
-        _grid = new GridContainer { Columns = 9, HSeparationOverride = 12, VSeparationOverride = 2, HorizontalExpand = true };
+        _header = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(4, 0) };
+        _playersView.AddChild(_header);
+        _rows = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 1 };
         _playersView.AddChild(new ScrollContainer
         {
             VerticalExpand = true,
             HorizontalExpand = true,
             HScrollEnabled = false,
-            Children = { _grid },
+            Children = { _rows },
         });
         AddChild(_playersView);
 
@@ -354,7 +386,8 @@ public sealed class EconomyTab : BoxContainer
 
     private static int Worth(EconomyPlayerInfo row)
     {
-        return (row.Balance ?? 0) + row.ShipValue;
+        // What the player could actually turn into spesos: the bank plus what their ships would sell for.
+        return (row.Balance ?? 0) + row.Resale;
     }
 
     private IEnumerable<EconomyPlayerInfo> Sorted(IEnumerable<EconomyPlayerInfo> rows)
@@ -364,7 +397,6 @@ public sealed class EconomyTab : BoxContainer
             SortBy.Player => _descending ? rows.OrderByDescending(r => r.Name) : rows.OrderBy(r => r.Name),
             SortBy.Balance => _descending ? rows.OrderByDescending(r => r.Balance ?? -1) : rows.OrderBy(r => r.Balance ?? -1),
             SortBy.Ships => _descending ? rows.OrderByDescending(r => r.Ships) : rows.OrderBy(r => r.Ships),
-            SortBy.ShipValue => _descending ? rows.OrderByDescending(r => r.ShipValue) : rows.OrderBy(r => r.ShipValue),
             SortBy.Resale => _descending ? rows.OrderByDescending(r => r.Resale) : rows.OrderBy(r => r.Resale),
             SortBy.LastSeen => _descending
                 ? rows.OrderByDescending(r => r.Online).ThenByDescending(r => r.LastSeen)
@@ -380,32 +412,68 @@ public sealed class EconomyTab : BoxContainer
         if (_onlineOnly.Pressed && !row.Online)
             return false;
 
+        if (_shipsOnly.Pressed && row.Ships == 0)
+            return false;
+
         if (search.Length == 0)
             return true;
 
-        return row.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
-               || row.Character?.Contains(search, StringComparison.OrdinalIgnoreCase) == true
-               || row.ShipNames.Contains(search, StringComparison.OrdinalIgnoreCase)
-               || row.UserId.ToString().Contains(search, StringComparison.OrdinalIgnoreCase);
+        if (row.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+            || row.Character?.Contains(search, StringComparison.OrdinalIgnoreCase) == true
+            || row.UserId.ToString().Contains(search, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        foreach (var ship in row.ShipList)
+        {
+            if (ship.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || ship.Model.Contains(search, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
+
+    /// <summary>
+    /// A new search, filter or sort starts from the first page again.
+    /// </summary>
+    private void ResetAndRebuild()
+    {
+        _limit = PageSize;
+        RebuildPlayers();
+    }
+
+    /// <summary>
+    /// The columns, left to right: header text, what it sorts by, and how wide it is. A width of 0 stretches.
+    /// </summary>
+    private static readonly (string Loc, SortBy? Sort, float Width, float Stretch)[] Columns =
+    {
+        ("economy-panel-col-rank", null, 56, 0),
+        ("economy-panel-col-player", SortBy.Player, 0, 1.1f),
+        ("economy-panel-col-character", null, 0, 1f),
+        ("economy-panel-col-balance", SortBy.Balance, 100, 0),
+        ("economy-panel-col-fleet", SortBy.Ships, 0, 1.6f),
+        ("economy-panel-col-resale", SortBy.Resale, 120, 0),
+        ("economy-panel-col-worth", SortBy.Worth, 110, 0),
+        ("economy-panel-col-seen", SortBy.LastSeen, 118, 0),
+    };
 
     private void RebuildPlayers()
     {
-        _grid.RemoveAllChildren();
+        _header.RemoveAllChildren();
+        for (var i = 0; i < Columns.Length; i++)
+        {
+            Header(i);
+        }
 
-        Header("economy-panel-col-rank", null);
-        Header("economy-panel-col-player", SortBy.Player);
-        Header("economy-panel-col-character", null);
-        Header("economy-panel-col-balance", SortBy.Balance);
-        Header("economy-panel-col-ships", SortBy.Ships);
-        Header("economy-panel-col-ship-value", SortBy.ShipValue);
-        Header("economy-panel-col-resale", SortBy.Resale);
-        Header("economy-panel-col-worth", SortBy.Worth);
-        Header("economy-panel-col-seen", SortBy.LastSeen);
-
+        _rows.RemoveAllChildren();
         if (!_playersLoaded)
         {
             _summary.Text = Loc.GetString("economy-panel-loading");
+            _topModels.Text = string.Empty;
             return;
         }
 
@@ -416,74 +484,246 @@ public sealed class EconomyTab : BoxContainer
             ("players", shown.Count),
             ("balance", SharedBankSystem.ToSpesoString(shown.Sum(r => r.Balance ?? 0))),
             ("ships", shown.Sum(r => r.Ships)),
-            ("value", SharedBankSystem.ToSpesoString(shown.Sum(r => r.ShipValue))),
+            ("value", SharedBankSystem.ToSpesoString(shown.Sum(r => r.Resale))),
             ("worth", SharedBankSystem.ToSpesoString(shown.Sum(Worth))));
+
+        var models = ModelCounts(shown.SelectMany(r => r.ShipList));
+        _topModels.Text = models.Count == 0
+            ? string.Empty
+            : Loc.GetString("economy-panel-top-models", ("models", FleetText(models, 8)));
 
         var rank = 0;
         foreach (var row in shown)
         {
+            if (rank >= _limit)
+                break;
+
             rank++;
-            Cell(rank.ToString(), DimColor);
+            _rows.AddChild(MakeRow(row, rank));
+        }
 
-            var name = Cell(row.Name, row.Online ? OnlineColor : null);
-            name.ToolTip = row.UserId.ToString();
-
-            Cell(row.Character ?? (row.Online ? Loc.GetString("economy-panel-no-character") : string.Empty), DimColor);
-            Cell(row.Balance is { } balance ? SharedBankSystem.ToSpesoString(balance) : Loc.GetString("economy-panel-no-account"),
-                row.Balance != null ? MoneyColor : DimColor);
-
-            var ships = Cell(row.Ships.ToString(), row.Ships > 0 ? ShipColor : DimColor);
-            ships.ToolTip = row.ShipNames.Length > 0 ? row.ShipNames : null;
-
-            Cell(SharedBankSystem.ToSpesoString(row.ShipValue), row.ShipValue > 0 ? ShipColor : DimColor);
-            Cell(SharedBankSystem.ToSpesoString(row.Resale), row.Resale > 0 ? ShipColor : DimColor);
-            Cell(SharedBankSystem.ToSpesoString(Worth(row)), TotalColor);
-            Cell(row.Online
-                ? Loc.GetString("economy-panel-online")
-                : row.LastSeen == default ? string.Empty : row.LastSeen.ToLocalTime().ToString("yyyy-MM-dd HH:mm"), DimColor);
+        if (shown.Count > _limit)
+        {
+            var more = new Button
+            {
+                Text = Loc.GetString("economy-panel-show-more",
+                    ("shown", _limit), ("total", shown.Count), ("page", Math.Min(PageSize, shown.Count - _limit))),
+                HorizontalAlignment = HAlignment.Center,
+                Margin = new Thickness(0, 6),
+            };
+            more.OnPressed += _ =>
+            {
+                _limit += PageSize;
+                RebuildPlayers();
+            };
+            _rows.AddChild(more);
         }
     }
 
-    private void Header(string loc, SortBy? sort)
+    private Control MakeRow(EconomyPlayerInfo row, int rank)
     {
+        var expanded = row.Ships > 0 && _expanded.Contains(row.UserId);
+        var block = new BoxContainer { Orientation = LayoutOrientation.Vertical };
+
+        var line = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(4, 2) };
+        var toggle = row.Ships == 0 ? "  " : expanded ? "\u25be " : "\u25b8 ";
+        line.AddChild(Cell(0, string.Concat(toggle, rank.ToString()), DimColor));
+
+        var name = Cell(1, row.Name, row.Online ? OnlineColor : null);
+        name.ToolTip = row.UserId.ToString();
+        line.AddChild(name);
+
+        line.AddChild(Cell(2, row.Character ?? (row.Online ? Loc.GetString("economy-panel-no-character") : string.Empty), DimColor));
+        line.AddChild(Cell(3, row.Balance is { } balance ? SharedBankSystem.ToSpesoString(balance) : Loc.GetString("economy-panel-no-account"),
+            row.Balance != null ? MoneyColor : DimColor));
+
+        var fleet = row.Ships == 0
+            ? Loc.GetString("economy-panel-no-ships")
+            : Loc.GetString("economy-panel-fleet", ("count", row.Ships), ("models", FleetText(ModelCounts(row.ShipList), 3)));
+        var fleetCell = Cell(4, fleet, row.Ships > 0 ? ShipColor : DimColor);
+        if (row.Ships > 0)
+            fleetCell.ToolTip = Loc.GetString("economy-panel-fleet-tooltip", ("models", FleetText(ModelCounts(row.ShipList), int.MaxValue)));
+        line.AddChild(fleetCell);
+
+        var resale = Cell(5, SharedBankSystem.ToSpesoString(row.Resale), row.Resale > 0 ? ShipColor : DimColor);
+        if (row.Ships > 0)
+            resale.ToolTip = Loc.GetString("economy-panel-appraised-tooltip", ("value", SharedBankSystem.ToSpesoString(row.ShipValue)));
+        line.AddChild(resale);
+        line.AddChild(Cell(6, SharedBankSystem.ToSpesoString(Worth(row)), TotalColor));
+        line.AddChild(Cell(7, row.Online
+            ? Loc.GetString("economy-panel-online")
+            : row.LastSeen == default ? string.Empty : row.LastSeen.ToLocalTime().ToString("yyyy-MM-dd HH:mm"), DimColor));
+
+        var button = new ContainerButton { Children = { line } };
+        if (row.Ships > 0)
+        {
+            button.ToolTip = Loc.GetString(expanded ? "economy-panel-row-collapse" : "economy-panel-row-expand");
+            button.OnPressed += _ =>
+            {
+                if (!_expanded.Remove(row.UserId))
+                    _expanded.Add(row.UserId);
+
+                RebuildPlayers();
+            };
+        }
+
+        block.AddChild(new PanelContainer
+        {
+            PanelOverride = new StyleBoxFlat { BackgroundColor = rank % 2 == 0 ? RowAltColor : RowColor },
+            Children = { button },
+        });
+
+        if (expanded)
+            block.AddChild(MakeShips(row));
+
+        return block;
+    }
+
+    /// <summary>
+    /// The ships of one player, one line each, highest resale first.
+    /// </summary>
+    private Control MakeShips(EconomyPlayerInfo row)
+    {
+        var grid = new GridContainer { Columns = 4, HSeparationOverride = 16, VSeparationOverride = 2, HorizontalExpand = true };
+        foreach (var loc in new[] { "economy-panel-ship-col-name", "economy-panel-ship-col-model", "economy-panel-ship-col-where", "economy-panel-ship-col-resale" })
+        {
+            grid.AddChild(new Label { Text = Loc.GetString(loc), FontColorOverride = DimColor });
+        }
+
+        foreach (var ship in row.ShipList)
+        {
+            grid.AddChild(new Label { Text = ship.Name, ClipText = true });
+
+            var model = new Label
+            {
+                Text = ship.ModelGuessed ? Loc.GetString("economy-panel-model-guessed", ("model", ship.Model)) : ship.Model,
+                FontColorOverride = ShipColor,
+                ClipText = true,
+                MouseFilter = MouseFilterMode.Stop,
+            };
+            if (ship.ModelGuessed)
+                model.ToolTip = Loc.GetString("economy-panel-model-guessed-tooltip");
+            grid.AddChild(model);
+
+            grid.AddChild(new Label
+            {
+                Text = ship.Live
+                    ? Loc.GetString("economy-panel-ship-in-round")
+                    : Loc.GetString("economy-panel-ship-saved", ("date", ship.SavedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "?")),
+                FontColorOverride = ship.Live ? LiveColor : DimColor,
+            });
+            grid.AddChild(new Label
+            {
+                Text = ship.Resale > 0 ? SharedBankSystem.ToSpesoString(ship.Resale) : Loc.GetString("economy-panel-ship-no-resale"),
+                FontColorOverride = ship.Resale > 0 ? MoneyColor : DimColor,
+                ToolTip = Loc.GetString("economy-panel-appraised-tooltip", ("value", SharedBankSystem.ToSpesoString(ship.Value))),
+                MouseFilter = MouseFilterMode.Stop,
+            });
+        }
+
+        return new PanelContainer
+        {
+            PanelOverride = new StyleBoxFlat { BackgroundColor = DetailColor },
+            Margin = new Thickness(28, 0, 4, 4),
+            Children = { new BoxContainer { Margin = new Thickness(8, 4), Children = { grid } } },
+        };
+    }
+
+    /// <summary>
+    /// How many of each model, most first.
+    /// </summary>
+    private static List<(string Model, int Count)> ModelCounts(IEnumerable<EconomyShipInfo> ships)
+    {
+        return ships
+            .GroupBy(s => s.Model)
+            .Select(g => (g.Key, g.Count()))
+            .OrderByDescending(p => p.Item2)
+            .ThenBy(p => p.Key)
+            .ToList();
+    }
+
+    /// <summary>
+    /// "Pioneer ×2, Kestrel, +3 more", showing at most <paramref name="max"/> models.
+    /// </summary>
+    private static string FleetText(List<(string Model, int Count)> models, int max)
+    {
+        var parts = new List<string>();
+        foreach (var (model, count) in models.Take(max))
+        {
+            parts.Add(count > 1 ? Loc.GetString("economy-panel-model-count", ("model", model), ("count", count)) : model);
+        }
+
+        if (models.Count > max)
+            parts.Add(Loc.GetString("economy-panel-model-more", ("count", models.Count - max)));
+
+        return string.Join(", ", parts);
+    }
+
+    private void Header(int column)
+    {
+        var (loc, sort, _, _) = Columns[column];
         var text = Loc.GetString(loc);
+        Control control;
         if (sort == null)
         {
-            _grid.AddChild(new Label { Text = text, StyleClasses = { "LabelHeading" } });
-            return;
+            control = new Label { Text = text, StyleClasses = { "LabelHeading" } };
+        }
+        else
+        {
+            var button = new Button
+            {
+                Text = _sort == sort ? Loc.GetString(_descending ? "economy-panel-sort-down" : "economy-panel-sort-up", ("text", text)) : text,
+                ToolTip = Loc.GetString("economy-panel-sort-tooltip"),
+                ClipText = true,
+            };
+            var by = sort.Value;
+            button.OnPressed += _ =>
+            {
+                if (_sort == by)
+                {
+                    _descending = !_descending;
+                }
+                else
+                {
+                    _sort = by;
+                    _descending = by != SortBy.Player;
+                }
+
+                ResetAndRebuild();
+            };
+            control = button;
         }
 
-        var button = new Button
-        {
-            Text = _sort == sort ? Loc.GetString(_descending ? "economy-panel-sort-down" : "economy-panel-sort-up", ("text", text)) : text,
-            ToolTip = Loc.GetString("economy-panel-sort-tooltip"),
-        };
-        var by = sort.Value;
-        button.OnPressed += _ =>
-        {
-            if (_sort == by)
-            {
-                _descending = !_descending;
-            }
-            else
-            {
-                _sort = by;
-                _descending = by != SortBy.Player;
-            }
-
-            RebuildPlayers();
-        };
-        _grid.AddChild(button);
+        Size(control, column);
+        _header.AddChild(control);
     }
 
-    private Label Cell(string text, Color? color)
+    private static Label Cell(int column, string text, Color? color)
     {
         var label = new Label { Text = text, ClipText = true, MouseFilter = MouseFilterMode.Stop };
         if (color is { } c)
             label.FontColorOverride = c;
 
-        _grid.AddChild(label);
+        Size(label, column);
         return label;
+    }
+
+    /// <summary>
+    /// Gives a header or cell its column's width, so the header and every row line up.
+    /// </summary>
+    private static void Size(Control control, int column)
+    {
+        var (_, _, width, stretch) = Columns[column];
+        if (width > 0)
+        {
+            control.SetWidth = width;
+        }
+        else
+        {
+            control.HorizontalExpand = true;
+            control.SizeFlagsStretchRatio = stretch;
+            control.MinWidth = 90;
+        }
     }
 
     #endregion

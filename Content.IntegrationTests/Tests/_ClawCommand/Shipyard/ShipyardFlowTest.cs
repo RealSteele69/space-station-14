@@ -13,9 +13,11 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Robust.Server.Player;
+using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._ClawCommand.Shipyard;
 
@@ -209,6 +211,39 @@ public sealed class ShipyardFlowTest : GameTest
     /// Buying, loading, storing and selling ships is limited per account and across the server, because
     /// spawning and deleting ships is what costs the server.
     /// </summary>
+    [Test]
+    public async Task RestoresLegacyShipPricesOnce()
+    {
+        var server = Pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var session = server.ResolveDependency<IPlayerManager>().Sessions.Single();
+        var storage = entMan.System<ShipStorageSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            // The restore ran when the server started (a fresh one had nothing to restore) and said so.
+            Assert.That(server.ResolveDependency<IResourceManager>().UserData.Exists(new ResPath("/ship_saves/price_restore_done.json")),
+                Is.True, "the one-time marker is written");
+
+            // Saved before prices were kept: a model's name and nothing recorded.
+            Assert.That(storage.TryStore(session.UserId, "Probe KD-101", 100, 10, "x", out var legacy), Is.True);
+            // A custom build's name matches no model; a custom build and a paid ship carry their own record.
+            Assert.That(storage.TryStore(session.UserId, "My Custom Tug", 100, 10, "x", out var tug), Is.True);
+            Assert.That(storage.TryStore(session.UserId, "Probe KD-102", 100, 10, "x", out var custom, 0, 0, ShuttleDeedComponent.CustomBuildVessel), Is.True);
+            Assert.That(storage.TryStore(session.UserId, "Probe KD-103", 100, 10, "x", out var paid, 200, 0, "ClawTestVessel"), Is.True);
+
+            Assert.That(storage.RestoreLegacyPrices(), Is.EqualTo(1), "only the ship with nothing recorded is restored");
+            Assert.That(storage.TryGet(session.UserId, legacy!.Id, out var after), Is.True);
+            Assert.That(after!.PurchasePrice, Is.EqualTo(500), "the model's listed price");
+            Assert.That(after.VesselId, Is.EqualTo("ClawTestVessel"));
+            Assert.That(storage.TryGet(session.UserId, tug!.Id, out var tugAfter) && tugAfter!.PurchasePrice == 0, Is.True);
+            Assert.That(storage.TryGet(session.UserId, custom!.Id, out var customAfter) && customAfter!.PurchasePrice == 0, Is.True);
+            Assert.That(storage.TryGet(session.UserId, paid!.Id, out var paidAfter) && paidAfter!.PurchasePrice == 200, Is.True);
+
+            Assert.That(storage.RestoreLegacyPrices(), Is.EqualTo(0), "nothing is restored twice");
+        });
+    }
+
     [Test]
     public async Task ShipOperationsAreRateLimited()
     {

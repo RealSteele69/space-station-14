@@ -53,4 +53,11 @@ public sealed partial class ClawCCVars
     /// </summary>
     public static readonly CVarDef<float> BankDepositTaxRate =
         CVarDef.Create("bank.deposit_tax_rate", 0.05f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// The Claw tax on job pay: the share of every wage that goes to the host's account instead of the worker's.
+    /// 0 turns it off; the host's own pay is never taxed.
+    /// </summary>
+    public static readonly CVarDef<float> BankWageTaxRate =
+        CVarDef.Create("bank.wage_tax_rate", 0.05f, CVar.SERVERONLY);
 }

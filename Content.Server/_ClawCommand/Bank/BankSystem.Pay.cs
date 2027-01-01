@@ -110,17 +110,27 @@ public sealed partial class BankSystem
         }
 
         var pay = _jobPay.GetValueOrDefault(job, _cfg.GetCVar(ClawCCVars.BankPayDefault));
-        if (pay <= 0 || !TryBankDeposit(ent, pay))
+        if (pay <= 0)
             return;
 
-        LogMoney(ent, $"was paid {pay} for {(int) worked.TotalMinutes} minutes as {job}");
+        // The Claw tax comes off the wage: the worker gets the rest, the host gets the tax.
+        var tax = ent.Comp.UserId is { } worker ? WageTax(worker, pay) : 0;
+        var net = pay - tax;
+        if (net > 0 && !TryBankDeposit(ent, net))
+            return;
+
+        PayWageTax($"{ToPrettyString(ent.Owner)}", pay, tax);
+        LogMoney(ent, tax > 0
+            ? $"was paid {net} for {(int) worked.TotalMinutes} minutes as {job} ({pay} less {tax} Claw tax)"
+            : $"was paid {pay} for {(int) worked.TotalMinutes} minutes as {job}");
 
         if (!_players.TryGetSessionByEntity(ent, out var session))
             return;
 
         TryGetBalance(ent, out var balance);
-        var message = Loc.GetString("bank-pay-notify",
-            ("pay", ToSpesoString(pay)),
+        var message = Loc.GetString(tax > 0 ? "bank-pay-notify-taxed" : "bank-pay-notify",
+            ("pay", ToSpesoString(net)),
+            ("tax", ToSpesoString(tax)),
             ("minutes", (int) worked.TotalMinutes),
             ("job", jobProto.LocalizedName),
             ("balance", ToSpesoString(balance)));

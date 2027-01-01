@@ -121,13 +121,21 @@ public sealed partial class BankSystem
         }
 
         var models = new ModelNames(ProtoMan);
-        void AddShip(Guid owner, string name, string? vesselId, int value, int resale, DateTime? savedAt)
+        void AddShip(Guid owner, string name, string? vesselId, int value, int resale, DateTime? savedAt, int paid)
         {
             var row = Row(owner);
             row.Ships++;
             row.ShipValue += Math.Max(0, value);
             row.Resale += Math.Max(0, resale);
             var model = models.Resolve(vesselId, name, out var guessed);
+
+            // Why there is no resale, when there isn't: nothing is paid for a ship that was free, registered, or
+            // saved before prices were kept. Only the last one is worth a second look.
+            var kind = paid > 0 ? EconomyShipPrice.Paid
+                : vesselId == ShuttleDeedComponent.CustomBuildVessel ? EconomyShipPrice.Registered
+                : vesselId != null ? EconomyShipPrice.Free
+                : EconomyShipPrice.Unrecorded;
+
             row.ShipList.Add(new EconomyShipInfo
             {
                 Name = name,
@@ -137,6 +145,8 @@ public sealed partial class BankSystem
                 Value = Math.Max(0, value),
                 Resale = Math.Max(0, resale),
                 SavedAt = savedAt,
+                PriceKind = kind,
+                ListPrice = kind == EconomyShipPrice.Unrecorded ? models.ListPrice(name) : 0,
             });
         }
 
@@ -147,7 +157,7 @@ public sealed partial class BankSystem
             foreach (var record in storage.List(user))
             {
                 AddShip(user.UserId, record.Name, record.VesselId, record.Value,
-                    (int) (record.PurchasePrice * OverviewResaleRate), record.SavedAt);
+                    (int) (record.PurchasePrice * OverviewResaleRate), record.SavedAt, record.PurchasePrice);
             }
         }
 
@@ -161,16 +171,17 @@ public sealed partial class BankSystem
 
             // What the Sell button would pay right now: half of what was paid, less any structure lost since.
             var resale = 0;
-            if (!deed.PurchasedWithVoucher && deed.PurchasePrice > 0)
+            var paid = deed.PurchasedWithVoucher ? 0 : Math.Max(0, deed.PurchasePrice);
+            if (paid > 0)
             {
                 var intact = deed.PurchaseHullValue > 0
                     ? Math.Clamp(shipyard.AppraiseHull(ship) / (double) deed.PurchaseHullValue, 0, 1)
                     : 1;
-                resale = (int) Math.Round(deed.PurchasePrice * OverviewResaleRate * intact);
+                resale = (int) Math.Round(paid * OverviewResaleRate * intact);
             }
 
             AddShip(owner, ShipyardSystem.GetFullName(deed), deed.VesselId,
-                shipyard.AppraiseShip(ship, forSale: false), resale, null);
+                shipyard.AppraiseShip(ship, forSale: false), resale, null, paid);
         }
 
         // Balances and names from the database, then the live balances of whoever is online.
@@ -215,6 +226,7 @@ public sealed partial class BankSystem
     {
         private readonly Dictionary<string, string> _byId = new();
         private readonly Dictionary<string, string> _byName = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, int> _priceByName = new(StringComparer.OrdinalIgnoreCase);
 
         public ModelNames(IPrototypeManager protos)
         {
@@ -225,7 +237,16 @@ public sealed partial class BankSystem
 
                 _byId[vessel.ID] = vessel.Name;
                 _byName.TryAdd(vessel.Name, vessel.Name);
+                _priceByName.TryAdd(vessel.Name, vessel.Price);
             }
+        }
+
+        /// <summary>
+        /// What the model a ship's name points at is listed at, or 0 when it points at none.
+        /// </summary>
+        public int ListPrice(string shipName)
+        {
+            return _priceByName.TryGetValue(ShipyardSystem.SplitName(shipName).Name, out var price) ? Math.Max(0, price) : 0;
         }
 
         public string Resolve(string? vesselId, string shipName, out bool guessed)

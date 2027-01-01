@@ -131,6 +131,7 @@ bank-admin-tab-age-days = {$count} d
 
 bank-pay-notify-header = Payroll
 bank-pay-notify = You were paid {$pay} for {$minutes} minutes of work as {$job}. Balance: {$balance}.
+bank-pay-notify-taxed = You were paid {$pay} for {$minutes} minutes of work as {$job} (after {$tax} Claw tax). Balance: {$balance}.
 
 ## Admin commands
 
@@ -205,6 +206,19 @@ economy-panel-ship-col-model = Model
 economy-panel-ship-col-where = Where
 economy-panel-ship-col-resale = Resale
 economy-panel-ship-no-resale = nothing (free or registered)
+economy-panel-ship-no-resale-paid = nothing (hull gone)
+economy-panel-ship-no-resale-paid-tooltip = Paid for, but the ship's structure is gone, so it sells for nothing.
+economy-panel-ship-no-resale-registered = none (custom build)
+economy-panel-ship-no-resale-registered-tooltip = Built and registered by the player, not bought: the shipyard doesn't buy it.
+economy-panel-ship-no-resale-free = none (free ship)
+economy-panel-ship-no-resale-free-tooltip = A shipyard model given for free (a voucher), not bought: the shipyard doesn't buy it.
+economy-panel-ship-no-resale-unrecorded = no price on record
+economy-panel-ship-no-resale-unrecorded-tooltip = No purchase price was kept for this ship (it was saved before prices were recorded), so the shipyard won't buy it. It may well have been paid for.
+economy-panel-ship-no-resale-unrecorded-list = No purchase price was kept for this ship (it was saved before prices were recorded), so the shipyard won't buy it. It may well have been paid for: the model lists at {$price} today. That is only a hint, not what it sells for.
+economy-panel-unpriced-tooltip = {$count ->
+    [one] 1 ship has no resale
+   *[other] {$count} ships have no resale
+} (free, registered or hull gone); {$unrecorded} with no price on record. Open the row to see why.
 economy-panel-appraised-tooltip = Appraised at {$value} at list prices (what bringing it out costs is based on this). Not what it sells for.
 economy-panel-ship-in-round = in the round
 economy-panel-ship-saved = saved {$date}

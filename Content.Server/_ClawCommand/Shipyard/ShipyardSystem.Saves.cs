@@ -294,7 +294,10 @@ public sealed partial class ShipyardSystem
         // A ship that was bought keeps its resale value through storage: the save record carries what was paid
         // (records live on the server, so nobody can edit them). Free and registered ships stay unsellable.
         var price = Math.Max(0, record.PurchasePrice);
-        var hull = Math.Max(0, record.PurchaseHullValue);
+
+        // Ships whose price was restored later have no structure value from the day they were bought: what they
+        // have now is the baseline, so stripping one down still lowers what it sells for.
+        var hull = record.PurchaseHullValue > 0 ? record.PurchaseHullValue : price > 0 ? AppraiseHull(ship) : 0;
 
         var (name, suffix) = SplitName(record.Name);
         PrepareShipGrid(ship, record.Name);

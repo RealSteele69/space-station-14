@@ -547,7 +547,18 @@ public sealed class EconomyTab : BoxContainer
 
         var resale = Cell(5, SharedBankSystem.ToSpesoString(row.Resale), row.Resale > 0 ? ShipColor : DimColor);
         if (row.Ships > 0)
+        {
             resale.ToolTip = Loc.GetString("economy-panel-appraised-tooltip", ("value", SharedBankSystem.ToSpesoString(row.ShipValue)));
+
+            // Ships that can't be sold, and why, so a low figure isn't mistaken for a broken one.
+            var unpriced = row.ShipList.Count(s => s.Resale <= 0);
+            if (unpriced > 0)
+            {
+                var unrecorded = row.ShipList.Count(s => s.PriceKind == EconomyShipPrice.Unrecorded && s.Resale <= 0);
+                resale.ToolTip = string.Concat(resale.ToolTip, "\n", Loc.GetString("economy-panel-unpriced-tooltip",
+                    ("count", unpriced), ("unrecorded", unrecorded)));
+            }
+        }
         line.AddChild(resale);
         line.AddChild(Cell(6, SharedBankSystem.ToSpesoString(Worth(row)), TotalColor));
         line.AddChild(Cell(7, row.Online
@@ -612,13 +623,7 @@ public sealed class EconomyTab : BoxContainer
                     : Loc.GetString("economy-panel-ship-saved", ("date", ship.SavedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "?")),
                 FontColorOverride = ship.Live ? LiveColor : DimColor,
             });
-            grid.AddChild(new Label
-            {
-                Text = ship.Resale > 0 ? SharedBankSystem.ToSpesoString(ship.Resale) : Loc.GetString("economy-panel-ship-no-resale"),
-                FontColorOverride = ship.Resale > 0 ? MoneyColor : DimColor,
-                ToolTip = Loc.GetString("economy-panel-appraised-tooltip", ("value", SharedBankSystem.ToSpesoString(ship.Value))),
-                MouseFilter = MouseFilterMode.Stop,
-            });
+            grid.AddChild(ResaleCell(ship));
         }
 
         return new PanelContainer
@@ -626,6 +631,48 @@ public sealed class EconomyTab : BoxContainer
             PanelOverride = new StyleBoxFlat { BackgroundColor = DetailColor },
             Margin = new Thickness(28, 0, 4, 4),
             Children = { new BoxContainer { Margin = new Thickness(8, 4), Children = { grid } } },
+        };
+    }
+
+    /// <summary>
+    /// A ship's resale, or (when there is none) the reason, with the amber "no price on record" standing out:
+    /// that one is a ship that may well have been paid for.
+    /// </summary>
+    private static Label ResaleCell(EconomyShipInfo ship)
+    {
+        var appraised = Loc.GetString("economy-panel-appraised-tooltip", ("value", SharedBankSystem.ToSpesoString(ship.Value)));
+        if (ship.Resale > 0)
+        {
+            return new Label
+            {
+                Text = SharedBankSystem.ToSpesoString(ship.Resale),
+                FontColorOverride = MoneyColor,
+                ToolTip = appraised,
+                MouseFilter = MouseFilterMode.Stop,
+            };
+        }
+
+        var (text, color, tip) = ship.PriceKind switch
+        {
+            EconomyShipPrice.Paid => (Loc.GetString("economy-panel-ship-no-resale-paid"), DimColor,
+                Loc.GetString("economy-panel-ship-no-resale-paid-tooltip")),
+            EconomyShipPrice.Registered => (Loc.GetString("economy-panel-ship-no-resale-registered"), DimColor,
+                Loc.GetString("economy-panel-ship-no-resale-registered-tooltip")),
+            EconomyShipPrice.Free => (Loc.GetString("economy-panel-ship-no-resale-free"), DimColor,
+                Loc.GetString("economy-panel-ship-no-resale-free-tooltip")),
+            _ => (Loc.GetString("economy-panel-ship-no-resale-unrecorded"), WaitingColor,
+                ship.ListPrice > 0
+                    ? Loc.GetString("economy-panel-ship-no-resale-unrecorded-list",
+                        ("price", SharedBankSystem.ToSpesoString(ship.ListPrice)))
+                    : Loc.GetString("economy-panel-ship-no-resale-unrecorded-tooltip")),
+        };
+
+        return new Label
+        {
+            Text = text,
+            FontColorOverride = color,
+            ToolTip = string.Concat(tip, "\n", appraised),
+            MouseFilter = MouseFilterMode.Stop,
         };
     }
 

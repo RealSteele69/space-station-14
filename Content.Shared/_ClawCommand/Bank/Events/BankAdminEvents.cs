@@ -153,4 +153,42 @@ public sealed class EconomyShipInfo
     /// When it went into storage. Null for ships out in the round.
     /// </summary>
     public DateTime? SavedAt;
+
+    /// <summary>
+    /// Why <see cref="Resale"/> is what it is: a recorded purchase price, or the reason there is none.
+    /// </summary>
+    public EconomyShipPrice PriceKind;
+
+    /// <summary>
+    /// What the shipyard lists this model at today, when the ship has no recorded price and its model is known
+    /// (worked out from its name). Only shown to staff as a hint: it is never used as what the ship sells for.
+    /// </summary>
+    public int ListPrice;
+}
+
+/// <summary>
+/// Where a ship's resale figure comes from.
+/// </summary>
+[Serializable, NetSerializable]
+public enum EconomyShipPrice : byte
+{
+    /// <summary>
+    /// Bought: resale is half of what was paid, less any structure lost since (0 if the hull is gone).
+    /// </summary>
+    Paid,
+
+    /// <summary>
+    /// A shipyard model that was given for free (a voucher): it can't be sold.
+    /// </summary>
+    Free,
+
+    /// <summary>
+    /// Built by the player and registered: it can't be sold.
+    /// </summary>
+    Registered,
+
+    /// <summary>
+    /// Nothing recorded: saved before the purchase price was kept. It can't be sold either way.
+    /// </summary>
+    Unrecorded,
 }

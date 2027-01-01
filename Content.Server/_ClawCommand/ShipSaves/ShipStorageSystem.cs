@@ -3,8 +3,11 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.Json;
+using Content.Server._ClawCommand.Shipyard;
+using Content.Shared._ClawCommand.Shipyard.Prototypes;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server._ClawCommand.ShipSaves;
@@ -24,13 +27,25 @@ public sealed record SavedShipRecord(string Id, string Name, DateTime SavedAt, i
 public sealed partial class ShipStorageSystem : EntitySystem
 {
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     private static readonly ResPath Root = new("/ship_saves");
+
+    /// <summary>
+    /// Written once the legacy price restore has run; its presence is what makes it happen only once, ever.
+    /// </summary>
+    private static readonly ResPath PriceRestoreMarker = Root / "price_restore_done.json";
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
     private readonly Dictionary<NetUserId, List<SavedShipRecord>> _indexCache = new();
 
     private IWritableDirProvider Data => _resources.UserData;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        RestoreLegacyPricesOnce();
+    }
 
     private static ResPath UserDir(NetUserId user) => Root / user.UserId.ToString("N");
     private static ResPath IndexPath(NetUserId user) => UserDir(user) / "index.json";
@@ -152,6 +167,94 @@ public sealed partial class ShipStorageSystem : EntitySystem
         list.Sort((a, b) => b.SavedAt.CompareTo(a.SavedAt));
         _indexCache[user] = list;
         return list;
+    }
+
+    /// <summary>
+    /// One line of what the restore did, kept in the marker file so staff can check it afterwards.
+    /// </summary>
+    public sealed record RestoredPrice(Guid User, string ShipId, string Name, string Vessel, int Price);
+
+    /// <summary>
+    /// Ships saved before the purchase price was kept (2026-12-30) have a price of 0 in storage, so they never sold
+    /// for anything. The first time the server starts with this in place, those get their price back, once, and the
+    /// marker file says it's done: later starts don't touch storage again. Anything that fails leaves no marker, and
+    /// the next start picks up where it stopped (restored ships no longer qualify).
+    /// </summary>
+    private void RestoreLegacyPricesOnce()
+    {
+        try
+        {
+            if (Data.Exists(PriceRestoreMarker))
+                return;
+
+            var audit = new List<RestoredPrice>();
+            var restored = RestoreLegacyPrices(audit);
+
+            Data.CreateDir(Root);
+            Data.WriteAllText(PriceRestoreMarker,
+                JsonSerializer.Serialize(new { Done = DateTime.UtcNow, Count = restored, Ships = audit }, JsonOptions));
+
+            Log.Info($"Restored the purchase price of {restored} saved ships (one time). The list is in {PriceRestoreMarker}.");
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Could not restore the prices of old saved ships; it will be tried again at the next start: {e}");
+        }
+    }
+
+    /// <summary>
+    /// Gives saved ships that have no price and no recorded model the listed price of the model their name says
+    /// they are, and records that model. Only ships with nothing recorded qualify: ships saved as custom builds or
+    /// free ones carry a model of their own, and bought ones a price, so none of those is touched. A name two
+    /// models share at different prices is skipped. Returns how many ships were restored.
+    /// </summary>
+    public int RestoreLegacyPrices(List<RestoredPrice>? audit = null)
+    {
+        var byName = new Dictionary<string, (string Id, int Price)>(StringComparer.OrdinalIgnoreCase);
+        var ambiguous = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var vessel in _proto.EnumeratePrototypes<VesselPrototype>())
+        {
+            if (vessel.Abstract || vessel.Price <= 0 || string.IsNullOrWhiteSpace(vessel.Name))
+                continue;
+
+            if (byName.TryGetValue(vessel.Name, out var known))
+            {
+                if (known.Price != vessel.Price)
+                    ambiguous.Add(vessel.Name);
+
+                continue;
+            }
+
+            byName[vessel.Name] = (vessel.ID, vessel.Price);
+        }
+
+        var restored = 0;
+        foreach (var user in UsersWithSaves())
+        {
+            var index = new List<SavedShipRecord>(LoadIndex(user));
+            var changed = false;
+            for (var i = 0; i < index.Count; i++)
+            {
+                var record = index[i];
+                if (record.PurchasePrice > 0 || record.VesselId != null)
+                    continue;
+
+                var model = ShipyardSystem.SplitName(record.Name).Name;
+                if (ambiguous.Contains(model) || !byName.TryGetValue(model, out var vessel))
+                    continue;
+
+                index[i] = record with { PurchasePrice = vessel.Price, VesselId = vessel.Id };
+                changed = true;
+                restored++;
+                audit?.Add(new RestoredPrice(user.UserId, record.Id, record.Name, vessel.Id, vessel.Price));
+                Log.Info($"Restored the price of {record.Name} ({record.Id}) of {user}: {vessel.Id} at {vessel.Price}.");
+            }
+
+            if (changed)
+                SaveIndex(user, index);
+        }
+
+        return restored;
     }
 
     private void SaveIndex(NetUserId user, List<SavedShipRecord> index)

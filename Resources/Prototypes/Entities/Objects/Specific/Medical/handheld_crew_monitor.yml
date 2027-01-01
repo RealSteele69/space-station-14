@@ -39,6 +39,7 @@
     range: 500
   - type: StationLimitedNetwork
   - type: StationTracker
+  - type: LongRangeSensorLink # Claw Command - keeps its feed on Lavaland, ships and far out in space
   - type: StaticPrice
     price: 500
   - type: Tag

@@ -47,3 +47,4 @@ loadout-group-barkeep-weapon = Bar defence
 # Claw Command - PointsCostLoadoutEffect has no message shipped upstream; the service weapons are
 # this fork's first use of the points system, so without this the UI shows the raw key.
 loadout-group-points-insufficient = Not enough points left for this.
+cc-loadout-group-salvage-radio = Handheld Radio

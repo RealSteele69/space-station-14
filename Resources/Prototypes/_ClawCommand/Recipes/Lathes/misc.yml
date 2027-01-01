@@ -4,3 +4,13 @@
   completetime: 4
   materials:
     Steel: 250
+
+# Handheld walkie-talkie, printable at the autolathe.
+- type: latheRecipe
+  id: ToolRadioHandheld
+  result: RadioHandheld
+  completetime: 3.5
+  materials:
+    Glass: 50
+    Steel: 100
+    Plastic: 50

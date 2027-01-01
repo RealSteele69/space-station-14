@@ -35,6 +35,7 @@
     ClothingHeadHatSurgcapCybersun: 2 # Claw Command - Delta-V surg cap
     ClothingHandsMedicWarmers: 1 # Claw Command - Floof
     ClothingUnderSocksMedic: 1 # Claw Command - Floof
+    RadioHandheldMedical: 2 # Claw Command - department handheld radio
   contrabandInventory:
     ClothingUniformJumpskirtOfLife: 1
     ToyFigurineMedicalDoctor: 1

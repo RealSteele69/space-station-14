@@ -15,5 +15,6 @@
     ClothingShoesBootsWinterChef: 2 # Claw Command - Delta-V departmental winter boots
     ClothingHandsChefWarmers: 2 # Claw Command - Floof
     ClothingUnderSocksChef: 2 # Claw Command - Floof
+    RadioHandheldService: 1 # Claw Command - department handheld radio
   contrabandInventory:
     ToyFigurineChef: 1

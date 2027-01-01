@@ -18,6 +18,7 @@
     ClothingShoesBootsWinterEngi: 2
     ClothingHandsEngiWarmers: 1 # Claw Command - Floof
     ClothingUnderSocksEngi: 1 # Claw Command - Floof
+    RadioHandheldEngineering: 2 # Claw Command - department handheld radio
   contrabandInventory:
     ToyFigurineEngineer: 1
     ToyFigurineChiefEngineer: 1

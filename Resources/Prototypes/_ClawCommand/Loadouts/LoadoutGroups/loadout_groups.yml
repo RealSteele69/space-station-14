@@ -463,3 +463,12 @@
   - Glasses
   - GlassesJamjar
   - GlassesJensen
+
+# Salvage can bring a walkie-talkie: works without telecomms and from Lavaland.
+- type: loadoutGroup
+  id: CCSalvageRadio
+  name: cc-loadout-group-salvage-radio
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - LoadoutSalvageRadioHandheld

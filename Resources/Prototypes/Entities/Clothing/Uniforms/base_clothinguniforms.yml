@@ -57,6 +57,7 @@
     range: 1200
   - type: StationLimitedNetwork
   - type: StationTracker
+  - type: LongRangeSensorLink # Claw Command - reports from Lavaland, ships and open space
 
 - type: entity
   abstract: true

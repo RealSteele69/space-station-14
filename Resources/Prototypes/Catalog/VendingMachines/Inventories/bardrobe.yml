@@ -19,5 +19,6 @@
     ClothingEyesGlassesSunglasses: 2
     ClothingUnderSocksBartender: 3 # Claw Command - Floof departmental socks
     ClothingHandsBartenderWarmers: 3 # Claw Command - Floof departmental warmers
+    RadioHandheldService: 1 # Claw Command - department handheld radio
   contrabandInventory:
     ToyFigurineBartender: 1

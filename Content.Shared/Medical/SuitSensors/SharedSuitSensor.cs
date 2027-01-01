@@ -40,6 +40,12 @@ public partial struct SuitSensorStatus : IEquatable<SuitSensorStatus>
     public float? DamagePercentage => TotalDamageThreshold == null || TotalDamage == null ? null : TotalDamage / (float) TotalDamageThreshold;
     public NetCoordinates? Coordinates;
 
+    /// <summary>
+    /// Claw Command: where the wearer is when away from the station (a ship, Lavaland, open space).
+    /// Only sent with coordinates. Null while on the station.
+    /// </summary>
+    public string? Location;
+
     public bool Equals(SuitSensorStatus other)
     {
         return Timestamp.Equals(other.Timestamp)
@@ -51,7 +57,8 @@ public partial struct SuitSensorStatus : IEquatable<SuitSensorStatus>
                && IsAlive == other.IsAlive
                && TotalDamage == other.TotalDamage
                && TotalDamageThreshold == other.TotalDamageThreshold
-               && Nullable.Equals(Coordinates, other.Coordinates);
+               && Nullable.Equals(Coordinates, other.Coordinates)
+               && Location == other.Location; // Claw Command
     }
 
     public override bool Equals(object? obj)
@@ -72,6 +79,7 @@ public partial struct SuitSensorStatus : IEquatable<SuitSensorStatus>
         hashCode.Add(TotalDamage);
         hashCode.Add(TotalDamageThreshold);
         hashCode.Add(Coordinates);
+        hashCode.Add(Location); // Claw Command
         return hashCode.ToHashCode();
     }
 

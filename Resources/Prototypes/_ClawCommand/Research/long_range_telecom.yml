@@ -1,0 +1,17 @@
+# Long Range Communications: once researched on a station research server, headsets and borg radios
+# reach across maps (station, Lavaland, expedition planets) whenever the sender's map has a working
+# telecom server. Handheld radios and intercoms already cross maps without it.
+- type: technology
+  id: LongRangeTelecom
+  name: research-technology-longrange-telecom
+  icon:
+    sprite: Objects/Devices/station_beacon.rsi
+    state: icon
+  discipline: Industrial
+  tier: 1
+  cost: 7500
+  position: 2,2
+  technologyPrerequisites:
+  - SpaceScanning
+  genericUnlocks:
+  - unlockDescription: research-technology-longrange-telecom-unlock

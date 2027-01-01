@@ -40,6 +40,7 @@
   - type: StationLimitedNetwork
   - type: StationTracker
     examinable: true
+  - type: LongRangeSensorLink # Claw Command - hears sensors and feeds monitors on any map, at any distance
   - type: ApcPowerReceiver
     powerLoad: 200
   - type: ExtensionCableReceiver

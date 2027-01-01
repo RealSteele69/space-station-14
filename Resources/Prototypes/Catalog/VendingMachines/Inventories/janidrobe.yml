@@ -13,6 +13,7 @@
     ClothingShoesBootsWinterJani: 2 # Claw Command - Delta-V departmental winter boots
     ClothingHandsJanitorWarmers: 1 # Claw Command - Floof
     ClothingUnderSocksJanitor: 1 # Claw Command - Floof
+    RadioHandheldService: 1 # Claw Command - department handheld radio
   contrabandInventory:
     ToyFigurineJanitor: 1
   emaggedInventory:

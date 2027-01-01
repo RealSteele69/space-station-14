@@ -1,6 +1,12 @@
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
+using Content.Shared.Station.Systems; // Claw Command
+using Content.Shared._ClawCommand.Radio; // Claw Command
+using Content.Shared.Research.Components; // Claw Command
+using Content.Shared.DeviceNetwork; // Claw Command
+using Content.Shared.Research.Prototypes; // Claw Command
+using Robust.Shared.Prototypes; // Claw Command
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Radio;
@@ -25,6 +31,14 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
+    [Dependency] private TunableRadioSystem _tunable = default!; // Claw Command
+    [Dependency] private StationSystem _station = default!; // Claw Command
+
+    /// <summary>
+    /// Claw Command: once a station research server has this, headsets and borg radios reach across maps
+    /// (station, Lavaland, expedition planets) as long as the sender's map has a working telecom server.
+    /// </summary>
+    private static readonly ProtoId<TechnologyPrototype> LongRangeTelecomTech = "LongRangeTelecom";
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -74,12 +88,15 @@ public sealed partial class RadioSystem : SharedRadioSystem
             ? FormattedMessage.EscapeText(message)
             : message;
 
+        // Claw Command: the frequency this message goes out on (a tuned handheld radio's own, otherwise the channel's)
+        var frequency = _tunable.GetFrequency(radioSource, channel);
+
         var wrappedMessage = Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("fontType", speech.FontId),
             ("fontSize", speech.FontSize),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-            ("channel", $"\\[{channel.LocalizedName}\\]"),
+            ("channel", $"\\[{ChannelLabel(channel, frequency)}\\]"), // Claw Command - frequency label
             ("name", name),
             ("message", content));
 
@@ -101,6 +118,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
         var sourceMapId = Transform(radioSource).MapID;
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        Dictionary<MapId, bool>? relayServers = null; // Claw Command
+        bool? longRangeTelecom = null; // Claw Command
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
@@ -112,8 +131,36 @@ public sealed partial class RadioSystem : SharedRadioSystem
                     continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            // Claw Command: a radio tuned to its own frequency only hears that frequency, and a radio left on
+            // the channel frequency doesn't hear radios tuned away from it. Admin ghosts hear everything.
+            if (!radio.GlobalReceive && !radio.ReceiveAllChannels && _tunable.GetFrequency(receiver, channel) != frequency)
                 continue;
+
+            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            {
+                // Claw Command start: crossing to another map (station <-> Lavaland, expedition planets).
+                // - Handheld radios and intercoms need no telecom server, so they reach and hear every map.
+                // - Long Range Communications research lets anything the sender's telecom server carries cross.
+                // - Otherwise telecom servers relay the channel when both maps have a powered server holding it;
+                //   knocking out either server cuts the link.
+                if (!sourceServerExempt && !_exemptQuery.HasComp(receiver))
+                {
+                    longRangeTelecom ??= IsLongRangeTelecomResearched();
+                    if (!longRangeTelecom.Value)
+                    {
+                        relayServers ??= new Dictionary<MapId, bool>();
+                        if (!relayServers.TryGetValue(transform.MapID, out var receiverHasServer))
+                        {
+                            receiverHasServer = HasActiveServer(transform.MapID, channel.ID);
+                            relayServers[transform.MapID] = receiverHasServer;
+                        }
+
+                        if (!hasActiveServer || !receiverHasServer)
+                            continue;
+                    }
+                }
+                // Claw Command end
+            }
 
             // don't need telecom server for long range channels or handheld radios and intercoms
             var needServer = !channel.LongRange && !sourceServerExempt;
@@ -138,6 +185,37 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         _replay.RecordServerMessage(chat);
         _messages.Remove(message);
+    }
+
+    /// <summary>
+    /// Claw Command: the channel tag in chat. Walkie-talkie channels show the frequency; a radio tuned away
+    /// from a department channel shows both, e.g. "Medical 152.5".
+    /// </summary>
+    private static string ChannelLabel(RadioChannelPrototype channel, DeviceFrequency frequency)
+    {
+        if (channel.ShowFrequency)
+            return frequency.ToString();
+
+        if (frequency == channel.Frequency)
+            return channel.LocalizedName;
+
+        return Loc.GetString("tunable-radio-chat-channel", ("channel", channel.LocalizedName), ("frequency", frequency.ToString()));
+    }
+
+    /// <summary>
+    /// Claw Command: whether a research server that belongs to a station has Long Range Communications.
+    /// Research servers on player ships or ruins don't count.
+    /// </summary>
+    private bool IsLongRangeTelecomResearched()
+    {
+        var query = EntityQueryEnumerator<ResearchServerComponent, TechnologyDatabaseComponent>();
+        while (query.MoveNext(out var uid, out _, out var database))
+        {
+            if (database.UnlockedTechnologies.Contains(LongRangeTelecomTech) && _station.GetOwningStation(uid) != null)
+                return true;
+        }
+
+        return false;
     }
 
     /// <inheritdoc cref="TelecomServerComponent"/>

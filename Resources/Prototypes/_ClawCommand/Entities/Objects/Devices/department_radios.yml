@@ -1,0 +1,105 @@
+# Department handheld radios. Like the security radio, each one talks on its department channel.
+# Handheld radios need no telecom server and reach every map (station, Lavaland, expeditions), and
+# can be tuned to a private frequency in the radio window.
+
+- type: entity
+  parent: [ RadioHandheld, BaseMedicalContraband ]
+  id: RadioHandheldMedical
+  name: medical radio
+  description: A handy handheld radio on the medical channel. Works without telecomms, even on Lavaland.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Medical
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Medical
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/medical.rsi
+  - type: Item
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/medical.rsi
+
+- type: entity
+  parent: [ RadioHandheld, BaseEngineeringContraband ]
+  id: RadioHandheldEngineering
+  name: engineering radio
+  description: A handy handheld radio on the engineering channel. Works without telecomms, even on Lavaland.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Engineering
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Engineering
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/engineering.rsi
+  - type: Item
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/engineering.rsi
+
+- type: entity
+  parent: [ RadioHandheld, BaseScienceContraband ]
+  id: RadioHandheldScience
+  name: science radio
+  description: A handy handheld radio on the science channel. Works without telecomms, even on Lavaland.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Science
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Science
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/science.rsi
+  - type: Item
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/science.rsi
+
+- type: entity
+  parent: [ RadioHandheld, BaseCargoContraband ]
+  id: RadioHandheldSupply
+  name: supply radio
+  description: A handy handheld radio on the supply channel. Works without telecomms, even on Lavaland.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Supply
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Supply
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/supply.rsi
+  - type: Item
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/supply.rsi
+
+- type: entity
+  parent: [ RadioHandheld, BaseServiceContraband ]
+  id: RadioHandheldService
+  name: service radio
+  description: A handy handheld radio on the service channel. Works without telecomms, even on Lavaland.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Service
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Service
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/service.rsi
+  - type: Item
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/service.rsi
+
+- type: entity
+  parent: [ RadioHandheld, BaseCommandContraband ]
+  id: RadioHandheldCommand
+  name: command radio
+  description: A handy handheld radio on the command channel. Works without telecomms, even on Lavaland.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Command
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Command
+  - type: Sprite
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/command.rsi
+  - type: Item
+    sprite: _ClawCommand/Objects/Devices/DepartmentRadios/command.rsi

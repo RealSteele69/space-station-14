@@ -14,5 +14,6 @@
     ClothingOuterWinterAtmos: 2
     ClothingNeckScarfStripedLightBlue: 3
     ClothingShoesBootsWinterAtmos: 2 # Claw Command - Delta-V departmental winter boots
+    RadioHandheldEngineering: 1 # Claw Command - department handheld radio
   contrabandInventory:
     ToyFigurineAtmosTech: 1

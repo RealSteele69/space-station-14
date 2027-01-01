@@ -7,9 +7,20 @@
   - type: TelecomExempt
   - type: RadioMicrophone
     broadcastChannel: Handheld
+    toggleOnInteract: false # Claw Command - mic/speaker are buttons in the radio window
   - type: RadioSpeaker
+    toggleOnInteract: false # Claw Command
     channels:
     - Handheld
+  # Claw Command start - tunable frequency, radio window
+  - type: TunableRadio
+  - type: ActivatableUI
+    key: enum.TunableRadioUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.TunableRadioUiKey.Key:
+        type: TunableRadioBoundUserInterface
+  # Claw Command end
   - type: Speech
     speechVerb: Robotic
   - type: Sprite

@@ -506,3 +506,9 @@
   storage:
     back:
     - MobWhimperletLoadoutPet
+
+- type: loadout
+  id: LoadoutSalvageRadioHandheld
+  storage:
+    back:
+    - RadioHandheld

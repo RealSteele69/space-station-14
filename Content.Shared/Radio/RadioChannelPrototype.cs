@@ -47,4 +47,11 @@ public sealed partial class RadioChannelPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool LongRange;
+
+    /// <summary>
+    /// Claw Command: chat shows the message's frequency instead of the channel name, as on the handheld
+    /// walkie-talkie channel where every radio can be tuned to its own frequency.
+    /// </summary>
+    [DataField]
+    public bool ShowFrequency;
 }

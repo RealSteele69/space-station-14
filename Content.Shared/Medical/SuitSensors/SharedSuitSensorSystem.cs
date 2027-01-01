@@ -1,4 +1,6 @@
+using System.Diagnostics.CodeAnalysis; // Claw Command
 using System.Numerics;
+using Content.Shared._ClawCommand.Medical; // Claw Command
 using Content.Shared.Access.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Clothing;
@@ -39,6 +41,7 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
 
     [Dependency] private EntityQuery<SuitSensorComponent> _sensorQuery = default!;
+    [Dependency] private EntityQuery<LongRangeSensorLinkComponent> _longRangeQuery = default!; // Claw Command
 
     public override void Initialize()
     {
@@ -67,7 +70,19 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
         if (!sensor.Comp.StationId.HasValue && Transform(sensor.Owner).GridUid == null)
             return false;
 
-        sensor.Comp.StationId = _stationSystem.GetOwningStation(sensor.Owner);
+        // Claw Command start: a long-range sensor keeps reporting to its station while away from every
+        // station (Lavaland, player ships, open space) instead of dropping off the crew monitor.
+        var owningStation = _stationSystem.GetOwningStation(sensor.Owner);
+        if (owningStation == null
+            && sensor.Comp.StationId is { } homeStation
+            && _longRangeQuery.HasComp(sensor.Owner)
+            && !TerminatingOrDeleted(homeStation))
+        {
+            return true;
+        }
+
+        sensor.Comp.StationId = owningStation;
+        // Claw Command end
         Dirty(sensor);
         return sensor.Comp.StationId.HasValue;
     }
@@ -362,8 +377,11 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
         var sensor = ent.Comp1;
         var transform = ent.Comp2;
 
+        // Claw Command: a long-range sensor also reports from open space, off any grid
+        var longRange = _longRangeQuery.HasComp(ent.Owner);
+
         // check if sensor is enabled and worn by user
-        if (sensor.Mode == SuitSensorMode.SensorOff || sensor.User == null || !HasComp<MobStateComponent>(sensor.User) || transform.GridUid == null)
+        if (sensor.Mode == SuitSensorMode.SensorOff || sensor.User == null || !HasComp<MobStateComponent>(sensor.User) || transform.GridUid == null && !longRange)
             return null;
 
         // try to get mobs id from ID slot
@@ -415,6 +433,16 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
                 status.TotalDamageThreshold = totalDamageThreshold;
                 EntityCoordinates coordinates;
 
+                // Claw Command start: away from the station the grid is usually unknown to the monitor's
+                // client, so send map coordinates and name the place instead
+                if (longRange && TryGetAwayPlace(sensor, transform, out var place))
+                {
+                    status.Location = place;
+                    coordinates = transform.MapUid != null
+                        ? new EntityCoordinates(transform.MapUid.Value, _transform.GetWorldPosition(transform))
+                        : EntityCoordinates.Invalid;
+                }
+                else // Claw Command end
                 if (transform.GridUid != null)
                 {
                     coordinates = new EntityCoordinates(transform.GridUid.Value,
@@ -436,5 +464,28 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
         }
 
         return status;
+    }
+
+    /// <summary>
+    /// Claw Command: names where a long-range sensor is when it is away from its station: the grid it is on
+    /// (a ship, a Lavaland outpost, Lavaland itself) or open space.
+    /// Returns false while it is on one of its station's grids on the station's map.
+    /// </summary>
+    private bool TryGetAwayPlace(SuitSensorComponent sensor, TransformComponent xform, [NotNullWhen(true)] out string? place)
+    {
+        place = null;
+        if (sensor.StationId is not { } station)
+            return false;
+
+        var onStationGrid = xform.GridUid is { } grid && _stationSystem.GetOwningStation(grid) == station;
+        var stationGrid = _stationSystem.GetLargestGrid(station);
+        var onStationMap = stationGrid != null && Transform(stationGrid.Value).MapID == xform.MapID;
+        if (onStationGrid && onStationMap)
+            return false;
+
+        place = xform.GridUid is { } awayGrid
+            ? Name(awayGrid)
+            : Loc.GetString("suit-sensor-location-open-space");
+        return true;
     }
 }

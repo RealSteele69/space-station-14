@@ -91,6 +91,7 @@
     - type: StationTracker
     - type: WirelessNetwork
       range: 500
+    - type: LongRangeSensorLink # Claw Command - reports from Lavaland, ships and open space
 
 #Traitor implants
 

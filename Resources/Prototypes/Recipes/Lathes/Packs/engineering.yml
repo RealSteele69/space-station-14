@@ -23,6 +23,7 @@
   - ClothingHeadHatWelding
   - ClothingHeadHatCone
   - Binoculars
+  - ToolRadioHandheld # Claw Command - handheld walkie-talkie
 
 - type: latheRecipePack
   id: AtmosStatic

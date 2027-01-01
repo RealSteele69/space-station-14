@@ -18,6 +18,7 @@
     ClothingHandsLogisWarmers: 1 # Claw Command - Floof
     ClothingUnderSocksLogis: 1 # Claw Command - Floof
     MailBag: 2
+    RadioHandheldSupply: 2 # Claw Command - department handheld radio
   contrabandInventory:
     ToyFigurineCargoTech: 1
     ToyFigurineSalvage: 1

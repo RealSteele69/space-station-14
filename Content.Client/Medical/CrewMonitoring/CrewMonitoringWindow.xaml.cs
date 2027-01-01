@@ -180,7 +180,7 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
                 && !sensor.Job.Contains(SearchLineEdit.Text, StringComparison.CurrentCultureIgnoreCase))
                 continue;
 
-            var coordinates = _entManager.GetCoordinates(sensor.Coordinates);
+            var coordinates = ResolveSensorCoordinates(sensor.Coordinates); // Claw Command
 
             // Add a button that will hold a username and other details
             NavMap.LocalizedNames.TryAdd(sensor.SuitSensorUid, sensor.Name + ", " + sensor.Job);
@@ -304,6 +304,18 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
 
             jobContainer.AddChild(jobLabel);
 
+            // Claw Command: where the wearer is when away from the station (a ship, Lavaland, open space)
+            if (!string.IsNullOrEmpty(sensor.Location))
+            {
+                jobContainer.AddChild(new Label()
+                {
+                    Text = Loc.GetString("crew-monitoring-away-location", ("place", sensor.Location)),
+                    FontColorOverride = Color.FromHex("#D9B35B"),
+                    ClipText = true,
+                    Margin = new Thickness(5, 0, 0, 0),
+                });
+            }
+
             // Add user coordinates to the navmap
             if (coordinates != null && NavMap.Visible && _blipTexture != null)
             {
@@ -419,6 +431,26 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
         nextScrollPosition = null;
 
         return false;
+    }
+
+    /// <summary>
+    /// Claw Command: a sensor away from the station can sit on a grid or map this client has never seen
+    /// (Lavaland, a distant ship). Those coordinates count as unknown instead of becoming a broken blip.
+    /// </summary>
+    private EntityCoordinates? ResolveSensorCoordinates(NetCoordinates? netCoordinates)
+    {
+        var coordinates = _entManager.GetCoordinates(netCoordinates);
+        if (coordinates == null || !_entManager.EntityExists(coordinates.Value.EntityId))
+            return null;
+
+        if (NavMap.MapUid is { } shownGrid
+            && _entManager.TryGetComponent<TransformComponent>(shownGrid, out var shownXform)
+            && _transformSystem.GetMapId(coordinates.Value) != shownXform.MapID)
+        {
+            return null;
+        }
+
+        return coordinates;
     }
 
     /// <summary>

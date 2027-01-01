@@ -694,7 +694,7 @@ public sealed class EconomyTab : BoxContainer
             control = button;
         }
 
-        Size(control, column);
+        SizeColumn(control, column);
         _header.AddChild(control);
     }
 
@@ -704,14 +704,14 @@ public sealed class EconomyTab : BoxContainer
         if (color is { } c)
             label.FontColorOverride = c;
 
-        Size(label, column);
+        SizeColumn(label, column);
         return label;
     }
 
     /// <summary>
     /// Gives a header or cell its column's width, so the header and every row line up.
     /// </summary>
-    private static void Size(Control control, int column)
+    private static void SizeColumn(Control control, int column)
     {
         var (_, _, width, stretch) = Columns[column];
         if (width > 0)

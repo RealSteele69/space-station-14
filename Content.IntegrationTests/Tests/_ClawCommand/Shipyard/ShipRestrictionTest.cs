@@ -214,9 +214,9 @@ public sealed class ShipRestrictionTest : GameTest
                 }
 
                 // Contraband: security armour and syndicate gear.
-                Assert.That(restrictions.GetRestriction(protoMan.Index<EntityPrototype>("ClothingOuterArmorBasic")),
+                Assert.That(restrictions.GetRestriction(protoMan.Index(new EntProtoId("ClothingOuterArmorBasic"))),
                     Is.Not.EqualTo(ShipRestriction.None));
-                Assert.That(restrictions.GetRestriction(protoMan.Index<EntityPrototype>("CombatKnife")),
+                Assert.That(restrictions.GetRestriction(protoMan.Index(new EntProtoId("CombatKnife"))),
                     Is.Not.EqualTo(ShipRestriction.None));
             });
         });

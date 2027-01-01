@@ -106,8 +106,11 @@ public sealed partial class TunableRadioWindow : FancyWindow
         TunedLabel.FontColorOverride = tunable.Frequency != null ? Color.FromHex("#D9B35B") : null;
         ResetButton.Disabled = tunable.Frequency == null;
 
+        // Copies first: the component's fields are only read here.
+        var min = tunable.MinFrequency;
+        var max = tunable.MaxFrequency;
         HintLabel.Text = Loc.GetString("tunable-radio-hint",
-            ("min", tunable.MinFrequency.ToString()),
-            ("max", tunable.MaxFrequency.ToString()));
+            ("min", min.ToString()),
+            ("max", max.ToString()));
     }
 }

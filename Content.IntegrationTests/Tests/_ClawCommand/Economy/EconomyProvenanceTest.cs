@@ -85,7 +85,7 @@ public sealed class EconomyProvenanceTest : GameTest
             var processor = entMan.SpawnEntity("OreProcessor", map.GridCoords);
             entMan.RemoveComponent<ApcPowerReceiverComponent>(processor);
             var user = entMan.SpawnEntity(null, map.GridCoords);
-            var recipe = protoMan.Index<LatheRecipePrototype>("SheetGlass1");
+            var recipe = protoMan.Index(new ProtoId<LatheRecipePrototype>("SheetGlass1"));
 
             Assert.That(storage.TryInsertMaterialEntity(user, earned, processor), Is.True);
             Assert.That(lathe.TryAddToQueue(processor, recipe, 4), Is.True);
@@ -222,7 +222,7 @@ public sealed class EconomyProvenanceTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            var bounty = protoMan.Index<Content.Shared.Cargo.Prototypes.CargoBountyPrototype>("BountyPrisonUniform");
+            var bounty = protoMan.Index(new ProtoId<Content.Shared.Cargo.Prototypes.CargoBountyPrototype>("BountyPrisonUniform"));
 
             var found = new HashSet<EntityUid>();
             for (var i = 0; i < 4; i++)
@@ -279,7 +279,7 @@ public sealed class EconomyProvenanceTest : GameTest
             Assert.That(sale.GetSaleValue(spawned, sale.BeginAppraisal(map.Grid)), Is.EqualTo(0));
 
             // Nor does it fill a bounty.
-            var bounty = protoMan.Index<Content.Shared.Cargo.Prototypes.CargoBountyPrototype>("BountyPrisonUniform");
+            var bounty = protoMan.Index(new ProtoId<Content.Shared.Cargo.Prototypes.CargoBountyPrototype>("BountyPrisonUniform"));
             var uniforms = new HashSet<EntityUid>();
             for (var i = 0; i < 4; i++)
             {

@@ -1543,7 +1543,12 @@ public sealed partial class IntimacyWindow : FancyWindow
     private ProtoId<IntimacyVoicePrototype>? TurnVoice(IntimacyUiState state)
     {
         if (_soundMode == SoundMode.Pick && _soundPick is { } pick)
-            return state.Voices.Any(v => v.Voice == pick) ? pick : null;
+        {
+            if (state.Voices.Any(v => v.Voice == pick))
+                return pick;
+
+            return null;
+        }
 
         if (_soundMode != SoundMode.Vary || state.Voices.Count == 0)
             return null;

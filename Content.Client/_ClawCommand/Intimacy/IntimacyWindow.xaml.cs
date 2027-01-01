@@ -12,6 +12,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
 namespace Content.Client._ClawCommand.Intimacy;
@@ -19,9 +20,11 @@ namespace Content.Client._ClawCommand.Intimacy;
 /// <summary>
 ///     Claw Command - the intimacy panel. One window for everyone the player has it open on: their portraits along the
 ///     top, the one picked shown large on the left (their body is how a part is picked: names appear near the mouse),
-///     and on the right your own stance and mood, whose turn it is, and your turn as three steps: a sound (or none),
-///     one thing to do (Touch, Keep going, Climax, Together, Group, or just taking a moment) and confirming it, which
-///     sends it all as one turn. Under it, "happening now": the scene and everyone's last turn in full sentences.
+///     and on the right your own stance and mood, whose turn it is, and the turn bar: a sound (or none) and one thing
+///     to do (Touch, Keep going, Climax, Together, Group, or just taking a moment), sent as one turn with Confirm. Both
+///     stay picked from one turn to the next, so carrying on is a single click, and the next turn can be put together
+///     (and readied, to go by itself) while someone else takes theirs. Under it, "happening now": the scene and
+///     everyone's last turn in full sentences.
 ///     Section colours carry the meaning; descriptions live in tooltips. Everything shown comes from the server's
 ///     <see cref="IntimacyUiState"/> (one per partner); every button only asks the server, which checks it again.
 /// </summary>
@@ -31,6 +34,7 @@ public sealed partial class IntimacyWindow : FancyWindow
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private static readonly Color LogColor = Color.FromHex("#FFC2DD");
     private static readonly Color AcceptTint = Color.FromHex("#7BE39A");
@@ -61,12 +65,9 @@ public sealed partial class IntimacyWindow : FancyWindow
 
     private readonly IntimacyIconButton _stopButton;
     private readonly IntimacyIconButton _leaveButton;
-    private readonly IntimacyIconButton _waitLeaveButton;
     private readonly IntimacyIconButton _skipButton;
-    private readonly IntimacyIconButton _quietButton;
     private readonly IntimacyIconButton _keepGoingButton;
-    private readonly IntimacyIconButton _confirmButton;
-    private readonly IntimacyIconButton _backButton;
+    private readonly IntimacyIconButton _sendButton;
     private readonly IntimacyIconButton _savourButton;
     private readonly IntimacyIconButton _acceptButton;
     private readonly IntimacyIconButton _declineButton;
@@ -103,21 +104,36 @@ public sealed partial class IntimacyWindow : FancyWindow
     #region Turn draft
 
     /// <summary>
-    ///     The step of the player's own turn on show.
-    /// </summary>
-    private TurnStep _step = TurnStep.Sound;
-
-    /// <summary>
-    ///     The turn the draft belongs to (<see cref="IntimacyTurnState.Number"/>): a new one starts over.
+    ///     The last turn of the player's own that was started (<see cref="IntimacyTurnState.Number"/>).
     /// </summary>
     private int _draftTurn = -1;
 
     /// <summary>
-    ///     A sound (or staying quiet) was picked.
+    ///     The last turn seen at all, anyone's: when it changes, the turn moved on.
     /// </summary>
-    private bool _voicePicked;
+    private int _seenTurn = -1;
 
-    private ProtoId<IntimacyVoicePrototype>? _draftVoice;
+    /// <summary>
+    ///     The sound made on each turn. It stays picked until it's changed.
+    /// </summary>
+    private SoundMode _soundMode = SoundMode.Quiet;
+
+    /// <summary>
+    ///     The sound picked, with <see cref="SoundMode.Pick"/>.
+    /// </summary>
+    private ProtoId<IntimacyVoicePrototype>? _soundPick;
+
+    /// <summary>
+    ///     The sound <see cref="SoundMode.Vary"/> made last, so the next one is a different one.
+    /// </summary>
+    private ProtoId<IntimacyVoicePrototype>? _lastVaried;
+
+    /// <summary>
+    ///     The sounds in the dropdown, after Quiet and Vary.
+    /// </summary>
+    private readonly List<ProtoId<IntimacyVoicePrototype>> _soundIds = new();
+
+    private string _soundSignature = string.Empty;
 
     /// <summary>
     ///     Something to do was picked (null <see cref="_draftAction"/>: just taking a moment).
@@ -127,19 +143,54 @@ public sealed partial class IntimacyWindow : FancyWindow
     private BoundUserInterfaceMessage? _draftAction;
 
     /// <summary>
-    ///     What the picked thing is, in words, for the confirm step.
+    ///     What the picked thing is, in words, for the turn bar.
     /// </summary>
     private string _draftText = string.Empty;
+
+    /// <summary>
+    ///     Which choice it is ("act|zone|action", "move", "finish|id"...): the button it came from is lit, and clicking
+    ///     it again on one's turn takes the turn.
+    /// </summary>
+    private string _draftKey = string.Empty;
 
     /// <summary>
     ///     Whose panel the turn goes through: the partner it was picked for.
     /// </summary>
     private EntityUid? _draftPartner;
 
+    private DraftOrigin _draftOrigin;
+
+    /// <summary>
+    ///     Planned on someone else's turn and readied: it goes by itself the moment the turn is the player's.
+    /// </summary>
+    private bool _ready;
+
+    /// <summary>
+    ///     The player's turn just came: it's started on the next update, once every partner's state of that tick is in
+    ///     (what's planned is checked against all of them).
+    /// </summary>
+    private bool _turnStartDue;
+
     /// <summary>
     ///     Sent, waiting to hear back: Confirm stays off until the next state.
     /// </summary>
     private bool _sent;
+
+    /// <summary>
+    ///     The turn something was last sent on; once the turn moves past it, it went through.
+    /// </summary>
+    private int _sentTurn = -1;
+
+    /// <summary>
+    ///     What was sent is done once (a suggestion, a climax): it isn't kept for the next turn.
+    /// </summary>
+    private bool _sentOneShot;
+
+    /// <summary>
+    ///     A line under the turn bar about something that happened to the plan (it had to be dropped). Null: the
+    ///     usual hint.
+    /// </summary>
+    private string? _turnNote;
 
     // Keep going: what's picked on the meters (null: as it is).
     private IntimacyPace? _movePace;
@@ -151,11 +202,39 @@ public sealed partial class IntimacyWindow : FancyWindow
     /// </summary>
     private IntimacyMeans? _means;
 
-    private enum TurnStep : byte
+    private enum SoundMode : byte
     {
-        Sound,
-        Do,
-        Confirm,
+        Quiet,
+        Vary,
+        Pick,
+    }
+
+    /// <summary>
+    ///     Where the turn in the bar came from.
+    /// </summary>
+    private enum DraftOrigin : byte
+    {
+        None,
+
+        /// <summary>
+        ///     Picked on the player's own turn.
+        /// </summary>
+        Picked,
+
+        /// <summary>
+        ///     Picked ahead, on someone else's turn.
+        /// </summary>
+        Planned,
+
+        /// <summary>
+        ///     The player's last turn, kept to do again.
+        /// </summary>
+        Carried,
+
+        /// <summary>
+        ///     Nothing was picked: keeping what's going on going.
+        /// </summary>
+        Suggested,
     }
 
     #endregion
@@ -185,7 +264,6 @@ public sealed partial class IntimacyWindow : FancyWindow
     private string _zoneSignature = string.Empty;
     private string _positionSignature = string.Empty;
     private string _activitySignature = string.Empty;
-    private string _voiceSignature = string.Empty;
     private string _stripSignature = string.Empty;
     private string _groupSignature = string.Empty;
     private string _nowSignature = string.Empty;
@@ -225,7 +303,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         _savourButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
         _savourButton.TextLabel.Align = Label.AlignMode.Center;
         _savourButton.MinHeight = 30;
-        _savourButton.OnPressed += _ => Draft(null, Loc.GetString("intimacy-ui-draft-savour"));
+        _savourButton.OnPressed += _ => Draft(null, Loc.GetString("intimacy-ui-draft-savour"), SavourKey);
         TabBar.AddChild(_savourButton);
 
         StyleLabels();
@@ -239,45 +317,44 @@ public sealed partial class IntimacyWindow : FancyWindow
         TogetherBox.Text = Loc.GetString("intimacy-ui-together");
         TogetherBox.ToolTip = Loc.GetString("intimacy-ui-together-tooltip");
 
+        // A finish already picked follows the box: asking them to come along or not.
+        TogetherBox.OnToggled += _ =>
+        {
+            if (_draftAction is IntimacyClimaxMessage { Finish: { } finish } && _draftPartner == _selectedPartner)
+                DraftFinish(finish, confirmOnRepeat: false);
+        };
+
         _leaveButton = IntimacyStyle.Button("↩", Loc.GetString("intimacy-ui-leave-position"), Loc.GetString("intimacy-ui-anytime-tooltip"),
             IntimacyStyle.Positions, expand: false, iconSize: 16, fontSize: 11);
         _leaveButton.OnPressed += _ => SendToSelected(new IntimacyLeavePositionMessage());
         LeaveHolder.AddChild(_leaveButton);
-
-        // While someone else takes their turn: easing out still works (stopping is on the running strip).
-        _waitLeaveButton = IntimacyStyle.Button("↩", Loc.GetString("intimacy-ui-leave-position"), Loc.GetString("intimacy-ui-anytime-tooltip"),
-            IntimacyStyle.Positions, expand: false, iconSize: 16, fontSize: 11);
-        _waitLeaveButton.OnPressed += _ => SendToSelected(new IntimacyLeavePositionMessage());
-        WaitButtons.AddChild(_waitLeaveButton);
 
         _skipButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-skip-turn"), Loc.GetString("intimacy-ui-skip-turn-tooltip"),
             IntimacyStyle.Ask, expand: false, fontSize: 11);
         _skipButton.OnPressed += _ => SendToSelected(new IntimacySkipTurnMessage());
         SkipHolder.AddChild(_skipButton);
 
-        // Step 1: no sound is a choice as well.
-        _quietButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-stay-quiet"), Loc.GetString("intimacy-ui-stay-quiet-tooltip"),
-            IntimacyStyle.Neutral, expand: false, fontSize: 12);
-        _quietButton.MinWidth = 140;
-        _quietButton.TextLabel.Align = Label.AlignMode.Center;
-        _quietButton.OnPressed += _ => PickVoice(null);
-        SoundButtons.AddChild(_quietButton);
-
-        // Keep going: the meters pick, this button takes it.
-        _keepGoingButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-keep-going"), null, IntimacyStyle.Together, expand: false, fontSize: 13);
+        // Keep going as it is (or as picked on the meters, which pick it by themselves); pressed again, it's done.
+        _keepGoingButton = IntimacyStyle.Button(null, Loc.GetString("intimacy-ui-keep-going"), Loc.GetString("intimacy-ui-keep-going-tooltip"),
+            IntimacyStyle.Together, expand: false, fontSize: 13);
         _keepGoingButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
         _keepGoingButton.MinWidth = 180;
         _keepGoingButton.TextLabel.Align = Label.AlignMode.Center;
         _keepGoingButton.OnPressed += _ => DraftMove();
         MoveButtons.AddChild(_keepGoingButton);
 
-        // Step 3.
-        _backButton = AnswerButton("intimacy-ui-turn-back", IntimacyStyle.Neutral, 0.45f, () => GoStep(TurnStep.Do));
-        _confirmButton = AnswerButton("intimacy-ui-turn-confirm", AcceptTint, 0.6f, ConfirmTurn);
-        _confirmButton.MinWidth = 180;
-        _confirmButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
-        ConfirmButtons.AddChild(_backButton);
-        ConfirmButtons.AddChild(_confirmButton);
+        // The sound: picked once, made every turn until it's changed. Vary makes a different one each turn.
+        SoundOption.Prefix = Loc.GetString("intimacy-ui-sound-prefix");
+        SoundOption.ToolTip = Loc.GetString("intimacy-ui-sound-tooltip");
+        SoundOption.OnItemSelected += args => PickSound(args.Id);
+
+        // Confirm on the player's turn; on someone else's, Ready (it goes by itself once the turn is theirs).
+        _sendButton = AnswerButton("intimacy-ui-turn-confirm", AcceptTint, 0.6f, SendPressed);
+        _sendButton.MinWidth = 160;
+        _sendButton.MinHeight = 30;
+        _sendButton.TextLabel.FontOverride = IntimacyStyle.Font(13, bold: true);
+        SendHolder.AddChild(_sendButton);
+        TurnNote.FontOverride = IntimacyStyle.Font(10);
 
         // Questions: Accept and Decline side by side on the right; "always accept" apart on the left, quieter, so it
         // isn't hit by mistake on the way to either.
@@ -348,7 +425,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         TurnButton.AddChild(IntimacyStyle.IconControl("🔄", 18));
         TurnButton.ToolTip = Loc.GetString("intimacy-ui-turn-tooltip");
         TurnButton.OnPressed += _ => Draft(new IntimacyTurnPartnerMessage(), Loc.GetString("intimacy-ui-draft-turn",
-            ("name", _state?.PartnerName ?? string.Empty)));
+            ("name", _state?.PartnerName ?? string.Empty)), TurnKey);
 
         SettingsButton.Label.Visible = false;
         SettingsButton.AddChild(IntimacyStyle.IconControl("⚙", 18));
@@ -361,6 +438,10 @@ public sealed partial class IntimacyWindow : FancyWindow
         {
             _firmness = (IntimacyFirmness) index;
             UpdateFirmness();
+
+            // A touch already picked takes the new firmness.
+            if (_draftAction is IntimacyActMessage act)
+                DraftTouch(_draftPartner, act.Zone, act.Action, confirmOnRepeat: false);
         };
         UpdateFirmness();
 
@@ -373,7 +454,7 @@ public sealed partial class IntimacyWindow : FancyWindow
 
             _moveHold = index == 0;
             _movePace = index > 0 && index - 1 < _paces.Count ? _paces[index - 1] : null;
-            RebuildMove();
+            DraftMove(confirmOnRepeat: false);
         };
 
         DepthHolder.AddChild(_depthMeter);
@@ -382,7 +463,7 @@ public sealed partial class IntimacyWindow : FancyWindow
             if (index < _depths.Count)
                 _moveDepth = _depths[index];
 
-            RebuildMove();
+            DraftMove(confirmOnRepeat: false);
         };
 
         // You: stance and mood as two small dropdowns; what they do on hover.
@@ -499,9 +580,7 @@ public sealed partial class IntimacyWindow : FancyWindow
         PositionsTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-section-positions"), IntimacyStyle.Positions));
         GroupMembersTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-group-members"), IntimacyStyle.Group));
         GroupActivitiesTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-group-activities"), IntimacyStyle.Group));
-        SoundTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-sound-title"), IntimacyStyle.Touch));
         MoveTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-move-title"), IntimacyStyle.Together));
-        ConfirmTitle.AddChild(IntimacyStyle.Header(Loc.GetString("intimacy-ui-confirm-title"), IntimacyStyle.Me));
     }
 
     /// <summary>
@@ -614,6 +693,11 @@ public sealed partial class IntimacyWindow : FancyWindow
     {
         _partners.Remove(partner);
         _states.Remove(partner);
+
+        // A turn picked for them has nobody to go to now.
+        if (_draftPartner == partner)
+            ClearDraft();
+
         if (_selectedPartner == partner)
         {
             _selectedPartner = null;
@@ -627,7 +711,7 @@ public sealed partial class IntimacyWindow : FancyWindow
     private void SelectPartner(EntityUid partner)
     {
         // What was set for the last one doesn't carry over: coming together with them isn't with someone else. A
-        // picked turn stays picked (the confirm step says who it's with).
+        // picked turn stays picked (the turn bar says who it's with).
         if (_selectedPartner != partner)
         {
             TogetherBox.Pressed = false;
@@ -639,9 +723,14 @@ public sealed partial class IntimacyWindow : FancyWindow
         _selectedPartner = partner;
         _selectedZone = null;
         _sideChoice = null;
+
+        // A touch picked for them shows where it was picked.
+        if (_draftAction is IntimacyActMessage act && _draftPartner == partner)
+            _selectedZone = act.Zone;
+
         _body.SetEntity(partner);
         _state = _states.GetValueOrDefault(partner);
-        _zoneSignature = _positionSignature = _activitySignature = _voiceSignature = _nowSignature = string.Empty;
+        _zoneSignature = _positionSignature = _activitySignature = _nowSignature = string.Empty;
         if (_state != null)
             Render();
 
@@ -867,7 +956,6 @@ public sealed partial class IntimacyWindow : FancyWindow
         RebuildZoneSection();
         RebuildPositions();
         RebuildActivities();
-        RebuildVoices();
         RebuildGroup();
         RebuildNow(state);
         UpdateHoverLabel();
@@ -1086,14 +1174,19 @@ public sealed partial class IntimacyWindow : FancyWindow
 
     #region Turn
 
+    private const string SavourKey = "savour";
+    private const string MoveKey = "move";
+    private const string TurnKey = "turn";
+
     /// <summary>
     ///     Whose turn it is (the same in every panel of the group), while connected to the partner shown.
     /// </summary>
     private IntimacyTurnState? CurrentTurn => _state is { Connected: true } ? _state.Turn : null;
 
     /// <summary>
-    ///     Shows whose turn it is and, on the player's own, the step they're at; a new turn starts over at the sound.
-    ///     Someone else's turn shows what still works meanwhile, and the "happening now" card gets the room.
+    ///     Whose turn it is, and the turn bar. What a turn can do is on show on anyone's turn: on someone else's, the
+    ///     player puts their next one together (and may ready it). A turn moving on is noticed here: what was sent
+    ///     went through, and the player's own turn starts from what they planned or did last.
     /// </summary>
     private void UpdateTurn()
     {
@@ -1102,19 +1195,21 @@ public sealed partial class IntimacyWindow : FancyWindow
         if (turn == null)
         {
             ShowStep(WaitStep);
-            SetWaitText(_state is { Connected: false } ? _state.Waiting ?? string.Empty : string.Empty, null);
-            _waitLeaveButton.Visible = false;
+            SetWaitText(_state is { Connected: false } ? _state.Waiting ?? string.Empty : string.Empty);
             SetNowTall(true);
             return;
+        }
+
+        if (turn.Number != _seenTurn)
+        {
+            _seenTurn = turn.Number;
+            TurnMovedOn();
         }
 
         if (turn.Mine && turn.Number != _draftTurn)
         {
             _draftTurn = turn.Number;
-            ResetDraft();
-
-            // Something going on between you: carrying on is the likeliest thing to do.
-            SelectTab(_state?.Running != null ? MoveTab : TouchTab);
+            _turnStartDue = true;
         }
 
         TurnTitle.FontOverride = IntimacyStyle.Font(15, bold: true);
@@ -1128,49 +1223,155 @@ public sealed partial class IntimacyWindow : FancyWindow
         TurnOrderLabel.ToolTip = TurnOrderLabel.Text;
         _skipButton.Visible = turn.CanSkip;
         _skipButton.TextLabel.Text = Loc.GetString("intimacy-ui-skip-turn-name", ("name", turn.Holder));
-        StepBar.Visible = turn.Mine;
 
-        if (!turn.Mine)
+        ShowStep(DoStep);
+        SetNowTall(false);
+        RebuildTurnBar(turn);
+    }
+
+    /// <summary>
+    ///     The turn moved on. If it moved past one the player sent, that went through: something done once (a
+    ///     suggestion, a climax) is let go of, anything else stays picked to do again; the meters go back to showing
+    ///     how it is.
+    /// </summary>
+    private void TurnMovedOn()
+    {
+        if (_sentTurn < 0)
+            return;
+
+        _sentTurn = -1;
+        _ready = false;
+        _movePace = null;
+        _moveDepth = null;
+        _moveHold = false;
+        if (_sentOneShot)
         {
-            ShowStep(WaitStep);
-            SetWaitText(Loc.GetString("intimacy-ui-wait", ("name", turn.Holder)), Loc.GetString("intimacy-ui-wait-meanwhile"));
-            _waitLeaveButton.Visible = _leaveButton.Visible;
-            _waitLeaveButton.TextLabel.Text = _leaveButton.TextLabel.Text;
-            SetNowTall(true);
+            ClearDraft();
+        }
+        else if (_actionPicked)
+        {
+            _draftOrigin = DraftOrigin.Carried;
+        }
+
+        RefreshDraftViews();
+    }
+
+    /// <summary>
+    ///     The player's turn came (run on the next update, with every partner's state in). What they planned stays if it
+    ///     still works (and goes at once if they readied it); what they did last stays to do again (carrying on as it
+    ///     is, not re-making last turn's change of pace); otherwise, with something going on, keeping it going is
+    ///     picked. Anything that doesn't work any more is dropped, and the bar says why.
+    /// </summary>
+    private void StartOwnTurn()
+    {
+        if (CurrentTurn is not { Mine: true })
+            return;
+
+        _turnNote = null;
+        var planned = _draftOrigin == DraftOrigin.Planned;
+        if (_actionPicked && DraftProblem() is { } problem)
+        {
+            if (planned || _ready)
+                _turnNote = Loc.GetString("intimacy-ui-plan-dropped", ("reason", problem));
+
+            ClearDraft();
+            planned = false;
+        }
+        else if (_draftOrigin is DraftOrigin.Carried or DraftOrigin.Suggested && _draftAction is IntimacyMoveMessage)
+        {
+            _movePace = null;
+            _moveDepth = null;
+            _moveHold = false;
+            DraftMove(_draftPartner, confirmOnRepeat: false, origin: _draftOrigin);
+        }
+
+        if (!_actionPicked && _state?.Running != null)
+            DraftMove(_selectedPartner, confirmOnRepeat: false, origin: DraftOrigin.Suggested);
+
+        // Back to where the thing to do is, unless they put it together themselves (they're already where they want).
+        if (!planned)
+            ShowDraftPage();
+
+        var ready = _ready && _actionPicked;
+        _ready = false;
+        if (ready)
+        {
+            ConfirmTurn();
             return;
         }
 
-        SetNowTall(false);
-        RebuildStepBar();
-        switch (_step)
+        RefreshDraftViews();
+    }
+
+    /// <summary>
+    ///     Runs what waited for every partner's state of a tick to be in (called each update by the client system).
+    /// </summary>
+    public void ProcessDue()
+    {
+        if (!_turnStartDue)
+            return;
+
+        _turnStartDue = false;
+        StartOwnTurn();
+    }
+
+    /// <summary>
+    ///     The page the turn in the bar was picked on: the part touched, the meters, the finishes...
+    /// </summary>
+    private void ShowDraftPage()
+    {
+        if (!_actionPicked)
         {
-            case TurnStep.Sound:
-                ShowStep(SoundStep);
+            SelectTabIfShown(_state?.Running != null ? MoveTab : TouchTab);
+            return;
+        }
+
+        switch (_draftAction)
+        {
+            case IntimacyActMessage act:
+                if (_draftPartner == _selectedPartner)
+                {
+                    _selectedZone = act.Zone;
+                    _body.SetSelected(act.Zone);
+                }
+
+                SelectTabIfShown(TouchTab);
                 break;
-            case TurnStep.Do:
-                ShowStep(DoStep);
+            case IntimacyMoveMessage:
+                SelectTabIfShown(MoveTab);
                 break;
-            default:
-                ShowStep(ConfirmStep);
-                RebuildConfirm();
+            case IntimacyClimaxMessage:
+                SelectTabIfShown(ClimaxTab);
+                break;
+            case IntimacyProposePositionMessage:
+            case IntimacyProposeActivityMessage:
+                SelectTabIfShown(TogetherTab);
+                break;
+            case IntimacyGroupActivityMessage:
+            case IntimacyArrangeMessage:
+                SelectTabIfShown(GroupTab);
                 break;
         }
     }
 
-    private void SetWaitText(string text, string? meanwhile)
+    private void SelectTabIfShown(Control tab)
+    {
+        foreach (var (other, button) in _tabButtons)
+        {
+            if (other == tab && button.Visible)
+            {
+                SelectTab(tab);
+                return;
+            }
+        }
+    }
+
+    private void SetWaitText(string text)
     {
         var message = new FormattedMessage();
         message.PushColor(IntimacyStyle.Text);
         message.AddMarkupOrThrow(string.Concat("[bold]", FormattedMessage.EscapeText(text), "[/bold]"));
         message.Pop();
-        if (meanwhile != null)
-        {
-            message.PushNewline();
-            message.PushColor(IntimacyStyle.SubText);
-            message.AddText(meanwhile);
-            message.Pop();
-        }
-
         WaitLabel.SetMessage(message);
     }
 
@@ -1180,7 +1381,7 @@ public sealed partial class IntimacyWindow : FancyWindow
     }
 
     /// <summary>
-    ///     Waiting, the card below takes the room; on one's own turn, the steps do.
+    ///     With no turns yet, the card below takes the room; once there are, what to do does.
     /// </summary>
     private void SetNowTall(bool tall)
     {
@@ -1188,97 +1389,347 @@ public sealed partial class IntimacyWindow : FancyWindow
         Steps.VerticalExpand = !tall;
     }
 
-    private void ResetDraft()
+    /// <summary>
+    ///     The turn bar: the sound, what the turn does (and where it came from: planned, same as last time...), Confirm
+    ///     or Ready, and a line under it that says how it works or what happened to the plan.
+    /// </summary>
+    private void RebuildTurnBar(IntimacyTurnState turn)
     {
-        _step = TurnStep.Sound;
-        _voicePicked = false;
-        _draftVoice = null;
+        RebuildSoundOption();
+
+        var message = new FormattedMessage();
+        if (!_actionPicked)
+        {
+            message.PushColor(IntimacyStyle.Dim);
+            message.AddText(Loc.GetString("intimacy-ui-draft-none"));
+            message.Pop();
+        }
+        else
+        {
+            message.PushColor(IntimacyStyle.Text);
+            message.AddMarkupOrThrow(string.Concat("[bold]", FormattedMessage.EscapeText(_draftText), "[/bold]"));
+            message.Pop();
+
+            var tags = new List<string>(2);
+            switch (_draftOrigin)
+            {
+                case DraftOrigin.Carried:
+                    tags.Add(Loc.GetString("intimacy-ui-draft-tag-carried"));
+                    break;
+                case DraftOrigin.Suggested:
+                    tags.Add(Loc.GetString("intimacy-ui-draft-tag-suggested"));
+                    break;
+                case DraftOrigin.Planned when !turn.Mine:
+                    tags.Add(Loc.GetString("intimacy-ui-draft-tag-planned"));
+                    break;
+            }
+
+            if (_draftPartner is { } partner && _partners.Count > 1 && _states.TryGetValue(partner, out var with))
+                tags.Add(Loc.GetString("intimacy-ui-draft-tag-with", ("name", with.PartnerName)));
+
+            if (tags.Count > 0)
+            {
+                message.PushColor(IntimacyStyle.SubText);
+                message.AddText(string.Concat("  ·  ", string.Join("  ·  ", tags)));
+                message.Pop();
+            }
+        }
+
+        DraftLabel.SetMessage(message);
+
+        if (turn.Mine)
+        {
+            _sendButton.Tint = AcceptTint;
+            _sendButton.Strength = 0.6f;
+            _sendButton.Selected = false;
+            _sendButton.Disabled = _sent || !_actionPicked;
+            _sendButton.TextLabel.Text = Loc.GetString(_sent ? "intimacy-ui-turn-sending" : "intimacy-ui-turn-confirm");
+            _sendButton.ToolTip = Loc.GetString("intimacy-ui-turn-confirm-tooltip");
+        }
+        else
+        {
+            _sendButton.Tint = _ready ? AcceptTint : IntimacyStyle.Ask;
+            _sendButton.Strength = 0.35f;
+            _sendButton.Selected = _ready;
+            _sendButton.Disabled = !_actionPicked;
+            _sendButton.TextLabel.Text = Loc.GetString(_ready ? "intimacy-ui-turn-ready-on" : "intimacy-ui-turn-ready");
+            _sendButton.ToolTip = Loc.GetString("intimacy-ui-turn-ready-tooltip");
+        }
+
+        var warn = _turnNote != null;
+        var note = _turnNote;
+        if (note == null)
+        {
+            if (!turn.Mine)
+            {
+                note = _ready
+                    ? Loc.GetString("intimacy-ui-note-ready")
+                    : Loc.GetString("intimacy-ui-note-plan", ("name", turn.Holder));
+            }
+            else if (!_actionPicked)
+                note = Loc.GetString("intimacy-ui-note-pick");
+            else if (_draftOrigin is DraftOrigin.Carried or DraftOrigin.Suggested)
+                note = Loc.GetString("intimacy-ui-note-carried");
+            else
+                note = Loc.GetString("intimacy-ui-note-confirm");
+        }
+
+        TurnNote.Text = note;
+        TurnNote.ToolTip = note;
+        TurnNote.FontColorOverride = warn ? IntimacyStyle.Ask : IntimacyStyle.SubText;
+    }
+
+    /// <summary>
+    ///     The sound dropdown: Quiet, Vary, then the character's own sounds, with what's picked showing.
+    /// </summary>
+    private void RebuildSoundOption()
+    {
+        var voices = _state?.Voices ?? new List<IntimacyVoiceOption>();
+        var signature = string.Join(',', voices.Select(v => v.Voice.Id));
+        var rebuilt = signature != _soundSignature;
+        if (rebuilt)
+        {
+            _soundSignature = signature;
+            _soundIds.Clear();
+            SoundOption.Clear();
+            SoundOption.AddItem(Loc.GetString("intimacy-ui-sound-quiet"), 0);
+            SoundOption.AddItem(Loc.GetString("intimacy-ui-sound-vary"), 1);
+            foreach (var option in voices)
+            {
+                if (!_proto.TryIndex(option.Voice, out var voice))
+                    continue;
+
+                SoundOption.AddItem(Loc.GetString(voice.Name), _soundIds.Count + 2);
+                _soundIds.Add(option.Voice);
+            }
+        }
+
+        var id = 0;
+        if (_soundMode == SoundMode.Vary)
+            id = 1;
+        else if (_soundMode == SoundMode.Pick && _soundPick != null && _soundIds.IndexOf(_soundPick.Value) >= 0)
+            id = _soundIds.IndexOf(_soundPick.Value) + 2;
+
+        // A rebuilt list shows nothing picked until told.
+        if (rebuilt || SoundOption.SelectedId != id)
+            SoundOption.SelectId(id);
+    }
+
+    private void PickSound(int id)
+    {
+        SoundOption.SelectId(id);
+        switch (id)
+        {
+            case 0:
+                _soundMode = SoundMode.Quiet;
+                break;
+            case 1:
+                _soundMode = SoundMode.Vary;
+                break;
+            default:
+                if (id - 2 >= _soundIds.Count)
+                    return;
+
+                _soundMode = SoundMode.Pick;
+                _soundPick = _soundIds[id - 2];
+                break;
+        }
+    }
+
+    /// <summary>
+    ///     The sound this turn makes: none, the one picked (if the character can still make it), or with Vary any of
+    ///     theirs, not the same as last time.
+    /// </summary>
+    private ProtoId<IntimacyVoicePrototype>? TurnVoice(IntimacyUiState state)
+    {
+        if (_soundMode == SoundMode.Pick && _soundPick is { } pick)
+            return state.Voices.Any(v => v.Voice == pick) ? pick : null;
+
+        if (_soundMode != SoundMode.Vary || state.Voices.Count == 0)
+            return null;
+
+        var choices = state.Voices.Where(v => v.Voice != _lastVaried).ToList();
+        if (choices.Count == 0)
+            choices = state.Voices;
+
+        var varied = _random.Pick(choices).Voice;
+        _lastVaried = varied;
+        return varied;
+    }
+
+    /// <summary>
+    ///     Picks what the turn does (null: nothing, just taking a moment), on anyone's turn: on the player's own it's
+    ///     theirs to confirm, on someone else's it's planned. The same choice picked again on one's own turn takes the
+    ///     turn (unless <paramref name="confirmOnRepeat"/> is off: a meter or a setting changed it).
+    /// </summary>
+    private void Draft(BoundUserInterfaceMessage? action, string text, string key, bool confirmOnRepeat = true,
+        DraftOrigin? origin = null, EntityUid? partner = null)
+    {
+        if (CurrentTurn is not { } turn)
+            return;
+
+        var who = partner ?? _selectedPartner;
+        if (confirmOnRepeat && turn.Mine && !_sent && _actionPicked && key == _draftKey && who == _draftPartner)
+        {
+            ConfirmTurn();
+            return;
+        }
+
+        _draftAction = action;
+        _draftText = text;
+        _draftKey = key;
+        _actionPicked = true;
+        _draftPartner = who;
+        _draftOrigin = origin ?? (turn.Mine ? DraftOrigin.Picked : DraftOrigin.Planned);
+        if (origin == null)
+            _turnNote = null;
+
+        RefreshDraftViews();
+    }
+
+    private void ClearDraft()
+    {
         _actionPicked = false;
         _draftAction = null;
         _draftText = string.Empty;
+        _draftKey = string.Empty;
         _draftPartner = null;
-        _movePace = null;
-        _moveDepth = null;
-        _moveHold = false;
-        _sent = false;
-        RebuildVoices(force: true);
+        _draftOrigin = DraftOrigin.None;
+        _ready = false;
+    }
+
+    /// <summary>
+    ///     Lights the button the turn came from (wherever it is) and shows the turn bar again.
+    /// </summary>
+    private void RefreshDraftViews()
+    {
+        _savourButton.Selected = _actionPicked && _draftKey == SavourKey;
+        RebuildZoneSection();
+        RebuildPositions();
+        RebuildActivities();
         RebuildMove();
-    }
-
-    private void GoStep(TurnStep step)
-    {
-        // Confirming needs something to confirm.
-        if (step == TurnStep.Confirm && !_actionPicked)
-            step = TurnStep.Do;
-
-        _step = step;
-        UpdateTurn();
+        RebuildGroup();
+        if (CurrentTurn is { } turn)
+            RebuildTurnBar(turn);
     }
 
     /// <summary>
-    ///     The three steps, each showing what was picked in it; any of them can be gone back to.
+    ///     Whether the choice the button stands for is the turn in the bar, for the partner shown.
     /// </summary>
-    private void RebuildStepBar()
+    private bool IsDrafted(string key)
     {
-        StepBar.RemoveAllChildren();
-        var voiceName = !_voicePicked
-            ? Loc.GetString("intimacy-ui-step-unpicked")
-            : _draftVoice is { } voiceId && _proto.TryIndex(voiceId, out var voice)
-                ? Loc.GetString(voice.Name)
-                : Loc.GetString("intimacy-ui-stay-quiet");
-
-        StepBar.AddChild(StepChip(TurnStep.Sound, Loc.GetString("intimacy-ui-step-sound", ("picked", voiceName)), IntimacyStyle.Touch));
-        StepBar.AddChild(StepChip(TurnStep.Do, Loc.GetString("intimacy-ui-step-do",
-            ("picked", _actionPicked ? _draftText : Loc.GetString("intimacy-ui-step-unpicked"))), IntimacyStyle.Together));
-        var confirm = StepChip(TurnStep.Confirm, Loc.GetString("intimacy-ui-step-confirm"), IntimacyStyle.Me);
-        confirm.Disabled = !_actionPicked;
-        StepBar.AddChild(confirm);
-    }
-
-    private IntimacyIconButton StepChip(TurnStep step, string text, Color color)
-    {
-        var chip = IntimacyStyle.Button(null, text, text, color, fontSize: 12);
-        chip.MinHeight = 28;
-        chip.Selected = _step == step;
-        chip.OnPressed += _ => GoStep(step);
-        return chip;
+        return _actionPicked && _draftKey == key && _draftPartner == _selectedPartner;
     }
 
     /// <summary>
-    ///     Step 1: a sound, or staying quiet (null). On to what to do, or straight back to confirming if that's picked.
+    ///     Why the turn in the bar can't be done now (its partner gone, the part out of reach, the finish no longer
+    ///     fitting...), going by the latest state; null when it can. The server checks it again either way.
     /// </summary>
-    private void PickVoice(ProtoId<IntimacyVoicePrototype>? voice)
+    private string? DraftProblem()
     {
-        _voicePicked = true;
-        _draftVoice = voice;
-        RebuildVoices(force: true);
-        GoStep(_actionPicked ? TurnStep.Confirm : TurnStep.Do);
+        if (!_actionPicked)
+            return null;
+
+        if (_draftPartner is not { } partner || !_states.TryGetValue(partner, out var state) || !state.Connected)
+            return Loc.GetString("intimacy-ui-plan-gone");
+
+        switch (_draftAction)
+        {
+            case IntimacyActMessage act:
+                var zone = state.Zones.FirstOrDefault(z => z.Zone == act.Zone);
+                var option = zone?.Actions.FirstOrDefault(o => o.Action == act.Action);
+                return option == null ? Loc.GetString("intimacy-ui-plan-out-of-reach") : option.Blocked;
+            case IntimacyMoveMessage:
+                return state.Running == null ? Loc.GetString("intimacy-ui-plan-nothing-running") : null;
+            case IntimacyClimaxMessage climax:
+                if (!state.CanClimax)
+                    return state.ClimaxBlocked ?? Loc.GetString("intimacy-ui-plan-no-finish");
+
+                if (climax.Together && !state.CanClimaxTogether)
+                    return Loc.GetString("intimacy-ui-plan-no-together");
+
+                return climax.Finish is { } finish && state.Finishes.All(f => f.Finish != finish)
+                    ? Loc.GetString("intimacy-ui-plan-no-finish")
+                    : null;
+            case IntimacyProposePositionMessage position:
+                var positionOption = state.Positions.FirstOrDefault(o => o.Position == position.Position);
+                if (positionOption == null)
+                    return Loc.GetString("intimacy-ui-plan-not-offered");
+
+                if (state.Position == position.Position && state.MyRole == position.Role)
+                    return Loc.GetString("intimacy-ui-plan-already");
+
+                return position.Role == IntimacyRoleSlot.A ? positionOption.BlockedA : positionOption.BlockedB;
+            case IntimacyProposeActivityMessage activity:
+                var activityOption = state.Activities.FirstOrDefault(o => o.Activity == activity.Activity && o.Variant == activity.Variant);
+                return activityOption == null ? Loc.GetString("intimacy-ui-plan-not-offered") : activityOption.Blocked;
+            case IntimacyTurnPartnerMessage:
+                return state.CanTurnPartner ? null : Loc.GetString("intimacy-ui-plan-cant-turn");
+            case IntimacyGroupActivityMessage groupActivity:
+                var groupOption = _group?.Activities.FirstOrDefault(o => o.Activity == groupActivity.Activity);
+                return groupOption == null ? Loc.GetString("intimacy-ui-plan-not-offered") : groupOption.Blocked;
+            case IntimacyArrangeMessage arrange:
+                var arrangement = _group?.Arrangements.FirstOrDefault(o => o.Arrangement == arrange.Arrangement);
+                if (arrangement == null)
+                    return Loc.GetString("intimacy-ui-plan-not-offered");
+
+                if (arrangement.Blocked != null)
+                    return arrangement.Blocked;
+
+                return arrangement.Castings.Any(c => c.Cast.SequenceEqual(arrange.Cast)) ? null : Loc.GetString("intimacy-ui-plan-not-offered");
+        }
+
+        return null;
     }
 
     /// <summary>
-    ///     Step 2: what the turn does (null: nothing, just taking a moment), in words for the confirm step. Only on the
-    ///     player's own turn; a sound not picked yet means staying quiet.
+    ///     A touch, in words, with the firmness picked now.
     /// </summary>
-    private void Draft(BoundUserInterfaceMessage? action, string text)
+    private void DraftTouch(EntityUid? partner, ProtoId<IntimacyZonePrototype> zoneId, ProtoId<IntimacyActionPrototype> actionId,
+        bool confirmOnRepeat = true)
     {
-        if (CurrentTurn is not { Mine: true })
+        if ((partner ?? _selectedPartner) is not { } who
+            || !_states.TryGetValue(who, out var state)
+            || state.Zones.FirstOrDefault(z => z.Zone == zoneId) is not { } zone
+            || !_proto.TryIndex(actionId, out var action))
+        {
+            return;
+        }
+
+        var firmness = _firmness;
+        var text = Loc.GetString(action.UsesFirmness ? "intimacy-ui-draft-touch" : "intimacy-ui-draft-touch-plain",
+            ("action", Loc.GetString(action.Name)), ("part", zone.Name), ("name", state.PartnerName),
+            ("firmness", Loc.GetString($"intimacy-firmness-name-{firmness.ToString().ToLowerInvariant()}")));
+        Draft(new IntimacyActMessage(zoneId, actionId, firmness, CurrentIntent()), text, $"act|{zoneId.Id}|{actionId.Id}",
+            confirmOnRepeat, partner: who);
+    }
+
+    /// <summary>
+    ///     A way to finish, alone or asking them to come along (the box above the finishes).
+    /// </summary>
+    private void DraftFinish(ProtoId<IntimacyFinishPrototype> id, bool confirmOnRepeat = true)
+    {
+        var finish = _state?.Finishes.FirstOrDefault(f => f.Finish == id);
+        if (finish == null)
             return;
 
-        _voicePicked = true;
-        _draftAction = action;
-        _draftText = text;
-        _actionPicked = true;
-        _draftPartner = _selectedPartner;
-        GoStep(TurnStep.Confirm);
+        var together = TogetherBox.Pressed;
+        Draft(new IntimacyClimaxMessage(id, together), Loc.GetString(together ? "intimacy-ui-draft-climax-together" : "intimacy-ui-draft-climax",
+            ("finish", finish.Name), ("name", _state?.PartnerName ?? string.Empty)), $"finish|{id.Id}", confirmOnRepeat);
     }
 
     /// <summary>
-    ///     Keep going as picked on the meters: the first one holds still, the others are paces; depth if there is one.
+    ///     Keep going as picked on the meters (as it is, where nothing's picked): the first one holds still, the others
+    ///     are paces; depth if there is one.
     /// </summary>
-    private void DraftMove()
+    private void DraftMove(EntityUid? partner = null, bool confirmOnRepeat = true, DraftOrigin? origin = null)
     {
-        if (_state?.Running is not { } running)
+        if ((partner ?? _selectedPartner) is not { } who
+            || !_states.TryGetValue(who, out var state)
+            || state.Running is not { } running)
+        {
             return;
+        }
 
         var picked = _moveHold || _movePace != null;
         var hold = _moveHold || !picked && running.Held;
@@ -1301,12 +1752,12 @@ public sealed partial class IntimacyWindow : FancyWindow
         if (depth != null && !running.IDecideDepth)
             text = Loc.GetString("intimacy-ui-draft-depth-ask", ("text", text));
 
-        Draft(new IntimacyMoveMessage(pace, depth, hold), text);
+        Draft(new IntimacyMoveMessage(pace, depth, hold), text, MoveKey, confirmOnRepeat, origin, who);
     }
 
     /// <summary>
     ///     The "Keep going" page: holding still or a pace, the depth while a cock is inside one of them, and the button
-    ///     that takes it. What's shown picked is what's going on until something else is picked.
+    ///     that picks it. What's shown picked is what's going on until something else is picked.
     /// </summary>
     private void RebuildMove()
     {
@@ -1353,60 +1804,60 @@ public sealed partial class IntimacyWindow : FancyWindow
 
         MoveHint.Text = Loc.GetString(running.Held ? "intimacy-ui-move-hint-held" : "intimacy-ui-move-hint");
         _keepGoingButton.TextLabel.Text = Loc.GetString(hold ? "intimacy-ui-hold-still" : "intimacy-ui-keep-going");
+        _keepGoingButton.Selected = IsDrafted(MoveKey);
     }
 
     /// <summary>
-    ///     Step 3: the turn in words (the sound, then what it does, and with whom in a group) and Confirm.
+    ///     The button beside the turn: Confirm on the player's turn, Ready (or taking it back) on someone else's.
     /// </summary>
-    private void RebuildConfirm()
+    private void SendPressed()
     {
-        var message = new FormattedMessage();
-        var voiceName = _draftVoice is { } voiceId && _proto.TryIndex(voiceId, out var voice)
-            ? Loc.GetString(voice.Name)
-            : Loc.GetString("intimacy-ui-stay-quiet");
+        if (CurrentTurn is not { } turn)
+            return;
 
-        message.PushColor(IntimacyStyle.Touch);
-        message.AddText(Loc.GetString("intimacy-ui-confirm-sound", ("sound", voiceName)));
-        message.Pop();
-        message.PushNewline();
-        message.PushColor(IntimacyStyle.Text);
-        message.AddMarkupOrThrow(string.Concat("[bold]", FormattedMessage.EscapeText(Loc.GetString("intimacy-ui-confirm-do", ("text", _draftText))), "[/bold]"));
-        message.Pop();
-
-        if (_draftPartner is { } partner && _partners.Count > 1 && _states.TryGetValue(partner, out var with))
+        if (turn.Mine)
         {
-            message.PushNewline();
-            message.PushColor(IntimacyStyle.SubText);
-            message.AddText(Loc.GetString("intimacy-ui-confirm-with", ("name", with.PartnerName)));
-            message.Pop();
+            ConfirmTurn();
+            return;
         }
 
-        message.PushNewline();
-        message.PushNewline();
-        message.PushColor(IntimacyStyle.SubText);
-        message.AddText(Loc.GetString("intimacy-ui-confirm-hint"));
-        message.Pop();
-        ConfirmLabel.SetMessage(message);
-
-        _confirmButton.Disabled = _sent || !_actionPicked;
+        _ready = !_ready && _actionPicked;
+        RebuildTurnBar(turn);
     }
 
     /// <summary>
     ///     Sends the whole turn through the panel of the partner it was picked for. Confirm stays off until the server
-    ///     answers: the turn moves on, or (if it couldn't be done, a popup says why) it stays and can be changed.
+    ///     answers: the turn moves on, or (if it couldn't be done, a popup says why) it stays and can be changed. A
+    ///     touch goes with the firmness and the mood's feeling as they are now.
     /// </summary>
     private void ConfirmTurn()
     {
-        if (!_actionPicked || _sent || CurrentTurn is not { Mine: true })
+        if (!_actionPicked || _sent || CurrentTurn is not { Mine: true } turn)
             return;
 
         var partner = _draftPartner is { } picked && _partners.Contains(picked) ? picked : _selectedPartner;
-        if (partner == null)
+        if (partner is not { } target || !_states.TryGetValue(target, out var state))
             return;
 
+        var action = _draftAction is IntimacyActMessage act
+            ? new IntimacyActMessage(act.Zone, act.Action, _firmness, CurrentIntent())
+            : _draftAction;
+
         _sent = true;
-        _confirmButton.Disabled = true;
-        OnSend?.Invoke(partner.Value, new IntimacyTurnMessage(_draftVoice, _draftAction));
+        _sentTurn = turn.Number;
+        _sentOneShot = !IsRepeatable(_draftKey);
+        _turnNote = null;
+        RebuildTurnBar(turn);
+        OnSend?.Invoke(target, new IntimacyTurnMessage(TurnVoice(state), action));
+    }
+
+    /// <summary>
+    ///     What stays picked for the next turn once done: a touch, keeping it going, taking a moment. Suggestions,
+    ///     finishing and turning them around are done once.
+    /// </summary>
+    private static bool IsRepeatable(string key)
+    {
+        return key == MoveKey || key == SavourKey || key.StartsWith("act|", StringComparison.Ordinal);
     }
 
     #endregion
@@ -1418,10 +1869,6 @@ public sealed partial class IntimacyWindow : FancyWindow
         _selectedZone = zone;
         _body.SetSelected(zone);
         SelectTab(TouchTab);
-
-        // Picking a part on their body on one's turn means touching them: straight to that step.
-        if (CurrentTurn is { Mine: true } && _step != TurnStep.Do)
-            GoStep(TurnStep.Do);
         RebuildZoneSection(force: true);
         UpdateHoverLabel();
     }
@@ -1620,7 +2067,8 @@ public sealed partial class IntimacyWindow : FancyWindow
     {
         var state = _state;
         var sb = new StringBuilder();
-        sb.Append(_selectedPartner).Append(_selectedZone?.Id).Append(state?.Connected).Append(_means).Append('|');
+        sb.Append(_selectedPartner).Append(_selectedZone?.Id).Append(state?.Connected).Append(_means).Append('|')
+            .Append(_draftKey).Append(_draftPartner).Append(_actionPicked).Append('|');
         if (state != null)
         {
             foreach (var zone in state.Zones)
@@ -1735,7 +2183,6 @@ public sealed partial class IntimacyWindow : FancyWindow
             var zoneId = selected.Zone;
             var actionId = option.Action;
             var actionName = Loc.GetString(action.Name);
-            var zoneName = selected.Name;
 
             // Coloured by what it's done with (hands, mouth, body, tail, feet), so the grid sorts itself for the eye.
             var button = IntimacyStyle.Button(null, actionName,
@@ -1743,14 +2190,8 @@ public sealed partial class IntimacyWindow : FancyWindow
                 IntimacyStyle.MeansColor(action.Means), fontSize: 12);
             button.MinHeight = 30;
             button.Disabled = option.Blocked != null;
-            button.OnPressed += _ =>
-            {
-                var firmness = _firmness;
-                Draft(new IntimacyActMessage(zoneId, actionId, firmness, CurrentIntent()),
-                    Loc.GetString(action.UsesFirmness ? "intimacy-ui-draft-touch" : "intimacy-ui-draft-touch-plain",
-                        ("action", actionName), ("part", zoneName), ("name", _state?.PartnerName ?? string.Empty),
-                        ("firmness", Loc.GetString($"intimacy-firmness-name-{firmness.ToString().ToLowerInvariant()}"))));
-            };
+            button.Selected = IsDrafted($"act|{zoneId.Id}|{actionId.Id}");
+            button.OnPressed += _ => DraftTouch(_selectedPartner, zoneId, actionId);
             ActionGrid.AddChild(button);
         }
     }
@@ -1795,7 +2236,8 @@ public sealed partial class IntimacyWindow : FancyWindow
 
         var sb = new StringBuilder();
         sb.Append(_selectedPartner).Append(state.Connected).Append(state.Position?.Id).Append(state.MyRole).Append(state.GroupLocked).Append('|')
-            .Append(_positionCategory).Append('|').Append(_sideChoice?.Id).Append('|');
+            .Append(_positionCategory).Append('|').Append(_sideChoice?.Id).Append('|')
+            .Append(_draftKey).Append(_draftPartner).Append(_actionPicked).Append('|');
         foreach (var option in state.Positions)
             sb.Append(option.Position.Id).Append(option.BlockedA).Append('/').Append(option.BlockedB).Append(option.SizePlay).Append(';');
 
@@ -1859,9 +2301,15 @@ public sealed partial class IntimacyWindow : FancyWindow
             if (allBlocked)
                 tooltip.Append('\n').Append(option.BlockedA);
 
-            var tile = IntimacyStyle.Button(null, name, tooltip.ToString(), IntimacyStyle.Positions, fontSize: 11, tile: true);
+            // The one picked for the turn is lit; the one they're in now says so (and is a shade brighter).
+            var tile = IntimacyStyle.Button(null, isCurrent ? Loc.GetString("intimacy-ui-position-tile-now", ("name", name)) : name,
+                tooltip.ToString(), IntimacyStyle.Positions, fontSize: 11, tile: true);
             tile.MinHeight = 32;
-            tile.Selected = isCurrent;
+            tile.Selected = IsDrafted($"position|{option.Position.Id}|{IntimacyRoleSlot.A}")
+                            || IsDrafted($"position|{option.Position.Id}|{IntimacyRoleSlot.B}");
+            if (isCurrent)
+                tile.Strength = 0.55f;
+
             tile.Disabled = allBlocked && !isCurrent;
 
             var id = option.Position;
@@ -1902,7 +2350,8 @@ public sealed partial class IntimacyWindow : FancyWindow
             if (_state.Position != id)
             {
                 Draft(new IntimacyProposePositionMessage(id, IntimacyRoleSlot.A),
-                    Loc.GetString("intimacy-ui-draft-position", ("position", Loc.GetString(position.Name)), ("name", _state.PartnerName)));
+                    Loc.GetString("intimacy-ui-draft-position", ("position", Loc.GetString(position.Name)), ("name", _state.PartnerName)),
+                    $"position|{id.Id}|{IntimacyRoleSlot.A}");
             }
 
             _sideChoice = null;
@@ -1943,11 +2392,13 @@ public sealed partial class IntimacyWindow : FancyWindow
             var chosen = slot;
             var id = option.Position;
             var roleName = mine;
+            var key = $"position|{id.Id}|{chosen}";
+            button.Selected = IsDrafted(key);
             button.OnPressed += _ =>
             {
-                Draft(new IntimacyProposePositionMessage(id, chosen), Loc.GetString("intimacy-ui-draft-position-role",
-                    ("position", positionName), ("role", roleName), ("name", _state?.PartnerName ?? string.Empty)));
                 _sideChoice = null;
+                Draft(new IntimacyProposePositionMessage(id, chosen), Loc.GetString("intimacy-ui-draft-position-role",
+                    ("position", positionName), ("role", roleName), ("name", _state?.PartnerName ?? string.Empty)), key);
                 RebuildPositions(force: true);
             };
             SideButtons.AddChild(button);
@@ -1978,7 +2429,8 @@ public sealed partial class IntimacyWindow : FancyWindow
             return;
 
         var sb = new StringBuilder();
-        sb.Append(_selectedPartner).Append(state.Connected).Append('|').Append(state.PartnerName).Append('|');
+        sb.Append(_selectedPartner).Append(state.Connected).Append('|').Append(state.PartnerName).Append('|')
+            .Append(_draftKey).Append(_draftPartner).Append(_actionPicked).Append('|');
         if (state.Running is { } run)
         {
             sb.Append(run.Activity.Id).Append(run.Pace).Append(run.ILead).Append(run.VariantName).Append(run.Grouped)
@@ -2035,17 +2487,12 @@ public sealed partial class IntimacyWindow : FancyWindow
         foreach (var finish in state.Finishes)
         {
             var id = finish.Finish;
-            var finishName = finish.Name;
             var button = IntimacyStyle.Button(null, finish.Name,
                 Loc.GetString("intimacy-ui-finish-button-tooltip", ("finish", finish.Name), ("description", finish.Description ?? string.Empty)),
                 IntimacyStyle.Climax, fontSize: 11);
             button.MinHeight = 30;
-            button.OnPressed += _ =>
-            {
-                var together = TogetherBox.Pressed;
-                Draft(new IntimacyClimaxMessage(id, together), Loc.GetString(together ? "intimacy-ui-draft-climax-together" : "intimacy-ui-draft-climax",
-                    ("finish", finishName), ("name", _state?.PartnerName ?? string.Empty)));
-            };
+            button.Selected = IsDrafted($"finish|{id.Id}");
+            button.OnPressed += _ => DraftFinish(id);
             FinishGrid.AddChild(button);
         }
 
@@ -2076,52 +2523,15 @@ public sealed partial class IntimacyWindow : FancyWindow
             var id = option.Activity;
             var variant = option.Variant;
             var activityName = name;
+            var key = $"activity|{id.Id}|{variant}";
+            button.Selected = IsDrafted(key);
             button.OnPressed += _ => Draft(new IntimacyProposeActivityMessage(id, variant),
-                Loc.GetString("intimacy-ui-draft-activity", ("activity", activityName), ("name", _state?.PartnerName ?? string.Empty)));
+                Loc.GetString("intimacy-ui-draft-activity", ("activity", activityName), ("name", _state?.PartnerName ?? string.Empty)), key);
             ActivityGrid.AddChild(button);
         }
     }
 
     #endregion
-
-    /// <summary>
-    ///     Step 1: the sounds the player's character can make, one button each, the picked one lit.
-    /// </summary>
-    private void RebuildVoices(bool force = false)
-    {
-        var state = _state;
-        if (state == null)
-            return;
-
-        var signature = string.Concat(state.Connected + "|" + string.Join(',', state.Voices.Select(v => v.Voice.Id)),
-            "|" + _voicePicked + _draftVoice?.Id);
-        if (!force && signature == _voiceSignature)
-            return;
-
-        _voiceSignature = signature;
-        VoiceGrid.RemoveAllChildren();
-        foreach (var option in state.Voices)
-        {
-            if (!_proto.TryIndex(option.Voice, out var voice))
-                continue;
-
-            var id = option.Voice;
-            var button = IntimacyStyle.Button(null, Loc.GetString(voice.Name), null, IntimacyStyle.Touch, fontSize: 12);
-            button.MinHeight = 32;
-            button.Selected = _voicePicked && _draftVoice == id;
-            button.Disabled = !state.Connected;
-            button.OnPressed += _ => PickVoice(id);
-            VoiceGrid.AddChild(button);
-        }
-
-        _quietButton.Selected = _voicePicked && _draftVoice == null;
-
-        var hint = new FormattedMessage();
-        hint.PushColor(IntimacyStyle.SubText);
-        hint.AddText(Loc.GetString("intimacy-ui-sound-hint", ("name", state.PartnerName)));
-        hint.Pop();
-        SoundHint.SetMessage(hint);
-    }
 
     #region Group tab
 
@@ -2136,7 +2546,8 @@ public sealed partial class IntimacyWindow : FancyWindow
         var show = group != null && group.Members.Count >= 2;
         var signature = show
             ? string.Concat(group!.Signature(), string.Join(',', _castingIndex.Select(c => c.Key + c.Value)),
-                string.Concat(string.Join(',', _placeChoice.Select(c => c.Key + c.Value)), string.Join(',', _partners)))
+                string.Concat(string.Join(',', _placeChoice.Select(c => c.Key + c.Value)), string.Join(',', _partners),
+                    _actionPicked ? _draftKey : string.Empty))
             : string.Empty;
         if (signature == _groupSignature)
             return;
@@ -2190,8 +2601,10 @@ public sealed partial class IntimacyWindow : FancyWindow
             button.Disabled = why != null;
 
             var id = option.Activity;
+            var key = $"group|{id.Id}";
+            button.Selected = _actionPicked && _draftKey == key;
             button.OnPressed += _ => Draft(new IntimacyGroupActivityMessage(id),
-                Loc.GetString("intimacy-ui-draft-group-activity", ("activity", name)));
+                Loc.GetString("intimacy-ui-draft-group-activity", ("activity", name)), key);
             GroupActivityGrid.AddChild(button);
         }
 
@@ -2305,8 +2718,10 @@ public sealed partial class IntimacyWindow : FancyWindow
             var cast = casting.Cast;
             var arrangementName = Loc.GetString(arrangement.Name);
             var castingText = casting.Text;
+            var draftKey = $"arrange|{id.Id}|{string.Join(',', cast)}";
+            suggest.Selected = _actionPicked && _draftKey == draftKey;
             suggest.OnPressed += _ => Draft(new IntimacyArrangeMessage(id, cast),
-                Loc.GetString("intimacy-ui-draft-arrangement", ("arrangement", arrangementName), ("casting", castingText)));
+                Loc.GetString("intimacy-ui-draft-arrangement", ("arrangement", arrangementName), ("casting", castingText)), draftKey);
         }
 
         if (matching.Count > 1)

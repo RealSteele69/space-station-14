@@ -146,17 +146,23 @@ public sealed partial class BankSystem
             return;
         }
 
-        if (!TryBankDeposit(player, deposit))
+        // The Claw tax comes off what reaches the account; the limit counts everything handed in.
+        var tax = DepositTax(key.Value, deposit);
+        var credited = deposit - tax;
+        if (credited > 0 && !TryBankDeposit(player, credited))
         {
             Deny(atm, player, "bank-atm-menu-transaction-denied");
             SetATMState(atm, args.UiKey, balance, true, deposit, player);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("bank-atm-menu-deposit-successful"), player, player);
+        _popup.PopupEntity(tax > 0
+            ? Loc.GetString("bank-atm-menu-deposit-taxed", ("amount", ToSpesoString(credited)), ("tax", ToSpesoString(tax)))
+            : Loc.GetString("bank-atm-menu-deposit-successful"), player, player);
         _audio.PlayPvs(atm.Comp.ConfirmSound, atm);
-        LogMoney(player, $"deposited {deposit} cash ({ToPrettyString(cash)}) into {ToPrettyString(atm)}");
+        LogMoney(player, $"deposited {deposit} cash ({ToPrettyString(cash)}) into {ToPrettyString(atm)}, {tax} of it Claw tax");
         RecordDeposit(key.Value, deposit);
+        PayDepositTax(ToPrettyString(player).ToString(), deposit, tax);
 
         // The cash is spent: delete it.
         _container.CleanContainer(cashSlot);
@@ -202,10 +208,12 @@ public sealed partial class BankSystem
         // with the request and paid in on approval. Nothing goes back to the player's hands to be lost.
         if (allowance > 0)
         {
-            if (TryBankDeposit(player, allowance))
+            var tax = DepositTax(key.Value, allowance);
+            if (allowance - tax <= 0 || TryBankDeposit(player, allowance - tax))
             {
                 RecordDeposit(key.Value, allowance);
-                LogMoney(player, $"deposited {allowance} cash into {ToPrettyString(atm)} while asking approval for {held} more");
+                LogMoney(player, $"deposited {allowance} cash into {ToPrettyString(atm)} while asking approval for {held} more, {tax} of it Claw tax");
+                PayDepositTax(ToPrettyString(player).ToString(), allowance, tax);
             }
             else
             {

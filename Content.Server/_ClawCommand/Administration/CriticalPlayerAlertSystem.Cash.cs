@@ -172,14 +172,14 @@ public sealed partial class CriticalPlayerAlertSystem
                 ("after", after)));
 
             _bank.PostStaffDiscord(Loc.GetString("bank-admin-cash-vv-title"),
-                Loc.GetString("bank-admin-cash-vv-body",
+                DiscordSafe(Loc.GetString("bank-admin-cash-vv-body",
                     ("admin", edit.Admin),
                     ("character", edit.Character),
                     ("entity", edit.EntityName),
                     ("edit", $"{edit.Describe} = {edit.Edit}"),
                     ("before", before),
                     ("after", after),
-                    ("round", _ticker.RoundId)),
+                    ("round", _ticker.RoundId))),
                 0xE74C3C);
         }
 
@@ -227,13 +227,13 @@ public sealed partial class CriticalPlayerAlertSystem
             ("where", Robust.Shared.Utility.FormattedMessage.EscapeText(pending.Where))));
 
         _bank.PostStaffDiscord(Loc.GetString("bank-admin-cash-spawn-title"),
-            Loc.GetString("bank-admin-cash-spawn-body",
+            DiscordSafe(Loc.GetString("bank-admin-cash-spawn-body",
                 ("admin", pending.Admin),
                 ("character", pending.Character),
                 ("amount", amount),
                 ("bills", bills),
                 ("where", pending.Where),
-                ("round", _ticker.RoundId)),
+                ("round", _ticker.RoundId))),
             0xE67E22);
     }
 

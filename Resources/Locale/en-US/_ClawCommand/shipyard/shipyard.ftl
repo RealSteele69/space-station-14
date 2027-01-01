@@ -159,7 +159,7 @@ cmd-saveship-done = Saved {$name} as {$id}.
 
 ## Ship restrictions
 
-ship-restriction-construction-denied = Player ships are civilian: this can't be built aboard (no weapons, armour, tools, fabricators, chemistry, botany or science gear, and no walls stronger than reinforced).
+ship-restriction-construction-denied = Player ships are civilian: this can't be built aboard (no weapons, armour, tools, chemistry, botany or science gear, and no walls stronger than reinforced).
 ship-restriction-anchor-denied = Player ships are civilian: this can't be fitted here.
 shipyard-pinpointer-name = ship pinpointer ({$ship})
 

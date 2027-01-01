@@ -33,6 +33,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
     [Dependency] private TunableRadioSystem _tunable = default!; // Claw Command
     [Dependency] private StationSystem _station = default!; // Claw Command
+    [Dependency] private Content.Shared.Research.Systems.SharedResearchSystem _research = default!; // Claw Command
 
     /// <summary>
     /// Claw Command: once a station research server has this, headsets and borg radios reach across maps
@@ -191,7 +192,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     /// Claw Command: the channel tag in chat. Walkie-talkie channels show the frequency; a radio tuned away
     /// from a department channel shows both, e.g. "Medical 152.5".
     /// </summary>
-    private static string ChannelLabel(RadioChannelPrototype channel, DeviceFrequency frequency)
+    private string ChannelLabel(RadioChannelPrototype channel, DeviceFrequency frequency)
     {
         if (channel.ShowFrequency)
             return frequency.ToString();
@@ -211,7 +212,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         var query = EntityQueryEnumerator<ResearchServerComponent, TechnologyDatabaseComponent>();
         while (query.MoveNext(out var uid, out _, out var database))
         {
-            if (database.UnlockedTechnologies.Contains(LongRangeTelecomTech) && _station.GetOwningStation(uid) != null)
+            if (_research.IsTechnologyUnlocked(uid, LongRangeTelecomTech.Id, database) && _station.GetOwningStation(uid) != null)
                 return true;
         }
 

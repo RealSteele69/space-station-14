@@ -498,9 +498,13 @@ public sealed partial class BankSystem
         // credit the player still has to deposit.
         var held = request.Held;
         var outcome = "credit";
+        var tax = 0;
         if (approve && held > 0)
         {
-            CreditAccount(request.User, held);
+            // Approved held cash is a deposit like any other: the Claw tax comes off it.
+            tax = DepositTax(request.User, held);
+            CreditAccount(request.User, held - tax);
+            PayDepositTax(request.UserName, held, tax);
             outcome = "paid";
         }
         else if (approve)
@@ -536,13 +540,15 @@ public sealed partial class BankSystem
         {
             var messageId = outcome switch
             {
-                "paid" => "bank-deposit-request-approved-paid",
+                "paid" => tax > 0 ? "bank-deposit-request-approved-paid-taxed" : "bank-deposit-request-approved-paid",
                 "returned" => "bank-deposit-request-denied-returned",
                 "lost" => "bank-deposit-request-denied-lost",
                 _ => approve ? "bank-deposit-request-approved" : "bank-deposit-request-denied",
             };
             var message = Loc.GetString(messageId,
                 ("amount", ToSpesoString(request.Amount)),
+                ("paid", ToSpesoString(held - tax)),
+                ("tax", ToSpesoString(tax)),
                 ("note", noteText));
             _chat.DispatchServerMessage(session, message);
 

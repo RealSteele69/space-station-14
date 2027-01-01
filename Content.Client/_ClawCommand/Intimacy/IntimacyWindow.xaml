@@ -4,8 +4,9 @@
                       SetSize="1060 820">
     <!-- Claw Command - the intimacy panel. Along the top everyone you're with; on the left the one picked, large (pick a
          part on their body: names show near the mouse) and the position under it; on the right your own stance and mood
-         in one strip, whose turn it is, and your turn in three steps: a sound, one thing to do (Touch, Keep going,
-         Climax, Together, Group, or just take a moment), and confirming it. Under it all, "happening now": the whole
+         in one strip, whose turn it is, and the turn bar: a sound and one thing to do (Touch, Keep going, Climax,
+         Together, Group, or just take a moment), both remembered from turn to turn, planned ahead while someone else
+         takes theirs, and confirmed (or readied) with one button. Under it all, "happening now": the whole
          scene in full sentences, everyone's last turn included. Text first; section colours carry the kind of thing
          (touch pink, together red, positions violet, climax hot pink, group teal, you gold); descriptions are tooltips. -->
     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
@@ -89,7 +90,9 @@
                         </BoxContainer>
                     </BoxContainer>
                 </PanelContainer>
-                <!-- Whose turn it is, everyone in order, and (on your turn) the three steps; skipping a stalled turn. -->
+                <!-- Whose turn it is, everyone in order, skipping a stalled turn; then the turn being put together: the
+                     sound (it stays picked), what it does (it stays picked too, so the next turn is one click), and
+                     Confirm on your turn, or Ready on someone else's (it goes by itself the moment it's yours). -->
                 <PanelContainer Name="TurnPanel" StyleClasses="BackgroundDark">
                     <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="5">
                         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
@@ -97,7 +100,12 @@
                             <Label Name="TurnOrderLabel" HorizontalExpand="True" VerticalAlignment="Center" ClipText="True" />
                             <BoxContainer Name="SkipHolder" Orientation="Horizontal" />
                         </BoxContainer>
-                        <BoxContainer Name="StepBar" Orientation="Horizontal" SeparationOverride="4" />
+                        <BoxContainer Name="TurnBar" Orientation="Horizontal" SeparationOverride="8">
+                            <OptionButton Name="SoundOption" MinWidth="160" VerticalAlignment="Center" />
+                            <RichTextLabel Name="DraftLabel" HorizontalExpand="True" VerticalAlignment="Center" />
+                            <BoxContainer Name="SendHolder" Orientation="Horizontal" VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <Label Name="TurnNote" ClipText="True" MouseFilter="Stop" />
                     </BoxContainer>
                 </PanelContainer>
                 <!-- What's running between you (and Stop, which works at any time). Pace and depth are set on your turn. -->
@@ -107,18 +115,9 @@
                         <BoxContainer Name="StopHolder" Orientation="Horizontal" />
                     </BoxContainer>
                 </PanelContainer>
-                <!-- The steps of a turn: one page each, and one for waiting while it's someone else's. -->
+                <!-- What a turn can do (on your turn, and ahead of it on someone else's), or, with nobody to take
+                     turns with yet, what it's waiting for. -->
                 <TabContainer Name="Steps" VerticalExpand="True">
-                    <!-- 1: a sound, or none -->
-                    <BoxContainer Name="SoundStep" Orientation="Vertical" Margin="6" SeparationOverride="6">
-                        <BoxContainer Name="SoundTitle" Orientation="Horizontal" />
-                        <RichTextLabel Name="SoundHint" HorizontalExpand="True" />
-                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                            <GridContainer Name="VoiceGrid" Columns="4" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" Margin="0 0 8 0" />
-                        </ScrollContainer>
-                        <BoxContainer Name="SoundButtons" Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Right" />
-                    </BoxContainer>
-                    <!-- 2: one thing to do -->
                     <BoxContainer Name="DoStep" Orientation="Vertical" SeparationOverride="4">
                         <!-- Choice buttons (the tab container's own titles can't be coloured). -->
                         <BoxContainer Name="TabBar" Orientation="Horizontal" SeparationOverride="0" />
@@ -220,21 +219,13 @@
                             </ScrollContainer>
                         </TabContainer>
                     </BoxContainer>
-                    <!-- 3: what the turn will be, and confirming it -->
-                    <BoxContainer Name="ConfirmStep" Orientation="Vertical" Margin="6" SeparationOverride="8">
-                        <BoxContainer Name="ConfirmTitle" Orientation="Horizontal" />
-                        <RichTextLabel Name="ConfirmLabel" HorizontalExpand="True" />
-                        <Control VerticalExpand="True" />
-                        <BoxContainer Name="ConfirmButtons" Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Right" />
-                    </BoxContainer>
-                    <!-- Someone else's turn: what still works meanwhile. -->
+                    <!-- Nobody to take turns with yet. -->
                     <BoxContainer Name="WaitStep" Orientation="Vertical" Margin="6" SeparationOverride="6">
                         <RichTextLabel Name="WaitLabel" HorizontalExpand="True" />
-                        <BoxContainer Name="WaitButtons" Orientation="Horizontal" SeparationOverride="4" />
                     </BoxContainer>
                 </TabContainer>
                 <!-- Happening now (the whole scene and everyone's last turn, in full) beside the narration log. Taller while
-                     it's someone else's turn: there's nothing to pick then, only to read. -->
+                     there are no turns yet: there's nothing to pick then, only to read. -->
                 <BoxContainer Name="NowRow" Orientation="Horizontal" SeparationOverride="6" MinHeight="210">
                     <PanelContainer StyleClasses="BackgroundDark" HorizontalExpand="True" SizeFlagsStretchRatio="2.6">
                         <BoxContainer Orientation="Vertical" Margin="8 5" SeparationOverride="2">

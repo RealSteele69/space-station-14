@@ -24,7 +24,7 @@
   components:
   - type: StationEvent
     earliestStart: 15
-    weight: 6
+    weight: 2 # Claw Command - was 6
     duration: 50
   - type: VentCrittersRule
     entries:
@@ -70,7 +70,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    weight: 6
+    weight: 2 # Claw Command - was 6
     duration: 50
     maxOccurrences: 2 # Claw Command - at most twice a round
   - type: VentCrittersRule
@@ -87,7 +87,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    weight: 6
+    weight: 2 # Claw Command - was 6
     duration: 50
   - type: VentCrittersRule
     entries:
@@ -104,7 +104,7 @@
   components:
   - type: StationEvent
     earliestStart: 15
-    weight: 6
+    weight: 2 # Claw Command - was 6
     duration: 50
     minimumPlayers: 30
   - type: VentCrittersRule

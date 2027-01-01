@@ -235,10 +235,22 @@ sound of their own get one by what they're done with (kiss/lick, wet, rustle, pr
 Text first, colour-coded: touch pink, together red, positions violet, climax hot pink, group teal, you gold. Your
 stance and mood are two dropdowns in a strip at the top (a mood also sets the feeling of your touches: `intent:` on
 the mood). Under it, whose turn it is (and the order in a group; the holder's portrait is marked), what's running (with
-Stop), and the turn as three steps: 1 a sound or staying quiet, 2 one thing to do (Touch: "With" hands/mouth/body/tail/
-feet, firmness, the part and the action, each part saying what can reach it and why not; Keep going: hold still or a
-pace, depth; Climax; Together: activities and positions; Group; Take a moment), 3 confirm. Someone else's turn shows what
-still works meanwhile. Parts are picked on the body: names show near the mouse, the wheel switches between overlapping
+Stop), and the turn bar: a sound dropdown (Quiet, Vary, or one of the character's sounds), what the turn does in
+words, and Confirm. Below it, one thing to do (Touch: "With" hands/mouth/body/tail/feet, firmness, the part and the
+action, each part saying what can reach it and why not; Keep going: hold still or a pace, depth; Climax; Together:
+activities and positions; Group; Take a moment). Everything is client-side in `IntimacyWindow` (the server only sees the
+finished `IntimacyTurnMessage`):
+
+- Both the sound and the thing to do stay picked from one turn to the next. A touch, keeping it going and taking a moment
+  are kept to do again (a kept "keep going" is re-made from how it is now, not last turn's change of pace); suggestions,
+  finishes and turning them around are done once. With nothing picked and something running, keeping it going is picked.
+- Picking only picks (the button stays lit); Confirm sends. Clicking the lit choice again on one's turn sends it too. A
+  firmness or "together" change updates a picked touch or finish.
+- On someone else's turn the same page is there to plan the next turn, and Ready sends it by itself the moment the turn
+  comes (on the next client update, once every partner's state is in). Whatever no longer works then (out of reach,
+  nothing running, the finish gone...) is dropped, and the line under the bar says why.
+
+Parts are picked on the body: names show near the mouse, the wheel switches between overlapping
 parts, parts out of view show as small buttons under it. Descriptions are tooltips. A few small obvious buttons carry a
 colour icon from `intimacy_icons.rsi` (Twemoji, CC-BY 4.0, only the icons used; `IntimacyStyle.Icon` looks them up by
 emoji).
@@ -246,7 +258,7 @@ emoji).
 ## Happening now
 
 The bottom of the panel has a "Happening now" card beside the narration (`IntimacySystem.Now.cs`, `IntimacyUiState.Now`),
-taller while it's someone else's turn: a heading and the full narration for where they are (`Session.PositionLine`),
+taller while there are no turns yet: a heading and the full narration for where they are (`Session.PositionLine`),
 what's running and how (`Session.ActivityLine`), a climax for 90 seconds with everything said about it, everyone's last
 turn (theirs first, newest on top) and the other pairs of a group. Text: `intimacy-now-*` in `intimacy-ui.ftl`.
 

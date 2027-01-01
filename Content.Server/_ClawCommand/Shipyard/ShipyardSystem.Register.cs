@@ -178,8 +178,8 @@ public sealed partial class ShipyardSystem
         PrepareShipGrid(grid, fullName);
 
         // A registered ship becomes civilian: armament goes and stronger walls become reinforced walls.
-        // What people carry aboard stays for the round; it just won't be kept when the ship is saved.
-        _restrictions.EnforceStructures(grid);
+        // What people carry aboard, and lathes, stay for the round; they just won't be kept when the ship is saved.
+        _restrictions.EnforceStructures(grid, keepMidRound: true);
 
         // Registered ships were never bought: selling one pays nothing.
         AssignDeed(targetId, grid, name, suffix, ownerName, owner, ownerSlot, noResale: true, vesselId: ShuttleDeedComponent.CustomBuildVessel);

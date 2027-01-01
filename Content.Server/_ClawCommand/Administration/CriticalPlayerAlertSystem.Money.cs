@@ -5,6 +5,7 @@ using System.Linq;
 using Content.Shared._ClawCommand.Bank;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Database;
+using Content.Shared.Mind;
 using Robust.Shared.Network;
 using Robust.Shared.Network.Messages;
 using Robust.Shared.Player;
@@ -338,9 +339,15 @@ public sealed partial class CriticalPlayerAlertSystem
         return true;
     }
 
+    /// <summary>
+    /// Single settings that decide where money goes: the host account receives the Claw tax.
+    /// </summary>
+    private static readonly string[] MoneyCVars = ["console.login_host_user"];
+
     private static bool IsMoneyCVar(string name)
     {
-        return MoneyCVarPrefixes.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+        return MoneyCVarPrefixes.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase))
+               || MoneyCVars.Any(c => string.Equals(c, name, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
@@ -542,7 +549,7 @@ public sealed partial class CriticalPlayerAlertSystem
             case "addcomp" or "rmcomp" when args.Length >= 2 && IsReportedComponent(args[1]):
                 ReportMoney(session, Loc.GetString("bank-admin-money-command", ("what", $"{command} {string.Join(' ', args)}")));
                 break;
-            case "cvar" when args.Length >= 2 && MoneyCVarPrefixes.Any(p => args[0].StartsWith(p, StringComparison.OrdinalIgnoreCase)):
+            case "cvar" when args.Length >= 2 && IsMoneyCVar(args[0]):
                 ReportMoney(session, Loc.GetString("bank-admin-money-cvar", ("cvar", args[0]), ("value", string.Join(' ', args[1..]))));
                 break;
         }
@@ -611,12 +618,47 @@ public sealed partial class CriticalPlayerAlertSystem
             ("actions", Robust.Shared.Utility.FormattedMessage.EscapeText(string.Join("; ", pending.Actions.Distinct().Take(5))))));
 
         _bank.PostStaffDiscord(Loc.GetString("bank-admin-money-title"),
-            Loc.GetString("bank-admin-money-body",
+            DiscordSafe(Loc.GetString("bank-admin-money-body",
                 ("admin", pending.Admin),
                 ("character", pending.Character),
                 ("actions", actions),
-                ("round", _ticker.RoundId)),
+                ("round", _ticker.RoundId))),
             0xC0392B);
+    }
+
+    /// <summary>
+    /// Staff's Discord names accounts, never characters: any character name of a player in the round (a body's name,
+    /// or the character their mind was) is swapped for their account name. The admin log keeps the full text.
+    /// </summary>
+    private string DiscordSafe(string text)
+    {
+        var names = new Dictionary<string, string>();
+        foreach (var session in _player.Sessions)
+        {
+            if (session.AttachedEntity is { } body && !TerminatingOrDeleted(body))
+                names.TryAdd(Name(body), session.Name);
+        }
+
+        var minds = EntityQueryEnumerator<MindComponent>();
+        while (minds.MoveNext(out var mind))
+        {
+            if (mind.CharacterName is not { } character || mind.UserId is not { } user)
+                continue;
+
+            var account = _player.TryGetSessionById(user, out var owner) ? owner.Name : Loc.GetString("bank-discord-unknown-account");
+            names.TryAdd(character, account);
+        }
+
+        // Longest first, so "Ann Lee" goes before a player simply called "Ann".
+        foreach (var (character, account) in names.OrderByDescending(p => p.Key.Length))
+        {
+            if (character.Length < 3 || string.Equals(character, account, StringComparison.Ordinal))
+                continue;
+
+            text = text.Replace(character, Loc.GetString("bank-discord-account", ("account", account)), StringComparison.Ordinal);
+        }
+
+        return text;
     }
 
     private sealed class PendingMoney(string admin, string character, TimeSpan flushAt)

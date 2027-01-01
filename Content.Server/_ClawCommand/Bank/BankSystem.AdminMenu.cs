@@ -232,7 +232,7 @@ public sealed partial class BankSystem
         {
             guessed = false;
             if (vesselId == ShuttleDeedComponent.CustomBuildVessel)
-                return Loc.GetString("economy-panel-model-custom");
+                return Robust.Shared.Localization.Loc.GetString("economy-panel-model-custom");
 
             if (vesselId != null && _byId.TryGetValue(vesselId, out var known))
                 return known;
@@ -243,7 +243,7 @@ public sealed partial class BankSystem
                 return matched;
             }
 
-            return Loc.GetString("economy-panel-model-unknown");
+            return Robust.Shared.Localization.Loc.GetString("economy-panel-model-unknown");
         }
     }
 

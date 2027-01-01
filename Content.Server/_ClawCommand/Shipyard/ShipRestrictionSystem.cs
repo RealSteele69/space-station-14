@@ -51,6 +51,7 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     [Dependency] private Robust.Shared.Containers.SharedContainerSystem _container = default!;
     [Dependency] private Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private Content.Shared.EntityTable.EntityTableSystem _entityTable = default!;
+    [Dependency] private Content.Shared.Materials.SharedMaterialStorageSystem _materials = default!;
 
     private static readonly ProtoId<ShipRestrictionsPrototype> RulesId = "Default";
 
@@ -956,9 +957,19 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     }
 
     /// <summary>
-    /// Removes armament and swaps stronger walls for reinforced ones. Returns how many things changed.
+    /// Machines a player ship may have during the round (built, fitted and used aboard) but never keeps: lathes and
+    /// fabricators. They're removed with everything in them when the ship is saved or comes out of storage.
     /// </summary>
-    public int EnforceStructures(EntityUid grid)
+    public bool AllowedMidRound(EntityPrototype proto)
+    {
+        return proto.HasComp<Content.Shared.Lathe.LatheComponent>(_factory);
+    }
+
+    /// <summary>
+    /// Removes armament and swaps stronger walls for reinforced ones. Returns how many things changed. With
+    /// <paramref name="keepMidRound"/> (a ship registered mid-round), what's allowed until the round ends stays.
+    /// </summary>
+    public int EnforceStructures(EntityUid grid, bool keepMidRound = false)
     {
         var rules = Rules;
         var changes = new List<(EntityUid Uid, ShipRestriction Restriction)>();
@@ -969,8 +980,13 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
                 continue;
 
             var restriction = GetRestriction(uid);
-            if (IsStructural(restriction))
-                changes.Add((uid, restriction));
+            if (!IsStructural(restriction))
+                continue;
+
+            if (keepMidRound && MetaData(uid).EntityPrototype is { } proto && AllowedMidRound(proto))
+                continue;
+
+            changes.Add((uid, restriction));
         }
 
         foreach (var (uid, restriction) in changes)
@@ -1031,8 +1047,57 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     {
         var structures = EnforceStructures(grid);
         var items = RemoveRestrictedItems(grid);
-        if (structures + items > 0)
-            Log.Info($"Ship {ToPrettyString(grid)}: removed or replaced {structures} armament/wall pieces and {items} restricted items.");
+        var materials = CapStoredMaterials(grid);
+        if (structures + items + materials > 0)
+        {
+            Log.Info($"Ship {ToPrettyString(grid)}: removed or replaced {structures} armament/wall pieces and {items} restricted items, "
+                     + $"took {materials} units of stored material out of machines.");
+        }
+    }
+
+    /// <summary>
+    /// Material stored inside machines (ore processors, silos, sheetifiers, printers, generator fuel) never goes past
+    /// what each machine is built with: nothing for most of them, the starting fuel for a ship's generator. Otherwise
+    /// stored material would carry valuables (plasma, gold, uranium...) from round to round that aren't allowed aboard
+    /// as items. Only ever takes material away, never adds any. Returns how many units it took.
+    /// </summary>
+    public int CapStoredMaterials(EntityUid grid)
+    {
+        var found = new List<(EntityUid Uid, Content.Shared.Materials.MaterialStorageComponent Storage)>();
+        var query = EntityQueryEnumerator<Content.Shared.Materials.MaterialStorageComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var storage, out var xform))
+        {
+            if (xform.GridUid == grid && storage.Storage.Count > 0)
+                found.Add((uid, storage));
+        }
+
+        var taken = 0;
+        foreach (var (uid, storage) in found)
+        {
+            if (TerminatingOrDeleted(uid))
+                continue;
+
+            // What it's built with: the prototype's own storage.
+            Dictionary<ProtoId<Content.Shared.Materials.MaterialPrototype>, int>? start = null;
+            if (MetaData(uid).EntityPrototype is { } proto
+                && proto.TryGetComponent<Content.Shared.Materials.MaterialStorageComponent>(out var built, _factory))
+            {
+                start = built.Storage;
+            }
+
+            foreach (var (material, amount) in storage.Storage.ToList())
+            {
+                var cap = start != null && start.TryGetValue(material, out var allowed) ? Math.Max(0, allowed) : 0;
+                if (amount <= cap)
+                    continue;
+
+                // Only this machine's own store, never a silo it draws from.
+                if (_materials.TryChangeMaterialAmount(uid, material.Id, cap - amount, storage, localOnly: true))
+                    taken += amount - cap;
+            }
+        }
+
+        return taken;
     }
 
     /// <summary>
@@ -1043,7 +1108,7 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
         if (newPrototype == null || !_proto.TryIndex<EntityPrototype>(newPrototype, out var proto))
             return false;
 
-        if (GetRestriction(proto) == ShipRestriction.None || !IsPlayerShip(Transform(uid).GridUid))
+        if (GetRestriction(proto) == ShipRestriction.None || AllowedMidRound(proto) || !IsPlayerShip(Transform(uid).GridUid))
             return false;
 
         DenyPopup(uid, "ship-restriction-construction-denied");
@@ -1053,6 +1118,9 @@ public sealed partial class ShipRestrictionSystem : EntitySystem
     private void OnAnchorAttempt(Entity<AnchorableComponent> ent, ref AnchorAttemptEvent args)
     {
         if (args.Cancelled || GetRestriction(ent.Owner) == ShipRestriction.None || !IsPlayerShip(Transform(ent).GridUid))
+            return;
+
+        if (MetaData(ent).EntityPrototype is { } proto && AllowedMidRound(proto))
             return;
 
         _popup.PopupEntity(Loc.GetString("ship-restriction-anchor-denied"), ent, args.User);

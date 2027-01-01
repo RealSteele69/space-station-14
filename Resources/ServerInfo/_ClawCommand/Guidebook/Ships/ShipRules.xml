@@ -18,8 +18,7 @@
     - Walls stronger than [bold]reinforced walls[/bold]. They are swapped for reinforced walls.
     - Armed or armoured combat vehicles. Ordinary cars, bikes and carts are fine.
   </Expandable>
-  <Expandable Title="Fabricators, chemistry and science machines">
-    - Autolathes, protolathes, circuit imprinters and every kind of tech fab.
+  <Expandable Title="Chemistry and science machines">
     - Chemical dispensers and chem masters. Booze and soda dispensers are fine.
     - Research servers and consoles, anomaly machines, artifact analyzers, robotics consoles.
     - Cloning and medical scanners, biomass reclaimers.
@@ -37,6 +36,10 @@
   </Expandable>
 
   ## Not kept between rounds
+  <Expandable Title="Lathes and stored materials">
+    - Autolathes, protolathes, circuit imprinters, exosuit fabricators and every kind of tech fab. You can build, bolt down and use them aboard during a round; they are removed, with everything inside them, when the ship is stored.
+    - Materials stored inside machines (ore processors, material silos, sheetifiers and the like). They are emptied when the ship is stored. Ship generators keep at most the fuel they came with.
+  </Expandable>
   <Expandable Title="Weapons">
     - Guns of every kind, including tasers and disablers, and all ammunition and magazines.
     - Melee weapons: swords, knives, spears, batons, axes, knuckle dusters and the like.

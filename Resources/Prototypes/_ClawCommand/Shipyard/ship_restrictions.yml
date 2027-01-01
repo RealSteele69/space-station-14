@@ -327,7 +327,8 @@
   - Milkalyzer
   # Clothing that makes the wearer faster than normal.
   banSpeedClothing: true
-  # Fabricators and printers, chemistry dispensers and chemistry machines, and combat vehicles: never aboard.
+  # Fabricators and printers, chemistry dispensers and chemistry machines, and combat vehicles: never kept. Lathes and
+  # fabricators may still be built and used aboard during the round; they go when the ship is saved.
   bannedFixtures:
   - Autolathe
   - Protolathe

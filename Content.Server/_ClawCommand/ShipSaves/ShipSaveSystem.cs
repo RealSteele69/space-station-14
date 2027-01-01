@@ -86,6 +86,9 @@ public sealed partial class ShipSaveSystem : EntitySystem
         try
         {
             _restrictions.EnforceStructures(grid);
+
+            // Machines keep no more stored material than they're built with (generators their starting fuel).
+            _restrictions.CapStoredMaterials(grid);
             PurgeTransientEntities(grid);
             CleanupBrokenDeviceLinks(grid);
             RemoveMindContainers(grid);

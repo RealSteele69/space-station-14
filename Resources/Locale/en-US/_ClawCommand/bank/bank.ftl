@@ -11,6 +11,7 @@ bank-atm-menu-cash-error = Not accepted
 bank-atm-menu-deposit-button = Deposit
 bank-atm-menu-withdraw-successful = Cash withdrawn.
 bank-atm-menu-deposit-successful = Cash deposited.
+bank-atm-menu-deposit-taxed = Deposited {$amount}. Claw tax: {$tax}.
 bank-atm-menu-transaction-denied = Transaction denied.
 bank-atm-menu-wrong-cash = This ATM doesn't take that.
 bank-insufficient-funds = Not enough money in your account.
@@ -41,6 +42,7 @@ bank-deposit-request-late-denied = While you were away, {$staff} denied your ATM
 bank-deposit-request-still-waiting = Your ATM deposit request #{$id} ({$amount}) is still waiting for staff.
 bank-deposit-request-still-waiting-held = Your ATM deposit request #{$id} is still waiting for staff. The bank is holding the {$amount} for it.
 bank-deposit-request-approved-paid = Staff approved your deposit request: the {$amount} the bank was holding is now in your account. {$note}
+bank-deposit-request-approved-paid-taxed = Staff approved your deposit request: {$paid} of the {$amount} the bank was holding is now in your account ({$tax} Claw tax). {$note}
 bank-deposit-request-denied-returned = Staff denied your deposit request. The {$amount} the bank was holding has been handed back to you. {$note}
 bank-deposit-request-denied-lost = Staff denied your deposit request for {$amount}. The cash the bank was holding is gone: cash doesn't outlast the round it was found in. {$note}
 bank-deposit-request-late-approved-paid = While you were away, {$staff} approved your ATM deposit request #{$id}: the {$amount} the bank was holding is now in your account. {$note}
@@ -48,7 +50,6 @@ bank-deposit-request-credit = Staff have approved {$amount} of ATM deposits for 
 bank-deposit-request-waiting = {$count} ATM deposit request(s) are still waiting for staff, oldest #{$id} from {$player}. Use bankrequests to see them.
 bank-deposit-request-discord-title = ATM deposit request #{$id}
 bank-deposit-request-discord-body = Player: **{$player}**
-    Character: **{$character}**
     Over the limit: **{$amount}**
     Deposited this round: {$deposited}
     Where: {$where}
@@ -64,6 +65,9 @@ bank-deposit-request-discord-decision = Player: **{$player}**
     { $note }
 
 ## Admin money actions, sent to staff's Discord
+# Discord posts name accounts only, never characters; in-game alerts show both.
+bank-discord-account = [account {$account}]
+bank-discord-unknown-account = an offline player
 
 bank-admin-adjust-alert = {$admin} adjusted the bank balance of {$player} by {$delta}; it is now {$balance}.
 bank-admin-cash-spawn-alert = {$admin} ({$character}) spawned {$amount} in cash, or something holding it ({$bills}) at {$where}.
@@ -74,12 +78,12 @@ bank-admin-adjust-body = Admin: **{$admin}**
     Change: **{$delta}**, balance now {$balance}
     Round: {$round}
 bank-admin-cash-spawn-title = Admin spawned spesos (loose or inside something)
-bank-admin-cash-spawn-body = Admin: **{$admin}** ({$character})
+bank-admin-cash-spawn-body = Admin: **{$admin}**
     Spawned: **{$amount}** as {$bills}
     Where: {$where}
     Round: {$round}
 bank-admin-cash-vv-title = Admin edited spesos with view variables
-bank-admin-cash-vv-body = Admin: **{$admin}** ({$character})
+bank-admin-cash-vv-body = Admin: **{$admin}**
     Spesos: {$entity}
     Edit: {$edit}
     Amount: {$before} to **{$after}**
@@ -96,7 +100,7 @@ bank-admin-money-command = command: {$what}
 bank-admin-money-cvar = setting {$cvar} changed to {$value}
 bank-admin-money-alert = {$admin} ({$character}) touched money: {$actions}
 bank-admin-money-title = Staff action touching money
-bank-admin-money-body = Admin: **{$admin}** ({$character})
+bank-admin-money-body = Admin: **{$admin}**
     What:
     {$actions}
     Round: {$round}

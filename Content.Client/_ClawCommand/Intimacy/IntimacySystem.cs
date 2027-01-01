@@ -30,6 +30,20 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
     private readonly Dictionary<EntityUid, IntimacyUiState> _pendingStates = new();
     private readonly List<string> _pendingLogs = new();
 
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // The window starts the player's turn (and sends a readied one) from the update: it runs with prediction off too.
+        UpdatesOutsidePrediction = true;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        _window?.ProcessDue();
+    }
+
     public override void Shutdown()
     {
         base.Shutdown();

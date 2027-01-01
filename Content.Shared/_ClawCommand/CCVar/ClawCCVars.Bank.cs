@@ -46,4 +46,11 @@ public sealed partial class ClawCCVars
     /// </summary>
     public static readonly CVarDef<int> BankDepositRequestCooldown =
         CVarDef.Create("bank.deposit_request_cooldown", 60, CVar.SERVERONLY);
+
+    /// <summary>
+    /// The Claw tax: the share of every ATM deposit (including approved held cash) that goes to the host's account,
+    /// the player named in console.login_host_user. 0 turns it off; the host's own deposits are never taxed.
+    /// </summary>
+    public static readonly CVarDef<float> BankDepositTaxRate =
+        CVarDef.Create("bank.deposit_tax_rate", 0.05f, CVar.SERVERONLY);
 }

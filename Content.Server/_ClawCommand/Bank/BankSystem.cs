@@ -51,6 +51,7 @@ public sealed partial class BankSystem : SharedBankSystem
         InitializeAdminMenu();
         InitializeDeposits();
         InitializePay();
+        InitializeTax();
     }
 
     public override void Shutdown()
@@ -65,6 +66,7 @@ public sealed partial class BankSystem : SharedBankSystem
         {
             case SessionStatus.Connected:
                 QueueLoad(e.Session.UserId);
+                CheckTaxRecipient(e.Session);
                 break;
             case SessionStatus.Disconnected:
                 // Once everything queued for them is written, forget their balances; they are reloaded on return.

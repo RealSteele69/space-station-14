@@ -106,9 +106,9 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
             subs.Event<BoundUIOpenedEvent>(OnPanelOpened);
             subs.Event<BoundUIClosedEvent>(OnPanelClosed);
             // Claw Command - a station AI acts through its character hologram: messages from its player act as the hologram.
-            // Everything that does something comes inside a turn (IntimacySystem.Turns); these work at any time.
+            // Everything that does something comes inside a move (IntimacySystem.Turns); these work at any time.
             subs.Event(AsBody<IntimacyTurnMessage>(OnTurn));
-            subs.Event(AsBody<IntimacySkipTurnMessage>(OnSkipTurn));
+            subs.Event(AsBody<IntimacyWithdrawMoveMessage>(OnWithdrawMove));
             subs.Event(AsBody<IntimacyRespondMessage>(OnRespond));
             subs.Event(AsBody<IntimacyStopActivityMessage>(OnStopActivity));
             subs.Event(AsBody<IntimacyLeavePositionMessage>(OnLeavePosition));
@@ -473,14 +473,8 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
 
         // Anyone already with one of them hears that someone new joined.
         var before = GroupMembers(first).Concat(GroupMembers(second)).Where(u => u != first && u != second).Distinct().ToList();
-        var fresh = GroupMembers(first).Count == 0 && GroupMembers(second).Count == 0;
 
         RebuildGroups(first, second);
-
-        // A new couple: whoever opened the panel first goes first. Someone joining a group waits for the turn to come
-        // round to them.
-        if (fresh && _groupOf.TryGetValue(first, out var newGroup))
-            GiveTurn(newGroup, first);
 
         foreach (var uid in new[] { first, second })
         {
@@ -896,6 +890,7 @@ public sealed partial class IntimacySystem : SharedIntimacySystem
         }
 
         UpdateGroups(now);
+        UpdateRounds(now);
 
         if (now < _nextRefresh)
             return;

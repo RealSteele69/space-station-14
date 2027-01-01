@@ -923,3 +923,34 @@ public sealed partial class IntimacyClothingWordPrototype : IPrototype
     [DataField]
     public Color? Shade;
 }
+
+/// <summary>
+///     Claw Command - a way to answer what a partner did in the last round: melting into it, arching into it, pulling
+///     them closer, begging for more... Said before one's own move. Lines: intimacy-response-{id}-touch (after a
+///     touch, with $part), -activity (while something runs between them), then plain; each may have a -dom/-sub
+///     stance variant.
+/// </summary>
+[Prototype]
+public sealed partial class IntimacyResponsePrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public LocId Name;
+
+    [DataField(required: true)]
+    public LocId Description;
+
+    /// <summary>
+    ///     Where it shows among the others.
+    /// </summary>
+    [DataField]
+    public int Order;
+
+    /// <summary>
+    ///     Only as an answer to a touch (guiding their hand somewhere needs a hand on you).
+    /// </summary>
+    [DataField]
+    public bool NeedsTouch;
+}

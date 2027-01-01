@@ -5,8 +5,8 @@
     <!-- Claw Command - the intimacy panel. Along the top everyone you're with; on the left the one picked, large (pick a
          part on their body: names show near the mouse) and the position under it; on the right your own stance and mood
          in one strip, whose turn it is, and the turn bar: a sound and one thing to do (Touch, Keep going, Climax,
-         Together, Group, or just take a moment), both remembered from turn to turn, planned ahead while someone else
-         takes theirs, and confirmed (or readied) with one button. Under it all, "happening now": the whole
+         Together, Group, or just take a moment), an answer to what was done to you, all remembered from round to
+         round. Everyone plans at once and the round plays out when all are ready. Under it all, "happening now": the whole
          scene in full sentences, everyone's last turn included. Text first; section colours carry the kind of thing
          (touch pink, together red, positions violet, climax hot pink, group teal, you gold); descriptions are tooltips. -->
     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
@@ -90,16 +90,22 @@
                         </BoxContainer>
                     </BoxContainer>
                 </PanelContainer>
-                <!-- Whose turn it is, everyone in order, skipping a stalled turn; then the turn being put together: the
-                     sound (it stays picked), what it does (it stays picked too, so the next turn is one click), and
-                     Confirm on your turn, or Ready on someone else's (it goes by itself the moment it's yours). -->
+                <!-- The round: everyone plans a move at the same time. Its header shows who's ready and when it plays
+                     out; under it, the answer to what was done to you last round (when there is something to answer),
+                     then the move itself as one line (sound, answer, rhythm, the one thing done) and Ready. -->
                 <PanelContainer Name="TurnPanel" StyleClasses="BackgroundDark">
                     <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="5">
                         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                             <Label Name="TurnTitle" VerticalAlignment="Center" />
-                            <Label Name="TurnOrderLabel" HorizontalExpand="True" VerticalAlignment="Center" ClipText="True" />
-                            <BoxContainer Name="SkipHolder" Orientation="Horizontal" />
+                            <BoxContainer Name="RoundMembers" Orientation="Horizontal" SeparationOverride="10" HorizontalExpand="True" VerticalAlignment="Center" />
+                            <Label Name="CountdownLabel" VerticalAlignment="Center" MouseFilter="Stop" />
                         </BoxContainer>
+                        <PanelContainer Name="AnswerPanel" Visible="False">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                                <RichTextLabel Name="AnswerTitle" HorizontalExpand="True" />
+                                <GridContainer Name="AnswerGrid" Columns="5" HSeparationOverride="3" VSeparationOverride="3" HorizontalExpand="True" />
+                            </BoxContainer>
+                        </PanelContainer>
                         <BoxContainer Name="TurnBar" Orientation="Horizontal" SeparationOverride="8">
                             <OptionButton Name="SoundOption" MinWidth="160" VerticalAlignment="Center" />
                             <RichTextLabel Name="DraftLabel" HorizontalExpand="True" VerticalAlignment="Center" />
@@ -124,6 +130,8 @@
                         <TabContainer Name="Tabs" VerticalExpand="True">
                             <!-- Touch: with what, where, how -->
                             <BoxContainer Name="TouchTab" Orientation="Vertical" Margin="6" SeparationOverride="6">
+                                <!-- Touches made lately, one click to pick again. -->
+                                <BoxContainer Name="RecentRow" Orientation="Horizontal" SeparationOverride="3" Visible="False" />
                                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                                     <Label Name="MeansLabel" MinWidth="58" VerticalAlignment="Center" />
                                     <BoxContainer Name="MeansRow" Orientation="Horizontal" SeparationOverride="3" HorizontalExpand="True" />

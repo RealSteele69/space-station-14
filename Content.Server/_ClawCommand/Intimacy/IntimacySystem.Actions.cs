@@ -64,6 +64,7 @@ public sealed partial class IntimacySystem
         }
 
         session.Touches[actor] = new LastTouch(action.ID, zone.ID, msg.Firmness, now);
+        _roundTouches?.Add(new RoundTouch(actor, target, action.ID, zone.ID));
         TurnActed();
 
         Narrate(session, actor, ComposeActionLine(session, actor, target, action, zone, msg.Firmness, msg.Intent, cover));

@@ -109,7 +109,18 @@ public sealed class IntimacyTextTest
                 }
             }
 
-            // Turns: taking a moment, holding still (inside or not), staying inside after finishing, starting again.
+            // Answers to the last round: a name and what it does, plain lines, and lines after a touch.
+            foreach (var response in proto.EnumeratePrototypes<IntimacyResponsePrototype>())
+            {
+                var key = response.ID.ToLowerInvariant();
+                Check(response.ID, response.Name);
+                Check(response.ID, response.Description);
+                Check(response.ID, $"intimacy-response-{key}-touch-1");
+                if (!response.NeedsTouch)
+                    Check(response.ID, $"intimacy-response-{key}-1");
+            }
+
+            // Rounds: taking a moment, holding still (inside or not), staying inside after finishing, starting again.
             Check("turns", "intimacy-turn-savour-1");
             foreach (var prefix in new[] { "intimacy-held", "intimacy-held-after" })
             {

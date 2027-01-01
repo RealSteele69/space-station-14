@@ -1,16 +1,12 @@
-## Claw Command - intimacy panel: turns. Nothing happens by itself any more: everyone takes turns, and a turn is a
-## sound (or none) and one thing done. Whoever's turn it is is $user, the partner it's with is $target; both bodies are
-## there as $u.../$t... (see intimacy-depth.ftl).
+## Claw Command - intimacy panel: rounds. Lines only come from moves: everyone plans one at the same time and the round
+## plays them out together. Whoever made the move is $user, the partner it's with is $target; both bodies are there as
+## $u.../$t... (see intimacy-depth.ftl). Answers to the last round are in intimacy-responses.ftl.
 
-## Popups.
+## The viewer, in the round's list of who's ready.
 
 intimacy-turn-you = you
-intimacy-turn-yours = Your turn.
-intimacy-turn-not-yours = It's {THE($name)}'s turn.
-intimacy-turn-skipped-you = {CAPITALIZE(THE($user))} moved things along: your turn was skipped.
-intimacy-turn-skipped = {CAPITALIZE(THE($user))} skipped {THE($name)}'s turn.
 
-## A turn with nothing done and nothing said: they take a moment.
+## A move with nothing done and nothing said: they take a moment.
 
 intimacy-turn-savour-1 = {CAPITALIZE(THE($user))} takes a slow breath and simply savours {THE($target)}, drinking in every detail of the moment.
 intimacy-turn-savour-2 = {CAPITALIZE(THE($user))} goes still for a heartbeat, eyes on {THE($target)}, letting the warmth between them settle and build.

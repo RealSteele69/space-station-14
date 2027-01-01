@@ -119,10 +119,8 @@ public sealed partial class BankSystem
         if (net > 0 && !TryBankDeposit(ent, net))
             return;
 
-        PayWageTax($"{ToPrettyString(ent.Owner)}", pay, tax);
-        LogMoney(ent, tax > 0
-            ? $"was paid {net} for {(int) worked.TotalMinutes} minutes as {job} ({pay} less {tax} Claw tax)"
-            : $"was paid {pay} for {(int) worked.TotalMinutes} minutes as {job}");
+        PayClawTax(tax);
+        LogMoney(ent, $"was paid {net} for {(int) worked.TotalMinutes} minutes as {job}");
 
         if (!_players.TryGetSessionByEntity(ent, out var session))
             return;

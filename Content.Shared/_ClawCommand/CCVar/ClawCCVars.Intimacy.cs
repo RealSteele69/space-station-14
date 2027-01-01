@@ -60,8 +60,9 @@ public sealed partial class ClawCCVars
         CVarDef.Create("ic.intimacy_auto_accept", true, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
 
     /// <summary>
-    /// Seconds someone can take over their turn in the intimacy panel before the others may skip it. 0: never.
+    /// Seconds an intimacy round waits, once someone's move is in, for everyone else before it plays out anyway.
+    /// It plays out at once when everyone is ready. Whoever wasn't ready simply does nothing that round.
     /// </summary>
-    public static readonly CVarDef<float> IntimacyTurnSkipSeconds =
-        CVarDef.Create("ic.intimacy_turn_skip_seconds", 60f, CVar.SERVERONLY);
+    public static readonly CVarDef<float> IntimacyRoundSeconds =
+        CVarDef.Create("ic.intimacy_round_seconds", 40f, CVar.SERVERONLY);
 }

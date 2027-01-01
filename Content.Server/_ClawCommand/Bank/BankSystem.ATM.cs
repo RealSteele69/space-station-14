@@ -160,9 +160,9 @@ public sealed partial class BankSystem
             ? Loc.GetString("bank-atm-menu-deposit-taxed", ("amount", ToSpesoString(credited)), ("tax", ToSpesoString(tax)))
             : Loc.GetString("bank-atm-menu-deposit-successful"), player, player);
         _audio.PlayPvs(atm.Comp.ConfirmSound, atm);
-        LogMoney(player, $"deposited {deposit} cash ({ToPrettyString(cash)}) into {ToPrettyString(atm)}, {tax} of it Claw tax");
+        LogMoney(player, $"deposited {deposit} cash ({ToPrettyString(cash)}) into {ToPrettyString(atm)}");
         RecordDeposit(key.Value, deposit);
-        PayDepositTax(ToPrettyString(player).ToString(), deposit, tax);
+        PayClawTax(tax);
 
         // The cash is spent: delete it.
         _container.CleanContainer(cashSlot);
@@ -212,8 +212,8 @@ public sealed partial class BankSystem
             if (allowance - tax <= 0 || TryBankDeposit(player, allowance - tax))
             {
                 RecordDeposit(key.Value, allowance);
-                LogMoney(player, $"deposited {allowance} cash into {ToPrettyString(atm)} while asking approval for {held} more, {tax} of it Claw tax");
-                PayDepositTax(ToPrettyString(player).ToString(), allowance, tax);
+                LogMoney(player, $"deposited {allowance} cash into {ToPrettyString(atm)} while asking approval for {held} more");
+                PayClawTax(tax);
             }
             else
             {

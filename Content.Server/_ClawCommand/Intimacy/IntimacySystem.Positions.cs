@@ -491,6 +491,11 @@ public sealed partial class IntimacySystem
                 NarrateGroup(group, actor,
                     PickLine(GroupLineKeys(groupRunning, arrangement, Key(running.Pace)), CastArgs(arrangement.Cast, actor)));
                 Beat(session, running, activity);
+
+                // The whole group got its line this round.
+                foreach (var link in groupRunning.Links)
+                    _roundNarrated?.Add(link);
+
                 return;
             }
 
@@ -558,6 +563,7 @@ public sealed partial class IntimacySystem
     /// </summary>
     private void Hold(Session session, RunningActivity running, EntityUid actor)
     {
+        _roundNarrated?.Add(session);
         running.Held = true;
         running.BeatsLeft = 0;
         var line = PickLine(HeldKeys(session, running, actor, after: false), PairArgs(actor, session.Other(actor)));
@@ -588,8 +594,13 @@ public sealed partial class IntimacySystem
     }
 
     /// <summary>
-    ///     Only checks it can still go on, every couple of seconds, and plays what's left of the last burst of rhythm.
-    ///     Lines come from turns.
+    ///     How much softer the rhythm keeps time between rounds than in the burst right after a line, in dB.
+    /// </summary>
+    private const float AmbientBeatQuieter = 4f;
+
+    /// <summary>
+    ///     Keeps the rhythm going at its pace (a burst after each line, softer in between), and checks every couple of
+    ///     seconds that it can still go on. Lines come from rounds.
     /// </summary>
     private void TickActivity(Session session, RunningActivity running, TimeSpan now)
     {
@@ -602,11 +613,18 @@ public sealed partial class IntimacySystem
         var lead = running.Lead;
         var partner = session.Other(lead);
 
-        // Several beats at once in a group would drown each other out: they play a little quieter.
-        if (running.BeatsLeft > 0 && !running.Held && activity.BeatSound != null && now >= running.NextBeat)
+        // The rhythm never stops while it runs (only the lines wait for the rounds): right after a line a short burst
+        // at full strength, in between it keeps time a little softer. Several at once in a group would drown each
+        // other out: they play a little quieter.
+        if (!running.Held && activity.BeatSound != null && now >= running.NextBeat)
         {
-            running.BeatsLeft--;
-            var volume = activity.Pick(activity.BeatVolumes, running.Pace, -8f) - (running.Group != null ? 3f : 0f);
+            var burst = running.BeatsLeft > 0;
+            if (burst)
+                running.BeatsLeft--;
+
+            var volume = activity.Pick(activity.BeatVolumes, running.Pace, -8f)
+                         - (running.Group != null ? 3f : 0f)
+                         - (burst ? 0f : AmbientBeatQuieter);
             PlayIntimate(activity.BeatSound, partner,
                 AudioParams.Default.WithVolume(volume).WithMaxDistance(9f).WithVariation(0.06f));
 
@@ -647,6 +665,8 @@ public sealed partial class IntimacySystem
     /// </summary>
     private void ActivityLine(Session session, RunningActivity running, IntimacyActivityPrototype activity, EntityUid speaker)
     {
+        // It got its line this round: it doesn't also carry on by itself at the end of it.
+        _roundNarrated?.Add(session);
         var lead = running.Lead;
         var partner = session.Other(lead);
         var id = Key(activity.ID);

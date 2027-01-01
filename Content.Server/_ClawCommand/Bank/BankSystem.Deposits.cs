@@ -504,7 +504,7 @@ public sealed partial class BankSystem
             // Approved held cash is a deposit like any other: the Claw tax comes off it.
             tax = DepositTax(request.User, held);
             CreditAccount(request.User, held - tax);
-            PayDepositTax(request.UserName, held, tax);
+            PayClawTax(tax);
             outcome = "paid";
         }
         else if (approve)

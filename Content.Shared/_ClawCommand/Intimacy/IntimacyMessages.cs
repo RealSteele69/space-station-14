@@ -86,10 +86,15 @@ public sealed class IntimacyUiState
     public IntimacyGroupState? Group;
 
     /// <summary>
-    ///     Claw Command - whose turn it is. Nothing happens by itself: everyone takes turns, and only the one whose
-    ///     turn it is can touch, move, suggest or finish (stopping and easing out always work).
+    ///     Claw Command - the round the group is in. Nothing happens by itself: everyone picks a move, and the round
+    ///     plays them all out together (stopping, easing out and answering suggestions always work at once).
     /// </summary>
-    public IntimacyTurnState? Turn;
+    public IntimacyRoundState? Round;
+
+    /// <summary>
+    ///     Claw Command - what this partner did to the viewer in the last round, to answer this round.
+    /// </summary>
+    public List<IntimacyReceived> Received = new();
 
     /// <summary>
     ///     Claw Command - what's going on right now, at a glance: position, what they're doing, the latest touches, a
@@ -114,8 +119,16 @@ public sealed class IntimacyUiState
 
         sb.Append('|').Append(Group?.Signature());
         sb.Append('|');
-        if (Turn is { } turn)
-            sb.Append(turn.Mine).Append(turn.Holder).Append(turn.HolderEntity).Append(turn.CanSkip).Append(turn.Number).Append(string.Join(',', turn.Order));
+        if (Round is { } round)
+        {
+            sb.Append(round.Number).Append(round.Ready).Append(round.Resolving).Append(round.Ends);
+            foreach (var member in round.Members)
+                sb.Append(member.Entity).Append(member.Name).Append(member.Ready).Append(',');
+        }
+
+        sb.Append('|');
+        foreach (var received in Received)
+            sb.Append(received.Text).Append(';');
 
         sb.Append('|');
 
@@ -209,41 +222,60 @@ public enum IntimacyNowKind : byte
 }
 
 /// <summary>
-///     Claw Command - whose turn it is in the viewer's group.
+///     Claw Command - the round the viewer's group is in. Everyone plans a move at the same time; the round plays out
+///     once everyone is ready, or when its clock runs out after the first one is.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class IntimacyTurnState
+public sealed class IntimacyRoundState
 {
     /// <summary>
-    ///     It's the viewer's turn.
-    /// </summary>
-    public bool Mine;
-
-    /// <summary>
-    ///     Whose turn it is, by name ("Sam"); the viewer's own name when <see cref="Mine"/>.
-    /// </summary>
-    public string Holder = string.Empty;
-
-    /// <summary>
-    ///     Whose turn it is, so the panel can mark them among the portraits.
-    /// </summary>
-    public NetEntity HolderEntity;
-
-    /// <summary>
-    ///     Everyone in turn order, starting with whoever's turn it is ("Sam", "you", "Alex").
-    /// </summary>
-    public List<string> Order = new();
-
-    /// <summary>
-    ///     They've taken long enough that the viewer may skip their turn.
-    /// </summary>
-    public bool CanSkip;
-
-    /// <summary>
-    ///     Counts up with every turn taken, so the panel knows a new turn began even when it comes back to the same
-    ///     person (a pair: every second turn is theirs).
+    ///     Which round it is. Changes when a round has played out.
     /// </summary>
     public int Number;
+
+    /// <summary>
+    ///     The viewer's move is in for this round.
+    /// </summary>
+    public bool Ready;
+
+    /// <summary>
+    ///     The last round is playing out right now (its lines come one after another); moves go to the next one.
+    /// </summary>
+    public bool Resolving;
+
+    /// <summary>
+    ///     When the round plays out by itself (server time), once someone is ready. Null while nobody is.
+    /// </summary>
+    public TimeSpan? Ends;
+
+    /// <summary>
+    ///     Everyone in the group, the viewer included, and whether their move is in.
+    /// </summary>
+    public List<IntimacyRoundMember> Members = new();
+}
+
+[Serializable, NetSerializable]
+public sealed class IntimacyRoundMember
+{
+    public string Name = string.Empty;
+    public NetEntity Entity;
+    public bool Ready;
+    public bool Me;
+}
+
+/// <summary>
+///     Claw Command - something the partner did to the viewer in the last round, to answer.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class IntimacyReceived
+{
+    /// <summary>
+    ///     In words for the panel: "Kiss: your neck".
+    /// </summary>
+    public string Text = string.Empty;
+
+    public ProtoId<IntimacyZonePrototype> Zone;
+    public ProtoId<IntimacyActionPrototype> Action;
 }
 
 [Serializable, NetSerializable]
@@ -656,26 +688,33 @@ public sealed class IntimacyRespondMessage(bool accept, ProtoId<IntimacyFinishPr
 }
 
 /// <summary>
-///     Claw Command - one whole turn: a sound first (or none), then one thing to do (or none, just taking it in). The
-///     server says it all as one line and passes the turn on. <see cref="Action"/> is one of the other client
-///     messages that do something: <see cref="IntimacyActMessage"/>, <see cref="IntimacyMoveMessage"/>,
-///     <see cref="IntimacyClimaxMessage"/>, <see cref="IntimacyProposePositionMessage"/>,
-///     <see cref="IntimacyProposeActivityMessage"/>, <see cref="IntimacyTurnPartnerMessage"/>,
-///     <see cref="IntimacyArrangeMessage"/> or <see cref="IntimacyGroupActivityMessage"/>. They only work inside a turn.
+///     Claw Command - one's move for this round, sent through the panel of the partner it's with. Every part is
+///     optional: an answer to what the partner did last round (<see cref="Response"/>), a sound, a change of rhythm
+///     in what's running between them (<see cref="Rhythm"/>), and one thing to do (<see cref="Action"/>: one of
+///     <see cref="IntimacyActMessage"/>, <see cref="IntimacyMoveMessage"/>, <see cref="IntimacyClimaxMessage"/>,
+///     <see cref="IntimacyProposePositionMessage"/>, <see cref="IntimacyProposeActivityMessage"/>,
+///     <see cref="IntimacyTurnPartnerMessage"/>, <see cref="IntimacyArrangeMessage"/> or
+///     <see cref="IntimacyGroupActivityMessage"/>; they only work inside a move). Sending it again replaces the move.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class IntimacyTurnMessage(ProtoId<IntimacyVoicePrototype>? voice, BoundUserInterfaceMessage? action)
+public sealed class IntimacyTurnMessage(
+    ProtoId<IntimacyVoicePrototype>? voice,
+    BoundUserInterfaceMessage? action,
+    IntimacyMoveMessage? rhythm = null,
+    ProtoId<IntimacyResponsePrototype>? response = null)
     : BoundUserInterfaceMessage
 {
     public readonly ProtoId<IntimacyVoicePrototype>? Voice = voice;
     public readonly BoundUserInterfaceMessage? Action = action;
+    public readonly IntimacyMoveMessage? Rhythm = rhythm;
+    public readonly ProtoId<IntimacyResponsePrototype>? Response = response;
 }
 
 /// <summary>
-///     Claw Command - skip the turn of someone who's taken too long.
+///     Claw Command - take back one's move for this round (to change it, or to sit it out).
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class IntimacySkipTurnMessage : BoundUserInterfaceMessage
+public sealed class IntimacyWithdrawMoveMessage : BoundUserInterfaceMessage
 {
 }
 

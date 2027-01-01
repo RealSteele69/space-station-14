@@ -464,7 +464,8 @@ public sealed partial class IntimacySystem
             state.Voices.Add(new IntimacyVoiceOption { Voice = voice.ID });
 
         BuildNow(state, session, actor, partner);
-        state.Turn = BuildTurnState(actor);
+        state.Round = BuildRoundState(actor);
+        state.Received = BuildReceived(actor, partner);
 
         state.ClimaxBlocked = ClimaxBlocked(session, actor);
         state.CanClimax = state.ClimaxBlocked == null;

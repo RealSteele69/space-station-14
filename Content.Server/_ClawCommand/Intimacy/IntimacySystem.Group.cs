@@ -39,12 +39,29 @@ public sealed partial class IntimacySystem
         public GroupRunning? Activity;
 
         /// <summary>
-        ///     Claw Command - whose turn it is (see IntimacySystem.Turns), since when, and which turn it is.
+        ///     Claw Command - the moves that are in for this round (see IntimacySystem.Turns), by who made them.
         /// </summary>
-        public EntityUid? Turn;
+        public readonly Dictionary<EntityUid, PlannedMove> Moves = new();
 
-        public TimeSpan TurnSince;
-        public int TurnNumber;
+        /// <summary>
+        ///     When this round plays out by itself, once someone's move is in.
+        /// </summary>
+        public TimeSpan? RoundEnds;
+
+        /// <summary>
+        ///     Which round it is: a new number every time one has played out.
+        /// </summary>
+        public int Round;
+
+        /// <summary>
+        ///     The last round is still playing out (its lines come one after another) until then.
+        /// </summary>
+        public TimeSpan PlayingUntil;
+
+        /// <summary>
+        ///     The touches of the last round, so the ones touched can answer them in this one.
+        /// </summary>
+        public List<RoundTouch> LastRound = new();
     }
 
     private sealed class Arrangement
@@ -170,19 +187,31 @@ public sealed partial class IntimacySystem
             _groups.Add(group);
             newGroups.Add(group);
 
-            // Whoever's turn it was keeps it, if they're still in this group.
+            // The round goes on: moves already in stay in, with the clock and the last round's touches.
             foreach (var old in oldGroups)
             {
-                if (old.Turn is { } holder && members.Contains(holder))
+                if (!old.Members.Any(members.Contains))
+                    continue;
+
+                group.Round = Math.Max(group.Round, old.Round);
+                group.PlayingUntil = group.PlayingUntil > old.PlayingUntil ? group.PlayingUntil : old.PlayingUntil;
+                if (old.RoundEnds is { } ends && (group.RoundEnds == null || ends < group.RoundEnds))
+                    group.RoundEnds = ends;
+
+                foreach (var (who, move) in old.Moves)
                 {
-                    group.Turn = holder;
-                    group.TurnSince = old.TurnSince;
-                    group.TurnNumber = old.TurnNumber;
-                    break;
+                    if (members.Contains(who) && members.Contains(move.Target))
+                        group.Moves[who] = move;
                 }
+
+                group.LastRound.AddRange(old.LastRound.Where(t => members.Contains(t.From) && members.Contains(t.To)));
             }
 
-            EnsureTurn(group);
+            if (group.Round == 0)
+                group.Round = ++_roundCounter;
+
+            if (group.Moves.Count == 0)
+                group.RoundEnds = null;
         }
 
         foreach (var old in oldGroups)

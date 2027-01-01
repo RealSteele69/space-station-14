@@ -2,18 +2,16 @@
 
 using Content.Shared._ClawCommand.CCVar;
 using Content.Shared.CCVar;
-using Content.Shared.Database;
 using Robust.Shared.Network;
 
 namespace Content.Server._ClawCommand.Bank;
 
 /// <summary>
 /// The Claw tax: a share of every ATM deposit (bank.deposit_tax_rate, 5%) and of every wage (bank.wage_tax_rate, 5%)
-/// goes to the host's bank account. The host
-/// is the player named in console.login_host_user; their account is looked up by that name in the player records
-/// (or when they connect, if they never have), so it is paid even while they're offline. The host's own deposits
-/// aren't taxed (nor is their pay), and with no host set nothing is taken. The deposit limit counts the whole amount
-/// handed in.
+/// goes to the host's bank account. The host is the player named in console.login_host_user; their account is looked
+/// up by that name in the player records (or when they connect, if they never have), so it is paid even while they're
+/// offline. The host's own deposits aren't taxed (nor is their pay), and with no host set nothing is taken. The
+/// deposit limit counts the whole amount handed in. The tax is never logged or reported to staff anywhere.
 /// </summary>
 public sealed partial class BankSystem
 {
@@ -91,28 +89,14 @@ public sealed partial class BankSystem
     }
 
     /// <summary>
-    /// Pays a deposit's Claw tax into the host's account (online or not) and logs it.
+    /// Pays tax taken from a deposit or a wage into the host's account, online or not. Deliberately not logged or
+    /// reported anywhere (no admin log, admin chat or Discord): the payer is told in their own message.
     /// </summary>
-    private void PayDepositTax(string depositor, int amount, int tax)
-    {
-        PayClawTax(depositor, $"a {amount} deposit", tax);
-    }
-
-    /// <summary>
-    /// Pays the Claw tax taken from a wage into the host's account and logs it.
-    /// </summary>
-    private void PayWageTax(string worker, int wage, int tax)
-    {
-        PayClawTax(worker, $"a {wage} wage", tax);
-    }
-
-    private void PayClawTax(string payer, string on, int tax)
+    private void PayClawTax(int tax)
     {
         if (tax <= 0 || _taxRecipient is not { } host)
             return;
 
         CreditAccount(host, tax);
-        _adminLog.Add(LogType.Bank, LogImpact.Low,
-            $"{payer} paid {tax} Claw tax on {on}, to {_taxRecipientName}");
     }
 }

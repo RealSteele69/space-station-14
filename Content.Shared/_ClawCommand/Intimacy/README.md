@@ -6,7 +6,7 @@ activities need the partner's yes (auto-accept, on by default, gives it in advan
 to three people at once (one window, a portrait per partner): everyone linked that way is one group of up to four,
 see "Groups" below.
 
-It's turn based: nothing happens by itself, see "Turns" below.
+It's played in rounds: nothing happens by itself, everyone moves at once, see "Rounds" below.
 
 Almost everything is data. New content needs YAML and locale text; C# is only needed for new *kinds* of behaviour,
 and even then usually just a handler for one of the events below.
@@ -209,23 +209,36 @@ Lines (`IntimacySystem.Depth.cs`): running `intimacy-activity-<id>-<anatomy>-<de
 `intimacy-depth-unknot-<role>-N`; asking `intimacy-depth-ask-...`; finishing `intimacy-finish-depth-<kind>-<depth>[-<amount>]-N`;
 climaxing `intimacy-climax-depth-<kind>-<depth>-<role>-N`. Text: `intimacy-depth.ftl`, `intimacy-depth-moments.ftl`.
 
-## Turns
+## Rounds
 
-`IntimacySystem.Turns.cs`. Every group (a couple is a group of two) has one turn holder (`Group.Turn`); the turn goes
-round the members in order. Whoever opened the panel first goes first; someone joining waits for it to come round. A
-turn is one `IntimacyTurnMessage`: a voice (or none) and one action message (`IntimacyActMessage`,
+`IntimacySystem.Turns.cs`. Everyone in a group (a couple is a group of two) plans a move at the same time; nobody waits
+in line. A move is one `IntimacyTurnMessage`, every part optional: an answer to what the partner did last round
+(`Response`, an `intimacyResponse` prototype), a voice, a change of rhythm in what's running (`Rhythm`, an
+`IntimacyMoveMessage`: pace, depth, or holding still) and one thing to do (`Action`: `IntimacyActMessage`,
 `IntimacyMoveMessage`, `IntimacyClimaxMessage`, `IntimacyProposePositionMessage`, `IntimacyProposeActivityMessage`,
-`IntimacyTurnPartnerMessage`, `IntimacyArrangeMessage`, `IntimacyGroupActivityMessage`) or none (taking a moment). Those
-action messages aren't subscribed on their own: they only run inside a turn, and each handler calls `TurnActed()` once
-it did something. While a turn runs `Narrate` collects the lines; the whole turn goes out as one chat line and is kept
-as the member's "last turn". A turn whose action fails (out of reach...) stays theirs. Stop, ease out, answering,
-stance/mood and linking work at any time. After `ic.intimacy_turn_skip_seconds` (60) the others may skip a stalled turn.
+`IntimacyTurnPartnerMessage`, `IntimacyArrangeMessage`, `IntimacyGroupActivityMessage`) or none (taking a moment).
+Sending it puts it in (`Group.Moves`); sending again replaces it; `IntimacyWithdrawMoveMessage` takes it back.
 
-Nothing runs by itself: no automatic activity lines, reactions or rhythm. Keeping an activity going (`IntimacyMoveMessage`:
-pace, depth, or holding still) gives one line (lead or partner side by who moves) and a short burst of its `beatSound`.
-Holding still (`RunningActivity.Held`, lines `intimacy-held-*` in `intimacy-turns.ftl`) also happens by itself after
-finishing inside or in a mouth: they stay inside until someone picks a pace again. A sound picked on one's turn plays and
-says its `intimacy-voice-*` line, sometimes with a reaction line (`intimacy-react-*`) whose feeling fits the sound.
+- The first move in starts the round's clock (`ic.intimacy_round_seconds`, 40). The round plays out when everyone's move
+  is in, or when the clock runs out (whoever isn't ready does nothing that round). Rounds only ever start from a move:
+  nothing plays out on its own.
+- Playing out (`StartRound`): the moves in the order they came in, `StepGap` (1.2 s) apart, each said as one chat line
+  (answer, sound, rhythm, the thing done) and kept as that member's "last move". What can't be done any more is left
+  out with a popup. Then (`FinishRound`) everything running that nobody changed this round carries on by itself: one
+  activity line each (a group activity gets one line for the whole group). The touches are kept (`Group.LastRound`) so
+  the ones touched can answer them next round (`IntimacyUiState.Received`).
+- Action messages aren't subscribed on their own: they only run inside a move, and each handler calls `TurnActed()` once
+  it did something. While a move plays, `Narrate` collects its lines.
+- Stop, ease out, answering suggestions, stance/mood and linking work at any time.
+
+Answers (`responses.yml`, text in `intimacy-responses.ftl`): `intimacy-response-<id>-touch` (after a touch; `$part` is
+the responder's part that was touched), `-activity` (while something runs between them), then plain, each with optional
+`-dom`/`-sub` variants by stance. `needsTouch` answers (guiding their hand) only work after a touch.
+
+The rhythm of what's running never stops while it runs (`TickActivity`): a burst at full strength right after each of
+its lines, softer (`AmbientBeatQuieter`) in between, silent while holding still. Holding still (`RunningActivity.Held`,
+lines `intimacy-held-*`) also happens by itself after finishing inside or in a mouth. A sound in a move plays and says
+its `intimacy-voice-*` line, sometimes with a reaction line (`intimacy-react-*`) whose feeling fits the sound.
 
 Sounds play louder for the people taking part (`PlayIntimate`, +6 dB) than for anyone else around. Touches without a
 sound of their own get one by what they're done with (kiss/lick, wet, rustle, press).
@@ -234,21 +247,18 @@ sound of their own get one by what they're done with (kiss/lick, wet, rustle, pr
 
 Text first, colour-coded: touch pink, together red, positions violet, climax hot pink, group teal, you gold. Your
 stance and mood are two dropdowns in a strip at the top (a mood also sets the feeling of your touches: `intent:` on
-the mood). Under it, whose turn it is (and the order in a group; the holder's portrait is marked), what's running (with
-Stop), and the turn bar: a sound dropdown (Quiet, Vary, or one of the character's sounds), what the turn does in
-words, and Confirm. Below it, one thing to do (Touch: "With" hands/mouth/body/tail/feet, firmness, the part and the
-action, each part saying what can reach it and why not; Keep going: hold still or a pace, depth; Climax; Together:
-activities and positions; Group; Take a moment). Everything is client-side in `IntimacyWindow` (the server only sees the
-finished `IntimacyTurnMessage`):
+the mood). Under it the round: "Your move" / "Your move is in" / "Playing out...", everyone else ready or still
+choosing, and the clock; the answer row (what the partner did last round, the ways to answer, "Do it back"); the move
+as one line (sound dropdown, the thing done, the answer, the rhythm) and Ready. Then what's running (with Stop), and
+the pages of things to do (Touch with "Again:" recent touches, Pace & depth, Climax, Together, Group, Take a moment /
+Just enjoy it). Everything is client-side in `IntimacyWindow`:
 
-- Both the sound and the thing to do stay picked from one turn to the next. A touch, keeping it going and taking a moment
-  are kept to do again (a kept "keep going" is re-made from how it is now, not last turn's change of pace); suggestions,
-  finishes and turning them around are done once. With nothing picked and something running, keeping it going is picked.
-- Picking only picks (the button stays lit); Confirm sends. Clicking the lit choice again on one's turn sends it too. A
-  firmness or "together" change updates a picked touch or finish.
-- On someone else's turn the same page is there to plan the next turn, and Ready sends it by itself the moment the turn
-  comes (on the next client update, once every partner's state is in). Whatever no longer works then (out of reach,
-  nothing running, the finish gone...) is dropped, and the line under the bar says why.
+- The sound and the thing done stay picked from round to round (touches and taking a moment; suggestions, finishes and
+  turning them around are done once). The answer and the change of rhythm are for one round.
+- Picking only picks (the button stays lit); Ready puts the move in, and so does clicking the lit choice again. While
+  it's in, any change is sent again (`MarkChanged`, once per update); pressing Readied takes it back.
+- A new round (`NewRound`, on the next update once every partner's state is in) carries the move over, or drops what no
+  longer works with a line under the move saying why.
 
 Parts are picked on the body: names show near the mouse, the wheel switches between overlapping
 parts, parts out of view show as small buttons under it. Descriptions are tooltips. A few small obvious buttons carry a
@@ -258,9 +268,9 @@ emoji).
 ## Happening now
 
 The bottom of the panel has a "Happening now" card beside the narration (`IntimacySystem.Now.cs`, `IntimacyUiState.Now`),
-taller while there are no turns yet: a heading and the full narration for where they are (`Session.PositionLine`),
+taller while there's nobody to play with yet: a heading and the full narration for where they are (`Session.PositionLine`),
 what's running and how (`Session.ActivityLine`), a climax for 90 seconds with everything said about it, everyone's last
-turn (theirs first, newest on top) and the other pairs of a group. Text: `intimacy-now-*` in `intimacy-ui.ftl`.
+move (theirs first, newest on top) and the other pairs of a group. Text: `intimacy-now-*` in `intimacy-ui.ftl`.
 
 ## Station AI holograms
 

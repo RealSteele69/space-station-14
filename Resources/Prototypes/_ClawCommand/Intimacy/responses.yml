@@ -1,0 +1,51 @@
+# Claw Command - ways to answer what a partner did in the last round, said before one's own move. Text in
+# Resources/Locale/en-US/_ClawCommand/intimacy/intimacy-responses.ftl (intimacy-response-<id>[-touch|-activity][-dom|-sub]).
+
+- type: intimacyResponse
+  id: Melt
+  name: intimacy-response-name-melt
+  description: intimacy-response-desc-melt
+  order: 0
+
+- type: intimacyResponse
+  id: Arch
+  name: intimacy-response-name-arch
+  description: intimacy-response-desc-arch
+  order: 1
+
+- type: intimacyResponse
+  id: Shiver
+  name: intimacy-response-name-shiver
+  description: intimacy-response-desc-shiver
+  order: 2
+
+- type: intimacyResponse
+  id: PullCloser
+  name: intimacy-response-name-pullcloser
+  description: intimacy-response-desc-pullcloser
+  order: 3
+
+- type: intimacyResponse
+  id: Beg
+  name: intimacy-response-name-beg
+  description: intimacy-response-desc-beg
+  order: 4
+
+- type: intimacyResponse
+  id: Tease
+  name: intimacy-response-name-tease
+  description: intimacy-response-desc-tease
+  order: 5
+
+- type: intimacyResponse
+  id: Guide
+  name: intimacy-response-name-guide
+  description: intimacy-response-desc-guide
+  order: 6
+  needsTouch: true
+
+- type: intimacyResponse
+  id: Gaze
+  name: intimacy-response-name-gaze
+  description: intimacy-response-desc-gaze
+  order: 7

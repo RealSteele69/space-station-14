@@ -1,0 +1,47 @@
+# Plasma windoors keyed to a single head of staff, for the head locker cells on the bridge.
+# Same wiring and security panel as the command plasma windoor; only the access board differs.
+
+- type: entity
+  parent: PlasmaWindoorCommandLocked
+  id: PlasmaWindoorHeadOfPersonnelLocked
+  suffix: Command, Locked HeadOfPersonnel
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsHeadOfPersonnel ]
+
+- type: entity
+  parent: PlasmaWindoorCommandLocked
+  id: PlasmaWindoorChiefEngineerLocked
+  suffix: Command, Locked ChiefEngineer
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsChiefEngineer ]
+
+- type: entity
+  parent: PlasmaWindoorCommandLocked
+  id: PlasmaWindoorChiefMedicalOfficerLocked
+  suffix: Command, Locked ChiefMedicalOfficer
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsChiefMedicalOfficer ]
+
+- type: entity
+  parent: PlasmaWindoorCommandLocked
+  id: PlasmaWindoorResearchDirectorLocked
+  suffix: Command, Locked ResearchDirector
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsResearchDirector ]
+
+- type: entity
+  parent: PlasmaWindoorCommandLocked
+  id: PlasmaWindoorQuartermasterLocked
+  suffix: Command, Locked Quartermaster
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsQuartermaster ]

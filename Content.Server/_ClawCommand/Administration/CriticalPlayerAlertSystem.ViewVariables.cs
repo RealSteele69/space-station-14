@@ -634,6 +634,9 @@ public sealed partial class CriticalPlayerAlertSystem
     {
         if (args.WasModified<AntagSpecifierPrototype>())
             RebuildSensitiveComponents();
+
+        // Staff-created capture: any reload can change what produces cash.
+        ClearCashSources();
     }
 
     private void RebuildSensitiveComponents()

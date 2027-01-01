@@ -55,13 +55,13 @@ public sealed partial class CriticalPlayerAlertSystem
 
     private bool IsCapturing => _captureDepth > 0;
 
-    private void InitializeStaffCreated()
+    /// <summary>
+    /// Prototypes changed: what can produce cash is worked out again (called from the one reload handler).
+    /// </summary>
+    private void ClearCashSources()
     {
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ =>
-        {
-            _cashSource.Clear();
-            _cashPrototypes = null;
-        });
+        _cashSource.Clear();
+        _cashPrototypes = null;
     }
 
     private bool IsStaffAction(ICommonSession session, NetMessage msg)

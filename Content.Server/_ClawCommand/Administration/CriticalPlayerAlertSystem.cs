@@ -83,7 +83,6 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
 
         InitializeViewVariables();
-        InitializeStaffCreated(); // Claw Command
     }
 
     public override void Shutdown()

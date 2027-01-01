@@ -21,6 +21,12 @@ public partial interface IServerDbManager
     Task<bool> SetBankBalanceAsync(NetUserId userId, int balance);
 
     /// <summary>
+    /// Every player with a bank account, plus those in <paramref name="alsoInclude"/>: id, last seen name, balance
+    /// (null without an account) and when they were last seen. For the staff Economy panel.
+    /// </summary>
+    Task<List<(Guid UserId, string Name, int? Balance, DateTime LastSeen)>> GetBankOverviewAsync(IReadOnlyCollection<Guid> alsoInclude);
+
+    /// <summary>
     /// Stores a new ATM deposit approval request and returns its id.
     /// </summary>
     Task<int> AddBankDepositRequestAsync(BankDepositRequest request);
@@ -53,6 +59,12 @@ public partial interface IServerDbManager
 
 public sealed partial class ServerDbManager
 {
+    public Task<List<(Guid UserId, string Name, int? Balance, DateTime LastSeen)>> GetBankOverviewAsync(IReadOnlyCollection<Guid> alsoInclude)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetBankOverviewAsync(alsoInclude));
+    }
+
     public Task<(bool Found, int? Balance)> GetBankBalanceAsync(NetUserId userId)
     {
         DbReadOpsMetric.Inc();

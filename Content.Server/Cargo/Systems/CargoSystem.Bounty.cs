@@ -344,6 +344,10 @@ public sealed partial class CargoSystem
                 if (excludeProperty && _clawProvenance.IsStationProperty(entity))
                     continue;
 
+                // Claw Command - nor does anything spawned in by hand.
+                if (_clawProvenance.IsAdminSpawned(entity))
+                    continue;
+
                 count += _stackQuery.CompOrNull(entity)?.Count ?? 1;
                 temp.Add(entity);
 

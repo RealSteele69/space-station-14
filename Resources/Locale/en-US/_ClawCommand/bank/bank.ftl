@@ -60,14 +60,14 @@ bank-deposit-request-discord-decision = Player: **{$player}**
 ## Admin money actions, sent to staff's Discord
 
 bank-admin-adjust-alert = {$admin} adjusted the bank balance of {$player} by {$delta}; it is now {$balance}.
-bank-admin-cash-spawn-alert = {$admin} ({$character}) spawned {$amount} in cash ({$bills}) at {$where}.
+bank-admin-cash-spawn-alert = {$admin} ({$character}) spawned {$amount} in cash, or something holding it ({$bills}) at {$where}.
 bank-admin-cash-vv-alert = {$admin} ({$character}) edited spesos with view variables: {$entity} {$edit}, {$before} to {$after}.
 bank-admin-adjust-title = Admin adjusted a bank balance
 bank-admin-adjust-body = Admin: **{$admin}**
     Player: **{$player}**
     Change: **{$delta}**, balance now {$balance}
     Round: {$round}
-bank-admin-cash-spawn-title = Admin spawned spesos
+bank-admin-cash-spawn-title = Admin spawned spesos (loose or inside something)
 bank-admin-cash-spawn-body = Admin: **{$admin}** ({$character})
     Spawned: **{$amount}** as {$bills}
     Where: {$where}
@@ -79,10 +79,24 @@ bank-admin-cash-vv-body = Admin: **{$admin}** ({$character})
     Amount: {$before} to **{$after}**
     Round: {$round}
 
+## Staff actions that touch money: refused when they'd change what money is worth, reported otherwise.
+
+bank-admin-money-refused-self = That's locked: nobody can change money values (shipyard prices, deeds, ATMs, what sells at cargo) through view variables or components. Staff have been told.
+bank-admin-money-refused = BLOCKED attempt: {$what}
+bank-admin-money-vv = view variables edit: {$what}
+bank-admin-money-command = command: {$what}
+bank-admin-money-cvar = setting {$cvar} changed to {$value}
+bank-admin-money-alert = {$admin} ({$character}) touched money: {$actions}
+bank-admin-money-title = Staff action touching money
+bank-admin-money-body = Admin: **{$admin}** ({$character})
+    What:
+    {$actions}
+    Round: {$round}
+
 ## Admin menu: bank approvals tab
 
-admin-menu-bank-tab = Bank approvals
-admin-menu-bank-tab-count = Bank approvals ({$count})
+admin-menu-bank-tab = Economy
+admin-menu-bank-tab-count = Economy ({$count} waiting)
 bank-admin-tab-title = ATM deposit requests waiting for staff
 bank-admin-tab-hint = Players ask when cash they found is over their per-round deposit limit. Read how they say they got it, then approve or reject. Requests stay here until decided, across rounds.
 bank-admin-tab-refresh = Refresh
@@ -139,3 +153,31 @@ cmd-bankdecision-note-hint = [note]
 
 bank-lobby-balance = Bank balance: {$balance}
 bank-lobby-balance-unknown = Bank balance: loading...
+
+## Economy tab of the admin menu (F7): deposit approvals and every player's balance and ships
+
+economy-tab-view-approvals = Deposit approvals
+economy-tab-view-approvals-count = Deposit approvals ({$count} waiting)
+economy-tab-view-players = Players & ships
+
+economy-panel-search = Search player, character, ship or account id...
+economy-panel-online-only = Online only
+economy-panel-loading = Reading accounts and ships...
+economy-panel-hint = Click a column to rank by it (again to flip). Worth is the bank balance plus what their ships are appraised at. Resale is the most the shipyard would pay for their ships (half of what was paid, undamaged). Green names are online; hover ships for their names.
+economy-panel-summary = {$players} players · {$balance} in banks · {$ships} ships worth {$value} · total {$worth}
+economy-panel-col-rank = #
+economy-panel-col-player = Player
+economy-panel-col-character = Playing
+economy-panel-col-balance = Bank
+economy-panel-col-ships = Ships
+economy-panel-col-ship-value = Ship value
+economy-panel-col-resale = Resale
+economy-panel-col-worth = Worth
+economy-panel-col-seen = Last seen
+economy-panel-sort-down = {$text} ▼
+economy-panel-sort-up = {$text} ▲
+economy-panel-sort-tooltip = Rank by this column; click again to flip.
+economy-panel-no-account = no account
+economy-panel-no-character = (no body)
+economy-panel-online = online now
+economy-panel-ship-live = {$name} (in the round)

@@ -3,6 +3,7 @@
 using Content.Shared.Materials;
 using Robust.Shared.Prototypes;
 
+using Robust.Shared.ViewVariables;
 namespace Content.Server._ClawCommand.Economy.Components;
 
 /// <summary>
@@ -12,6 +13,6 @@ namespace Content.Server._ClawCommand.Economy.Components;
 [RegisterComponent, Access(typeof(MaterialProvenanceSystem))]
 public sealed partial class MaterialCreditComponent : Component
 {
-    [ViewVariables]
+    [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<ProtoId<MaterialPrototype>, int> Credit = new();
 }

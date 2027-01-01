@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Robust.Shared.ViewVariables;
+
 namespace Content.Server._ClawCommand.Economy.Components;
 
 /// <summary>
@@ -16,6 +18,6 @@ public sealed partial class EarnedMaterialComponent : Component
     /// <summary>
     /// Earned units of the stack, at most its count.
     /// </summary>
-    [ViewVariables]
+    [ViewVariables(VVAccess.ReadOnly)]
     public int Earned;
 }

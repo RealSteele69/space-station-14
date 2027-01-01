@@ -17,7 +17,7 @@ namespace Content.Server._ClawCommand.Administration;
 /// Admins creating or changing spesos is sent to staff's Discord, the same channel as the ATM deposit requests:
 /// <list type="bullet">
 /// <item>spawning cash (the spawn menu and the spawn command), batched per admin so painting a floor of it
-/// is one message;</item>
+/// is one message. That includes anything holding cash: a briefcase with a bribe in it, a locker, a crate, a bag;</item>
 /// <item>editing a cash stack with view variables, with the amount before and after.</item>
 /// </list>
 /// Everything is also written to the admin log, whether or not a webhook is set.
@@ -53,14 +53,16 @@ public sealed partial class CriticalPlayerAlertSystem
     }
 
     /// <summary>
-    /// An admin placed or spawned an entity: if it is cash, it is reported.
+    /// An admin placed or spawned an entity: if it is cash, or holds cash anywhere inside it (a briefcase, a locker,
+    /// a bag in a crate), it is reported.
     /// </summary>
     private void TrackCashSpawn(ICommonSession session, EntityUid spawned)
     {
-        if (!HasComp<CashComponent>(spawned))
+        var bills = new Dictionary<string, int>();
+        var total = CollectCash(spawned, bills, 0);
+        if (total <= 0 && bills.Count == 0)
             return;
 
-        var proto = MetaData(spawned).EntityPrototype?.ID ?? "SpaceCash";
         if (!_pendingCash.TryGetValue(session.UserId, out var pending))
         {
             var where = _transform.GetMapCoordinates(spawned);
@@ -69,8 +71,48 @@ public sealed partial class CriticalPlayerAlertSystem
             _pendingCash.Add(session.UserId, pending);
         }
 
-        pending.Total += CashValue(spawned);
-        pending.Bills[proto] = pending.Bills.GetValueOrDefault(proto) + 1;
+        pending.Total += total;
+        foreach (var (proto, count) in bills)
+        {
+            pending.Bills[proto] = pending.Bills.GetValueOrDefault(proto) + count;
+        }
+
+        // What it was spawned as, when the cash isn't the thing itself: "1x BriefcaseSyndieLobbyingBundleFilled".
+        if (!HasComp<CashComponent>(spawned))
+        {
+            var holder = MetaData(spawned).EntityPrototype?.ID ?? Name(spawned);
+            pending.Holders[holder] = pending.Holders.GetValueOrDefault(holder) + 1;
+        }
+    }
+
+    /// <summary>
+    /// The spesos in an entity and everything inside it, and the bills they are in.
+    /// </summary>
+    private int CollectCash(EntityUid uid, Dictionary<string, int> bills, int depth)
+    {
+        if (depth > 8 || TerminatingOrDeleted(uid))
+            return 0;
+
+        var total = 0;
+        if (HasComp<CashComponent>(uid))
+        {
+            var proto = MetaData(uid).EntityPrototype?.ID ?? "SpaceCash";
+            total += CashValue(uid);
+            bills[proto] = bills.GetValueOrDefault(proto) + 1;
+        }
+
+        if (TryComp<Robust.Shared.Containers.ContainerManagerComponent>(uid, out var manager))
+        {
+            foreach (var container in manager.Containers.Values)
+            {
+                foreach (var contained in container.ContainedEntities)
+                {
+                    total += CollectCash(contained, bills, depth + 1);
+                }
+            }
+        }
+
+        return total;
     }
 
     /// <summary>
@@ -154,6 +196,14 @@ public sealed partial class CriticalPlayerAlertSystem
     private void FlushCash(PendingCashSpawn pending)
     {
         var bills = string.Join(", ", pending.Bills.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Value}x {kv.Key}"));
+
+        // Cash held inside something says what: "...; inside 1x BriefcaseSyndieLobbyingBundleFilled".
+        if (pending.Holders.Count > 0)
+        {
+            var holders = string.Join(", ", pending.Holders.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Value}x {kv.Key}"));
+            bills = $"{bills}; inside {holders}";
+        }
+
         var amount = SharedBankSystem.ToSpesoString(pending.Total);
 
         _adminLog.Add(LogType.Bank, LogImpact.High, $"{pending.Admin} spawned {amount} in cash ({bills}) at {pending.Where}");
@@ -195,6 +245,7 @@ public sealed partial class CriticalPlayerAlertSystem
         public readonly string Where = where;
         public readonly TimeSpan FlushAt = flushAt;
         public readonly Dictionary<string, int> Bills = new();
+        public readonly Dictionary<string, int> Holders = new();
         public int Total;
     }
 

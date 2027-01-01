@@ -97,11 +97,35 @@ public sealed partial class CargoSaleValueSystem : EntitySystem
             baseTotal += baseValue;
         }
 
+        // Things spawned in by hand are never worth anything, whatever the rate.
         var otherRate = _cfg.GetCVar(ClawCCVars.CargoSaleOtherGoodsRate);
         if (otherRate > 0)
-            value += otherRate * Math.Max(0, _pricing.GetPrice(uid) - baseTotal);
+            value += otherRate * Math.Max(0, _pricing.GetPrice(uid) - baseTotal - SpawnedByHandPrice(uid));
 
         return value;
+    }
+
+    /// <summary>
+    /// What the things spawned in by hand in an entity (itself, or what it holds) are priced at, taken off its sale.
+    /// </summary>
+    private double SpawnedByHandPrice(EntityUid uid)
+    {
+        if (_provenance.IsAdminSpawned(uid))
+            return _pricing.GetPrice(uid);
+
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
+            return 0;
+
+        double total = 0;
+        foreach (var container in manager.Containers.Values)
+        {
+            foreach (var contained in container.ContainedEntities)
+            {
+                total += SpawnedByHandPrice(contained);
+            }
+        }
+
+        return total;
     }
 
     /// <summary>

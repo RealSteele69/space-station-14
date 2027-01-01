@@ -3,6 +3,7 @@
 
 using Robust.Shared.GameStates;
 
+using Robust.Shared.ViewVariables;
 namespace Content.Shared._ClawCommand.Shipyard.Components;
 
 /// <summary>
@@ -30,32 +31,32 @@ public sealed partial class ShuttleDeedComponent : Component
     /// The player who owns the ship: their saved ships go to their storage.
     /// Not a data field: map saves never carry ownership (and the serializer has no Guid support).
     /// </summary>
-    [ViewVariables, AutoNetworkedField]
+    [AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public Guid? OwnerUserId;
 
     /// <summary>
     /// The owner's character slot, for paying them.
     /// </summary>
-    [DataField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public int OwnerSlot = -1;
 
     /// <summary>
     /// Ships that were free (voucher) or loaded from a save sell for nothing.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public bool PurchasedWithVoucher;
 
     /// <summary>
     /// What was paid for the ship. A sale never pays out more than this times the sell rate, so cargo
     /// stashed aboard can't be laundered into personal money by selling the ship.
     /// </summary>
-    [DataField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public int PurchasePrice;
 
     /// <summary>
     /// What the ship's bolted-down structure was worth when it was bought. A sale pays less if the ship has lost
     /// part of it (wrecked, stripped); adding things never pays more.
     /// </summary>
-    [DataField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public int PurchaseHullValue;
 }

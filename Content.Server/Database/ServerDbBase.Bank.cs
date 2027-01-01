@@ -32,6 +32,22 @@ public abstract partial class ServerDbBase
     }
 
     /// <summary>
+    /// Every player with a bank account, plus the ones asked for, for the staff Economy panel.
+    /// </summary>
+    public async Task<List<(Guid UserId, string Name, int? Balance, DateTime LastSeen)>> GetBankOverviewAsync(IReadOnlyCollection<Guid> alsoInclude)
+    {
+        await using var db = await GetDb();
+
+        var ids = alsoInclude.ToList();
+        var rows = await db.DbContext.Player
+            .Where(p => p.BankBalance != null || ids.Contains(p.UserId))
+            .Select(p => new { p.UserId, p.LastSeenUserName, p.BankBalance, p.LastSeenTime })
+            .ToListAsync();
+
+        return rows.Select(r => (r.UserId, r.LastSeenUserName, r.BankBalance, r.LastSeenTime)).ToList();
+    }
+
+    /// <summary>
     /// Stores the player's balance. Returns false when the player has no record.
     /// </summary>
     public async Task<bool> SetBankBalanceAsync(NetUserId userId, int balance)

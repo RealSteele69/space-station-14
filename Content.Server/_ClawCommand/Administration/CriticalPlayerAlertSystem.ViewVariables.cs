@@ -118,12 +118,13 @@ public sealed partial class CriticalPlayerAlertSystem
 
         _nextSessionIdField = _vvManager.GetType().GetField("_nextSessionId", BindingFlags.Instance | BindingFlags.NonPublic);
 
+        // Claw Command - the vetoes refuse anything that would change what money is worth (CriticalPlayerAlertSystem.Money).
         WrapNetMessage(net, nameof(MsgViewVariablesReqSession), BeforeReqSession, AfterReqSession);
-        WrapNetMessage(net, nameof(MsgViewVariablesModifyRemote), OnModifyRemote);
+        WrapNetMessage(net, nameof(MsgViewVariablesModifyRemote), OnModifyRemote, veto: VetoModifyRemote);
         WrapNetMessage(net, "MsgViewVariablesReadPathReq", OnReadPath);
-        WrapNetMessage(net, "MsgViewVariablesWritePathReq", OnWritePath);
-        WrapNetMessage(net, "MsgViewVariablesInvokePathReq", OnInvokePath);
-        WrapNetMessage(net, nameof(MsgConCmd), OnConCmd);
+        WrapNetMessage(net, "MsgViewVariablesWritePathReq", OnWritePath, veto: VetoPath);
+        WrapNetMessage(net, "MsgViewVariablesInvokePathReq", OnInvokePath, veto: VetoPath);
+        WrapNetMessage(net, nameof(MsgConCmd), OnConCmd, veto: VetoConCmd);
     }
 
     private void ShutdownViewVariables()
@@ -141,7 +142,8 @@ public sealed partial class CriticalPlayerAlertSystem
     private void WrapNetMessage(NetManager net,
         string name,
         Action<ICommonSession, NetMessage> before,
-        Action<ICommonSession, NetMessage>? after = null)
+        Action<ICommonSession, NetMessage>? after = null,
+        Func<ICommonSession, NetMessage, bool>? veto = null)
     {
         var dataField = typeof(NetManager).GetField("_messages", BindingFlags.Instance | BindingFlags.NonPublic);
         if (dataField?.GetValue(net) is not IDictionary messages
@@ -158,6 +160,10 @@ public sealed partial class CriticalPlayerAlertSystem
         {
             _player.TryGetSessionByChannel(msg.MsgChannel, out var session);
 
+            // Claw Command - refused before the engine ever sees it.
+            if (session != null && veto != null && RunVeto(veto, session, msg))
+                return;
+
             if (session != null)
                 RunHook(before, session, msg);
 
@@ -169,6 +175,19 @@ public sealed partial class CriticalPlayerAlertSystem
 
         callbackField.SetValue(data, wrapped);
         _wrapped.Add((data, callbackField, original));
+    }
+
+    private bool RunVeto(Func<ICommonSession, NetMessage, bool> veto, ICommonSession session, NetMessage msg)
+    {
+        try
+        {
+            return veto(session, msg);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Error while checking {msg.MsgName} from {session}: {e}");
+            return false;
+        }
     }
 
     private void RunHook(Action<ICommonSession, NetMessage> hook, ICommonSession session, NetMessage msg)
@@ -212,6 +231,7 @@ public sealed partial class CriticalPlayerAlertSystem
                 description = $"{ToPrettyString(GetEntity(comp.Entity))} {compName}";
                 _vvEntities[_sessionIdBeforeRequest] = GetEntity(comp.Entity);
                 CheckSensitiveView(session, GetEntity(comp.Entity), compName);
+                ClassifyVvSession(_sessionIdBeforeRequest, GetEntity(comp.Entity), compName, null, null); // Claw Command
                 break;
             case ViewVariablesEntitySelector ent:
                 description = ToPrettyString(GetEntity(ent.Entity)).ToString();
@@ -220,10 +240,14 @@ public sealed partial class CriticalPlayerAlertSystem
                 break;
             case ViewVariablesSessionRelativeSelector relative:
                 description = _vvSessions.GetValueOrDefault(relative.SessionId) ?? $"VV session {relative.SessionId}";
+                ClassifyVvSession(_sessionIdBeforeRequest, null, null, null, relative.SessionId); // Claw Command
+                if (_vvEntities.TryGetValue(relative.SessionId, out var parentEntity))
+                    _vvEntities[_sessionIdBeforeRequest] = parentEntity;
                 break;
             case ViewVariablesPathSelector path:
                 description = path.Path;
                 CheckSensitivePath(session, path.Path);
+                ClassifyVvSession(_sessionIdBeforeRequest, null, null, path.Path, null); // Claw Command
                 break;
             default:
                 description = req.Selector.GetType().Name;
@@ -243,9 +267,11 @@ public sealed partial class CriticalPlayerAlertSystem
         var target = _vvSessions.GetValueOrDefault(modify.SessionId) ?? $"VV session {modify.SessionId}";
         ReportCriticalVV(session, "edit", $"{target} = {modify.Value}");
 
-        // Claw Command - editing a stack of spesos is reported to staff's Discord.
+        // Claw Command - editing a stack of spesos is reported to staff's Discord, and so is anything money-related.
         if (_vvEntities.TryGetValue(modify.SessionId, out var edited))
             TrackCashEdit(session, edited, target, modify.Value?.ToString() ?? string.Empty);
+
+        ReportMoneyModify(session, modify.SessionId, modify.Value?.ToString() ?? string.Empty);
     }
 
     #endregion
@@ -269,6 +295,7 @@ public sealed partial class CriticalPlayerAlertSystem
         CheckSensitivePath(session, path);
         ReportCriticalVV(session, "edit", $"{path} = {GetValue(msg)}");
         TrackCashPath(session, path, GetValue(msg) ?? string.Empty); // Claw Command
+        ReportMoneyPath(session, path, GetValue(msg) ?? string.Empty); // Claw Command
     }
 
     private void OnInvokePath(ICommonSession session, NetMessage msg)
@@ -277,6 +304,7 @@ public sealed partial class CriticalPlayerAlertSystem
             return;
 
         ReportCriticalVV(session, "invoke", $"{path} {GetValue(msg)}");
+        ReportMoneyPath(session, path, GetValue(msg) ?? string.Empty); // Claw Command
     }
 
     // The path messages are engine-internal types, so their fields are read by name.
@@ -299,6 +327,8 @@ public sealed partial class CriticalPlayerAlertSystem
         if (shell.Player is not { } session || args.Length == 0)
             return;
 
+        ReportMoneyCommand(session, command, args); // Claw Command - money components and settings
+
         switch (command)
         {
             case "addcomp":
@@ -311,9 +341,11 @@ public sealed partial class CriticalPlayerAlertSystem
                 CheckSensitivePath(session, args[0]);
                 ReportCriticalVV(session, "edit", string.Join(' ', args));
                 TrackCashPath(session, args[0], string.Join(' ', args[1..])); // Claw Command
+                ReportMoneyPath(session, args[0], string.Join(' ', args[1..])); // Claw Command
                 break;
             case "vvinvoke":
                 ReportCriticalVV(session, "invoke", string.Join(' ', args));
+                ReportMoneyPath(session, args[0], string.Join(' ', args[1..])); // Claw Command
                 break;
             case "vvread":
                 CheckSensitivePath(session, args[0]);
@@ -336,6 +368,8 @@ public sealed partial class CriticalPlayerAlertSystem
         // Registered commands are handled in OnAnyCommandExecuted.
         if (tokens.Length == 0 || _console.AvailableCommands.ContainsKey(tokens[0]))
             return;
+
+        ReportMoneyToolshed(session, text); // Claw Command - the station bank commands and anything about cash
 
         if (!text.Contains("mind:", StringComparison.OrdinalIgnoreCase)
             && !text.Contains("roles", StringComparison.OrdinalIgnoreCase)

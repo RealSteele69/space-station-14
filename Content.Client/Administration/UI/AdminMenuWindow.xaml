@@ -17,7 +17,7 @@
         <panic:PanicBunkerTab Name="PanicBunkerControl" Access="Public" />
         <playerTab:PlayerTab Name="PlayerTabControl" Access="Public" />
         <objectsTab:ObjectsTab Name="ObjectsTabControl" Access="Public" />
-        <!-- Claw Command - ATM deposit requests waiting for staff. -->
-        <clawAdmin:BankApprovalsTab />
+        <!-- Claw Command - economy: ATM deposit requests waiting for staff, every player's balance and ships. -->
+        <clawAdmin:EconomyTab />
     </TabContainer>
 </DefaultWindow>

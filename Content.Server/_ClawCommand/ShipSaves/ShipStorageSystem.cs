@@ -37,6 +37,24 @@ public sealed partial class ShipStorageSystem : EntitySystem
     private static ResPath ShipPath(NetUserId user, string id) => UserDir(user) / $"{id}.yml";
 
     /// <summary>
+    /// Everyone who has saved ships (for the staff Economy panel).
+    /// </summary>
+    public List<NetUserId> UsersWithSaves()
+    {
+        var users = new List<NetUserId>();
+        if (!Data.IsDir(Root))
+            return users;
+
+        foreach (var entry in Data.DirectoryEntries(Root))
+        {
+            if (Guid.TryParseExact(entry.TrimEnd('/'), "N", out var id))
+                users.Add(new NetUserId(id));
+        }
+
+        return users;
+    }
+
+    /// <summary>
     /// The player's saved ships, newest first.
     /// </summary>
     public IReadOnlyList<SavedShipRecord> List(NetUserId user)

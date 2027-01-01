@@ -3,6 +3,7 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 
+using Robust.Shared.ViewVariables;
 namespace Content.Shared._ClawCommand.Bank.Components;
 
 /// <summary>
@@ -16,19 +17,19 @@ public sealed partial class BankAccountComponent : Component
     /// <summary>
     /// The last known balance. Do not change it directly: use the bank system.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public int Balance;
 
     /// <summary>
     /// The player whose saved character owns this account. Server only.
     /// </summary>
-    [ViewVariables]
+    [ViewVariables(VVAccess.ReadOnly)]
     public NetUserId? UserId;
 
     /// <summary>
     /// The character slot of that player. Server only.
     /// </summary>
-    [ViewVariables]
+    [ViewVariables(VVAccess.ReadOnly)]
     public int Slot = -1;
 
     /// <summary>

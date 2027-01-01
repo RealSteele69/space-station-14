@@ -7,6 +7,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
+using Robust.Shared.ViewVariables;
 namespace Content.Shared._ClawCommand.Bank.Components;
 
 /// <summary>
@@ -20,13 +21,13 @@ public sealed partial class BankATMComponent : Component
     /// <summary>
     /// The cash stack this ATM accepts and pays out.
     /// </summary>
-    [DataField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public ProtoId<StackPrototype> CashType = "Credit";
 
     /// <summary>
     /// Whether cash can be put in. Withdraw-only ATMs only pay out.
     /// </summary>
-    [DataField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public bool CanDeposit = true;
 
     [DataField]

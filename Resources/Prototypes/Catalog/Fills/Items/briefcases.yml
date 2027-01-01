@@ -43,7 +43,8 @@
         - id: RubberStampTrader
         - id: PhoneInstrumentSyndicate
         - id: ClothingHandsGlovesCombat
-        - id: ClothingMaskNeckGaiter
+        # Claw Command - the neck gaiter went when the one big stack of spesos became two (7,500 total): the
+        # briefcase is exactly full without it.
 
 - type: entity
   id: BriefcaseThiefBribingBundleFilled

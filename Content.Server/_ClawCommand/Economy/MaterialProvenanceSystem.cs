@@ -21,6 +21,7 @@ namespace Content.Server._ClawCommand.Economy;
 /// Earned units are conserved: splitting, merging, machines and lathes never give out more than went in.</item>
 /// <item>Station purchases: goods bought with station money, and stacks split from or merged with them. They can't be
 /// used for cargo bounties, so the seller's commission can't be farmed by buying bounty items.</item>
+/// <item>Things spawned in by hand (see MaterialProvenanceSystem.AdminSpawns): worth nothing, no bounty credit.</item>
 /// </list>
 /// </summary>
 public sealed partial class MaterialProvenanceSystem : EntitySystem
@@ -69,6 +70,7 @@ public sealed partial class MaterialProvenanceSystem : EntitySystem
         SubscribeLocalEvent<StackMergeEvent>(OnStackMerge);
 
         SubscribeLocalEvent<LatheComponent, MiningPointsAttemptEvent>(OnMiningPointsAttempt);
+        InitializeAdminSpawns();
     }
 
     #region Found off-station

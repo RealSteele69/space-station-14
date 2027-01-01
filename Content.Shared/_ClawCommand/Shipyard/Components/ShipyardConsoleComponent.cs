@@ -8,6 +8,8 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
+using Robust.Shared.ViewVariables;
+
 namespace Content.Shared._ClawCommand.Shipyard.Components;
 
 /// <summary>
@@ -48,7 +50,7 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// <summary>
     /// Share of what was paid that selling a ship here pays back, less any part of the ship that's gone since.
     /// </summary>
-    [DataField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public float SellRate = 0.5f;
 
     /// <summary>

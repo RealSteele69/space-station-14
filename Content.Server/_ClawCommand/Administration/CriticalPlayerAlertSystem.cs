@@ -146,6 +146,7 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
         UpdateThrottled();
         UpdatePendingVv();
         UpdateCashReports();
+        UpdateMoneyReports();
 
         if (_pendingSpawns.Count == 0)
             return;
@@ -266,6 +267,7 @@ public sealed partial class CriticalPlayerAlertSystem : EntitySystem
     {
         FlushAllPendingVv();
         FlushAllCash();
+        FlushAllMoney();
 
         _critical.Clear();
         _pendingSpawns.Clear();

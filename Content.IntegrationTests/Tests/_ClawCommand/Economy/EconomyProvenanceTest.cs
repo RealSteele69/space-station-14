@@ -247,6 +247,55 @@ public sealed class EconomyProvenanceTest : GameTest
     }
 
     /// <summary>
+    /// Anything spawned in by hand (spawn menu, spawn command) is worth nothing and fills no bounty, like round-start
+    /// stock, even material that would count as found where it was put.
+    /// </summary>
+    [Test]
+    public async Task SpawnedByHandIsWorthNothing()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+        var sale = entMan.System<CargoSaleValueSystem>();
+        var cargo = entMan.System<Content.Server.Cargo.Systems.CargoSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            server.ResolveDependency<Robust.Shared.Configuration.IConfigurationManager>()
+                .SetCVar(Content.Shared._ClawCommand.CCVar.ClawCCVars.CargoFoundMaterialWindowSeconds, 180f);
+
+            // Steel on a fresh wreck is found, so it sells...
+            var found = entMan.SpawnEntity("SheetSteel", map.GridCoords);
+            Assert.That(sale.GetSaleValue(found, sale.BeginAppraisal(map.Grid)), Is.GreaterThan(0));
+
+            // ...but the same steel put there by hand does not.
+            var spawned = entMan.SpawnEntity("SheetSteel", map.GridCoords);
+            entMan.EventBus.RaiseEvent(Robust.Shared.GameObjects.EventSource.Local,
+                new Robust.Shared.Placement.PlacementEntityEvent(spawned, map.GridCoords,
+                    Robust.Shared.Placement.PlacementEventAction.Create, null));
+            Assert.That(sale.GetSaleValue(spawned, sale.BeginAppraisal(map.Grid)), Is.EqualTo(0));
+
+            // Nor does it fill a bounty.
+            var bounty = protoMan.Index<Content.Shared.Cargo.Prototypes.CargoBountyPrototype>("BountyPrisonUniform");
+            var uniforms = new HashSet<EntityUid>();
+            for (var i = 0; i < 4; i++)
+            {
+                var uniform = entMan.SpawnEntity("ClothingUniformJumpsuitPrisoner", map.GridCoords);
+                entMan.EventBus.RaiseEvent(Robust.Shared.GameObjects.EventSource.Local,
+                    new Robust.Shared.Placement.PlacementEntityEvent(uniform, map.GridCoords,
+                        Robust.Shared.Placement.PlacementEventAction.Create, null));
+                uniforms.Add(uniform);
+            }
+
+            Assert.That(cargo.IsBountyComplete(uniforms, bounty.Entries, out _), Is.False,
+                "uniforms spawned by hand must not fill the bounty");
+        });
+    }
+
+    /// <summary>
     /// Nothing cargo sells can be sold back for money: buying with station money never pays.
     /// </summary>
     [Test]
